@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kedai Kartu Arkana</title>
+<meta name="claude:search" content="Game simulasi toko kartu koleksi 3D berbahasa Indonesia. Pemain merancang dan mencetak kartu karakter sendiri, membeli dan membuka paket, memasang harga di rak, melayani pelanggan, lalu bertarung 3 lawan 3 di arena. Ada 64 karakter orisinal, turnamen, pameran kolektor, dan simpanan. Mirip trading card shop simulator.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0f5557">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<canvas id="gl" aria-label="Pemandangan toko 3D"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<div id="hud" hidden></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<div id="menu"><div class="boot"><h1>Kedai Kartu Arkana</h1><p id="bootmsg">Membuka pintu kedai...</p></div></div>
+<div id="duel" hidden></div>
+<div id="panel" hidden></div>
+<div id="modal" hidden></div>
+<div id="coach" hidden></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

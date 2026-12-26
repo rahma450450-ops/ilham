@@ -1,0 +1,12 @@
+{
+  "name": "kedai-kartu-arkana",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes serve -l 8080 .",
+    "test": "node tests/logic.mjs",
+    "build": "node build.mjs"
+  },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}
