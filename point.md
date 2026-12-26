@@ -43,6 +43,11 @@ Sudah jadi dan diuji:
 
 Batasan uji: hanya di Chromium tanpa GPU. Belum dicoba di HP asli, Safari, atau GPU sungguhan; rasa main dan tingkat kesulitan belum dinilai manusia.
 
+## Link main
+- Artifact: https://claude.ai/artifact/8kHD3hXCLqRBaFZ72yqUuE (privat, hanya akun pemilik).
+- Berkas model `.bin` tidak dikirim ke pengunjung link publik, jadi game tidak akan jalan untuk mereka. Untuk dibagikan ke teman, pakai hosting statis seperti GitHub Pages dari repo ini.
+- Kode: branch `claude/exciting-johnson-scr7nz`.
+
 ## Cara main
 - Gerak WASD/panah atau jempol kiri. Aksi: Spasi/klik/tombol merah. Tipuan: F/tombol TIP. Pilih servis 1-5. Jeda: Esc.
 - Servis: tahan lalu lepas di zona hijau. Skyball: makin lama ditahan makin tinggi.
