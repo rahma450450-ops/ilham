@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Smartphone Brand 2010–2025</title>
+<meta name="claude:search" content="Game simulasi bisnis berbahasa Indonesia: bikin merek HP sendiri dari 2010 sampai 2025, rancang HP, atur harga, lalu jaga toko resmi. Pelanggan seperti bocil, ibu galak, cewek, ojol dan kakek datang dengan percakapan bercabang yang jawabannya dipilih pemain. Tampilan toko bergambar dengan karakter ekspresif. Genre: tycoon, shop simulator, dialog pilihan.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800;900&family=Sofia+Sans:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--brand:#e23b2e;--on:#fff;--ink:#1b1a22;--mute:#625e6c;--paper:#fff;--soft:#f3eee9;--line:#ddd5cd;--good:#12784a;--bad:#c02b1f;
+--tint:color-mix(in oklab,var(--brand) 13%,#fff);--deep:color-mix(in oklab,var(--brand) 62%,#14101c)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.45 "Sofia Sans",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.big{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:900;line-height:1.05;margin:0;letter-spacing:-.005em}
+h2{font-size:30px}h3{font-size:22px}p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:9px 16px;font-weight:700;background:var(--soft);transition:transform .08s}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.go{background:var(--brand);color:var(--on)}
+button.line{background:none;box-shadow:inset 0 0 0 2px var(--line)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+input,textarea{width:100%;min-height:46px;padding:9px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;font-weight:600}
+#app{height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+svg{display:block}
+.num{font-variant-numeric:tabular-nums}
+
+/* bar atas */
+#top{flex:none;background:var(--deep);color:#fff;display:flex;align-items:center;gap:10px 16px;padding:8px max(14px,calc(50% - 560px))}
+#top .logo{width:30px;height:30px;flex:none}
+#top b{font:900 22px/1 "Sofia Sans Condensed","Arial Narrow",sans-serif}
+#top .when{white-space:nowrap;font-size:14px;opacity:.88;line-height:1.15}
+#top .sp{flex:1}#top button{flex:none}#top .st{white-space:nowrap}#top b{white-space:nowrap}
+#top .st{text-align:right;line-height:1.1;font-size:13px}
+#top .st b{display:block;font-size:20px}
+#top button{min-height:40px;min-width:40px;padding:6px;background:#ffffff26;color:#fff;display:grid;place-items:center}
+
+/* judul */
+#title{flex:1;position:relative;overflow:auto;background:var(--brand);display:grid;grid-template-rows:minmax(240px,1fr) auto}
+#title .pic{position:relative;overflow:hidden;min-height:240px}
+#title .pic svg{position:absolute;inset:0;width:100%;height:100%}
+#title .box{background:#fff;padding:22px max(18px,calc(50% - 460px)) 24px}
+#title h1{font-size:clamp(34px,9vw,52px)}
+#title .lead{margin:6px 0 16px;max-width:60ch;color:var(--mute)}
+.form{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+label,.lab{display:block;font-weight:700;font-size:15px;margin-bottom:5px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sw{width:44px;height:44px;padding:0;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.em{width:48px;height:48px;padding:8px;background:var(--soft)}
+.em[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.seg button{padding:8px 14px}
+
+/* kantor */
+#hq{flex:1;display:flex;flex-direction:column;min-height:0;background:#fff}
+#body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+.band{padding:20px max(16px,calc(50% - 560px))}
+.tint{background:var(--tint)}
+.hero{background:var(--brand);color:var(--on);display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,34%);gap:16px;align-items:center;overflow:hidden}
+.hero h2{font-size:clamp(32px,8vw,50px)}
+.hero p{margin-top:8px;max-width:46ch}
+.hero .ph svg{height:clamp(190px,34vh,300px);width:100%;margin-bottom:-34px}
+#tabs{flex:none;display:flex;background:#fff;border-top:2px solid var(--line);padding:8px max(10px,calc(50% - 560px));gap:6px;align-items:center}
+#tabs button{flex:1;background:none;padding:6px 4px;font-size:15px}
+#tabs button[aria-current=page]{background:var(--tint);color:var(--deep)}
+#tabs .go{flex:1.5;font-size:17px;background:var(--brand);color:var(--on)}
+.prod{display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:2px solid var(--line)}
+.prod:last-child{border:0}
+.prod svg{width:74px;height:118px}
+.prod .spec{font-size:14px;color:var(--mute);margin:3px 0 8px}
+.kv{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin-bottom:10px}
+.kv b{font-variant-numeric:tabular-nums}
+.old{font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--soft);display:inline-block}
+.old.new{background:var(--ink);color:#fff}
+.stepr{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;padding:7px 0}
+.stepr button{padding:0;font-size:24px;line-height:1}
+.stepr .mid{text-align:center;line-height:1.2}
+.stepr small{color:var(--mute);font-size:13.5px;display:block}
+.bar{height:9px;border-radius:5px;background:var(--soft);position:relative;margin-top:5px}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--brand)}
+.bar u{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--ink)}
+.lab2{display:grid;grid-template-columns:minmax(200px,38%) minmax(0,1fr);gap:26px}
+.lab2 .stage{background:var(--tint);border-radius:20px;padding:18px;display:grid;place-items:center;align-self:start;position:sticky;top:12px}
+.lab2 .stage svg{height:min(330px,40vh);width:100%}
+.act{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 0;border-bottom:2px solid var(--line)}
+.act:last-child{border:0}.act p{font-size:15px;color:var(--mute)}
+.act button{grid-row:1/3;grid-column:2;min-width:116px}
+.share{display:grid;grid-template-columns:104px minmax(0,1fr) 46px;gap:10px;align-items:center;padding:5px 0;font-size:15px}
+.share .bar{margin:0;height:16px}.share .bar i{background:#b9b0a8}.share.me{font-weight:800}.share.me .bar i{background:var(--brand)}
+.share span:last-child{text-align:right}
+.news{padding:12px 0;border-bottom:2px solid var(--line)}.news:last-child{border:0}.news b{display:block;font-size:17px}
+.mut{color:var(--mute);font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px 40px}
+
+/* toko */
+#shop{flex:1;display:flex;flex-direction:column;min-height:0;position:relative}
+#scene{flex:1;min-height:150px;position:relative;overflow:hidden;background:#cfe6ee}
+#scene>svg{position:absolute;inset:0;width:100%;height:100%}
+#panel{flex:none;max-height:62%;overflow:auto;background:#fff;padding:0 max(14px,calc(50% - 430px)) 14px;position:relative}
+#say{position:relative;background:var(--tint);border-radius:0 0 18px 18px;padding:12px 16px 14px;margin-bottom:10px;min-height:96px;cursor:pointer}
+#say.me{background:var(--ink);color:#fff}
+#say .who{font-weight:800;font-size:14.5px;display:flex;justify-content:space-between;gap:10px;margin-bottom:2px}
+#say .who small{font-weight:600;font-size:13.5px;opacity:.8}
+#say .tx{font-size:18.5px;line-height:1.38;font-weight:600}
+.opts{display:grid;gap:8px}
+.opts button{display:grid;grid-template-columns:26px minmax(0,1fr);text-align:left;gap:8px;align-items:center;font-size:16.5px;line-height:1.25;font-weight:700;background:#fff;box-shadow:inset 0 0 0 2px var(--line);padding:10px 14px}
+.opts button:hover{box-shadow:inset 0 0 0 2px var(--brand)}
+.opts button>b{width:26px;height:26px;border-radius:50%;background:var(--brand);color:var(--on);display:grid;place-items:center;font-size:15px}
+.opts .go{display:block;text-align:center;background:var(--brand);box-shadow:none}
+.pickr{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity}
+.pickr button{flex:0 0 148px;scroll-snap-align:start;background:#fff;box-shadow:inset 0 0 0 2px var(--line);padding:10px 8px;font-size:15px;line-height:1.2}
+.pickr button:hover{box-shadow:inset 0 0 0 3px var(--brand)}
+.pickr svg{height:92px;width:100%;margin-bottom:6px}
+.pickr small{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-top:3px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.chips span{font-weight:700;font-size:15px;padding:5px 11px;border-radius:9px;background:var(--soft)}
+.chips .g{background:#d9f0e3;color:#0b5a36}.chips .b{background:#fbdcd7;color:#96190f}
+#cap{position:absolute;left:0;right:0;bottom:0;align-items:center;display:flex;justify-content:space-between;gap:8px;padding:4px max(12px,calc(50% - 430px));pointer-events:none;color:#fff}
+#cap>*{pointer-events:auto;font-weight:700;font-size:15px}
+#cap button{background:#ffffff26;color:#fff;padding:6px 14px}
+
+/* dialog */
+#dlg{position:fixed;inset:0;background:#14101cb3;display:none;align-items:center;justify-content:center;padding:14px;z-index:9}
+#dlg.on{display:flex}
+#dlg>div{background:#fff;border-radius:20px;max-width:560px;width:100%;max-height:92%;overflow:auto;padding:22px}
+#dlg h2{margin-bottom:10px}
+.sum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:12px 0;border-top:2px solid var(--line);font-size:16px}
+.sum b{text-align:right;font-variant-numeric:tabular-nums}
+.plus{color:var(--good)}.min{color:var(--bad)}
+#toast{position:fixed;left:50%;top:74px;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:700;padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90%;text-align:center}
+#toast.on{opacity:1}
+
+/* gerak karakter */
+.ch{transition:transform .55s cubic-bezier(.3,.9,.4,1),opacity .4s}
+.ch.out{transform:translateX(90px);opacity:0}
+.bob{animation:bob 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.ch.talk .bob{animation-duration:.62s}
+.lid{animation:blink 4.3s infinite;transform-box:fill-box;transform-origin:50% 0}
+.mo{transform-box:fill-box;transform-origin:50% 20%}
+.talk .mo{animation:talk .24s ease-in-out infinite alternate}
+.shake{animation:shake .3s linear 2}
+.tear{animation:tear 1.2s linear infinite}
+.car{animation:car 17s linear infinite}
+@keyframes bob{50%{transform:scaleY(1.012) translateY(-1px)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(0)}96%,98%{transform:scaleY(1)}}
+@keyframes talk{from{transform:scaleY(.55)}to{transform:scaleY(1.2)}}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes tear{from{transform:translateY(0);opacity:1}to{transform:translateY(26px);opacity:0}}
+@keyframes car{from{transform:translateX(-360px)}to{transform:translateX(420px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.lid{transform:scaleY(0)}}
+@media(max-width:640px){.lab2{grid-template-columns:minmax(0,1fr);gap:12px}.lab2 .stage{position:static;padding:10px}.lab2 .stage svg{height:200px}#top .when{font-size:13px}#top{gap:8px 11px}#top .st b{font-size:18px}h2{font-size:27px}}
+@media(max-width:480px){#top .logo,#snd{display:none!important}#top b{font-size:19px}#top{padding-inline:12px;gap:8px 10px}#tabs{gap:2px;padding-inline:8px}#tabs button{font-size:14.5px;padding:6px 2px}#tabs .go{font-size:16px}}
+@media(max-height:620px){#say{min-height:70px;padding-block:8px}#say .tx{font-size:16.5px}.opts button{font-size:15px;padding-block:6px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="dlg" role="dialog" aria-modal="true"><div></div></div>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+/* ================= 1. ALAT BANTU ================= */
+const $=q=>document.querySelector(q);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const koma=(x,d=2)=>String(+x.toFixed(d)).replace('.',',');
+// Semua uang disimpan dalam ribuan rupiah.
+const rp=k=>{const n=Math.abs(k),s=k<0?'−':'',f=x=>koma(x,x>=100?0:2);return s+(n>=1e9?`Rp ${f(n/1e9)} T`:n>=1e6?`Rp ${f(n/1e6)} M`:n>=1e3?`Rp ${f(n/1e3)} jt`:`Rp ${Math.round(n)} rb`)};
+const ucap=k=>k>=1000?koma(k/1000)+' juta':Math.round(k)+' ribu';
+const ribu=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,'.');
+const bulat=k=>k>=1000?Math.round(k/50)*50:Math.round(k/10)*10;
+
+/* ================= 2. GAMBAR ================= */
+let gid=0;
+const LOGO={
+ petir:'M56 4 18 56h26l-8 40 42-56H50z',bintang:'M50 6l13 29 32 3-24 21 7 32-28-17-28 17 7-32L5 38l32-3z',
+ cincin:'M50 8a42 42 0 1 0 .1 0zM50 30a20 20 0 1 1-.1 0z',ombak:'M4 62c16-34 30-34 46-8s30 26 46-8v32c-16 26-30 26-46 4s-30-22-46 8z',
+ gunung:'M4 86 38 22l16 28 10-16 32 52z',sayap:'M6 26c36 0 48 14 44 58C28 80 8 60 6 26zm88 0c-22 0-34 6-38 20 4 10 4 24 0 38 22-6 38-26 38-58z'};
+const logo=(k,c='#fff')=>`<svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><path fill="${c}" fill-rule="evenodd" d="${LOGO[k]}"/></svg>`;
+const WARNA={Hitam:'#24252c',Putih:'#e9e6e1',Merah:'#cf3329',Biru:'#2c66cf',Emas:'#d9b57c',Hijau:'#2d8a68',Ungu:'#8a78c8',Pink:'#ec98b2',Oranye:'#ee6c2a'};
+const shade=(hex,f)=>{const n=parseInt(hex.slice(1),16);return'#'+[n>>16,n>>8&255,n&255].map(v=>Math.round(f<0?v*(1+f):v+(255-v)*f).toString(16).padStart(2,'0')).join('')};
+const terang=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))>165};
+// bentuk bodi mengikuti zaman
+const BENTUK=[{w:58,h:112,r:12,t:15,b:23,k:'hw'},{w:64,h:128,r:10,t:14,b:18,k:'home'},{w:69,h:140,r:11,t:12,b:14,k:'cap'},{w:71,h:150,r:13,t:7,b:8,k:''},{w:72,h:152,r:14,t:3,b:6,k:'poni'},{w:73,h:158,r:15,t:2.6,b:3.6,k:'lubang'},{w:74,h:160,r:11,t:1.8,b:1.8,k:'lubang'}];
+const WALL=[['#1d5f8f','#7ec8d8'],['#254a86','#d9e36a'],['#3b2d6e','#ef7f6b'],['#0d6b67','#f4c95d'],['#6b2a6e','#ff9a7a'],['#123a7a','#f2659b'],['#20194d','#49d3c0']];
+function phoneSVG(m,solo){
+ const f=BENTUK[LAYAR_F[m.layar]],c=WARNA[m.warna],g='g'+(++gid),dark=shade(c,-.35),lt=shade(c,.35),fr=m.body>=2?shade(c,.15):dark;
+ const W=solo?f.w+8:f.w*1.62+8,x0=solo?4:f.w*.6+4,wl=WALL[LAYAR_F[m.layar]];
+ const cam=m.cam,cx=9,cy=10;let lens='';
+ const L=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#15161b"/><circle cx="${x}" cy="${y}" r="${r*.58}" fill="#2b3a57"/><circle cx="${x-r*.25}" cy="${y-r*.25}" r="${r*.2}" fill="#b9d3ff"/>`;
+ if(cam<4)lens=L(f.w/2,16,cam?5.4:4.2)+(cam?`<rect x="${f.w/2-3}" y="24" width="6" height="3" rx="1.4" fill="#fff6cf"/>`:'');
+ else if(cam===4)lens=L(15,15,5.6)+`<circle cx="25" cy="15" r="2" fill="#fff6cf"/>`;
+ else if(cam===5)lens=`<rect x="${cx-2}" y="${cy-3}" width="16" height="31" rx="8" fill="${dark}"/>`+L(cx+6,cy+5,5)+L(cx+6,cy+19,5);
+ else if(cam<8)lens=`<rect x="${cx-2}" y="${cy-3}" width="${cam===7?31:18}" height="${cam===7?32:44}" rx="7" fill="${dark}"/>`+L(cx+7,cy+6,5)+L(cx+7,cy+20,5)+(cam===7?L(cx+21,cy+6,5)+L(cx+21,cy+20,4):L(cx+7,cy+33,4));
+ else lens=`<circle cx="${f.w/2}" cy="29" r="22" fill="${dark}"/><circle cx="${f.w/2}" cy="29" r="22" fill="none" stroke="${lt}" stroke-width="1.4"/>`+L(f.w/2-9,21,6.4)+L(f.w/2+9,21,6.4)+L(f.w/2-9,38,6.4)+(cam===9?`<rect x="${f.w/2+3}" y="32" width="13" height="12" rx="3" fill="#15161b"/><rect x="${f.w/2+6}" y="35" width="7" height="6" rx="1" fill="#2b3a57"/>`:L(f.w/2+9,38,4));
+ const on=terang(c)?'#0008':'#fffc',nm=S&&S.brand||'';
+ const back=solo?'':`<g transform="translate(4 4) rotate(-4 ${f.w/2} ${f.h})"><rect width="${f.w}" height="${f.h}" rx="${f.r}" fill="url(#${g}b)" stroke="${fr}" stroke-width="1.6"/>${lens}<svg x="${f.w/2-6}" y="${f.h*.58}" width="12" height="12" viewBox="0 0 100 100"><path fill="${on}" fill-rule="evenodd" d="${LOGO[S&&S.logo||'petir']}"/></svg><text x="${f.w/2}" y="${f.h*.58+21}" text-anchor="middle" font-size="${nm.length>8?6:7.5}" font-weight="700" fill="${on}" font-family="Sofia Sans,sans-serif">${esc(nm)}</text></g>`;
+ const sx=f.k==='hw'||f.k==='home'?4:f.k==='cap'?3:2,sh=f.h-f.t-f.b,sw=f.w-sx*2,sr=f.t<8?f.r-2:1;
+ let key='';
+ if(f.k==='hw')key=`<rect x="6" y="${f.h-15}" width="13" height="7" rx="3" fill="${lt}" opacity=".75"/><rect x="${f.w/2-7}" y="${f.h-17}" width="14" height="11" rx="5.5" fill="${lt}"/><rect x="${f.w-19}" y="${f.h-15}" width="13" height="7" rx="3" fill="${lt}" opacity=".75"/>`;
+ if(f.k==='home')key=`<rect x="${f.w/2-9}" y="${f.h-13}" width="18" height="8" rx="4" fill="#2b2c33" stroke="${lt}" stroke-width="1"/>`;
+ if(f.k==='cap')key=[-18,0,18].map(d=>`<circle cx="${f.w/2+d}" cy="${f.h-7}" r="1.8" fill="#8d90a0"/>`).join('');
+ if(f.k==='poni')key=`<path d="M${f.w/2-14} ${f.t-.5}h28c-3 0-3 7-7 7h-14c-4 0-4-7-7-7z" fill="#0c0d11"/>`;
+ if(f.k==='lubang')key=`<circle cx="${f.w/2}" cy="${f.t+6}" r="2.6" fill="#0c0d11"/>`;
+ const ear=f.t>9?`<rect x="${f.w/2-7}" y="${f.t/2-1}" width="14" height="2.4" rx="1.2" fill="#55586a"/>`:'';
+ const ic=['#ffd34d','#fff','#6fe0a0','#ff8577','#8fc3ff','#fff','#ffb26b','#d7b6ff'].map((q,i)=>`<rect x="${sx+4+(i%4)*((sw-8)/4)+1}" y="${f.t+sh-28+Math.floor(i/4)*13}" width="${(sw-8)/4-3}" height="${(sw-8)/4-3}" rx="${LAYAR_F[m.layar]>2?4:2}" fill="${q}" opacity=".92"/>`).join('');
+ return `<svg viewBox="0 0 ${W} ${f.h+10}" aria-hidden="true"><defs><linearGradient id="${g}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${lt}"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="${dark}"/></linearGradient><linearGradient id="${g}w" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="${wl[0]}"/><stop offset="1" stop-color="${wl[1]}"/></linearGradient></defs>${back}<g transform="translate(${x0} 5)"><rect x="-1.6" y="-1.6" width="${f.w+3.2}" height="${f.h+3.2}" rx="${f.r+1.4}" fill="${fr}"/><rect width="${f.w}" height="${f.h}" rx="${f.r}" fill="#101116"/>${ear}<rect x="${sx}" y="${f.t}" width="${sw}" height="${sh}" rx="${sr}" fill="url(#${g}w)"/><path d="M${sx} ${f.t+sh*.62}q${sw*.3} -16 ${sw*.55} -4t${sw*.45} -8v${sh*.38-Math.min(8,sr)}h-${sw}z" fill="#fff" opacity=".13"/><text x="${f.w/2}" y="${f.t+sh*.26}" text-anchor="middle" fill="#fff" font-weight="700" font-size="15" font-family="Sofia Sans,sans-serif">10:20</text>${ic}${key}<path d="M${f.w*.62} ${f.t}h${f.w*.2}L${f.w*.3} ${f.t+sh}h-${f.w*.18}z" fill="#fff" opacity=".07"/></g></svg>`}
+
+/* ---- orang ---- */
+const KULIT=['#e9b98f','#dba577','#c98d5f','#b67a4e','#f0c8a2'];
+const RAMBUT=['#1d1712','#2a1d15','#38271b'];
+const BAJU=['#2f7f9e','#d9573f','#5a8f4e','#7a5aa6','#e0a02f','#35507c','#c9506f','#4d5560','#1f8a7d'];
+const NAMA={bocil:['Dika','Rafi','Bagas','Alif','Reno','Farel'],bocah:['Naya','Zahra','Cika','Lala','Kirana'],sma:['Aldi','Rizky','Fajar','Yoga','Ilham'],cewek:['Salsa','Putri','Nadia','Vina','Tasya','Ayu'],cowok:['Andre','Bayu','Reza','Dimas','Arif','Kevin'],ibu:['Bu Rina','Bu Yanti','Bu Sri','Bu Lastri','Bu Wati'],bapak:['Pak Hendra','Pak Agus','Pak Joko','Pak Darmo','Pak Budi'],nenek:['Nek Inah','Nek Siti','Oma Lies'],kakek:['Kek Darsono','Kek Umar','Mbah Karto'],ojol:['Bang Udin','Bang Jali','Mas Tono','Bang Ucok']};
+const UMUR={bocil:[7,11],bocah:[7,11],sma:[16,18],cewek:[19,26],cowok:[20,29],ibu:[34,46],bapak:[38,54],nenek:[63,75],kakek:[65,78],ojol:[24,45]};
+function orang(tp){
+ const p={tp,nama:pick(NAMA[tp]),umur:Math.round(rnd(...UMUR[tp])),kulit:pick(KULIT),rc:pick(RAMBUT),baju:pick(BAJU),v:Math.floor(rnd(3))};
+ if(tp==='ibu')p.hijab=Math.random()<.65?pick(['#c06a7f','#4f7f8f','#8a6fae','#d0a15c','#3f6b57']):0;
+ if(tp==='cewek')p.hijab=Math.random()<.35?pick(['#e7b9b4','#a9bfd8','#d8c49b','#6d6a86']):0;
+ if(tp==='nenek')p.hijab=Math.random()<.4?'#a58fb5':0;
+ p.masker=pandemi()&&Math.random()<.75;
+ return p}
+function wajah(p,m){
+ const kid=p.tp==='bocil'||p.tp==='bocah',fem=['cewek','ibu','bocah','nenek'].includes(p.tp),old=p.tp==='nenek'||p.tp==='kakek';
+ const ew=kid?8.6:7.4,eh={kaget:8.4,curiga:3.8,marah:5}[m]||(kid?7.8:5.9),ir=kid?5:4,ex=m==='malu'?3:0,ey=m==='malu'?2:m==='sedih'?1.5:0;
+ const eye=x=>{
+  if(m==='senang')return`<path d="M${x-8} 86q8 -9 16 0" fill="none" stroke="#1c1512" stroke-width="3" stroke-linecap="round"/>`;
+  if(m==='nangis')return`<path d="M${x-8} 83q8 7 16 0" fill="none" stroke="#1c1512" stroke-width="3" stroke-linecap="round"/><ellipse class="tear" cx="${x}" cy="93" rx="3" ry="5" fill="#7cc7f2"/>`;
+  return`<ellipse cx="${x}" cy="84" rx="${ew}" ry="${eh}" fill="#fff"/><circle cx="${x+ex}" cy="${84+ey}" r="${Math.min(ir,eh)}" fill="#2a1a12"/><circle cx="${x+ex+1.4}" cy="${82.4+ey}" r="1.3" fill="#fff"/><path d="M${x-ew} ${84-eh*.45}Q${x} ${84-eh*1.35} ${x+ew} ${84-eh*.45}" fill="none" stroke="#1c1512" stroke-width="${fem?2.6:1.9}" stroke-linecap="round"/>${fem&&!old?`<path d="M${x+(x>100?ew:-ew)} ${84-eh*.5}l${x>100?3.6:-3.6} -3" stroke="#1c1512" stroke-width="2" stroke-linecap="round"/>`:''}<rect class="lid" x="${x-ew-1}" y="${83-eh}" width="${ew*2+2}" height="${eh*2+2}" rx="4" fill="${p.kulit}"/>`};
+ const b={marah:[5,-6],sedih:[-5,3],nangis:[-5,3],kaget:[0,-6],curiga:[4,-2],malu:[-3,1],senang:[0,-3]}[m]||[0,0];
+ const bc=old?'#b8b2ac':p.rc,bw=fem?2.6:4;
+ const brow=`<path d="M${75} ${72+b[1]-b[0]*.6}Q84 ${68+b[1]} 92 ${72+b[1]+b[0]}" fill="none" stroke="${bc}" stroke-width="${bw}" stroke-linecap="round"/><path d="M125 ${72+b[1]-b[0]*.6+(m==='curiga'?-6:0)}Q116 ${68+b[1]} 108 ${72+b[1]+b[0]}" fill="none" stroke="${bc}" stroke-width="${bw}" stroke-linecap="round"/>`;
+ const lip=fem&&!kid?'#b5474a':'#8d3f36';
+ const mo={senyum:`<path d="M89 104q11 10 22 0q-11 4 -22 0z" fill="${lip}" stroke="${lip}" stroke-width="2" stroke-linejoin="round"/>`,netral:`<path d="M91 106q9 3 18 0q-9 5 -18 0z" fill="${lip}" stroke="${lip}" stroke-width="2.2"/>`,
+  senang:`<path d="M86 101q14 4 28 0q-2 17 -14 17t-14 -17z" fill="#6e1f1f"/><path d="M89 102.500q11 2.500 22 0l-1 4q-10 2 -20 0z" fill="#fff"/><path d="M93 115q7 -6 14 0q-7 5 -14 0z" fill="#e2716b"/>`,
+  marah:`<path d="M87 112q2 -13 13 -13t13 13q-13 5 -26 0z" fill="#5e1717"/><path d="M90 104q10 -4 20 0l-1 3q-9 -2 -18 0z" fill="#fff"/>`,
+  sedih:`<path d="M90 111q10 -9 20 0q-10 -4 -20 0z" fill="${lip}" stroke="${lip}" stroke-width="2"/>`,nangis:`<path d="M88 114q1 -13 12 -13t12 13q-12 -5 -24 0z" fill="#5e1717"/>`,
+  kaget:`<ellipse cx="100" cy="109" rx="6.500" ry="8.500" fill="#5e1717"/>`,curiga:`<path d="M91 108q8 -5 18 -1" fill="none" stroke="${lip}" stroke-width="3" stroke-linecap="round"/>`,malu:`<path d="M93 106q4 4 7 0t7 0" fill="none" stroke="${lip}" stroke-width="2.600" stroke-linecap="round"/>`}[m]||'';
+ const red=m==='marah'?`<ellipse cx="100" cy="86" rx="37" ry="38" fill="#e2412c" opacity=".2"/><path d="M126 50l5 5m-1 -8l-2 9m7 -5l-9 1" stroke="#c22a1c" stroke-width="2.600" stroke-linecap="round"/>`:'';
+ const blush=(kid||m==='malu'||fem)?`<ellipse cx="73" cy="98" rx="8" ry="5" fill="#ee6a5a" opacity="${m==='malu'?.5:.24}"/><ellipse cx="127" cy="98" rx="8" ry="5" fill="#ee6a5a" opacity="${m==='malu'?.5:.24}"/>`:'';
+ const line=old?`<path d="M68 90q3 4 7 5M132 90q-3 4 -7 5M80 104q-3 5 -1 10M120 104q3 5 1 10M84 56q16 -4 32 0" fill="none" stroke="#0003" stroke-width="2" stroke-linecap="round"/>`:'';
+ const kum=(p.tp==='bapak'&&p.v!==1)?`<path d="M85 101q7 -7 15 -3q8 -4 15 3q-8 1 -15 -1q-7 2 -15 1z" fill="${p.rc}"/>`:p.tp==='kakek'?`<path d="M84 101q8 -7 16 -3q8 -4 16 3q-8 2 -16 -1q-8 3 -16 1z" fill="#d9d4ce"/>`:'';
+ const kaca=(old||(p.tp==='cowok'&&p.v===0)||(p.tp==='bapak'&&p.v===2))?`<g fill="#ffffff22" stroke="#33303a" stroke-width="2.200"><rect x="73" y="75" width="22" height="18" rx="7"/><rect x="105" y="75" width="22" height="18" rx="7"/><path d="M95 82q5 -3 10 0M73 81l-10 -2M127 81l10 -2" fill="none"/></g>`:'';
+ const msk=p.masker?`<path d="M70 95q30 -8 60 0q0 26 -30 30q-30 -4 -30 -30z" fill="#a9d3e4"/><path d="M71 101q29 -4 58 0M74 109q26 -3 52 0" fill="none" stroke="#7fb4c9" stroke-width="1.600"/><path d="M70 96l-9 -8M130 96l9 -8" stroke="#dfeef4" stroke-width="2"/>`:'';
+ return red+blush+line+eye(84)+eye(116)+brow+`<path d="M99 87q-5 9 -2 10q3 1.500 6 0" fill="none" stroke="#0004" stroke-width="2.200" stroke-linecap="round"/>`+(p.masker?'':`<g class="mo">${mo}</g>`)+(p.masker?'':kum)+kaca+msk}
+function tubuh(p,m){
+ const t=p.tp,kid=t==='bocil'||t==='bocah',fem=['cewek','ibu','bocah','nenek'].includes(t),old=t==='nenek'||t==='kakek',k=p.kulit,ks=shade(k,-.18),id='c'+(++gid);
+ let baju=p.baju;if(t==='sma'||(kid&&p.v===0))baju='#f4f3ef';if(t==='ojol')baju='#2b8a4a';
+ const bs=shade(baju,-.2),rc=old?'#c9c4be':p.rc,rl=shade(rc,.14);
+ const bd=kid?'M100 140C84 141 56 146 46 164C38 186 34 250 32 340L168 340C166 250 162 186 154 164C144 146 116 141 100 140Z':fem?'M100 138C82 140 50 148 38 168C28 196 26 260 24 340L176 340C174 260 172 196 162 168C150 148 118 140 100 138Z':'M100 138C78 140 38 147 26 170C15 200 12 260 10 340L190 340C188 260 185 200 174 170C162 147 122 140 100 138Z';
+ let det=`<path d="${bd}" fill="${baju}"/><clipPath id="${id}"><path d="${bd}"/></clipPath><g clip-path="url(#${id})"><path d="M128 140C160 160 150 260 156 340H200V130Z" fill="${bs}" opacity=".6"/><path d="M52 205C48 250 50 300 48 340M148 205C152 250 150 300 152 340" stroke="${bs}" stroke-width="3" fill="none"/>`;
+ if(t==='sma')det+=`<path d="M94 146h12l4 60 -10 14 -10 -14z" fill="#6f747d"/><rect x="118" y="196" width="26" height="28" rx="3" fill="none" stroke="#cfcdc6" stroke-width="2.500"/>`;
+ else if(kid&&p.v===0)det+=`<path d="M94 146h12l5 50 -11 12 -11 -12z" fill="#c62f2b"/>`;
+ else if(kid)det+=`<rect x="20" y="206" width="160" height="17" fill="${shade(baju,.45)}"/><rect x="20" y="236" width="160" height="17" fill="${shade(baju,.45)}"/>`;
+ else if(t==='ojol')det+=`<path d="M10 190h180v20H10z" fill="#1c1f24"/><path d="M10 212h180v7H10z" fill="#e8f3dc"/><path d="M100 140v200" stroke="#1c1f24" stroke-width="3"/>`;
+ else if(t==='bapak')det+=p.v===1?[60,96,132].map((x,i)=>[185,235,285].map(y=>`<path d="M${x} ${y+i*12}q12 -18 24 0q-12 18 -24 0z" fill="${shade(baju,.4)}" opacity=".8"/>`).join('')).join(''):`<path d="M100 150v190" stroke="${bs}" stroke-width="3"/><circle cx="104" cy="186" r="2.500" fill="#fff9"/><circle cx="104" cy="216" r="2.500" fill="#fff9"/><rect x="116" y="188" width="30" height="30" rx="3" fill="${bs}" opacity=".6"/>`;
+ else if(t==='kakek')det+=`<path d="M100 150v190M60 150v190M140 150v190" stroke="${shade(baju,.3)}" stroke-width="5" opacity=".6"/>`;
+ else if(t==='ibu'||t==='nenek')det+=[...Array(12)].map((_,i)=>{const x=40+(i%4)*38+(i>3&&i<8?16:0),y=200+Math.floor(i/4)*42;return`<g fill="${shade(baju,.5)}">${[0,72,144,216,288].map(a=>`<circle cx="${x+5*Math.cos(a/57.3)}" cy="${y+5*Math.sin(a/57.3)}" r="3.800"/>`).join('')}</g><circle cx="${x}" cy="${y}" r="2.600" fill="${bs}"/>`}).join('');
+ else if(t==='cewek'&&p.v===0)det+=`<path d="M30 150L74 142 82 340H20zM170 150L126 142 118 340H180z" fill="${shade(baju,-.35)}"/>`;
+ else if(t==='cowok'&&p.v===2)det+=`<path d="M70 146q30 34 60 0l8 8q-38 40 -76 0z" fill="${bs}"/><path d="M88 172v32M112 172v32" stroke="#fff" stroke-width="2.500"/>`;
+ det+='</g>';
+ const neck=`<path d="M85 112h30v28q-15 15 -30 0z" fill="${ks}"/>`;
+ const col=(t==='sma'||t==='bapak'||(kid&&p.v===0)||t==='kakek')?`<path d="M82 138l18 20 -14 12 -12 -26zM118 138l-18 20 14 12 12 -26z" fill="${shade(baju,.25)}" stroke="${bs}" stroke-width="1.500"/>`:t==='ojol'?`<path d="M76 140q24 18 48 0v12q-24 16 -48 0z" fill="#1c1f24"/>`:`<path d="M80 139q20 22 40 0" fill="none" stroke="${bs}" stroke-width="4"/>`;
+ const head=`<ellipse cx="61" cy="86" rx="7" ry="10" fill="${ks}"/><ellipse cx="139" cy="86" rx="7" ry="10" fill="${ks}"/><path id="${id}h" d="M62 72C60 34 140 34 138 72C139 ${kid?106:102} 126 127 100 127C74 127 61 ${kid?106:102} 62 72Z" fill="${k}"/><path d="M118 44C140 54 139 84 136 98C130 118 116 127 100 127C122 118 130 84 118 44Z" fill="${ks}" opacity=".4"/>`;
+ let bk='',ft='';
+ if(p.hijab){const h=p.hijab,hs=shade(h,-.2);
+  bk=`<path d="M100 27C56 25 48 66 52 100C54 128 42 148 34 172C62 214 138 214 166 172C158 148 146 128 148 100C152 66 144 25 100 27Z" fill="${h}"/><path d="M148 100C152 66 144 25 100 27C132 34 140 70 136 104C132 140 120 170 108 201C134 200 154 190 166 172C158 148 146 128 148 100Z" fill="${hs}" opacity=".6"/>`;
+  ft=`<path d="M100 27C56 25 48 66 52 100C54 114 60 124 70 133C62 116 62 100 65 82C70 56 84 50 100 50C116 50 130 56 135 82C138 100 138 116 130 133C140 124 146 114 148 100C152 66 144 25 100 27Z" fill="${h}"/><path d="M66 120C78 142 122 142 134 120C132 150 116 158 100 158C84 158 68 150 66 120Z" fill="${h}"/><path d="M70 134q30 22 62 -2M62 158q40 26 78 0" fill="none" stroke="${hs}" stroke-width="3" stroke-linecap="round"/>`}
+ else if(t==='cewek'){const pony=p.v===1;
+  bk=pony?`<path d="M136 48C172 52 170 110 156 150C150 132 146 100 132 74Z" fill="${rc}"/>`:`<path d="M54 74C48 20 152 20 146 74C150 118 156 156 150 192C130 200 70 200 50 192C44 156 50 118 54 74Z" fill="${rc}"/>`;
+  ft=`<path d="M57 90C50 26 150 26 143 90C140 70 126 58 112 46C98 62 72 64 57 90Z" fill="${rc}"/><path d="M72 46q22 -14 46 -4" fill="none" stroke="${rl}" stroke-width="4" stroke-linecap="round"/>`}
+ else if(t==='ibu'){bk=`<path d="M54 74C48 20 152 20 146 74C150 104 150 126 142 142L58 142C50 126 50 104 54 74Z" fill="${rc}"/>`;ft=`<path d="M57 92C50 26 150 26 143 92C140 66 122 58 100 50C80 58 62 66 57 92Z" fill="${rc}"/>`}
+ else if(t==='nenek'){bk=`<circle cx="100" cy="28" r="17" fill="${rc}"/>`;ft=`<path d="M57 84C52 28 148 28 143 84C138 60 116 50 100 50C84 50 62 60 57 84Z" fill="${rc}"/><path d="M100 32v18M84 34l-6 20M116 34l6 20" stroke="#aaa49d" stroke-width="2"/>`}
+ else if(t==='bocah'){bk=`<circle cx="50" cy="66" r="17" fill="${rc}"/><circle cx="150" cy="66" r="17" fill="${rc}"/>`;ft=`<path d="M57 82C50 26 150 26 143 82C140 68 134 62 128 62H72C66 62 60 68 57 82Z" fill="${rc}"/><circle cx="60" cy="58" r="5" fill="#ff7f9c"/><circle cx="140" cy="58" r="5" fill="#ff7f9c"/>`}
+ else if(t==='bocil'){ft=p.v===2?`<path d="M58 70C54 24 146 24 142 70Z" fill="${shade(p.baju,-.1)}"/><path d="M54 68q46 -16 96 2q8 6 2 10q-46 -16 -96 -2q-8 -4 -2 -10z" fill="${shade(p.baju,-.35)}"/>`:`<path d="M56 82C50 24 150 24 144 82C140 70 134 65 126 64L118 58 110 66 98 58 88 66 78 58 70 66C64 68 60 72 56 82Z" fill="${rc}"/><path d="M76 42q20 -10 40 -2" fill="none" stroke="${rl}" stroke-width="4" stroke-linecap="round"/>`}
+ else if(t==='ojol')ft=`<path d="M52 78C46 14 154 14 148 78L144 96C140 78 138 66 128 62H72C62 66 60 78 56 96Z" fill="#2b8a4a"/><path d="M60 64C62 30 100 22 126 30" fill="none" stroke="#7cc593" stroke-width="5" stroke-linecap="round"/><path d="M58 62q42 -14 84 0l3 8q-45 -14 -90 0z" fill="#1c1f24"/><path d="M58 92q2 30 30 42" fill="none" stroke="#1c1f24" stroke-width="4"/>`;
+ else if(t==='kakek'||(t==='bapak'&&p.v===1))ft=`<path d="M57 82q0 -16 6 -24h74q6 8 6 24q-6 -10 -8 -18H65q-2 8 -8 18z" fill="${rc}"/><path d="M62 60C62 30 74 24 100 24S138 30 138 60Q100 50 62 60Z" fill="#17161b"/><path d="M74 34q12 -5 26 -5" stroke="#44424c" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+ else if(t==='bapak')ft=`<path d="M57 86C50 34 78 30 100 32S150 34 143 86C140 70 136 60 126 56C108 50 92 50 74 56C64 60 60 70 57 86Z" fill="${rc}"/>`;
+ else ft=[`<path d="M56 82C48 22 152 18 144 82C142 68 138 58 126 54C108 62 82 60 70 54C62 60 59 70 56 82Z" fill="${rc}"/>`,`<path d="M56 82C52 50 56 38 62 36L66 26 78 32 88 20 98 29 112 18 118 30 134 28 134 40C146 48 146 66 144 82C141 68 138 62 130 56L120 62 110 54 96 62 84 54 72 62C62 64 59 70 56 82Z" fill="${rc}"/>`,`<path d="M56 82C46 26 122 8 148 44C148 60 146 72 144 82C142 66 136 58 130 56C104 64 84 52 74 60C64 64 59 70 56 82Z" fill="${rc}"/>`][p.v]+`<path d="M80 38q18 -9 36 -2" fill="none" stroke="${rl}" stroke-width="4" stroke-linecap="round"/>`;
+ // tangan menunjuk waktu marah, tangan di pipi waktu kaget
+ const lengan=m==='marah'&&!kid?`<path d="M162 190Q196 188 190 128" fill="none" stroke="${bs}" stroke-width="27" stroke-linecap="round"/><path d="M190 132L186 106" stroke="${k}" stroke-width="17" stroke-linecap="round"/><path d="M182 102L172 72" stroke="${k}" stroke-width="8.500" stroke-linecap="round"/>`:(m==='senang'&&kid)?`<path d="M150 190Q178 176 176 140" fill="none" stroke="${bs}" stroke-width="20" stroke-linecap="round"/><circle cx="176" cy="126" r="11" fill="${k}"/><path d="M50 190Q22 176 24 140" fill="none" stroke="${bs}" stroke-width="20" stroke-linecap="round"/><circle cx="24" cy="126" r="11" fill="${k}"/>`:'';
+ return `<g class="bob">${bk&&!p.hijab?bk:''}${neck}${det}${col}${p.hijab?bk:''}${head}${wajah(p,m)}${ft}${lengan}</g>`}
+
+/* ---- toko ---- */
+function langit(lv){
+ if(lv>=2)return`<rect x="380" y="40" width="440" height="300" fill="#f3e3cf"/><rect x="380" y="40" width="440" height="110" fill="#fbf2e4"/><path d="M380 150h440v10H380z" fill="#d8bfa0"/>${[0,1,2,3].map(i=>`<rect x="${400+i*108}" y="172" width="86" height="112" fill="${['#ef9f86','#86b8c9','#e9c66a','#b59bd0'][i]}"/><rect x="${400+i*108}" y="172" width="86" height="20" fill="${['#b9533b','#3d7f97','#b88a1f','#78599c'][i]}"/><rect x="${412+i*108}" y="206" width="62" height="78" fill="#fff8" />`).join('')}<path d="M380 284h440v60H380z" fill="#e2cbb0"/><path d="M400 150L560 60h34L436 150z" fill="#c9b093"/><path d="M400 142L560 52" stroke="#6b5a48" stroke-width="5"/>${[440,520,600,680,760].map(x=>`<circle cx="${x}" cy="52" r="7" fill="#fff"/>`).join('')}`;
+ return`<rect x="380" y="40" width="440" height="300" fill="#a9dcee"/><rect x="380" y="130" width="440" height="110" fill="#d6eef1"/><g fill="#fff" opacity=".85"><ellipse cx="500" cy="92" rx="42" ry="11"/><ellipse cx="528" cy="84" rx="26" ry="13"/><ellipse cx="706" cy="112" rx="38" ry="9"/></g><path d="M380 210V150h36v-22h34v34h30v-50h44v70h40v-34h36v20h46v-46h38v60h40v-28h50v88z" fill="#a8cbd3"/><path d="M400 250q8 -60 40 -62q36 4 38 62zM716 250q4 -74 46 -74t50 74z" fill="#5c9c5a"/><path d="M716 250q4 -74 46 -74q-24 20 -20 74z" fill="#79b56e"/><rect x="486" y="196" width="146" height="62" fill="#f1d9a8"/><path d="M478 198h162l-10 -24H488z" fill="#d8543f"/><path d="M478 198h20l6 -24h-16zM520 198h20l2 -24h-17zM562 198h20l-3 -24h-17zM604 198h20l-7 -24h-17z" fill="#fff"/><rect x="496" y="212" width="80" height="26" fill="#8a5b3a"/><rect x="592" y="210" width="30" height="48" fill="#6d8b94"/><text x="559" y="170" text-anchor="middle" font-size="13" font-weight="800" fill="#8a3524" font-family="Sofia Sans Condensed,sans-serif">WARUNG BU TUTI</text><path d="M672 258V70M656 86h34" stroke="#6d625b" stroke-width="6"/><path d="M380 104Q520 128 672 88Q750 116 820 96M380 116Q520 140 672 96" fill="none" stroke="#4c4642" stroke-width="1.800"/><rect x="380" y="250" width="440" height="24" fill="#cfc6bb"/><rect x="380" y="274" width="440" height="70" fill="#7b7a80"/><path d="M380 306h440" stroke="#f1ede4" stroke-width="4" stroke-dasharray="34 26"/><g class="car"><g transform="translate(560 262)"><circle cx="12" cy="30" r="10" fill="#232227"/><circle cx="58" cy="30" r="10" fill="#232227"/><path d="M8 26q4 -16 24 -12l10 2 8 -16h8l6 26z" fill="#d23c30"/><path d="M26 14q-2 -28 8 -32q12 2 10 20l-2 14z" fill="#33507e"/><circle cx="36" cy="-26" r="9" fill="#f1ede4"/></g></g>`}
+function tokoSVG(lv){
+ const nm=S.brand,fs=clamp(330/Math.max(5,nm.length),24,42),hp=S.models.filter(m=>!m.stop).slice(-3),B='var(--brand)';
+ const wall='color-mix(in oklab,var(--brand) 20%,#fff4e4)',w2='color-mix(in oklab,var(--brand) 34%,#f3dfc8)';
+ const mini=(m,x,y,h)=>phoneSVG(m,1).replace('<svg ',`<svg x="${x}" y="${y}" width="${h*.5}" height="${h}" `);
+ const rak=x0=>`<rect x="${x0}" y="86" width="300" height="220" rx="8" fill="${w2}"/>`+[0,1,2].map(r=>`<rect x="${x0+10}" y="${148+r*70}" width="280" height="9" fill="#fff"/><rect x="${x0+10}" y="${157+r*70}" width="280" height="5" fill="#0002"/>`+[0,1,2,3,4].map(i=>hp.length?mini(hp[(i+r)%hp.length],x0+24+i*54,94+r*70,54):`<rect x="${x0+30+i*54}" y="${104+r*70}" width="26" height="44" rx="4" fill="#fff8"/>`).join('')).join('');
+ const poster=x=>`<rect x="${x}" y="92" width="62" height="128" fill="${B}"/><rect x="${x}" y="92" width="62" height="128" fill="none" stroke="#fff" stroke-width="4"/>${hp.length?mini(hp[hp.length-1],x+8,102,86):''}<text x="${x+31}" y="208" text-anchor="middle" font-size="13" font-weight="800" fill="var(--on)" font-family="Sofia Sans Condensed,sans-serif">BARU!</text>`;
+ const lampu=lv<1?[600]:[120,360,600,840,1080];
+ return `<rect width="1200" height="420" fill="${wall}"/>${lv>=3?`<rect width="1200" height="420" fill="#1b1a22" opacity=".1"/>`:''}
+ <svg x="458" y="40" width="284" height="304" viewBox="458 40 284 304">${langit(lv)}</svg>
+ <g fill="none" stroke="${lv>=2?'#2b2932':'#f7f5f0'}"><rect x="458" y="44" width="284" height="330" stroke-width="10"/></g><path d="M470 330L540 52h26L496 330zM660 330l60 -240v90l-38 150z" fill="#fff" opacity=".16"/>
+ <rect y="300" width="1200" height="120" fill="${lv>=2?'#d9cbb9':'#e6d3b8'}"/><path d="M458 344h284l60 76H398z" fill="${lv>=2?'#cbbba6':'#d4bd9c'}"/>
+ ${rak(70)}${rak(830)}${poster(388)}${poster(750)}
+ ${lampu.map(x=>`<path d="M${x-44} 0h88l-9 12h-70z" fill="#fff"/><path d="M${x-36} 12h72l70 160H${x-106}z" fill="#fff" opacity=".07"/>`).join('')}
+ <g><rect x="${600-190}" y="12" width="380" height="54" rx="${lv?10:3}" fill="${B}"/><rect x="${600-190}" y="58" width="380" height="8" fill="#0003"/><svg x="424" y="19" width="36" height="36" viewBox="0 0 100 100"><path fill="var(--on)" fill-rule="evenodd" d="${LOGO[S.logo]}"/></svg><text x="${lv?590:600}" y="${40+fs*.33-3}" text-anchor="middle" font-size="${Math.min(fs,38)}" font-weight="900" fill="var(--on)" font-family="Sofia Sans Condensed,Arial Narrow,sans-serif">${esc(nm)}</text><text x="780" y="36" text-anchor="end" font-size="13" font-weight="800" fill="var(--on)" font-family="Sofia Sans Condensed,sans-serif">OFFICIAL</text><text x="780" y="50" text-anchor="end" font-size="13" font-weight="800" fill="var(--on)" font-family="Sofia Sans Condensed,sans-serif">STORE</text></g>`}
+function mejaSVG(){
+ const hp=S.models.filter(m=>m.stok>0).slice(-3);
+ return `<path d="M0 352h1200v72H0z" fill="var(--deep)"/><path d="M0 338h1200v24H0z" fill="#fdf8f1"/><path d="M0 362h1200v7H0z" fill="#0003"/><rect x="430" y="341" width="150" height="15" rx="4" fill="var(--brand)" opacity=".85"/>${hp.map((m,i)=>`<g transform="translate(${438+i*47} 344)"><rect width="40" height="8" rx="3" fill="${WARNA[m.warna]}"/><rect x="2" y="0" width="36" height="4" rx="2" fill="#1a1c24"/></g>`).join('')}<g transform="translate(662 322)"><path d="M4 30L10 2h50l6 28z" fill="#3a3d48"/><path d="M13 5h44l2 9H11z" fill="#bfe0b8"/><g fill="#e9e6e1">${[0,1,2,3,4].map(i=>`<rect x="${12+i*10}" y="17" width="7" height="4" rx="1"/><rect x="${11+i*10.500}" y="23" width="7.500" height="4" rx="1"/>`).join('')}</g></g>`}
+/* ================= 3. DATA ZAMAN ================= */
+// [nama, nilai teknologi, tahun tersedia, biaya per unit (ribu rupiah)]
+const PART={
+ layar:['Layar',[['3,2" TFT',8,2010,110],['3,7" LCD',16,2010,190],['4,3" IPS',26,2011.5,260],['4,7" HD',36,2012.5,330],['5,0" Full HD',45,2013.5,400],['5,5" AMOLED',54,2015,520],['6,0" layar penuh 18:9',62,2017.5,600],['6,3" berponi',68,2018.25,640],['6,5" punch hole 90 Hz',77,2020,720],['6,7" AMOLED 120 Hz',87,2021.5,950],['6,8" LTPO 144 Hz',97,2024,1300]]],
+ chip:['Prosesor',[['Single-core 600 MHz',7,2010,90],['Single-core 1 GHz',15,2010,190],['Dual-core 1,2 GHz',26,2011.25,260],['Quad-core 1,4 GHz',37,2012.5,340],['Octa-core 1,7 GHz',47,2014,430],['Octa-core 64-bit',56,2015.5,520],['Octa-core 10 nm',65,2017.25,680],['7 nm + GPU gaming',74,2019,850],['5 nm 5G',84,2021,1150],['4 nm 5G',91,2022.75,1400],['3 nm + AI',99,2024.5,1850]]],
+ ram:['RAM / memori',[['256 MB / 512 MB',6,2010,60],['512 MB / 4 GB',15,2010,110],['1 GB / 8 GB',27,2011.75,160],['2 GB / 16 GB',39,2013,220],['3 GB / 32 GB',50,2015,280],['4 GB / 64 GB',60,2016.75,350],['6 GB / 128 GB',71,2018.5,430],['8 GB / 256 GB',82,2020.5,560],['12 GB / 256 GB',90,2022,700],['16 GB / 512 GB',98,2024,980]]],
+ cam:['Kamera',[['2 MP',6,2010,40],['5 MP + flash',16,2010,110],['8 MP',27,2011.5,170],['13 MP',38,2013,230],['16 MP + selfie 8 MP',49,2015,310],['Dual 12 MP bokeh',60,2016.75,400],['Triple 48 MP',71,2019,520],['Quad 64 MP',79,2020,600],['108 MP OIS',88,2021.5,780],['200 MP periskop',97,2023.5,1150]]],
+ bat:['Baterai',[['1.200 mAh',8,2010,45],['1.500 mAh',15,2010,70],['2.000 mAh',25,2011.5,95],['2.600 mAh',36,2013,120],['3.000 mAh',45,2014.5,145],['4.000 mAh',57,2016.5,180],['5.000 mAh 18 W',69,2019,230],['5.000 mAh 33 W',78,2020.5,270],['5.000 mAh 67 W',87,2022,340],['6.000 mAh 120 W',97,2024,450]]],
+ body:['Bodi',[['Plastik doff',10,2010,35],['Plastik glossy',18,2010,60],['Metal unibody',42,2012.5,150],['Kaca lengkung',62,2015.25,240],['Kulit vegan',82,2021,330],['Titanium',99,2023.75,620]]]};
+const LAYAR_F=[0,0,1,1,2,2,3,4,5,5,6];
+const KEYS=Object.keys(PART);
+const BOBOT={layar:.2,chip:.26,ram:.16,cam:.18,bat:.12,body:.08};
+const BUTUH={game:{chip:.6,ram:.25,layar:.15},cam:{cam:.8,layar:.2},bat:{bat:1},gaya:{body:.45,layar:.55},umum:BOBOT,ram:{ram:1}};
+const KATA={game:'performanya',cam:'kameranya',bat:'baterainya',gaya:'tampilannya',umum:'speknya',ram:'memorinya'};
+const QC=[['Cepat',.95,.09],['Standar',1,.035],['Ketat',1.08,.008]];
+// peluncuran HP pesaing (tahun, kuartal 0-3, merek, nama)
+const RIVAL=`2010.0 Google Nexus One|2010.1 Apple iPhone 4|2010.2 BlackBerry BlackBerry Torch|2010.3 Nokia Nokia N8|2011.1 Samsung Galaxy S II|2011.2 BlackBerry BlackBerry Bold 9900|2011.3 Apple iPhone 4S|2012.0 Sony Xperia S|2012.1 Samsung Galaxy S III|2012.2 Apple iPhone 5|2012.3 Nokia Lumia 920|2013.0 BlackBerry BlackBerry Z10|2013.1 Samsung Galaxy S4|2013.2 Apple iPhone 5s|2013.3 Google Nexus 5|2014.0 Oppo Oppo Find 7|2014.1 Samsung Galaxy S5|2014.2 Apple iPhone 6|2014.3 Samsung Galaxy Note 4|2015.0 Asus Zenfone 2|2015.1 Samsung Galaxy S6|2015.2 Apple iPhone 6s|2015.3 Xiaomi Redmi Note 3|2016.0 Samsung Galaxy S7|2016.1 Huawei Huawei P9|2016.2 Apple iPhone 7|2016.3 Google Pixel|2017.0 Xiaomi Redmi Note 4|2017.1 Samsung Galaxy S8|2017.2 Apple iPhone 8|2017.3 Apple iPhone X|2018.0 Samsung Galaxy S9|2018.1 Asus Zenfone Max Pro M1|2018.2 Xiaomi Pocophone F1|2018.3 Asus ROG Phone|2019.0 Samsung Galaxy S10|2019.1 OnePlus OnePlus 7 Pro|2019.2 Apple iPhone 11|2019.3 Xiaomi Redmi Note 8|2020.0 Samsung Galaxy S20|2020.1 Xiaomi Redmi Note 9|2020.2 Xiaomi Poco X3 NFC|2020.3 Apple iPhone 12|2021.0 Samsung Galaxy S21|2021.1 Infinix Infinix Note 10 Pro|2021.2 Apple iPhone 13|2021.3 Google Pixel 6|2022.0 Samsung Galaxy S22|2022.1 Xiaomi Poco F4|2022.2 Apple iPhone 14|2023.0 Samsung Galaxy S23|2023.1 Xiaomi Poco F5|2023.2 Apple iPhone 15|2023.3 Google Pixel 8|2024.0 Samsung Galaxy S24|2024.1 Infinix Infinix GT 20 Pro|2024.2 Apple iPhone 16|2024.3 Asus ROG Phone 9|2025.0 Samsung Galaxy S25|2025.1 Xiaomi Poco F7|2025.2 Apple iPhone 17|2025.3 OnePlus OnePlus 15`.split('|').map(r=>{const[a,b,...n]=r.split(' '),[y,q]=a.split('.');return{t:(y-2010)*4+ +q,merek:b,nama:n.join(' ')}});
+const rivalKini=(t=S.t)=>RIVAL.filter(r=>r.t<=t).pop();
+const GAMES=[[2010,'Snake sama Bounce'],[2011,'Angry Birds'],[2012,'Temple Run'],[2013,'Clash of Clans'],[2014.25,'Flappy Bird'],[2015,'COC'],[2016.75,'Mobile Legends'],[2018.25,'PUBG Mobile'],[2019,'Free Fire'],[2020.75,'Genshin Impact'],[2022,'Mobile Legends rata kanan'],[2023.5,'Honkai Star Rail'],[2024.5,'game yang grafiknya rata kanan']];
+const SOS=[[2010,'Facebook sama BBM'],[2012.5,'Instagram'],[2014,'Path sama Instagram'],[2016.75,'Instagram Story'],[2018.75,'TikTok'],[2021,'TikTok sama Reels']];
+const zaman=a=>a.filter(x=>x[0]<=thn()).pop()[1];
+const FAKTA={2:['BBM di mana-mana','Di Indonesia semua orang tukar PIN. Pelanggan sering tanya HP kamu bisa BBM atau tidak.'],8:['Android makin murah','Anak sekolah mulai pindah dari HP keypad ke layar sentuh.'],15:['BBM hadir di Android dan iPhone','Orang tidak perlu lagi beli BlackBerry cuma buat BBM. Pasar Android membesar.'],19:['4G LTE mulai komersial','Orang kota mulai tanya "ini sudah 4G belum?"'],22:['Rupiah melemah','Komponen impor naik sekitar 8% kuartal ini.'],26:['Mobile Legends rilis','HP dengan prosesor kencang mendadak dicari anak sekolah.'],33:['Layar berponi jadi tren','Ada yang suka, ada yang bilang aneh.'],41:['Pandemi COVID-19','Toko sepi, tapi pesanan online naik dan sekolah pindah ke HP.'],43:['Sekolah daring berlanjut','Orang tua cari HP murah yang baterainya awet.'],45:['5G komersial hadir di Indonesia','Dan chip dunia sedang langka: komponen naik 12% sampai akhir 2021.'],48:['Mal ramai lagi','Pengunjung toko kembali normal.'],56:['Fitur AI jadi jualan utama','Merek besar berlomba pasang AI di HP.']};
+const TOKO=[['Ruko official store','Toko kecil di pinggir jalan',0,14000,1],['Ruko dua lantai','Etalase lebih luas, lebih banyak orang mampir',160000,38000,1.7],['Gerai di mal','Pengunjung mal, gengsi merek naik',1400000,260000,2.7],['Flagship store','Toko terbesar, tempat acara peluncuran',15000000,1900000,4]];
+const IKLAN=[['Sebar brosur',12000,3,'Bagi brosur di lampu merah dan depan sekolah'],['Spanduk dan radio',45000,7,'Nama merek terdengar satu kota'],['Iklan TV / YouTube',240000,15,'Jangkauan nasional'],['Artis jadi brand ambassador',900000,26,'Mahal, tapi semua orang jadi kenal']];
+
+/* ================= 4. MESIN BISNIS ================= */
+let S=null;
+const KW=['Jan–Mar','Apr–Jun','Jul–Sep','Okt–Des'];
+const thn=()=>2010+S.t/4;
+const pandemi=()=>!!S&&S.t>=41&&S.t<=47;
+const std=(y=thn())=>10+5*(y-2010);
+const naik=()=>1+.05*S.t;                       // biaya operasional ikut naik
+const mid=()=>1150+170*(thn()-2010);
+const baru=n=>({t:0,brand:n.brand,color:n.color,logo:n.logo,sapa:n.sapa,uang:400000,rep:55,pop:6,toko:0,online:0,riset:0,utang:0,models:[],q:[],day:null,hist:[],news:[],stat:{unit:0,omzet:0,npc:0,senang:0,kecewa:0},recent:[],mid:0,iklan:0,first:1,rugi:0,suara:n.suara!==false});
+const nilai=(m,k)=>PART[k][1][m[k]][1];
+const skor=(m,need='umum')=>{const b=BUTUH[need];let s=0;for(const k in b)s+=b[k]*nilai(m,k);return s};
+const relatif=(m,need)=>skor(m,need)-std();
+const impor=()=>S.t===22||S.t===23?1.08:S.t>=45&&S.t<=47?1.12:1;
+const biaya=m=>{let c=0;for(const k of KEYS){const p=PART[k][1][m[k]];c+=p[3]*Math.max(.45,Math.pow(.93,Math.max(0,thn()-p[2])))}return Math.round((c*1.12+25)*QC[m.qc][1]*impor())};
+const wajar=m=>biaya(m)*(1.36+.2*S.pop/100)*(1+clamp(relatif(m),-32,20)*.012);
+const buka=(k,i)=>thn()+S.riset*.5>=PART[k][1][i][2];
+const cetakan=m=>Math.round(biaya(m)*[45,130,600,3000][S.toko]);       // biaya cetakan dan sertifikasi per model baru
+const potong=n=>n>=20000?.88:n>=5000?.92:n>=1000?.96:1;
+const ongkos=(m,n)=>Math.round(biaya(m)*n*potong(n));
+const adaStok=()=>S.models.filter(m=>m.stok>0);
+const terbaru=()=>S.models[S.models.length-1];
+const pasar=()=>{const y=thn()-2010;return 1150*(1+.4*y+.065*y*y)*(pandemi()?.95:1)};
+function minat(m){ // perkiraan unit per kuartal sebelum dibatasi stok
+ const a=clamp(Math.pow(wajar(m)/m.harga,3),.03,2.1),r=m.harga/mid(),seg=r<.7?1.25:r<1.3?1:r<2?.68:r<3?.42:.2,um=S.t-m.t;
+ return a*seg*(um===0?1.25:um<3?1:um<6?.75:.5)}
+function perkiraan(m,svc=0){
+ const n=1+S.models.filter(x=>x.stok>0&&x!==m).length,ch=TOKO[S.toko][4]*(pandemi()?.5:1)+(S.online?(pandemi()?1.6:.9)*Math.min(1.6,.6+.05*S.t/2):0);
+ return pasar()*(.055+S.pop/100)*ch*minat(m)*(.6+S.rep/100*.8)*(1+svc)/(1+.35*(n-1))}
+const sewa=()=>Math.round(TOKO[S.toko][3]*naik());
+const hIklan=i=>Math.round(IKLAN[i][1]*Math.pow(naik(),1.15)*[1,1.5,4,28][S.toko]);
+const hToko=i=>Math.round(TOKO[i][2]*Math.pow(naik(),.8));
+const hRiset=()=>Math.round([90000,700000,5000000][S.riset]*Math.pow(naik(),.6));
+const hOnline=()=>Math.round(110000*Math.pow(naik(),.5));
+const batasUtang=()=>Math.round((300000+S.stat.omzet*.12)/50000)*50000;
+
+function tutupKuartal(){
+ const D=S.day||{svc:0,direct:0,omzet:0,lain:0},svc=clamp(D.svc*.035,-.4,.45),R={t:S.t,svc,rows:[],direct:D.direct,dOmzet:D.omzet,lain:D.lain,unit:D.direct,omzet:D.omzet};
+ let klaim=0;
+ for(const m of adaStok()){
+  const want=perkiraan(m,svc)*rnd(.88,1.12),u=Math.min(m.stok,Math.round(want));
+  m.stok-=u;m.laku+=u;const o=u*m.harga;S.uang+=o;R.unit+=u;R.omzet+=o;
+  const rusak=Math.round(u*QC[m.qc][2]);klaim+=Math.round(rusak*biaya(m)*.5);
+  if(m.qc===0&&u>40)S.rep-=2.5;
+  if(m.qc===2&&u>40)S.rep+=.8;
+  R.rows.push({nama:m.nama,u,o,habis:m.stok===0&&want>u*1.15,lebih:Math.round(want-u)});}
+ const w=sewa(),bunga=Math.round(S.utang*.04);
+ S.uang-=w+bunga+klaim;Object.assign(R,{sewa:w,bunga,klaim});
+ S.stat.unit+=R.unit;S.stat.omzet+=R.omzet;
+ R.share=R.unit/(R.unit+pasar()*26);S.share=R.share;
+ S.pop=clamp(S.pop*.94+Math.min(3.2,R.unit/pasar()*1.3)+(svc>.1?1:0),2,100);
+ S.rep=clamp(S.rep+(48-S.rep)*.1,3,100);
+ S.rugi=S.uang<0?S.rugi+1:0;
+ R.uang=S.uang;S.hist.push({t:S.t,unit:R.unit,omzet:R.omzet,share:R.share});
+ S.t++;S.day=null;S.iklan=0;S.news=[];
+ const r=RIVAL.find(x=>x.t===S.t);if(r)S.news.push([`${r.nama} resmi meluncur`,`${r.merek} bikin heboh. Siap-siap ditanya pelanggan.`]);
+ if(FAKTA[S.t])S.news.push(FAKTA[S.t]);
+ const nb=KEYS.flatMap(k=>PART[k][1].filter(p=>p[2]-S.riset*.5<=thn()&&p[2]-S.riset*.5>thn()-.25).map(p=>`${PART[k][0].toLowerCase()} ${p[0]}`));
+ if(nb.length)S.news.push(['Komponen baru dari pemasok',nb.join(', ')+'.']);
+ if(R.rows.some(x=>x.habis))S.news.push(['Stok kamu habis sebelum kuartal selesai','Pembeli pulang tangan kosong. Produksi lebih banyak kali ini.']);
+ return R}
+
+/* pangsa pasar pesaing: angka rekaan untuk permainan */
+const TITIK={Nokia:[[2010,38],[2012,18],[2014,4],[2018,1],[2026,0]],BlackBerry:[[2010,30],[2012,26],[2014,8],[2016,1],[2017,0]],Samsung:[[2010,8],[2012,24],[2014,32],[2018,27],[2022,21],[2026,18]],Apple:[[2010,3],[2014,5],[2020,6],[2026,11]],Oppo:[[2013,0],[2016,16],[2020,21],[2026,17]],Vivo:[[2014,0],[2018,14],[2021,19],[2026,16]],Xiaomi:[[2013.5,0],[2017,14],[2021,19],[2026,17]],Infinix:[[2015,0],[2020,4],[2023,11],[2026,14]]};
+const lerp=(p,y)=>{if(y<=p[0][0])return p[0][1];for(let i=1;i<p.length;i++)if(y<=p[i][0]){const[a,b]=[p[i-1],p[i]];return a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0])}return p[p.length-1][1]};
+function peringkat(){const me=(S.share||0)*100,o=Object.entries(TITIK).map(([n,p])=>[n,lerp(p,thn())]);const tot=o.reduce((a,b)=>a+b[1],0);return[...o.map(([n,v])=>[n,v/tot*(100-me)*.93]),[S.brand,me,1]].filter(x=>x[1]>=.4||x[2]).sort((a,b)=>b[1]-a[1])}
+/* ================= 5. PERCAKAPAN =================
+ Baris: "siapa:raut:teks"  (a, b = pelanggan, me = pemain)
+ Pilihan: [teks, tujuan, efek, syarat]   efek: r=reputasi v=pelayanan p=popularitas u=uang(rb) jual=harga nanti=[id,jeda kuartal]
+ pick: pemain memilih HP dari etalase; hasilnya ok / mahal / kurang / kosong                                             */
+const GAYA={
+ anak:{ok:['Wiiih, keren banget! Aku mau yang ini, Kak!','Iya yang ini! Temen-temenku pasti pada iri!'],mahal:['Yah... mahal banget, Kak. Uangku cuma {bud}.'],kurang:['Kok {kata} biasa aja, Kak? Punya temenku lebih bagus.'],deal:['Yeay! Makasih ya, Kak!'],pergi:['Ya udah deh... dadah, Kak.'],kosong:['Yah... etalasenya kosong, Kak.']},
+ muda:{ok:['Eh, ini cakep sih. Cocok sama yang aku cari.','Nah ini! Pas banget sama kebutuhan aku.'],mahal:['Aduh, {harga}? Budget aku mentok di {bud}, {p}.','Bagus sih, tapi uangku cuma {bud}...'],kurang:['Hmm, {kata} kurang ya buat harga segitu. {rival} kayaknya lebih oke.','Kok {kata} gini doang, {p}? Aku kira lebih.'],deal:['Oke, deal! Makasih ya, {p}.','Sip! Nanti aku ceritain ke temen-temen.'],pergi:['Aku pikir-pikir dulu deh, {p}.','Nanti aku balik lagi ya. Mungkin.'],kosong:['Lah, stoknya kosong semua? Yaaah...']},
+ ibu:{ok:['Nah, ini bagus ini. Nggak ribet.','Yang ini aja deh. Kelihatannya awet.'],mahal:['Astaga, {harga}?! Itu bisa buat belanja dua bulan! Saya ada {bud}.'],kurang:['Kata anak saya {kata} harus yang bagus. Ini kok kurang ya?'],deal:['Ya sudah, dibungkus. Kalau rusak saya balik ke sini lho ya!'],pergi:['Saya cari di sebelah dulu, siapa tahu lebih murah.'],kosong:['Toko HP kok nggak ada HP-nya? Gimana toh.']},
+ tua:{ok:['Mantap ini. Mesinnya bagus.','Nah, yang begini yang saya cari.'],mahal:['Waduh, {harga}. Saya siapnya {bud}, {p}.'],kurang:['{kata} kurang nendang ini. Saya lihat {rival} lebih mantap.'],deal:['Oke, saya ambil. Notanya jangan lupa.'],pergi:['Saya muter-muter dulu lah ya.'],kosong:['Kosong? Wah, laris amat tokonya.']},
+ sepuh:{ok:['Oh, yang ini hurufnya besar-besar. Enak dibaca.','Nah, ini enak digenggam.'],mahal:['Lho, {harga}? Uang pensiunan saya cuma ada {bud}, Nak.'],kurang:['Kok {kata} kurang ya, Nak? Mata saya sudah nggak awas.'],deal:['Terima kasih ya, Nak. Semoga laris tokonya.'],pergi:['Ya sudah, saya tanya anak saya dulu.'],kosong:['Oh, habis ya, Nak? Ya sudah.']}};
+const gaya=tp=>GAYA[{bocil:'anak',bocah:'anak',ibu:'ibu',bapak:'tua',ojol:'tua',nenek:'sepuh',kakek:'sepuh'}[tp]||'muda'];
+const G=(c,k)=>pick(gaya(c.cast[c.sp].tp)[k]);
+const untung=r=>Math.random()<r;
+
+const GEN={
+ kosong:c=>({l:[`${c.sp}:sedih:${G(c,'kosong')}`],o:[['Maaf ya, lagi habis. Kuartal depan restock.','akhir',{r:-1.5,v:-2}],['Boleh tinggalin nomor? Nanti saya kabari.','catat',{r:.5,v:0}]]}),
+ catat:c=>({l:[`${c.sp}:senyum:Oh, boleh. Kabarin beneran ya!`]}),
+ ok:c=>{const h=c.m.harga,d=bulat(h*.93);c.v.d=d;
+  return untung(.42)?{l:[`${c.sp}:senang:${G(c,'ok')}`,`${c.sp}:malu:Tapi... bisa kurang dikit nggak? {dtxt} deh.`],o:[
+   ['Boleh deh, hitung-hitung penglaris.','deal',{jual:d,r:1.5,v:2}],
+   ['Harganya pas, tapi saya kasih casing sama antigores.',()=>untung(.85)?'deal2':'batal',{u:-25,v:1}],
+   ['Maaf, di official store harganya sudah pas.',()=>untung(.62)?'deal2':'batal']]}
+  :{l:[`${c.sp}:senang:${G(c,'ok')}`],o:[['Siap. Kita nyalakan dan cek unitnya dulu bareng-bareng ya.','deal2',{r:.8,v:1.5}],['Oke, langsung saya bungkus.','deal2',{v:.5}],['Sekalian antigores sama casing? Cuma 75 ribu.',()=>untung(.6)?'dealplus':'deal2']]}},
+ deal:c=>({l:[`${c.sp}:senang:${G(c,'deal')}`]}),
+ deal2:c=>({fx:{jual:c.m.harga,v:1},l:[`${c.sp}:senang:${G(c,'deal')}`]}),
+ dealplus:c=>({fx:{jual:c.m.harga+75,v:1},l:[`${c.sp}:senyum:Boleh deh, sekalian biar aman.`,`${c.sp}:senang:${G(c,'deal')}`]}),
+ batal:c=>({l:[`${c.sp}:netral:${G(c,'pergi')}`],fx:{v:-.5}}),
+ mahal:c=>{const h=c.m.harga,b=c.bud,o=[];
+  if(b>=h*.72)o.push([`Ya sudah, khusus hari ini ${ucap(b)} boleh.`,'deal',{jual:b,r:1.5,v:2}]);
+  o.push(['Bisa dicicil 6 bulan, uang muka ringan.',()=>untung(b>h*.55?.6:.25)?'cicil':'batalcicil']);
+  if(!c.ulang&&S.models.filter(m=>m.stok>0).length>1)o.push(['Saya carikan yang lebih murah ya.','lagi',{v:.5}]);
+  o.push(['Harganya memang segitu.','batal',{r:-.8,v:-1}]);
+  if(b<h*.72)o.push(['Nabung dulu nggak apa-apa. Saya simpankan satu.','nabung',{r:1.5,v:1}]);
+  return{l:[`${c.sp}:kaget:${G(c,'mahal')}`],o}},
+ lagi:c=>{c.ulang=1;return{l:['me::Sebentar, saya ambilkan yang lain.'],pick:c.pk}},
+ cicil:c=>({fx:{jual:c.m.harga,r:.5,v:1},l:[`${c.sp}:senang:Wah, bisa dicicil? Kalau gitu saya ambil!`]}),
+ batalcicil:c=>({l:[`${c.sp}:netral:Hmm, nggak deh. Takut nggak kebayar tiap bulan.`]}),
+ nabung:c=>({fx:untung(.5)?{nanti:['balik_nabung',1]}:{},l:[`${c.sp}:senyum:Beneran? Oke, aku nabung dulu. Jangan dijual ke orang lain ya!`]}),
+ kurang:c=>{const o=[['Jujur, HP ini memang bukan buat itu.','jujur',{r:2,v:1.5}],['Wah, ini justru yang paling kencang di kelasnya!',()=>untung(.45)?'bohongok':'bohonggagal']];
+  if(!c.ulang&&S.models.filter(m=>m.stok>0).length>1)o.push(['Kalau begitu coba yang ini.','lagi',{v:.5}]);
+  o.push(['Kalau mau yang lebih, ya beli merek lain.','ketus',{r:-3,v:-3}]);return{l:[`${c.sp}:curiga:${G(c,'kurang')}`],o}},
+ jujur:c=>c.m.harga<=c.bud&&untung(.4)?{fx:{jual:c.m.harga,v:1},l:[`${c.sp}:senyum:Hmm, jarang penjual yang jujur begini. Ya udah, saya ambil. Percaya aja.`]}:{l:[`${c.sp}:senyum:Makasih sudah jujur. Nanti saya lihat model berikutnya ya.`],fx:{p:.4}},
+ bohongok:c=>c.m.harga<=c.bud*1.15?{fx:{jual:c.m.harga,nanti:['balik_bohong',1]},l:[`${c.sp}:curiga:Beneran? Ya udah... saya percaya deh.`]}:{l:[`${c.sp}:netral:Ya mungkin. Tapi harganya juga nggak masuk.`]},
+ bohonggagal:c=>({fx:{r:-3,v:-3},l:[`${c.sp}:curiga:Barusan saya cek reviewnya di internet. Nggak gitu ah.`,`${c.sp}:marah:Jangan bohong dong sama pembeli!`]}),
+ ketus:c=>({l:[`${c.sp}:marah:Lho kok gitu ngomongnya? Ya udah, saya ke toko sebelah!`]}),
+ akhir:c=>({l:[`${c.sp}:netral:${G(c,'pergi')}`]}),
+ makasih:c=>({l:[`${c.sp}:senyum:Oke, makasih ya, {p}!`]})
+};
+
+const D={
+/* ---------- bocil cari HP gaming ---------- */
+bocil_gaming:{w:4,cast:{a:['bocil','bocah'],b:['ibu']},n:{
+ mulai:{l:['a:senyum:Kak, kak! Ada HP gaming nggak?','a:senang:Yang bisa main {game} nggak patah-patah!'],o:[
+  ['Ada dong, Dik! Sini lihat.','lihat'],
+  ['Nggak ada, Dik. Tapi nanti kakak carikan ya.','carikan',{r:1,v:1}],
+  ['Ada, tapi panggil orang tua dulu ya.','panggil',{r:1}]]},
+ lihat:c=>adaStok().length?{l:(c.v.uang=bulat(Math.max(...adaStok().map(m=>m.harga))*1.1),0)||['a:senang:WIIIH! Aku mau yang itu, Kak! Yang di depan itu!','a:senyum:Aku bawa uang kok. Nih, {uang}.'],o:[
+   ['Banyak amat. Ini uang siapa, Dik?','uangsiapa',{r:.5}],
+   ['Oke, kakak bungkus sekarang!','jualbocil'],
+   ['Simpan dulu uangnya. Ajak Mama ke sini ya.','panggil',{r:1.5,v:1}]]}:{l:['a:sedih:Mana, Kak? Kok etalasenya kosong...'],o:[['Hehe, lagi habis. Kakak carikan ya.','carikan'],['Besok-besok aja main lagi ke sini.','akhir',{v:-1}]]},
+ uangsiapa:{l:['a:malu:Eee... uang...','a:malu:Uang arisan Mama, Kak. Tapi Mama nggak tahu kok!'],o:[
+   ['Balikin sekarang, terus ajak Mama ke sini.','panggil',{r:2,v:2}],
+   ['Ya udah, yang penting uangnya asli. Kakak bungkus.','jualbocil',{r:-1}],
+   ['Kakak telepon Mama kamu ya. Nomornya berapa?','telepon',{r:1.5}]]},
+ telepon:{l:['a:nangis:JANGAN, KAK! Nanti aku dimarahin...','me::Tenang. Kakak bantu ngomong.','a:sedih:...nol delapan satu dua...'],o:[['(Telepon mamanya)','ibudatang',{r:1.5}],['Ya sudah, pulang sendiri ya. Uangnya dibalikin.','pulangsendiri',{r:.5}]]},
+ pulangsendiri:{l:['a:sedih:Iya, Kak... janji aku balikin.']},
+ jualbocil:c=>{const m=c.m=adaStok().sort((a,b)=>skor(b,'game')-skor(a,'game'))[0];return{fx:{jual:m.harga,nanti:['ibu_arisan',0]},l:['a:senang:YEEEAY! Akhirnya punya HP sendiri!','a:senyum:Kak, jangan bilang Mama ya!']}},
+ carikan:{l:['a:senyum:Beneran ya, Kak? Janji?'],o:[
+   ['Janji. Balik lagi bulan depan ya.','janji',{nanti:['bocil_tagih',1]}],
+   ['Nggak janji juga sih, tapi kakak usahakan.','akhir'],
+   ['Sambil nunggu, belajar dulu yang rajin.','belajar',{r:.5}]]},
+ janji:{l:['a:senang:Asyiiik! Aku catat ya, Kak {brand}!']},
+ belajar:{l:['a:curiga:Ih, kakak kayak guruku aja...']},
+ panggil:c=>({l:['a:malu:Harus ya, Kak?','me::Harus, Dik. Biar nggak ada masalah.','a:netral:Ya udah... MAAA! Sini, Ma!'],o:[['(Tunggu mamanya datang)','ibudatang']]}),
+ ibudatang:{on:['a','b'],sp:'b',l:['b:marah:{A}! Mama cari ke mana-mana, ternyata di toko HP!','a:malu:Cuma nanya, Ma...','b:marah:Kemarin minta sepeda, sekarang HP! PR kamu udah dikerjain belum?!','a:sedih:...belum.'],o:[
+   ['Sabar, Bu. Anaknya sopan kok, dia yang mau panggil Ibu.','reda',{r:2,v:2}],
+   ['HP juga bisa buat belajar lho, Bu.','belajarbu'],
+   ['Iya nih Bu, dari tadi maksa minta HP.','ngadu',{r:-3,v:-3}],
+   ['Gimana kalau nilainya naik dulu, baru dapat HP?','rapor',{r:3,v:2,nanti:['bocil_rapor',2]}]]},
+ reda:{on:['a','b'],sp:'b',l:['b:netral:Oh... begitu? Ya sudah, maaf ya {p}, saya jadi teriak-teriak di sini.','b:senyum:Sebenarnya saya juga mau lihat HP buat dia. Yang nggak usah mahal-mahal.','a:senang:SERIUS, MA?!'],pick:{need:'umum',bud:.8,tol:-26}},
+ belajarbu:{on:['a','b'],sp:'b',l:['b:curiga:Belajar apa belajar {game}?','a:malu:Dua-duanya, Ma...'],o:[
+   ['Ada pengatur waktu layar kok, Bu. Bisa dibatasi.','reda',{r:1,v:1}],
+   ['Ya... main dikit nggak apa-apa lah, Bu.','ibupergi',{r:-1,v:-1}]]},
+ ibupergi:{on:['a','b'],sp:'b',l:['b:marah:Tuh kan! Penjualnya aja ngaku. Ayo pulang!','a:nangis:MAMAAA! Aku mau HP-nyaaa!']},
+ ngadu:{on:['a','b'],sp:'b',l:['a:nangis:HUAAA! Kakaknya bohong! Aku nggak maksa!','b:marah:Kok {p} malah bikin anak saya nangis di depan orang?!'],o:[
+   ['Maaf, Bu. Saya salah ngomong. Ini permen buat adiknya.','redanangis',{r:2,u:-5}],
+   ['Lho, saya cuma bilang apa adanya.','ibupergi2',{r:-3,v:-2}]]},
+ redanangis:{on:['a','b'],sp:'b',l:['a:sedih:*hiks* ...makasih, Kak.','b:netral:Ya sudah. Lain kali hati-hati kalau ngomong. Ayo, {A}, pulang.']},
+ ibupergi2:{on:['a','b'],sp:'b',l:['b:marah:Saya ceritain ke grup ibu-ibu komplek! Biar pada tahu pelayanan toko {brand}!'],fx:{p:.5,r:-1}},
+ rapor:{on:['a','b'],sp:'b',l:['b:senyum:Nah! Dengar tuh, {A}. Nilai matematika naik dulu.','a:senyum:Kalau dapat 90, beneran dibeliin?','b:senyum:Kalau 90, Mama yang bayar. {p} ini saksinya!']}
+}},
+bocil_tagih:{w:0,n:{mulai:{l:['a:senang:Kak! Aku balik lagi! Udah ada HP gaming-nya?','a:senyum:Kakak kan udah janji. Aku sama uang tabungan, Mama udah boleh!'],pick:{need:'game',bud:1.05,tol:-16,kosong:'ingkar'}},
+ ingkar:{l:['a:nangis:Kakak bohooong... katanya janji...'],fx:{r:-3,v:-3}}}},
+bocil_rapor:{w:0,n:{mulai:{on:['a','b'],sp:'b',l:['a:senang:KAAAK! AKU DAPAT 92!','b:senang:Beneran, {p}. Saya sampai nangis lihat rapornya.','b:senyum:Janji ya janji. Tolong pilihkan HP yang bagus buat dia.'],pick:{need:'game',bud:1.25,tol:-20,ok:'bangga'}},
+ bangga:c=>({on:['a','b'],sp:'b',fx:{jual:c.m.harga,r:4,v:3,p:1},l:['a:senang:MAKASIH MAMA! MAKASIH KAK!','b:senang:Toko {brand} ini bagus. Saya ceritain ke ibu-ibu komplek ya!']})}},
+ibu_arisan:{w:0,n:{mulai:{on:['b'],sp:'b',l:['b:marah:SIAPA YANG JUAL HP KE ANAK SAYA?!','b:marah:Anak umur {umurA} tahun bawa {harga}, kok nggak ditanya itu uang siapa? ITU UANG ARISAN!'],o:[
+   ['Maaf sekali, Bu. Uangnya saya kembalikan penuh sekarang.','kembali',{r:2,v:1,balik:1}],
+   ['Barang yang sudah dibeli tidak bisa dikembalikan.','ngamuk',{r:-6,v:-4}],
+   ['Saya kembalikan, tapi potong 10% ya, Bu.','potong',{r:-2,v:-1,balik:.9}],
+   ['Anak Ibu bilang uangnya punya sendiri...','salahin']]},
+ kembali:{on:['a','b'],sp:'b',l:['b:netral:...Ya sudah. Untung {p} mau tanggung jawab.','a:sedih:Maaf ya, Kak...','b:marah:Kamu! Di rumah nanti kita bicara!']},
+ potong:{on:['b'],sp:'b',l:['b:marah:Potong?! Belum ada sejam dipakai! Ya sudah, sini uangnya. Saya nggak akan ke sini lagi!']},
+ salahin:{on:['a','b'],sp:'b',l:['a:nangis:Aku udah bilang itu uang arisan, Kak...','b:marah:NAH! Jadi {p} TAHU?!'],o:[['Iya, saya salah. Saya kembalikan semuanya.','kembali',{r:-1,balik:1}],['Pokoknya nota sudah keluar.','ngamuk',{r:-7,v:-4}]]},
+ ngamuk:{on:['b'],sp:'b',l:['b:marah:OH GITU?! Saya rekam ya! Ini, saudara-saudara, toko {brand} nipu anak kecil!','b:marah:Biar VIRAL sekalian!'],o:[
+   ['Bu, Bu, tolong jangan direkam. Saya kembalikan.','telat',{r:3,balik:1}],
+   ['Silakan. Saya juga punya CCTV.','viral',{r:-5,p:3}]]},
+ telat:{on:['b'],sp:'b',l:['b:marah:Dari tadi kek! Videonya saya hapus. Tapi jangan diulang ke anak orang lain!']},
+ viral:{on:['b'],sp:'b',l:['b:marah:Lihat aja nanti komentarnya!','me::(Videonya ditonton ribuan orang malam itu...)']}}},
+
+/* ---------- tanya HP baru ---------- */
+tanya_baru:{w:4,cast:{a:['cowok','sma','ojol']},n:{mulai:c=>{const m=terbaru(),br=m&&S.t-m.t<=2;return br?{l:['a:senyum:{p}, HP {brand} {baru} yang baru launching itu udah ada nggak?',m.stok?'a:senyum:Saya lihat di '+zaman(SOS)+', katanya bagus.':'a:netral:Muter tiga toko, kosong semua.'],o:m.stok?[
+    ['Ada, baru masuk! Mau pegang dulu?','pegang',{v:1}],
+    ['Ada, tapi tinggal satu. Banyak yang nanya.','langka'],
+    ['Ada. Tapi jujur, kalau buat kerja yang lama juga cukup.','jujurbaru',{r:1.5}]]:[
+    ['Belum ada, sold out. Mau ikut pre-order?','po',{r:.5}],['Kosong. Cek toko sebelah aja.','akhir',{v:-2,r:-1}]]}:{l:['a:senyum:{p}, HP baru yang kemarin launching, {rival}, udah ada nggak?'],o:rivalOpt()}},
+  pegang:c=>{c.m=terbaru();return{l:['a:senang:Wih, enak digenggam! Layarnya juga cakep. Berapa, {p}?'],o:[['{harga}, garansi resmi setahun.','cekharga'],['{harga}. Dapat kartu perdana juga.','cekharga',{u:-10,v:1}]]}},
+  cekharga:c=>{c.bud=c.bud||bulat(mid()*1.25*rnd(.8,1.35));return evalPick(c,c.m,{need:'umum',tol:-18})},
+  langka:c=>{c.m=terbaru();return{l:['a:kaget:Hah, tinggal satu?'],o:[['Iya, siapa cepat dia dapat.','fomo'],['Eh, maksud saya tinggal satu di etalase. Di gudang masih ada.','cekharga',{r:1}]]}},
+  fomo:c=>c.m.stok>20&&untung(.4)?{fx:{r:-2.5,v:-2},l:['a:curiga:Itu di belakang numpuk kardusnya kelihatan, {p}...','a:marah:Nggak jadi deh.']}:evalPick(c,c.m,{need:'umum',tol:-22}),
+  jujurbaru:c=>({l:['a:kaget:Serius? Jarang ada penjual nyuruh hemat.','a:senyum:Ya udah, yang cocok buat saya yang mana?'],pick:{need:'umum',bud:1.15,tol:-25}}),
+  po:c=>({l:['a:senyum:Boleh. DP berapa?'],o:[['Nggak usah DP, tulis nama aja.','makasih',{r:2,v:1,nanti:['ambil_po',1]}],['DP 100 ribu ya, dapat bonus casing.','makasih',{r:.5,nanti:['ambil_po',1]}]]}),
+  /* pesaing */
+  arah:c=>({l:['a:curiga:Emang bagusan mana sama {rival}?'],pick:{need:'umum',bud:1.2,tol:-14}}),
+  merek:{l:['a:malu:Oh iya ya, ini official store {brand}. Hehe, salah masuk.'],o:[['Santai. Lihat-lihat dulu juga boleh.','arah',{r:1,v:1}],['Iya, tokonya di seberang.','makasih',{r:1}]]},
+  sinis:{l:['a:marah:Yaelah, orang nanya baik-baik.'],fx:{r:-2,v:-2}}}},
+ambil_po:{w:0,n:{mulai:c=>{const m=S.models.find(x=>x.nama===c.v.baruNama)||terbaru();c.m=m;return m&&m.stok?{l:['a:senyum:{p}, saya mau ambil pesanan {brand} {mnama} yang kemarin.'],o:[['Siap, sudah saya sisihkan!','deal2',{r:2,v:2}],['Wah, harganya naik 10% sekarang.','naikpo',{r:-3,v:-3}]]}:{l:['a:marah:Lho, kan saya udah pesan! Masih kosong juga?'],o:[['Maaf banget. Saya kirim gratis ke rumah begitu ada.','makasih',{r:-.5}],['Ya mau gimana lagi, pabriknya telat.','ketus',{r:-3,v:-2}]]}},
+  naikpo:{l:['a:marah:Kan udah pesan dari kemarin! Nggak jadi. Kapok saya.']}}},
+
+/* ---------- cewek mau HP bagus ---------- */
+cewek_pacar:{w:3,cast:{a:['cewek'],b:['cowok']},n:{mulai:{on:['a','b'],l:['a:senang:{p}, aku mau HP yang paling bagus di sini! Kameranya harus cakep buat {sos}.','b:malu:Yang... yang biasa aja nggak apa-apa kan?','a:curiga:Kamu bilang mau beliin kado ulang tahun yang bagus.','b:sedih:(bisik) {p}, tolong... bilang aja yang mahal lagi kosong.'],o:[
+   ['(Bohong) Wah, yang paling mahal baru saja habis, Kak.','bohong'],
+   ['Yang ini paling bagus, Kak! Sini dicoba.','jujurmahal'],
+   ['Yang tengah ini kameranya sama bagusnya, harganya lebih enak.','tengah',{r:2,v:2}],
+   ['Maaf, saya nggak ikut-ikutan urusan berdua.','netral']]},
+  bohong:c=>adaStok().length?{on:['a','b'],l:['a:curiga:Habis? Terus itu yang di etalase apa?','b:kaget:...'],o:[
+    ['Itu... unit pajangan, Kak. Nggak dijual.',()=>untung(.5)?'lolos':'ketahuan'],
+    ['Hehe, maaf. Sebenarnya masnya yang minta.','bongkar',{r:-1}]]}:{on:['a','b'],l:['a:sedih:Yah, beneran kosong. Ya udah deh.','b:senang:(bisik) Makasih, {p}. Penyelamat!']},
+  lolos:{on:['a','b'],sp:'a',l:['a:sedih:Yaaah. Ya udah, yang lain aja.','b:senang:Nah iya, yang lain aja, yang!'],pick:{need:'cam',bud:.95,tol:-24}},
+  ketahuan:{on:['a','b'],l:['a:marah:Itu ada stiker harganya! Kalian kerja sama ya?!','a:marah:Kamu juga! Kalau nggak punya uang bilang dari awal!','b:sedih:Yang, tunggu! YANG!'],fx:{r:-3,v:-3}},
+  bongkar:{on:['a','b'],l:['a:kaget:HAH? Kamu bisik-bisik nyuruh dia bohong?!','b:sedih:Bukan gitu, yang... gajiku belum turun...','a:sedih:Kenapa nggak ngomong sih? Aku kan bisa patungan.'],o:[
+    ['Patungan aja, Kak. Saya kasih harga khusus pasangan.','patungan',{r:2,v:2}],['Silakan diselesaikan di luar ya.','usir',{r:-2,v:-2}]]},
+  patungan:{on:['a','b'],sp:'a',l:['a:senyum:Boleh juga. Kamu setengah, aku setengah.','b:senang:Serius?!'],pick:{need:'cam',bud:1.7,tol:-18}},
+  usir:{on:['a','b'],l:['a:marah:Ih, galak banget tokonya!']},
+  jujurmahal:{on:['a','b'],sp:'b',l:['a:senang:TUH KAN BAGUS! Yang ini ya, sayang?','b:kaget:I-iya... berapa, {p}?'],pick:{need:'cam',bud:1.15,tol:-16,mahal:'putus'}},
+  putus:c=>({on:['a','b'],l:['b:kaget:{harga}?! Yang, itu gaji aku sebulan...','a:marah:Bulan lalu kamu beli velg motor bisa! Buat aku nggak bisa?!','b:marah:Ya itu kan kebutuhan!','a:nangis:JADI AKU BUKAN KEBUTUHAN?!'],o:[
+    ['Kak, tenang dulu. Duduk, saya ambilkan minum.','minum',{r:2,v:1}],
+    ['Bisa cicil 12 bulan kok, Mas!','cicilp'],
+    ['Cicil velg-nya aja, Mas. Hahaha!','ngeledek',{r:-2,v:-2}]]}),
+  minum:{on:['a','b'],sp:'a',l:['a:sedih:*hiks* Makasih, {p}...','b:sedih:Maaf ya, yang. Aku yang salah.','a:malu:Aku juga kebangetan. Yang murah aja nggak apa-apa.'],pick:{need:'cam',bud:1.05,tol:-28}},
+  cicilp:c=>({on:['a','b'],sp:'b',fx:{jual:c.m.harga,nanti:['putus_kredit',2]},l:['a:senang:Tuh, bisa dicicil!','b:sedih:Dua belas bulan... ya udah deh...']}),
+  ngeledek:{on:['a','b'],l:['b:marah:Lucu ya?! Ayo, yang, kita ke toko lain!','a:marah:Penjualnya nggak sopan!']},
+  tengah:{on:['a','b'],sp:'a',l:['a:kaget:Oh ya? Coba lihat hasil fotonya.','b:senyum:(bisik) Makasih, {p}...'],pick:{need:'cam',bud:1.2,tol:-24}},
+  netral:{on:['a','b'],sp:'a',l:['a:marah:Kok jualan nggak niat gitu sih? Ya udah, aku pilih sendiri!'],pick:{need:'cam',bud:1.05,tol:-16},fx:{v:-1}}}},
+putus_kredit:{w:0,n:{mulai:{on:['b'],sp:'b',l:['b:sedih:{p}... masih ingat saya? Yang beliin HP buat pacar, dicicil 12 bulan.','b:nangis:Kami udah putus. HP-nya dibawa dia. Cicilannya di saya.'],o:[
+   ['Turut sedih, Mas. Sisanya saya diskon ya.','baik',{r:4,v:2,u:-150}],
+   ['Tetap harus dibayar, Mas. Tapi saya temani ngopi.','kopi',{r:2,v:1,u:-10}],
+   ['Itu urusan Mas. Jangan telat bayarnya.','dingin',{r:-3,v:-2}]]},
+  baik:{on:['b'],sp:'b',l:['b:nangis:Penjual HP lebih baik dari mantan saya... Nanti saya promosiin toko ini!'],fx:{p:1}},kopi:{on:['b'],sp:'b',l:['b:senyum:Makasih, {p}. Kopinya pahit, kayak hidup saya.']},dingin:{on:['b'],sp:'b',l:['b:sedih:Iya, {p}... iya...']}}},
+cewek_selfie:{w:3,cast:{a:['cewek']},n:{mulai:{l:['a:senyum:{p}, cari HP yang kameranya bagus dong. Aku sering upload ke {sos}.','a:malu:Yang bikin muka mulus tapi nggak kelihatan palsu gitu lho.'],o:[
+   ['Bisa. Sini saya tunjukkan yang kameranya paling bagus.','pilih'],
+   ['Dari sananya udah cantik, Kak.','gombal'],
+   ['Budget-nya kira-kira berapa, Kak?','budget',{v:1}]]},
+  gombal:{l:['a:curiga:Hmm, gombal. Pasti semua pembeli digituin.'],o:[['Hehe, maaf. Balik ke kamera ya, Kak.','pilih',{r:.5}],['Enggak, cuma Kakak kok.',()=>untung(.3)?'gombalok':'risih']]},
+  gombalok:{l:['a:malu:Ih, apaan sih. Ya udah, mana HP-nya?'],pick:{need:'cam',bud:1.35,tol:-18}},
+  risih:{l:['a:marah:Risih ah. Aku ke sini mau beli HP, bukan digodain.'],fx:{r:-3,v:-3}},
+  budget:{l:['a:senyum:Sekitar {bud}. Bisa lebih dikit kalau emang bagus.'],pick:{need:'cam',bud:1.2,tol:-16}},
+  pilih:{l:['a:senyum:Mana, mana? Boleh coba foto dulu kan?'],pick:{need:'cam',bud:1.2,tol:-16}}}},
+cewek_mantan:{w:1.5,cast:{a:['cewek']},n:{mulai:{l:['a:sedih:{p}... HP lama aku mau dijual aja. Isinya foto mantan semua.','a:marah:Tiga tahun! Tiga tahun, {p}! Selingkuhnya sama sahabat aku!'],o:[
+   ['Saya bantu hapus datanya sampai bersih, gratis.','hapus',{r:3,v:2}],
+   ['Tukar tambah aja. Hidup baru, HP baru!','tukar',{v:1}],
+   ['Coba lihat fotonya...','kepo',{r:-3,v:-3}]]},
+  hapus:{l:['a:senyum:Beneran bisa? ...Makasih ya. Rasanya lega banget.','a:netral:Eh, tunggu. Jangan dihapus dulu yang foto kucing aku.'],o:[['Kucingnya aman, mantannya hilang.','lega',{r:1,p:.5}],['Telat, udah kehapus semua...','kucing',{r:-3,v:-2}]]},
+  lega:{l:['a:senang:Hahaha! Oke, sekalian aku mau lihat HP baru deh.'],pick:{need:'cam',bud:1.15,tol:-20}},
+  kucing:{l:['a:nangis:SI MOCIIII! Itu foto dia waktu masih kecil!!']},
+  tukar:{l:['a:senyum:Boleh! Yang warnanya beda jauh dari yang lama ya.'],pick:{need:'gaya',bud:1.2,tol:-18}},
+  kepo:{l:['a:marah:Kok malah kepo?! Privasi tahu nggak!']}}},
+
+/* ---------- ibu & keluarga ---------- */
+ibu_anak_rusak:{w:2.5,cast:{a:['ibu'],b:['sma','bocil']},n:{mulai:{on:['a','b'],l:['a:marah:Lihat ini kelakuan anak saya! HP baru sebulan udah retak begini!','b:malu:Kan kesenggol, Bu...','a:marah:Kesenggol apa DIBANTING gara-gara kalah {game}?!','b:kaget:...kok Ibu tahu?'],o:[
+   ['Saya cek dulu ya, Bu. Siapa tahu cuma antigoresnya.','cek',{r:2,v:2}],
+   ['Garansi nggak nanggung kalau dibanting, Bu.','tolak',{r:-.5}],
+   ['Wah, kamu bandel juga ya, Dik.','kompor',{v:-1}]]},
+  cek:c=>untung(.5)?{on:['a','b'],sp:'a',l:['me::Benar, Bu. Cuma antigoresnya yang pecah. Layarnya mulus.','a:kaget:Lho? Beneran?','b:senang:Tuh kaaan!','a:malu:Ya sudah. Maaf ya, Nak. Tapi tetap nggak boleh banting-banting!'],o:[['Saya pasangkan yang baru, gratis.','makasihbu',{r:3,v:2,u:-10}],['Antigores baru 50 ribu ya, Bu.','makasihbu',{u:45,v:.5}]]}:{on:['a','b'],sp:'a',l:['me::Maaf, Bu. Ini memang layarnya yang kena.','a:marah:Tuh kan! Uang jajan kamu Ibu potong tiga bulan!','b:nangis:TIGA BULAN?!'],o:[['Saya bantu ganti layar harga modal aja, Bu.','makasihbu',{r:3,v:2,u:-40}],['Ganti layar normalnya mahal, Bu. Mending beli baru.','belibaru']]},
+  tolak:{on:['a','b'],sp:'a',l:['a:marah:Terus saya harus gimana? Beli lagi?! Uang dari mana!'],o:[['Saya kasih harga modal buat ganti layarnya.','makasihbu',{r:2.5,v:1,u:-40}],['Ya, itu risiko, Bu.','marahpergi',{r:-3,v:-2}]]},
+  kompor:{on:['a','b'],l:['b:marah:Apaan sih, Bang!','a:marah:Eh, yang boleh marahin anak saya cuma saya ya!'],o:[['Maaf, Bu. Sini saya cek HP-nya.','cek',{r:.5}],['Lho, tadi Ibu juga marah.','marahpergi',{r:-3,v:-2}]]},
+  makasihbu:{on:['a','b'],l:['a:senyum:Makasih ya, {p}. {A2}, bilang apa?','b:malu:Makasih, {p}.']},
+  belibaru:{on:['a','b'],sp:'a',l:['a:netral:Hmm. Ya sudah, yang paling kuat dan paling murah mana?'],pick:{need:'umum',bud:.8,tol:-28}},
+  marahpergi:{on:['a','b'],l:['a:marah:Ayo pulang! Toko kok nggak ada perasaannya!']}}},
+suami_diam:{w:2.5,cast:{a:['bapak'],b:['ibu']},n:{mulai:{l:['a:senyum:{p}, saya mau HP yang bagus. Tapi ada syaratnya...','a:malu:Nanti kalau istri saya tanya, bilang harganya 500 ribu ya.'],o:[
+   ['Siap, Pak. Rahasia aman.','kongsi'],
+   ['Waduh, saya nggak berani bohong sama ibu-ibu.','takut',{r:1.5}],
+   ['Tambah 100 ribu buat uang tutup mulut, Pak.','suap',{r:-1}]]},
+  kongsi:{l:['a:senang:Nah, ini baru penjual yang pengertian! Mana yang bagus?'],pick:{need:'umum',bud:1.4,tol:-16,ok:'beli'}},
+  suap:{l:['a:kaget:Ealah... ya sudah, ya sudah. Demi keamanan rumah tangga.'],fx:{u:100},pick:{need:'umum',bud:1.4,tol:-16,ok:'beli'}},
+  beli:c=>({fx:{jual:c.m.harga,nanti:['istri_datang',0]},l:['a:senang:Cakep! Ingat ya, lima ratus ribu!','a:curiga:LIMA. RATUS. RIBU.']}),
+  takut:{l:['a:netral:Hmm... iya juga ya. Terakhir saya bohong, tidur di teras seminggu.'],o:[['Beliin dua, Pak. Satu buat Ibu. Pasti aman.','dua',{r:2,v:2}],['Mending jujur aja, Pak.','akhir',{r:1}]]},
+  dua:c=>{const m=adaStok().filter(x=>x.stok>1).sort((x,y)=>x.harga-y.harga)[0];if(!m)return{l:['a:senyum:Ide bagus! Tapi stoknya cuma segini ya? Nanti saya balik.']};c.m=m;c.v.d=m.harga*2;return m.harga<mid()*1.7?{fx:{jual:m.harga},l:['a:senang:JENIUS! Dua, {p}. Yang satu bungkus kado!'],o:[['Siap! Pitanya warna merah ya, Pak.','makasih',{jual:m.harga,r:1.5,v:1}]]}:{l:['a:sedih:Dua kali {harga}? Tidur di teras aja deh saya.']}}}},
+istri_datang:{w:0,n:{mulai:{on:['b'],sp:'b',l:['b:curiga:Permisi. Suami saya beli HP di sini kan? Katanya cuma 500 ribu.','b:curiga:Saya mau beli satu juga. Yang sama. Lima ratus ribu.'],o:[
+   ['Eh... itu... promonya sudah habis, Bu.',()=>untung(.45)?'percaya':'bongkar'],
+   ['Sebenarnya harganya {harga}, Bu.','bongkar2',{r:1.5}],
+   ['Silakan, Bu. 500 ribu. (Rugi demi janji)','rugi',{r:1,v:1}]]},
+  percaya:{on:['b'],sp:'b',l:['b:sedih:Oh, sudah habis ya. Ya sudah. Beruntung banget suami saya.','me::(Fiuuuh...)']},
+  bongkar:{on:['a','b'],sp:'b',l:['b:marah:Promo apa? Ini saya nemu NOTANYA di saku celana! {harga}!','a:kaget:M-Ma... kok ada di sini?','b:marah:BAPAK! Uang sekolah anak-anak itu!'],fx:{r:-1.5,v:-1},o:[['Bu, bisa saya buyback penuh hari ini.','buyback',{r:3,balik:1}],['(Pura-pura merapikan etalase)','diam']]},
+  bongkar2:{on:['a','b'],sp:'b',l:['b:marah:SUDAH SAYA DUGA!','a:sedih:{p}... katanya rahasia aman...','b:marah:Pulang! Malam ini tidur di teras!'],o:[['Maaf, Pak. Saya nggak bisa bohong.','diam',{r:.5}],['Bu, mau sekalian lihat HP buat Ibu? Biar adil.','adil',{r:1,v:1}]]},
+  adil:{on:['a','b'],sp:'b',l:['b:senyum:Nah. Boleh. Bapak yang bayar. Yang PALING BAGUS.','a:nangis:...'],pick:{need:'umum',bud:1.9,tol:-20}},
+  buyback:{on:['a','b'],sp:'b',l:['b:netral:Bagus. Kembalikan uangnya.','a:sedih:HP-ku...']},
+  diam:{on:['a','b'],sp:'b',l:['b:marah:Jalan, Pak! JALAN!']},
+  rugi:c=>{c.m=S.models.find(m=>m.nama===c.v.mnama&&m.stok)||adaStok()[0];return c.m?{on:['b'],sp:'b',fx:{jual:500},l:['b:senang:Wah, beneran murah! Nanti saya ajak ibu-ibu arisan ke sini!','me::(Tolong, jangan...)']}:{on:['b'],sp:'b',l:['b:sedih:Oh, habis ya? Sayang sekali.']}}}},
+nenek_cucu:{w:3,cast:{a:['nenek','kakek']},n:{mulai:c=>({l:['a:senyum:Permisi, Nak. Saya mau HP yang bisa lihat muka cucu saya.',`a:sedih:Cucu saya kerja di luar negeri. ${thn()<2013?'Katanya sekarang bisa telepon pakai gambar.':'Mau video call, HP saya nggak bisa.'}`],o:[
+   ['Bisa, saya pilihkan yang gampang dipakai.','pilih',{r:1,v:1}],
+   ['Ambil yang paling mahal aja, biar awet.','mahalin',{r:-1}],
+   ['Coba lihat HP yang sekarang. Siapa tahu masih bisa.','cekhp',{r:3,v:2}]]}),
+  cekhp:c=>untung(.45)?{l:['me::Ini masih bisa kok. Aplikasinya saja belum dipasang.','me::Sudah saya pasangkan. Coba tekan yang ini.','a:kaget:Lho! Itu... itu cucu saya! RINTAAA!','a:nangis:Ya Allah, sudah besar sekali kamu, Nduk...'],o:[['(Biarkan mereka ngobrol sepuasnya)','terharu',{r:4,v:2,p:1,nanti:['cucu_datang',1]}]]}:{l:['me::Wah, yang ini memang sudah terlalu tua, nggak kuat.','a:senyum:Sama seperti saya ya. Hehehe. Ya sudah, pilihkan, Nak.'],pick:{need:'umum',bud:.95,tol:-30,ok:'ajari'}},
+  terharu:{l:['a:senang:Terima kasih ya, Nak. Kamu nggak minta bayaran sama sekali. Semoga rezekimu lancar.']},
+  pilih:{l:['a:senyum:Yang tulisannya besar ya, Nak. Dan jangan mahal-mahal.'],pick:{need:'umum',bud:.95,tol:-30,ok:'ajari'}},
+  mahalin:c=>{const m=c.m=adaStok().sort((a,b)=>b.harga-a.harga)[0];return m?{l:['a:netral:Oh, begitu ya? Saya nggak ngerti, Nak. Saya percaya saja sama kamu. {harga} ya?'],o:[['Iya, {harga}.','mahalbeli'],['...Sebenarnya yang murah juga cukup, Nek.'.replace('Nek',c.cast.a.tp==='kakek'?'Kek':'Nek'),'pilih',{r:2,v:1}]]}:GEN.kosong(c)},
+  mahalbeli:c=>c.m.harga<=mid()*2?{fx:{jual:c.m.harga,nanti:['anak_protes',1]},l:['a:senyum:Ini uangnya, Nak. Tabungan saya setahun.']}:{l:['a:sedih:Uang saya tidak cukup, Nak. Ya sudah...']},
+  ajari:c=>({fx:{jual:c.m.harga},l:['a:senyum:Saya ambil yang ini. Tapi... cara pakainya bagaimana, Nak?'],o:[
+    ['(Ajari pelan-pelan sampai bisa)','bisa',{r:3.5,v:2,nanti:['cucu_datang',2]}],['Ada buku panduannya di dalam kotak.','buku',{r:-1,v:-1}]]}),
+  bisa:{l:['a:senang:Oooh, ditekan yang hijau! Ini cucu saya! Halo, Nduk! HALOOO!','me::Nggak usah teriak, dia dengar kok. Hehe.']},
+  buku:{l:['a:sedih:Hurufnya kecil sekali... ya sudah, nanti saya tanya tetangga.']}}},
+cucu_datang:{w:0,cast:{b:['cewek']},n:{mulai:{on:['b'],sp:'b',l:['b:senyum:Halo, {p}. Saya cucunya {A}. Baru pulang dari luar negeri.','b:senang:Beliau cerita terus soal penjual baik di toko {brand}. Saya mau beli di sini, sekalian buat teman-teman kantor.'],o:[
+   ['Wah, terima kasih! Silakan dilihat.','borong'],['Titip salam buat beliau ya.','borong',{r:1}]]},
+  borong:c=>{const m=adaStok().filter(x=>x.stok>=8).sort((a,b)=>relatif(b)-relatif(a))[0];if(!m)return{on:['b'],sp:'b',l:['b:sedih:Yah, stoknya nggak cukup buat rame-rame. Lain kali ya.']};c.m=m;return{on:['b'],sp:'b',fx:{jual:m.harga,n:8,r:2,v:2,p:1},l:['b:senyum:Saya ambil delapan unit {brand} {mnama}. Tolong notanya.']}}}},
+anak_protes:{w:0,cast:{b:['cowok']},n:{mulai:{on:['b'],sp:'b',l:['b:marah:Kamu yang jual HP {harga} ke orang tua saya?','b:marah:Beliau cuma butuh video call! Itu tabungan setahun!'],o:[
+   ['Maaf, saya tukar ke yang sesuai, selisihnya saya kembalikan.','selesai',{r:2,u:-500}],
+   ['Beliau sendiri yang setuju.','ribut',{r:-6,v:-4}]]},
+  selesai:{on:['b'],sp:'b',l:['b:netral:Oke. Saya hargai itu. Tapi jangan diulangi ke orang tua lain.']},
+  ribut:{on:['b'],sp:'b',l:['b:marah:Setuju karena PERCAYA! Saya tulis di '+'{sos}'+' biar semua orang tahu!'],fx:{p:1}}}},
+sekolah_online:{w:9,cond:()=>pandemi(),cast:{a:['ibu'],b:['bocah','bocil']},n:{mulai:{on:['a','b'],l:['a:sedih:{p}, sekolah anak saya sekarang lewat HP semua.','b:sedih:Temen-temen udah masuk kelas, aku belum, Kak...','a:sedih:Suami saya baru dirumahkan. Saya cuma ada {bud}.'],o:[
+   ['Saya carikan yang pas sama uangnya, Bu.','pilih',{r:1.5,v:1}],
+   ['Adiknya boleh pakai Wi-Fi toko dulu buat sekolah.','wifi',{r:4,v:2,p:1}],
+   ['Maaf, Bu, di sini nggak ada yang semurah itu.','akhir',{r:-1,v:-1}]]},
+  pilih:{on:['a','b'],sp:'a',l:['a:senyum:Yang penting bisa buka kelasnya. Makasih ya.'],pick:{need:'umum',bud:.6,tol:-34}},
+  wifi:{on:['a','b'],l:['b:senang:Beneran boleh, Kak?','a:nangis:Ya Allah, makasih banyak, {p}. Nanti kalau suami saya kerja lagi, saya beli di sini.'],fx:{nanti:['ibu_balik',2]}}}},
+ibu_balik:{w:0,n:{mulai:{on:['a','b'],sp:'a',l:['a:senang:{p}! Suami saya sudah kerja lagi!','b:senang:Aku naik kelas, Kak! Berkat Wi-Fi toko!','a:senyum:Sesuai janji, saya beli di sini.'],pick:{need:'umum',bud:1.1,tol:-28}}}},
+
+/* ---------- pembeli lain ---------- */
+bapak_tawar:{w:3,cast:{a:['bapak']},cond:()=>adaStok().length,n:{mulai:c=>{const m=c.m=pick(adaStok());c.v.t1=bulat(m.harga*.5);c.v.t2=bulat(m.harga*.75);c.v.t3=bulat(m.harga*.88);return{l:['a:netral:{brand} {mnama} ini berapa?','me::{harga}, Pak.','a:kaget:MAHAL AMAT! {t1} ya?'],o:[
+   ['Waduh Pak, itu harga kardusnya. {t3} deh.','tawar2',{v:.5}],['Belum balik modal, Pak. Mentok {harga}.','tawar3'],['Kalau {t1}, Bapak dapat casingnya aja.','canda']]}},
+  canda:{l:['a:senang:HAHAHA! Bisa aja kamu. Ya sudah, {t2}!'],o:[['{t3}, Pak. Saya kasih senyum gratis.','jadi3',{r:1,v:1}],['{t2}, deal!','jadi2',{r:1,v:1}],['Tetap {harga}, Pak.',()=>untung(.5)?'jadi1':'jalan']]},
+  tawar2:{l:['a:curiga:{t2}. Kalau nggak, saya jalan nih.','a:curiga:(Pelan-pelan melangkah ke pintu)'],o:[['Eh, Pak! Pak! Oke, {t2}!','jadi2',{v:1}],['Silakan, Pak. {t3} sudah paling murah.',()=>untung(.6)?'balik':'jalan'],]},
+  tawar3:{l:['a:netral:Toko sebelah {t2} lho.'],o:[['Yang sebelah garansinya resmi nggak, Pak?','garansi',{r:1}],['Ya beli di sebelah aja, Pak.','jalan',{r:-2,v:-2}],['Oke, {t3}. Jangan bilang siapa-siapa.','jadi3',{v:1}]]},
+  garansi:{l:['a:netral:...nggak sih. Ya sudah, {t3} sama antigores.'],o:[['Deal, Pak!','jadi3',{u:-10,r:1,v:1}],['{harga}, antigores gratis.',()=>untung(.6)?'jadi1':'jalan',{u:-10}]]},
+  balik:c=>({fx:{jual:c.v.t3,v:1},l:['me::(Bapaknya balik badan...)','a:malu:Ehem. Ya sudah, {t3}. Bungkus.']}),
+  jadi1:c=>({fx:{jual:c.m.harga,v:1},l:['a:senyum:Kamu ini nggak bisa ditawar ya. Ya sudah, bungkus.']}),
+  jadi2:c=>({fx:{jual:c.v.t2,v:1},l:['a:senang:Nah gitu dong! Minta plastiknya dua ya.']}),
+  jadi3:c=>({fx:{jual:c.v.t3,v:1},l:['a:senyum:Oke, cocok. Pinter juga kamu dagangnya.']}),
+  jalan:{l:['a:netral:Ya sudah, saya keliling dulu.']}}},
+ojol:{w:2.5,cond:()=>thn()>=2015.25,cast:{a:['ojol']},n:{mulai:{l:['a:senyum:{p}, cari HP yang baterainya badak ada?','a:netral:Saya narik dari Subuh sampai malam. GPS nyala terus, HP lama jam dua belas udah wassalam.'],o:[
+   ['Ada, Bang. Khusus yang baterainya besar.','pilih',{v:1}],['Pakai power bank aja, Bang. Lebih murah.','pb',{r:2}],['Sambil nunggu, dicas dulu HP-nya di sini.','cas',{r:2,v:1}]]},
+  pb:{l:['a:senyum:Jujur amat. Power bank saya udah kembung, {p}. Mending HP baru.'],pick:{need:'bat',bud:.9,tol:-16}},
+  cas:{l:['a:senang:Wah, makasih! Temen-temen di pangkalan bakal saya kasih tahu nih.','a:senyum:Sekalian lihat HP deh.'],fx:{p:.8},pick:{need:'bat',bud:.9,tol:-20}},
+  pilih:{l:['a:senyum:Harganya jangan bikin saya puasa ya, {p}.'],pick:{need:'bat',bud:.9,tol:-16}}}},
+kuliah:{w:3,cast:{a:['sma','cowok','cewek']},n:{mulai:c=>({l:[`a:senyum:{p}, aku baru dapat ${pick(['gaji pertama','uang beasiswa','uang hasil nabung setahun'])}! Mau beli HP sendiri.`,'a:senyum:Bagusan mana sih, {brand} atau {rival}?'],o:[
+   ['Tergantung dipakai buat apa. Main game, foto, atau kerja?','tanya',{r:1.5,v:1.5}],
+   ['Jelas {brand}, dong! {rival} mah lewat.','sombong'],
+   ['Jujur, {rival} lebih kencang. Tapi harga kami lebih masuk akal.','jujurr',{r:2.5,v:1}]]}),
+  tanya:c=>{const k=pick(['game','cam','bat']);return{l:[`a:senang:${{game:'Buat main {game} sama temen-temen!',cam:'Suka foto-foto, terus upload ke {sos}.',bat:'Yang penting awet, aku di luar seharian.'}[k]}`],pick:{need:k,bud:1.05,tol:-15}}},
+  sombong:c=>terbaru()&&relatif(terbaru())>0?{l:['a:senyum:Hahaha, pede banget. Coba buktiin.'],pick:{need:'umum',bud:1.1,tol:-14}}:{fx:{r:-1.5},l:['a:curiga:Masa sih? Di review nggak gitu deh.'],pick:{need:'umum',bud:1.05,tol:-8}},
+  jujurr:{l:['a:kaget:Lah, kok malah muji sebelah?','a:senyum:Tapi aku jadi percaya sama toko ini. Coba lihat yang mana?'],pick:{need:'umum',bud:1.1,tol:-24}}}},
+tembak:{w:1.7,cast:{a:['cowok','sma']},n:{mulai:{l:['a:malu:{p}, mau curhat dikit boleh?','a:malu:Aku mau nembak gebetan. Rencananya kasih HP. Menurut {p} gimana?'],o:[
+   ['Jangan. Kasih cokelat sama ngomong jujur aja.','cokelat',{r:3,v:1,nanti:['hasil_tembak',1]}],
+   ['Bagus! Pilih yang warnanya dia suka.','beli'],['Udah kenal berapa lama?','lama',{v:1}]]},
+  lama:{l:['a:senyum:Tiga hari.','me::...','a:malu:Kelamaan ya?'],o:[['Kecepetan! Kenalan dulu yang bener.','cokelat',{r:2,nanti:['hasil_tembak',1]}],['Gas aja, siapa tahu jodoh.','beli']]},
+  cokelat:{l:['a:senyum:Iya juga ya. Kalau ditolak, ruginya cuma cokelat.','a:senang:Makasih, {p}! Doain ya!']},
+  beli:{l:['a:senang:Oke! Dia suka yang cantik-cantik gitu. Yang mana ya?'],pick:{need:'gaya',bud:1.15,tol:-18,ok:'nekat'}},
+  nekat:c=>({fx:{jual:c.m.harga,nanti:['hasil_tembak',1]},l:['a:senang:Bismillah. Doain diterima ya, {p}!']})}},
+hasil_tembak:{w:0,cast:{b:['cewek']},n:{mulai:c=>untung(.55)?{on:['a','b'],l:['a:senang:{p}! DITERIMA!! Kenalin, ini {B}!','b:malu:Halo, Kak. Katanya Kakak yang kasih saran ya?'],o:[['Selamat! Ada diskon pasangan baru lho.','kapel',{r:2,v:1}],['Langgeng ya kalian!','akhir2',{r:1.5,v:1}]]}:{l:['a:nangis:{p}... ditolak.','a:sedih:Katanya aku "terlalu baik".'],o:[['Sini duduk. Kopi, saya yang traktir.','kopi',{r:2.5,v:1,u:-10}],['Klasik. Mau beli HP buat move on?','moveon',{r:-.5}]]},
+  kapel:{on:['a','b'],sp:'b',l:['b:senang:Wah, boleh! Aku emang mau ganti HP.'],pick:{need:'cam',bud:1.15,tol:-20}},
+  akhir2:{on:['a','b'],l:['a:senang:Aamiin! Nanti undangannya nyusul, hehe.','b:kaget:HAH? Undangan apa?!']},
+  kopi:{l:['a:senyum:Makasih, {p}. Seenggaknya kopinya nggak nolak aku.']},
+  moveon:{l:['a:sedih:...boleh juga sih. Yang bisa main game lama-lama, biar lupa.'],pick:{need:'game',bud:1,tol:-18}}}},
+bbm:{w:3,cond:()=>thn()<2014,cast:{a:['cewek','cowok','sma']},n:{mulai:{l:['a:senyum:{p}, ini HP bisa BBM nggak? Semua temenku nanyain PIN mulu.','a:netral:Kalau nggak bisa ya aku beli BlackBerry aja.'],o:[
+   ['Belum bisa BBM, tapi bisa WhatsApp, browsing, sama game.','jelas',{r:1.5,v:1}],
+   ['Bisa kok, bisa!','bohong'],['BlackBerry sebentar lagi juga ditinggal orang.','ramal']]},
+  jelas:{l:['a:netral:WhatsApp? Yang pakai nomor HP itu? Hmm, temenku belum banyak sih.'],pick:{need:'umum',bud:1.1,tol:-14}},
+  bohong:{l:['a:curiga:Mana? Coba buka.'],o:[['Eee... nanti lewat update.','gagal',{r:-3,v:-3}],['Maaf, saya kira kamu bilang SMS.','jelas',{r:-.5}]]},
+  gagal:{l:['a:marah:Ketahuan bohongnya! Udah ah.']},
+  ramal:{l:['a:senang:Hahaha! BlackBerry ditinggal? Nggak mungkin lah, {p}. Ngaco!','me::(Lihat saja nanti...)'],o:[['Hehe. Mau lihat yang layar sentuh dulu?','jelas',{r:.5}]]}}},
+komplain:{w:2.5,cond:()=>S.stat.unit>80,cast:{a:['ibu','bapak','cowok','cewek']},n:{mulai:c=>{const m=S.models.filter(x=>x.laku>0).pop();c.v.mati=pick(['mati total','suka restart sendiri','layarnya kedip-kedip','panas kayak setrika']);return{l:[`a:marah:{p}! HP {brand} ${esc2(m?m.nama:'')} saya baru sebulan udah {mati}!`,'a:marah:Katanya official, kok begini?!'],o:[
+   ['Maaf ya. Garansi masih ada, saya ganti unit baru sekarang.','ganti',{r:3.5,v:2,ganti:1}],
+   ['Kami servis dulu, seminggu selesai. Dipinjami HP cadangan.','servis',{r:2,v:1,u:-60}],
+   ['Pernah kena air nggak?','air'],['Garansinya nggak berlaku.','tolak',{r:-5,v:-4}]]}},
+  ganti:{l:['a:kaget:Langsung diganti? Nggak pakai ribet?','a:senyum:Wah... ya sudah. Maaf tadi saya emosi.']},
+  servis:{l:['a:netral:Hmm, ada pinjamannya ya? Ya sudah, oke. Seminggu ya!']},
+  air:c=>untung(.5)?{l:['a:malu:...','a:malu:Kemarin sempat... ikut ke mesin cuci.'],o:[['Hehe, saya bantu servis setengah harga.','makasih',{r:3,v:2,u:20}],['Nah, berarti salah sendiri.','kesal',{r:-1.5,v:-1}]]}:{l:['a:marah:NGGAK! Kok malah nuduh?!'],o:[['Maaf, itu prosedur tanya saja. Saya ganti unitnya.','ganti',{r:2,v:1,ganti:1}],['Biasanya sih gitu, kena air.','kesal',{r:-3,v:-2}]]},
+  tolak:{l:['a:marah:Enak aja! Saya tulis bintang satu di mana-mana! Saya kasih tahu semua orang!'],fx:{p:-1}},
+  kesal:{l:['a:marah:Dasar toko nggak bertanggung jawab!']}}},
+reviewer:{w:2,cond:()=>thn()>=2012.5&&adaStok().length,cast:{a:['cowok','cewek']},n:{mulai:{l:['a:senyum:Halo! Aku bikin video review HP. Subscriber-ku lumayan lho.','a:senyum:Boleh pinjam satu unit terbaru buat direview? Jujur apa adanya ya.'],o:[
+   ['Boleh, review sejujur-jujurnya.','jujur',{r:1}],['Boleh, tapi harus bilang bagus semua ya.','setir'],['Maaf, nggak bisa.','akhir']]},
+  jujur:c=>{const m=c.m=terbaru().stok?terbaru():adaStok()[0],x=relatif(m)+(wajar(m)/m.harga-1)*30;return x>4?{fx:{p:6,r:3,v:1},l:['a:senang:*seminggu kemudian* Videonya rame! Judulnya "HP {brand} {mnama}: LAYAK BELI!"']}:x>-8?{fx:{p:3},l:['a:netral:*seminggu kemudian* Aku bilang lumayan buat harganya. Kameranya biasa, tapi oke.']}:{fx:{p:3,r:-4},l:['a:netral:*seminggu kemudian* Maaf ya, judulnya "Jangan Beli Dulu". Speknya ketinggalan buat harga segitu.']}},
+  setir:c=>untung(.45)?{fx:{p:4,r:-1},l:['a:malu:Hmm... ya udah deh. Tapi ada amplopnya kan?'],o:[['Ada. Ini.','makasih',{u:-Math.round(2000*naik())}],['Nggak ada. Kan sudah dipinjami HP.','akhir',{p:-2}]]}:{fx:{r:-4,v:-2,p:2},l:['a:marah:Wah, aku rekam lho barusan. Judulnya "Brand {brand} minta aku BOHONG".']}}},
+reseller:{w:1.8,cond:()=>adaStok().some(m=>m.stok>=60),cast:{a:['bapak']},n:{mulai:c=>{const m=c.m=adaStok().sort((a,b)=>b.stok-a.stok)[0];c.v.n=Math.max(30,Math.min(Math.round(m.stok*.25/10)*10,Math.round(200*naik()/10)*10));c.v.h1=bulat(m.harga*.8);c.v.h2=bulat(m.harga*.88);return{l:['a:senyum:Saya punya konter di beberapa kota. Mau ambil {brand} {mnama}, {n} unit.','a:netral:Tapi harga grosir ya. {h1} per unit.'],o:[
+   ['{h2} per unit, saya kirim hari ini.',()=>untung(.65)?'jadi2':'gagal',{v:.5}],['Oke, {h1}. Deal!','jadi1'],['Maaf, harga eceran resmi tidak bisa dibanting.','tolak',{r:1.5}]]}},
+  jadi2:c=>({fx:{jual:c.v.h2,n:c.v.n,p:1.5},l:['a:senang:Pinter juga nawarnya. Oke, transfer sekarang.']}),
+  jadi1:c=>({fx:{jual:c.v.h1,n:c.v.n,p:1.5},l:['a:senang:Mantap! Semoga langganan ya kita.']}),
+  gagal:{l:['a:netral:Kemahalan. Margin saya habis di ongkir.']},tolak:{l:['a:netral:Ya sudah. Prinsip boleh, tapi hati-hati stok numpuk lho.']}}},
+hp_curian:{w:1.7,cast:{a:['cowok']},n:{mulai:{l:['a:curiga:{p}, terima HP bekas? {rival}, masih mulus. 300 ribu aja.','a:curiga:Kotaknya hilang. Sandinya juga... lupa.'],o:[
+   ['Kok bisa lupa sandi HP sendiri?','selidik',{r:1}],['Boleh, sini 300 ribu.','beli'],['Maaf, kami tidak terima barang tanpa surat.','tolak',{r:1.5,v:.5}]]},
+  selidik:{l:['a:kaget:Eee... punya kakak saya! Kakak saya lagi... di luar kota!','me::(Layarnya menyala: "MAMA MEMANGGIL")'],o:[
+    ['(Angkat teleponnya) Halo? Bu, HP-nya ada di toko saya.','pahlawan',{r:5,v:2,p:2}],['(Diam-diam panggil satpam)','satpam',{r:4,v:1}],['Pergi sana sebelum saya teriak!','kabur',{r:1}]]},
+  pahlawan:{l:['a:kaget:WADUH!','me::(Dia lari. Pemilik HP datang sejam kemudian sambil menangis bahagia.)']},
+  satpam:{l:['a:kaget:Eh, eh, Pak! Saya cuma nemu! SUMPAH NEMU!']},kabur:{l:['a:kaget:I-iya, iya! Galak amat!']},
+  beli:{fx:{u:-300,nanti:['polisi',1]},l:['a:senang:Makasih, Bos! Jangan bilang siapa-siapa ya.']},
+  tolak:{l:['a:netral:Ck. Ya udah, saya cari konter lain.']}}},
+polisi:{w:0,cast:{b:['bapak']},n:{mulai:{on:['b'],sp:'b',l:['b:netral:Selamat siang. Saya dari kepolisian.','b:curiga:Ada HP curian yang sinyal terakhirnya di toko ini.'],o:[
+   ['Ini HP-nya, Pak. Saya salah, tidak cek asal-usulnya.','kooperatif',{r:-2,u:-1000}],['HP apa ya, Pak? Saya nggak tahu.','bohong',{r:-8,v:-4,u:-6000}]]},
+  kooperatif:{on:['b'],sp:'b',l:['b:netral:Terima kasih sudah kooperatif. Ada denda administrasi. Lain kali minta kotak dan notanya.']},
+  bohong:{on:['b'],sp:'b',l:['b:marah:Sinyalnya masih menyala di laci itu.','b:marah:Mari ikut saya ke kantor.']}}},
+transfer_palsu:{w:2,cond:()=>thn()>=2012&&adaStok().length,cast:{a:['cowok','ibu']},n:{mulai:c=>{c.m=pick(adaStok());return{l:['a:senyum:Saya ambil {brand} {mnama} ini. Udah saya transfer ya, nih buktinya.','a:netral:Cepet ya, saya buru-buru. Parkirnya ngalangin orang.'],o:[
+   ['Sebentar, saya cek mutasi rekening dulu.','cek',{r:.5}],['Oke, ini barangnya. Makasih!',()=>untung(.55)?'tertipu':'asli']]}},
+  cek:c=>untung(.55)?{l:['a:kaget:Hah? Harus dicek segala? Itu kan udah ada gambarnya!','me::(Rekening: belum ada uang masuk.)'],o:[['Uangnya belum masuk. Barang belum bisa saya kasih.','palsu',{r:2,v:1}],['Fontnya aneh nih. Ini editan ya?','palsu',{r:2.5,v:1}]]}:{fx:{jual:c.m.harga,r:.5,v:1},l:['me::(Uang masuk. Aman.)','a:senyum:Udah kan? Bagus, teliti. Saya malah tenang belanja di sini.']},
+  palsu:{l:['a:malu:Oh... e-error kali ya banknya. Saya ambil uang di ATM dulu.','me::(Dia tidak pernah kembali.)']},
+  tertipu:c=>({fx:{hilang:1,v:-1},l:['a:senang:Makasih ya!','me::(Malamnya dicek: uangnya tidak pernah masuk. Tertipu.)']}),
+  asli:c=>({fx:{jual:c.m.harga,v:1},l:['a:senyum:Sip, makasih ya!','me::(Uangnya masuk. Untung orang jujur.)']})}},
+numpang:{w:1.6,cast:{a:['bocil'],b:['bocil']},n:{mulai:{on:['a','b'],l:['a:senang:Kak, boleh coba HP yang dipajang? Bentar aja!','b:senang:Aku juga! Aku juga!','me::(Dua jam kemudian...)','a:marah:GANTIAN DONG! Kamu udah tiga kali!','b:marah:Kamu tadi lebih lama!'],o:[
+   ['Hayo, masing-masing lima menit. Kakak yang pegang jam.','wasit',{r:2,v:1}],['Udah, udah! Pulang semua!','usir',{r:-1.5}],['Lomba aja! Yang menang dapat stiker {brand}.','lomba',{r:2,p:1.5,u:-5}]]},
+  wasit:{on:['a','b'],l:['b:senyum:Iya deh, Kak.','a:senyum:Kakaknya adil. Nanti kalau aku gede, beli HP-nya di sini!']},
+  usir:{on:['a','b'],l:['a:sedih:Yaaah...','b:sedih:Kakaknya galak. Kita ke toko sebelah aja yuk.']},
+  lomba:{on:['a','b'],l:['a:senang:SIAPA TAKUT!','me::(Satu gang nonton. Toko mendadak ramai.)']}}},
+gaptek:{w:2,cast:{a:['bapak','ibu','kakek']},n:{mulai:c=>{c.v.k=pick([0,1,2]);return{l:[['a:marah:HP saya rusak! Layarnya gelap terus dari kemarin!','a:marah:HP saya nggak ada suaranya! Orang telepon nggak kedengaran!','a:sedih:Kok HP saya ada senternya nyala terus? Baterainya cepat habis.'][c.v.k]],o:[
+   ['(Cek pengaturannya sebentar)','cek',{r:3,v:2}],['Biaya cek 50 ribu ya.','biaya',{u:50,r:-1}],['Wah, rusak parah. Mending beli baru.','kibul']]}},
+  cek:c=>({l:[['me::Ini kecerahannya di angka nol. Sudah saya naikkan.','me::Ini mode senyap. Sudah saya matikan.','me::Tinggal ditekan di sini, mati deh.'][c.v.k],'a:kaget:Lho... gitu doang?','a:malu:Aduh, malu saya. Jangan cerita ke anak saya ya!']}),
+  biaya:c=>({l:['a:netral:Ya sudah.',['me::Sudah, kecerahannya saya naikkan.','me::Sudah, mode senyapnya saya matikan.','me::Sudah, senternya saya matikan.'][c.v.k],'a:curiga:Cuma dipencet begitu lima puluh ribu?']}),
+  kibul:c=>untung(.5)?{l:['a:sedih:Waduh... ya sudah, saya percaya.'],pick:{need:'umum',bud:.95,tol:-25,ok:'kibulok'}}:{fx:{r:-4,v:-3},l:['a:curiga:Tunggu, saya telepon anak saya dulu.','a:marah:Katanya cuma kecerahannya! KAMU MAU NIPU SAYA?!']},
+  kibulok:c=>({fx:{jual:c.m.harga,nanti:['balik_bohong',1]},l:['a:netral:Ini uangnya. Yang lama saya buang saja ya?']})}},
+mata_mata:{w:1.3,cond:()=>thn()>=2013,cast:{a:['bapak','cowok']},n:{mulai:{l:['a:curiga:Permisi. HP {brand} berikutnya kapan keluar? Prosesornya apa? Harganya berapa?','a:curiga:Cuma penasaran. (Kartu namanya kelihatan: karyawan {rmerek})'],o:[
+   ['Rahasia dong. Tunggu peluncurannya ya.','aman',{r:1}],['Prosesornya dua, kameranya sebelas, bisa terbang.','ngibul',{r:1,p:1}],['Oh, nanti keluar kuartal depan, speknya...','bocor',{p:-3}]]},
+  aman:{l:['a:malu:Oh... iya. Permisi.']},ngibul:{l:['a:kaget:Bisa terbang?! (Buru-buru mencatat)','me::(Besoknya jadi bahan ketawa di internet.)']},bocor:{l:['a:senang:Menarik. SANGAT menarik. Terima kasih banyak.','me::(Pesaing langsung menyiapkan tandingannya...)']}}},
+siswa_5g:{w:2,cond:()=>thn()>=2015&&thn()<2024,cast:{a:['sma','cowok']},n:{mulai:c=>{const g=thn()<2021?'4G':'5G',ok=thn()<2021?4:8,m=terbaru();return{l:[`a:senyum:{p}, {brand} udah ada yang ${g} belum?`,`a:netral:Di rumahku sinyalnya masih E sih. Tapi biar keren aja.`],o:[
+   ['Kalau sinyalnya belum ada, mending uangnya buat memori lebih besar.','hemat',{r:2.5,v:1}],[`Coba lihat yang ini, sudah ${g}.`,m&&m.chip>=ok?'pilih':'belum'],['Buat apa? Rumahmu aja masih E.','ledek',{r:-1,v:-1}]]}},
+  hemat:{l:['a:senyum:Bener juga ya. Ya udah, yang memorinya gede mana?'],pick:{need:'ram',bud:.95,tol:-16}},
+  pilih:{l:['a:senang:Nah, gitu dong! Nggak ketinggalan zaman.'],pick:{need:'umum',bud:1.05,tol:-15}},
+  belum:{l:['a:curiga:Ini di kotaknya nggak ada tulisannya deh.'],fx:{r:-1.5,v:-1},o:[['Eh iya, maaf. Yang itu belum.','akhir',{r:1}],['Nanti lewat update.','akhir',{r:-2}]]},
+  ledek:{l:['a:malu:Ya jangan dibongkar dong, {p}...']}}},
+anak_kembar:{w:1.5,cast:{a:['bocah'],b:['bapak']},n:{mulai:{on:['a','b'],sp:'b',l:['a:nangis:PAPAAA! AKU MAU YANG PINK! YANG PINK!','b:sedih:Aduh, dia guling-guling di lantai dari tadi. {p}, tolong.','b:malu:Semua orang ngelihatin...'],o:[
+   ['(Jongkok) Adik, mau lihat trik sulap nggak?','sulap',{r:3,v:2}],['Beliin aja, Pak, biar diam.','beliin'],['Pak, tolong anaknya dibawa keluar dulu.','keluar',{r:-2,v:-2}]]},
+  sulap:{on:['a','b'],sp:'b',l:['a:kaget:Hah? Koinnya ke mana?!','a:senang:LAGI, KAK! LAGI!','b:senang:Wah, penyelamat. Sekalian saya beli deh, buat saya sendiri. Casing pink-nya buat dia.'],pick:{need:'umum',bud:1.15,tol:-22}},
+  beliin:{on:['a','b'],sp:'b',l:['b:curiga:Anak segini dibeliin HP? Nanti makin menjadi.','a:nangis:PINK! PINK! PINK!'],o:[['Kalau casing pink aja gimana? 50 ribu.','casing',{r:1.5,v:1,u:45}],['Ya terserah Bapak.','keluar2']]},
+  casing:{on:['a','b'],l:['a:senang:PINK! ♥','b:senyum:Selesai masalah. Makasih ya.']},
+  keluar:{on:['a','b'],l:['b:marah:Namanya juga anak kecil! Nggak pernah punya anak ya?!']},
+  keluar2:{on:['a','b'],l:['b:sedih:Ayo sayang, kita beli es krim aja ya...','a:senang:Es krim? MAU!']}}},
+/* ---------- kembali lagi ---------- */
+balik_nabung:{w:0,n:{mulai:c=>{const m=S.models.find(x=>x.nama===c.v.mnama);c.m=m;c.sp=c.v.sp||'a';return m&&m.stok?{on:[c.sp],l:[`${c.sp}:senang:{p}! Uangnya udah kekumpul! {brand} {mnama} masih disimpan kan?`],o:[['Masih! Ini, saya kasih casing gratis.','deal2',{r:2,v:2,u:-15}],['Ada. {harga} ya.','deal2']]}:{on:[c.sp],l:[`${c.sp}:sedih:Yah... udah nggak ada ya? Padahal aku nabung tiga bulan...`],fx:{r:-2,v:-1}}}}},
+balik_bohong:{w:0,n:{mulai:c=>{c.sp=c.v.sp||'a';return{on:[c.sp],l:[`${c.sp}:marah:{p}! Katanya {brand} {mnama} paling kencang! Mana?! Lemot begini!`,`${c.sp}:marah:Saya merasa ditipu!`],o:[['Saya salah. Saya kembalikan uangnya penuh.','lega',{r:2,v:1,balik:1}],['Mungkin kebanyakan aplikasi. Saya bersihkan ya.',()=>untung(.5)?'bersih':'murka',{r:.5}],['Barang yang sudah dibeli...','murka',{r:-4,v:-3}]]}},
+  lega:c=>({on:[c.sp],l:[`${c.sp}:netral:Ya sudah. Seenggaknya kamu mau ngaku.`]}),bersih:c=>({on:[c.sp],l:[`${c.sp}:netral:Hmm... lumayan sih. Tapi lain kali jujur aja.`]}),
+  murka:c=>({on:[c.sp],l:[`${c.sp}:marah:Oke! Saya tulis di {sos}! Lihat aja!`],fx:{r:-2,p:1}})}}
+};
+function rivalOpt(){return[['Itu merek lain. Tapi kami punya yang sekelas, mau lihat?','arah',{v:1}],['Ini official store {brand}, jadi cuma jual {brand}.','merek',{r:.5}],['Kalau mau {rival}, ngapain ke sini?','sinis']]}
+const esc2=s=>s; // teks dialog dipasang lewat textContent, jadi aman
+
+/* ---------- mesin percakapan ---------- */
+function isi(c,s){const m=c.m,nb=terbaru(),r=rivalKini(),V=c.v;
+ return s.replace(/\{(\w+)\}/g,(_,k)=>{switch(k){
+  case'p':return S.sapa;
+  case'brand':return S.brand;case'mnama':return m?m.nama:V.mnama||'';case'harga':return ucap(m?m.harga:V.harga||0);
+  case'baru':return nb?nb.nama:'';case'rival':return r.nama;case'rmerek':return r.merek;case'game':return zaman(GAMES);case'sos':return zaman(SOS);
+  case'bud':return ucap(c.bud||(c.bud=bulat(mid()*rnd(.6,1))));case'uang':return ucap(V.uang||(V.uang=bulat(mid()*rnd(.9,1.4))));case'dtxt':return ucap(V.d);
+  case'kata':return KATA[c.need||'umum'];case'A':return c.cast.a.nama;case'B':case'A2':return c.cast.b?c.cast.b.nama:'';case'umurA':return c.cast.a.umur;
+  default:return V[k]===undefined?'':k==='n'||typeof V[k]==='string'?V[k]:ucap(V[k])}}).replace(/^(\p{Ll})/u,x=>x.toUpperCase())}
+function evalPick(c,m,pk){
+ c.m=m;c.need=pk.need;c.pk=pk;c.v.mnama=m.nama;c.v.harga=m.harga;c.v.sp=c.sp;
+ const res=relatif(m,pk.need)<(pk.tol??-15)?'kurang':m.harga>c.bud*1.12?'mahal':'ok';
+ return simpul(c,pk[res]||res)}
+function efek(c,fx){
+ if(!fx)return;const D=S.day,add=(k,t)=>c.log.push([k,t]);
+ if(fx.r)S.rep=clamp(S.rep+fx.r*(fx.r>0?1-S.rep/125:1),3,100),c.r+=fx.r;
+ D.svc+=fx.v??fx.r??0;c.sv+=fx.v??fx.r??0;
+ if(fx.p)S.pop=clamp(S.pop+fx.p,2,100),add(fx.p>0?'g':'b',`Popularitas ${fx.p>0?'+':'−'}${koma(Math.abs(fx.p),1)}`);
+ if(fx.u)S.uang+=fx.u,D.lain+=fx.u,add(fx.u>0?'g':'b',(fx.u>0?'+':'')+rp(fx.u));
+ if(fx.jual){const m=c.m,n=Math.min(fx.n||1,m?m.stok:0);if(n>0){m.stok-=n;m.laku+=n;S.uang+=fx.jual*n;D.direct+=n;D.omzet+=fx.jual*n;c.v.mnama=m.nama;c.v.harga=fx.jual;c.v.sp=c.sp;add('g',`Terjual ${n>1?n+' × ':''}${m.nama} · ${rp(fx.jual*n)}`)}}
+ if(fx.balik){const h=Math.round((c.v.harga||0)*fx.balik);S.uang-=h;D.lain-=h;const m=S.models.find(x=>x.nama===c.v.mnama);if(m){m.stok++;m.laku--;D.direct--}add('b',`Uang kembali ${rp(-h)}`)}
+ if(fx.ganti||fx.hilang){const m=(fx.hilang&&c.m)||S.models.filter(x=>x.laku>0&&x.stok>0).pop()||adaStok()[0];if(m){m.stok--;add('b',`${fx.hilang?'Hilang':'Ganti unit'}: 1 ${m.nama}`)}}
+ if(fx.nanti){const[id,d]=fx.nanti,o={id,cast:{...c.cast},v:{...c.v,mnama:c.m?c.m.nama:c.v.mnama,harga:c.m?c.v.harga||c.m.harga:c.v.harga,sp:c.sp,baruNama:terbaru()?terbaru().nama:''}};
+  if(d===0)D.list.push(o);else S.q.push({...o,at:S.t+d})}}
+function simpul(c,key){
+ const sc=D[c.id];let n=sc.n[key]||GEN[key];
+ if(!n)throw Error('Simpul hilang: '+c.id+'.'+key);
+ if(typeof n==='function')n=n(c);
+ if(n.siap)return n;                    // hasil evalPick sudah jadi
+ if(n.sp)c.sp=n.sp;if(n.on)c.on=n.on;
+ if(n.pick&&!c.budSet){c.bud=c.bud||bulat(mid()*n.pick.bud*rnd(.78,1.32));c.budSet=1;c.need=n.pick.need}
+ efek(c,n.fx);
+ const out={siap:1,key,on:[...c.on],l:n.l.map(s=>{const i=s.indexOf(':'),j=s.indexOf(':',i+1);return{w:s.slice(0,i),f:s.slice(i+1,j),t:isi(c,s.slice(j+1))}})};
+ if(n.pick){c.pk=n.pick;if(adaStok().length)out.pick=n.pick;else return gabung(out,simpul(c,n.pick.kosong||'kosong'))}
+ if(n.o)out.o=n.o.filter(o=>!o[3]||o[3](c)).map(o=>[isi(c,o[0]),o[1],o[2]]);
+ return out}
+const gabung=(a,b)=>({...b,l:[...a.l,...b.l]});
+const pilihOpsi=(c,o)=>{efek(c,o[2]);return simpul(c,typeof o[1]==='function'?o[1](c):o[1])};
+const pilihHP=(c,m)=>evalPick(c,m,c.pk);
+function mulaiC(it){return{id:it.id,cast:it.cast,v:{...it.v},sp:'a',on:['a'],m:null,log:[],r:0,sv:0}}
+function undang(id){const sc=D[id],cast={};for(const k in sc.cast)cast[k]=orang(pick(sc.cast[k]));if(cast.b&&cast.b.nama===cast.a.nama)cast.b.nama=pick(NAMA[cast.b.tp].filter(n=>n!==cast.a.nama));return{id,cast,v:{}}}
+function bukaToko(){
+ const list=[],due=S.q.filter(x=>x.at<=S.t);S.q=S.q.filter(x=>x.at>S.t);
+ due.slice(0,2).forEach(x=>{for(const k in D[x.id].cast||{})if(!x.cast[k]||k==='b')x.cast[k]=orang(pick(D[x.id].cast[k]));list.push(x)});
+ due.slice(2).forEach(x=>S.q.push({...x,at:S.t+1}));
+ const n=S.toko>=2?5:4;
+ if(S.first){list.push(undang('bocil_gaming'),undang('tanya_baru'),undang('cewek_pacar'));S.first=0;S.recent=['bocil_gaming','tanya_baru','cewek_pacar']}
+ while(list.length<n){
+  const ids=Object.keys(D).filter(k=>D[k].w&&!S.recent.includes(k)&&!list.some(x=>x.id===k)&&(!D[k].cond||D[k].cond()));
+  let t=rnd(ids.reduce((a,k)=>a+D[k].w,0)),id=ids[0];for(const k of ids){t-=D[k].w;if(t<=0){id=k;break}}
+  list.push(undang(id));S.recent.push(id);if(S.recent.length>9)S.recent.shift()}
+ S.day={list,i:0,svc:0,direct:0,omzet:0,lain:0}}
+/* ================= 6. SIMPANAN & SUARA ================= */
+const KUNCI='smartphone-brand-2010';
+const simpan=()=>{try{localStorage.setItem(KUNCI,JSON.stringify(S))}catch(e){}};
+const muat=()=>{try{const s=JSON.parse(localStorage.getItem(KUNCI));return s&&s.brand?s:null}catch(e){return null}};
+const kode=()=>btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+const HEX=/^#[0-9a-f]{6}$/i;
+function dariKode(t){try{const s=JSON.parse(decodeURIComponent(escape(atob(t.trim()))));if(typeof s.brand!=='string'||!Array.isArray(s.models)||!LOGO[s.logo]||!HEX.test(s.color)||s.models.some(m=>!WARNA[m.warna]))return null;return s}catch(e){return null}}
+let ac;
+const bunyi=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}};
+function nada(f,d=.06,v=.05,tp='triangle',at=0){if(!ac||!S||!S.suara)return;try{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=tp;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.86,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const NADA={bocil:520,bocah:580,sma:230,cewek:360,cowok:190,ibu:310,bapak:140,nenek:290,kakek:130,ojol:165};
+const cling=()=>{nada(1320,.12,.07,'sine');nada(1760,.25,.07,'sine',.09)};
+const lonceng=()=>{nada(988,.3,.05,'sine');nada(784,.45,.05,'sine',.16)};
+document.addEventListener('pointerdown',bunyi);
+
+/* ================= 7. TAMPILAN ================= */
+const app=$('#app');let tab='produk',R=null,C=null,node=null,li=0,tim=0;
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
+function dialog(html,tutup=true){const d=$('#dlg');d.firstElementChild.innerHTML=html;d.classList.add('on');d.onclick=e=>{if(tutup&&e.target===d)tutupDialog()};const b=d.querySelector('button,input,textarea');b&&b.focus({preventScroll:true})}
+const tutupDialog=()=>$('#dlg').classList.remove('on');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')tutupDialog();if(/^[1-5]$/.test(e.key)&&C&&!$('#dlg').classList.contains('on')){const b=document.querySelectorAll('.opts button')[e.key-1];b&&b.click()}});
+function tema(c){document.documentElement.style.setProperty('--brand',c);document.documentElement.style.setProperty('--on',terang(c)?'#1b1a22':'#fff')}
+const IKON={bunyi:'M4 9v6h4l5 5V4L8 9zM16 8q3 4 0 8M18.500 5.500q5 6.500 0 13',diam:'M4 9v6h4l5 5V4L8 9zM16 9l5 6M21 9l-5 6',menu:'M4 7h16M4 12h16M4 17h16'};
+const ikon=k=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IKON[k]}"/></svg>`;
+
+const WMERK=['#e23b2e','#1f6feb','#0f9d8a','#7a3ff2','#f2a900','#e5397f','#1d2b4f','#ef6a1a'];
+let form={brand:'',color:WMERK[0],logo:'petir',sapa:'Kak'};
+function layarJudul(){
+ const old=muat();S=null;C=null;
+ // gambar pembuka memakai mesin gambar yang sama dengan permainan
+ const lukis=()=>{S=baru({...form,brand:form.brand||'MEREKMU'});S.toko=0;S.models=[{nama:'X',layar:10,chip:9,ram:8,cam:8,bat:8,body:4,warna:'Biru',harga:1,stok:9,laku:0,t:0},{nama:'Y',layar:0,chip:0,ram:0,cam:0,bat:0,body:0,warna:'Hitam',harga:1,stok:9,laku:0,t:0}];
+  const a={tp:'bocil',kulit:KULIT[0],rc:RAMBUT[0],baju:'#2f7f9e',v:0},b={tp:'ibu',kulit:KULIT[1],rc:RAMBUT[1],baju:'#7a5aa6',v:0,hijab:'#d0a15c'},c={tp:'cewek',kulit:KULIT[4],rc:RAMBUT[2],baju:'#c9506f',v:1};
+  const g=`<svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${tokoSVG(0)}<g transform="translate(640 92) scale(.98)">${tubuh(c,'curiga')}</g><g transform="translate(398 72) scale(1.04)">${tubuh(b,'marah')}</g><g transform="translate(528 176) scale(.86)">${tubuh(a,'senang')}</g>${mejaSVG()}</svg>`;S=null;return g};
+ tema(form.color);
+ app.innerHTML=`<main id="title"><div class="pic">${lukis()}</div><div class="box"><h1>Smartphone Brand <span style="white-space:nowrap">2010–2025</span></h1><p class="lead">Bikin merek HP sendiri, jual di toko resmimu, dan hadapi bocil, ibu galak, sampai pasangan yang ribut di depan etalase.</p>
+ ${old?`<div class="row" style="margin-bottom:18px"><button class="go" id="lanjut">Lanjutkan ${esc(old.brand)} (${2010+Math.floor(old.t/4)})</button></div>`:''}
+ <div class="form"><div><label for="nm">Nama merek</label><input id="nm" maxlength="12" placeholder="Contoh: Nusa" value="${esc(form.brand)}" autocomplete="off"></div>
+ <div><span class="lab">Pelanggan memanggilmu</span><div class="row seg" id="sp">${['Kak','Mas','Mbak','Bang'].map(x=>`<button aria-pressed="${x===form.sapa}" data-v="${x}">${x}</button>`).join('')}</div></div>
+ <div><span class="lab">Warna merek</span><div class="row" id="wr">${WMERK.map(x=>`<button class="sw" style="background:${x}" aria-label="Warna ${x}" aria-pressed="${x===form.color}" data-v="${x}"></button>`).join('')}</div></div>
+ <div><span class="lab">Logo</span><div class="row" id="lg">${Object.keys(LOGO).map(x=>`<button class="em" aria-label="Logo ${x}" aria-pressed="${x===form.logo}" data-v="${x}">${logo(x,'currentColor')}</button>`).join('')}</div></div></div>
+ <div class="row" style="margin-top:20px"><button class="go" id="mulai">Dirikan merek ini</button><button class="line" id="kod">Masukkan kode simpanan</button></div></div></main>`;
+ const pil=(id,k)=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;form[k]=b.dataset.v;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));tema(form.color);$('.pic').innerHTML=lukis()};
+ pil('#sp','sapa');pil('#wr','color');pil('#lg','logo');
+ $('#nm').oninput=e=>{form.brand=e.target.value.trim();$('.pic').innerHTML=lukis()};
+ $('#mulai').onclick=()=>{if(!form.brand){$('#nm').focus();return toast('Isi dulu nama mereknya')}
+  const go=()=>{S=baru(form);S.news=[['Selamat datang di tahun 2010','Orang masih pakai keypad dan BBM. Layar sentuh baru mulai masuk. Ini waktunya merek baru muncul.']];simpan();kantor('rancang');bantuan()};
+  if(muat())dialog(`<h2>Mulai dari awal?</h2><p>Permainan ${esc(muat().brand)} yang tersimpan akan tertimpa.</p><div class="row" style="margin-top:16px"><button class="go" id="ya">Ya, mulai baru</button><button class="line" id="tdk">Batal</button></div>`),$('#ya').onclick=()=>{tutupDialog();go()},$('#tdk').onclick=tutupDialog;else go()};
+ if(old)$('#lanjut').onclick=()=>masuk(old);
+ $('#kod').onclick=dialogKode}
+function dialogKode(){dialog(`<h2>Masukkan kode simpanan</h2><p class="mut">Tempel kode yang kamu salin dari perangkat atau akun lain.</p><textarea id="kdt" rows="5" style="margin:12px 0" aria-label="Kode simpanan"></textarea><div class="row"><button class="go" id="kdo">Muat</button><button class="line" id="kdx">Batal</button></div>`);
+ $('#kdx').onclick=tutupDialog;$('#kdo').onclick=()=>{const s=dariKode($('#kdt').value);if(!s)return toast('Kodenya tidak cocok. Coba salin ulang.');tutupDialog();masuk(s)}}
+function masuk(s){S=s;tema(S.color);simpan();if(S.tamat)return kantor('berita');S.day?tokoBuka():kantor('produk')}
+function bantuan(){dialog(`<h2>Cara main</h2><div class="cols" style="gap:12px"><p><b>1. Rancang HP.</b> Pilih komponen, warna, harga, lalu produksi. Garis hitam di tiap batang adalah rata-rata pasar saat ini.</p><p><b>2. Buka toko.</b> Tiap kuartal datang 4–5 pelanggan. Jawabanmu memengaruhi reputasi dan penjualan. Ada yang balik lagi karena keputusanmu.</p><p><b>3. Baca laporan.</b> Stok yang tersisa ikut terjual sepanjang kuartal sesuai harga, popularitas, dan pelayanan.</p><p><b>4. Kembangkan.</b> Iklan, toko lebih besar, dan riset sampai akhir 2025.</p></div><button class="go" style="margin-top:18px" id="ok">Mengerti</button>`);$('#ok').onclick=tutupDialog}
+function menu(){dialog(`<h2>Menu</h2><div class="opts"><button class="line" id="m1" style="display:block">Cara main</button><button class="line" id="m2" style="display:block">Salin kode simpanan</button><button class="line" id="m4" style="display:block">Masukkan kode simpanan</button><button class="line" id="m5" style="display:block">${S.suara?'Matikan':'Nyalakan'} suara</button><button class="line" id="m3" style="display:block">Ke layar judul</button><button class="go" id="m0">Lanjut main</button></div><p class="mut" style="margin-top:12px">Permainan tersimpan otomatis di perangkat ini. Pakai kode simpanan untuk pindah ke HP atau akun lain.</p><textarea id="kdo2" rows="3" readonly style="display:none;margin-top:10px" aria-label="Kode simpanan"></textarea>`);
+ $('#m0').onclick=tutupDialog;$('#m5').onclick=()=>{$('#snd').click();tutupDialog()};$('#m1').onclick=bantuan;$('#m4').onclick=dialogKode;$('#m3').onclick=()=>{tutupDialog();simpan();layarJudul()};
+ $('#m2').onclick=async()=>{const k=kode(),t=$('#kdo2');t.style.display='block';t.value=k;t.select();try{await navigator.clipboard.writeText(k);toast('Kode tersalin')}catch(e){toast('Salin kode di kotak secara manual')}}}
+const bar=()=>`<header id="top">${logo(S.logo)}<div><b>${esc(S.brand)}</b><div class="when">${KW[S.t%4]} ${2010+Math.floor(S.t/4)}</div></div><span class="sp"></span><div class="st"><b class="num">${rp(S.uang)}</b>Kas</div><div class="st"><b class="num">${koma(1+S.rep/25,1)}</b>Bintang</div><div class="st"><b class="num">${Math.round(S.pop)}%</b>Populer</div><button id="snd" aria-label="${S.suara?'Matikan suara':'Nyalakan suara'}">${ikon(S.suara?'bunyi':'diam')}</button><button id="mnu" aria-label="Menu">${ikon('menu')}</button></header>`;
+function pasangBar(){$('#mnu').onclick=menu;$('#snd').onclick=()=>{S.suara=!S.suara;simpan();const b=$('#snd');b.innerHTML=ikon(S.suara?'bunyi':'diam');b.setAttribute('aria-label',S.suara?'Matikan suara':'Nyalakan suara')}}
+const segarBar=()=>{const t=$('#top');if(t){t.outerHTML=bar();pasangBar()}};
+
+/* ---- kantor ---- */
+function kantor(t){C=null;clearTimeout(tim);tab=t||tab;simpan();
+ app.innerHTML=bar()+`<div id="hq"><div id="body"></div><nav id="tabs">${[['produk','Produk'],['rancang','Rancang'],['bisnis','Bisnis'],['berita','Berita']].map(([k,v])=>`<button data-t="${k}" ${k===tab?'aria-current="page"':''}>${v}</button>`).join('')}<button class="go" id="open" ${S.models.length&&!S.tamat?'':'disabled'}>${S.tamat?'Selesai':'Buka toko'}</button></nav></div>`;
+ pasangBar();$('#tabs').onclick=e=>{const k=e.target.dataset.t;if(k)kantor(k)};
+ $('#open').onclick=()=>{if(!adaStok().length)return dialog(`<h2>Etalase kosong</h2><p>Tidak ada stok HP. Pelanggan akan kecewa kalau toko tetap dibuka.</p><div class="row" style="margin-top:16px"><button class="go" id="pr">Produksi dulu</button><button class="line" id="tt">Tetap buka</button></div>`),$('#pr').onclick=()=>{tutupDialog();kantor('produk')},void($('#tt').onclick=()=>{tutupDialog();bukaToko();tokoBuka()});bukaToko();tokoBuka()};
+ ({produk,rancang,bisnis,berita})[tab]()}
+const spek=m=>`${PART.layar[1][m.layar][0]}, ${PART.chip[1][m.chip][0]}, ${PART.ram[1][m.ram][0]}, kamera ${PART.cam[1][m.cam][0]}, ${PART.bat[1][m.bat][0]}`;
+const umur=m=>{const u=S.t-m.t,r=relatif(m);return u===0?'<span class="old new">Baru</span>':r<-22?'<span class="old">Ketinggalan zaman</span>':u>=6?'<span class="old">Model lama</span>':''};
+function produk(){
+ const L=S.models.filter(m=>!m.stop).slice().reverse(),b=$('#body');
+ if(!L.length){b.innerHTML=`<section class="band hero"><div><h2>Belum ada HP di etalase</h2><p>Rancang HP pertamamu dulu, baru toko bisa dibuka.</p><button style="margin-top:16px" id="kr">Rancang HP</button></div><div class="ph">${phoneSVG({layar:1,cam:1,body:1,warna:'Hitam'})}</div></section>`;$('#kr').onclick=()=>kantor('rancang');return}
+ const t=L[0];
+ b.innerHTML=`<section class="band hero"><div><h2>${esc(S.brand)} ${esc(t.nama)}</h2><p>${spek(t)}</p><p><b>${rp(t.harga)}</b>, sudah laku ${ribu(t.laku)} unit</p></div><div class="ph">${phoneSVG(t)}</div></section>
+ <section class="band"><h3>HP yang dijual</h3>${L.map(m=>{const i=S.models.indexOf(m),e=Math.round(perkiraan(m));return`<div class="prod">${phoneSVG(m)}<div><h3>${esc(m.nama)} ${umur(m)}</h3><p class="spec">${spek(m)}</p><div class="kv"><span>Harga <b>${rp(m.harga)}</b></span><span>Stok <b class="${m.stok<e*.5?'min':''}">${ribu(m.stok)}</b></span><span>Biaya <b>${rp(biaya(m))}</b></span><span>Minat <b>± ${ribu(e)}</b> per kuartal</span></div><div class="row"><button data-a="pro" data-i="${i}">Produksi</button><button data-a="har" data-i="${i}">Ubah harga</button><button class="line" data-a="stp" data-i="${i}">Hentikan</button></div></div></div>`}).join('')}</section>`;
+ b.onclick=e=>{const q=e.target.closest('[data-a]');if(!q)return;const m=S.models[q.dataset.i];({pro:dProduksi,har:dHarga,stp:dStop})[q.dataset.a](m)}}
+function dProduksi(m){const e=Math.max(20,Math.round(perkiraan(m))),mx=()=>{let n=Math.floor(S.uang/biaya(m));while(n>0&&ongkos(m,n)>S.uang)n--;for(const k of[1000,5000,20000])if(n<k&&ongkos(m,k)<=S.uang)n=k;return Math.max(0,n)};let n=Math.min(mx(),Math.max(10,e-m.stok));
+ dialog(`<h2>Produksi ${esc(m.nama)}</h2><p class="mut">Perkiraan minat kuartal ini sekitar ${ribu(e)} unit. Stok sekarang ${ribu(m.stok)}. Pesan 1.000 unit ke atas dapat potongan pabrik.</p><label for="qn" style="margin-top:14px">Jumlah unit</label><input id="qn" type="number" inputmode="numeric" min="1" value="${n}"><div class="row" style="margin-top:8px"><button data-q="0.5">Setengah minat</button><button data-q="1">Sesuai minat</button><button data-q="1.5">1,5× minat</button><button data-q="m">Maksimal</button></div><div class="sum" style="margin-top:14px" id="qs"></div><div class="row"><button class="go" id="qy">Produksi</button><button class="line" id="qx">Batal</button></div>`);
+ const up=()=>{n=Math.max(0,Math.floor(+$('#qn').value||0));const c=ongkos(m,n);$('#qs').innerHTML=`<span>Total biaya</span><b>${rp(c)}</b><span>Sisa kas</span><b class="${c>S.uang?'min':''}">${rp(S.uang-c)}</b>`;$('#qy').disabled=!n||c>S.uang};up();
+ $('#qn').oninput=up;$('#dlg').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('#qn').value=b.dataset.q==='m'?mx():Math.round(e*b.dataset.q);up()});
+ $('#qx').onclick=tutupDialog;$('#qy').onclick=()=>{S.uang-=ongkos(m,n);m.stok+=n;tutupDialog();toast(`${ribu(n)} unit masuk gudang`);kantor()}}
+function dHarga(m){dialog(`<h2>Harga ${esc(m.nama)}</h2><p class="mut">Biaya ${rp(biaya(m))}. Pasar menganggap wajar sekitar ${rp(bulat(wajar(m)))}.</p><label for="hn" style="margin-top:14px">Harga jual (ribu rupiah)</label><input id="hn" type="number" inputmode="numeric" min="50" step="50" value="${m.harga}"><div class="sum" style="margin-top:14px" id="hs"></div><div class="row"><button class="go" id="hy">Simpan harga</button><button class="line" id="hx">Batal</button></div>`);
+ const asal=m.harga,up=()=>{const v=Math.max(50,+$('#hn').value||0);m.harga=v;const e=perkiraan(m);m.harga=asal;$('#hs').innerHTML=`<span>Untung per unit</span><b class="${v<biaya(m)?'min':'plus'}">${rp(v-biaya(m))}</b><span>Perkiraan minat</span><b>± ${ribu(e)} unit</b>`};up();
+ $('#hn').oninput=up;$('#hx').onclick=tutupDialog;$('#hy').onclick=()=>{m.harga=clamp(Math.round(+$('#hn').value||asal),50,99999);tutupDialog();kantor()}}
+function dStop(m){const v=Math.round(m.stok*biaya(m)*.6);dialog(`<h2>Hentikan ${esc(m.nama)}?</h2><p>HP ini tidak dijual lagi.${m.stok?` Sisa ${ribu(m.stok)} unit dilepas ke pengepul seharga ${rp(v)}.`:''}</p><div class="row" style="margin-top:16px"><button class="go" id="sy">Hentikan</button><button class="line" id="sx">Batal</button></div>`);$('#sx').onclick=tutupDialog;$('#sy').onclick=()=>{S.uang+=v;m.stok=0;m.stop=1;tutupDialog();kantor()}}
+
+/* ---- rancang ---- */
+function draf(){if(!R){R={warna:'Hitam',qc:1,nama:'',n:0};for(const k of KEYS){let i=0;PART[k][1].forEach((p,j)=>{if(buka(k,j)&&p[1]<=std()+8)i=j});R[k]=i}R.harga=0}return R}
+function rancang(){const r=draf(),b=$('#body');
+ const saran=()=>bulat(wajar(r)*.98);if(!r.harga)r.harga=saran(),r.auto=1;
+ const next=k=>{const p=PART[k][1][r[k]+1];return p&&!buka(k,r[k]+1)?`Berikutnya tersedia ${Math.ceil((p[2]-S.riset*.5)*4)/4>=2026?'nanti':Math.floor(p[2]-S.riset*.5)}`:''};
+ b.innerHTML=`<section class="band"><h2>Rancang HP baru</h2><p class="mut" style="margin:4px 0 16px">Garis hitam menandai rata-rata HP di pasar saat ini.</p><div class="lab2"><div class="stage" id="stg"></div><div>
+ <label for="rn">Nama model</label><input id="rn" maxlength="14" placeholder="Contoh: One" value="${esc(r.nama)}" autocomplete="off">
+ <div id="rows" style="margin-top:10px"></div>
+ <span class="lab" style="margin-top:12px">Warna bodi</span><div class="row" id="rw">${Object.entries(WARNA).map(([k,v])=>`<button class="sw" style="background:${v}" aria-label="${k}" aria-pressed="${k===r.warna}" data-v="${k}"></button>`).join('')}</div>
+ <span class="lab" style="margin-top:16px">Kontrol kualitas</span><div class="row seg" id="rq">${QC.map((q,i)=>`<button aria-pressed="${i===r.qc}" data-v="${i}">${q[0]}</button>`).join('')}</div><p class="mut" style="margin-top:5px">Cepat lebih murah tapi banyak yang rusak. Ketat lebih mahal dan menjaga bintang.</p></div></div></section>
+ <section class="band tint"><div class="cols"><div><label for="rh">Harga jual (ribu rupiah)</label><input id="rh" type="number" inputmode="numeric" min="50" step="50" value="${r.harga}"><p class="mut" id="hw" style="margin-top:6px"></p></div><div><label for="ru">Produksi pertama (unit)</label><input id="ru" type="number" inputmode="numeric" min="1" value="${r.n||''}"><p class="mut" id="uw" style="margin-top:6px"></p></div></div><div class="sum" style="margin-top:16px" id="rs"></div><button class="go" id="rl" style="width:100%">Luncurkan</button></section>`;
+ const rows=()=>{$('#rows').innerHTML=KEYS.map(k=>{const P=PART[k][1],p=P[r[k]],nx=r[k]+1<P.length&&buka(k,r[k]+1);return`<div class="stepr"><button data-k="${k}" data-d="-1" aria-label="${PART[k][0]} turun" ${r[k]?'':'disabled'}>−</button><div class="mid"><small>${PART[k][0]}${nx?'':next(k)?' · '+next(k):''}</small><b>${p[0]}</b><div class="bar"><i style="width:${p[1]}%"></i><u style="left:${clamp(std(),0,99)}%"></u></div></div><button data-k="${k}" data-d="1" aria-label="${PART[k][0]} naik" ${nx?'':'disabled'}>+</button></div>`}).join('')};
+ const hit=()=>{const c=biaya(r),k=cetakan(r);r.t=S.t;if(r.auto){r.harga=saran();$('#rh').value=r.harga}
+  const e=Math.max(10,Math.round(perkiraan({...r,stok:1,laku:0})));let mx=Math.max(0,Math.floor((S.uang-k)/c));if(!r.n||r.nauto){r.n=Math.min(mx,e);r.nauto=1;$('#ru').value=r.n||''}
+  const tot=k+ongkos(r,r.n);$('#stg').innerHTML=phoneSVG(r);
+  $('#hw').textContent=`Biaya per unit ${rp(c)}. Harga wajar sekitar ${rp(saran())}.`;$('#uw').textContent=`Perkiraan minat ± ${ribu(e)} unit per kuartal.`;
+  $('#rs').innerHTML=`<span>Cetakan dan sertifikasi</span><b>${rp(k)}</b><span>Produksi ${ribu(r.n)} unit</span><b>${rp(ongkos(r,r.n))}</b><span>Untung per unit</span><b class="${r.harga>c?'plus':'min'}">${rp(r.harga-c)}</b><span>Sisa kas</span><b class="${tot>S.uang?'min':''}">${rp(S.uang-tot)}</b>`;
+  $('#rl').disabled=tot>S.uang||!r.n||!!S.tamat};
+ rows();hit();
+ $('#rows').onclick=e=>{const q=e.target.closest('button');if(!q)return;r[q.dataset.k]+= +q.dataset.d;const f=[q.dataset.k,q.dataset.d];rows();hit();nada(500+r[f[0]]*40,.05);const n=$(`#rows [data-k="${f[0]}"][data-d="${f[1]}"]`);n&&n.focus({preventScroll:true})};
+ $('#rn').oninput=e=>r.nama=e.target.value.trim();
+ const seg=(id,fn)=>$(id).onclick=e=>{const q=e.target.closest('button');if(!q)return;fn(q.dataset.v);$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===q));hit()};
+ seg('#rw',v=>r.warna=v);seg('#rq',v=>r.qc=+v);
+ $('#rh').oninput=e=>{r.auto=0;r.harga=clamp(Math.round(+e.target.value||0),0,99999);hit()};$('#ru').oninput=e=>{r.nauto=0;r.n=Math.max(0,Math.floor(+e.target.value||0));if(!r.n)r.n=0;const c=ongkos(r,r.n)+cetakan(r);$('#rl').disabled=!r.n||c>S.uang;if(r.n)hit()};
+ $('#rl').onclick=()=>{if(!r.nama){$('#rn').focus();return toast('Beri nama modelnya dulu')}if(S.models.some(m=>m.nama.toLowerCase()===r.nama.toLowerCase())){$('#rn').focus();return toast('Nama itu sudah dipakai')}
+  if(r.harga<50)return toast('Isi harga jualnya');S.uang-=cetakan(r)+ongkos(r,r.n);const m={nama:r.nama,warna:r.warna,qc:r.qc,harga:r.harga,stok:r.n,laku:0,t:S.t};KEYS.forEach(k=>m[k]=r[k]);S.models.push(m);S.pop=clamp(S.pop+1.5+clamp(relatif(m)*.15,0,3),2,100);R=null;cling();kantor('produk');toast(`${S.brand} ${m.nama} resmi diluncurkan!`)}}
+
+/* ---- bisnis ---- */
+function bisnis(){const b=$('#body'),n=TOKO[S.toko+1],bt=batasUtang(),pin=Math.max(0,bt-S.utang);
+ b.innerHTML=`<section class="band tint"><h2>${TOKO[S.toko][0]}</h2><p style="margin-top:4px">${TOKO[S.toko][1]}. Biaya operasional ${rp(sewa())} per kuartal.</p></section><section class="band"><div class="cols"><div><h3>Iklan</h3><p class="mut">Satu kampanye per kuartal. Popularitas turun pelan-pelan kalau tidak dirawat.</p>${IKLAN.map((x,i)=>`<div class="act"><b>${x[0]}</b><p>${x[3]}. Popularitas +${x[2]}</p><button data-a="ik" data-i="${i}" ${S.iklan||S.uang<hIklan(i)?'disabled':''}>${rp(hIklan(i))}</button></div>`).join('')}${S.iklan?'<p class="mut">Kampanye kuartal ini sudah berjalan.</p>':''}</div>
+ <div><h3>Toko dan riset</h3>${n?`<div class="act"><b>Pindah ke ${n[0].toLowerCase()}</b><p>${n[1]}. Biaya operasional jadi ${rp(Math.round(n[3]*naik()))}</p><button data-a="tk" ${S.uang<hToko(S.toko+1)?'disabled':''}>${rp(hToko(S.toko+1))}</button></div>`:''}
+ ${S.online?'<div class="act"><b>Toko online aktif</b><p>Pesanan dari seluruh Indonesia ikut masuk.</p></div>':`<div class="act"><b>Buka toko online</b><p>${thn()<2012?'Tersedia mulai 2012, saat orang mulai belanja lewat internet':'Jangkau pembeli di luar kota'}</p><button data-a="on" ${thn()<2012||S.uang<hOnline()?'disabled':''}>${rp(hOnline())}</button></div>`}
+ ${S.riset<3?`<div class="act"><b>Riset tingkat ${S.riset+1}</b><p>Komponen baru tersedia setengah tahun lebih awal dari pesaing</p><button data-a="rs" ${S.uang<hRiset()?'disabled':''}>${rp(hRiset())}</button></div>`:'<div class="act"><b>Riset sudah maksimal</b><p>Komponen tersedia 1,5 tahun lebih awal.</p></div>'}
+ <h3 style="margin-top:22px">Bank</h3><div class="act"><b>Pinjam modal</b><p>Utang ${rp(S.utang)} dari batas ${rp(bt)}. Bunga 4% per kuartal</p><button data-a="pj" ${pin<50000?'disabled':''}>Pinjam ${rp(Math.min(pin,Math.max(100000,Math.round(bt/3))))}</button></div>${S.utang?`<div class="act"><b>Bayar utang</b><p>Kurangi bunga tiap kuartal</p><button data-a="by" ${S.uang<=0?'disabled':''}>Bayar ${rp(Math.max(0,Math.min(S.utang,S.uang)))}</button></div>`:''}</div></div></section>`;
+ b.onclick=e=>{const q=e.target.closest('[data-a]');if(!q||q.disabled)return;const a=q.dataset.a,i=+q.dataset.i,y=b.scrollTop;
+  if(a==='ik'){S.uang-=hIklan(i);S.pop=clamp(S.pop+IKLAN[i][2]*(1-S.pop/115),2,100);S.iklan=1;toast('Iklan mulai tayang')}
+  if(a==='tk'){S.uang-=hToko(S.toko+1);S.toko++;S.pop=clamp(S.pop+3,2,100);toast('Toko baru dibuka!')}
+  if(a==='on'){S.uang-=hOnline();S.online=1;toast('Toko online aktif')}
+  if(a==='rs'){S.uang-=hRiset();S.riset++;toast('Komponen baru terbuka');R=null}
+  if(a==='pj'){const v=Math.min(pin,Math.max(100000,Math.round(bt/3)));S.uang+=v;S.utang+=v}
+  if(a==='by'){const v=Math.min(S.utang,S.uang);S.uang-=v;S.utang-=v}
+  cling();kantor();$('#body').scrollTop=y}}
+
+/* ---- berita ---- */
+function berita(){const p=peringkat(),mx=p[0][1]||1,tot=S.hist.slice(-8),hm=Math.max(1,...tot.map(h=>h.unit));
+ $('#body').innerHTML=(S.tamat?`<section class="band hero" style="grid-template-columns:1fr"><div><h2>${S.tamat.judul}</h2><p>${S.tamat.isi}</p><button style="margin-top:14px" id="lagi">Mulai merek baru</button></div></section>`:'')+`<section class="band"><div class="cols"><div><h3>Berita ${KW[S.t%4]} ${2010+Math.floor(S.t/4)}</h3>${S.news.length?S.news.map(n=>`<div class="news"><b>${esc(n[0])}</b>${esc(n[1])}</div>`).join(''):'<p class="mut" style="margin-top:8px">Kuartal yang tenang. Tidak ada berita besar.</p>'}</div>
+ <div><h3>Peringkat merek</h3><p class="mut" style="margin-bottom:8px">Pangsa pasar rekaan untuk permainan.</p>${p.map(([n,v,me])=>`<div class="share ${me?'me':''}"><span>${esc(n)}</span><div class="bar"><i style="width:${Math.max(1,v/mx*100)}%"></i></div><span class="num">${koma(v,1)}%</span></div>`).join('')}
+ ${tot.length?`<h3 style="margin-top:24px">Unit terjual per kuartal</h3><div style="margin-top:8px">${tot.map(h=>`<div class="share me"><span>${KW[h.t%4].slice(0,3)} ${2010+Math.floor(h.t/4)}</span><div class="bar"><i style="width:${Math.max(1,h.unit/hm*100)}%"></i></div><span class="num">${ribu(h.unit)}</span></div>`).join('')}</div>`:''}</div></div>
+ <p class="mut" style="margin-top:20px">Total: ${ribu(S.stat.unit)} unit terjual, omzet ${rp(S.stat.omzet)}, ${ribu(S.stat.npc)} pelanggan dilayani (${ribu(S.stat.senang)} senang, ${ribu(S.stat.kecewa)} kecewa).</p></section>`;
+ if(S.tamat)$('#lagi').onclick=()=>{try{localStorage.removeItem(KUNCI)}catch(e){}layarJudul()}}
+
+/* ---- toko ---- */
+const POS={bocil:[.88,150],bocah:[.88,150],sma:[1.04,72],cewek:[1.02,82],cowok:[1.08,62],ibu:[1.03,82],bapak:[1.09,62],nenek:[.96,106],kakek:[1.02,84],ojol:[1.08,62]};
+function tokoBuka(){simpan();
+ app.innerHTML=bar()+`<div id="shop"><div id="scene"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Suasana toko"><g>${tokoSVG(S.toko)}</g><g id="org"></g><g id="mj">${mejaSVG()}</g></svg><div id="cap"><span id="ke"></span><button id="tutup">Tutup toko</button></div></div><div id="panel"></div></div>`;
+ pasangBar();$('#tutup').onclick=()=>{dialog(`<h2>Tutup toko lebih awal?</h2><p>Pelanggan yang tersisa akan dilayani karyawan. Kuartal ini langsung selesai.</p><div class="row" style="margin-top:16px"><button class="go" id="ty">Tutup toko</button><button class="line" id="tx">Lanjut jaga</button></div>`);$('#tx').onclick=tutupDialog;$('#ty').onclick=()=>{tutupDialog();laporan()}};
+ pelanggan()}
+function pelanggan(){const d=S.day;if(d.i>=d.list.length)return laporan();
+ C=mulaiC(d.list[d.i]);$('#ke').textContent=`Pelanggan ${d.i+1} dari ${d.list.length}`;$('#org').innerHTML='';C.muka={};lonceng();node=simpul(C,'mulai');li=0;baris()}
+function gambarOrang(){const o=node.on,g=$('#org'),two=o.length>1;
+ [...g.children].forEach(e=>{if(!o.includes(e.dataset.k))e.remove()});
+ o.forEach((k,i)=>{const p=C.cast[k];if(!p)return;const[s,y]=POS[p.tp],x=(two?(i?688:514):600)-100*s;let e=g.querySelector(`[data-k="${k}"]`);const f=C.muka[k]||'netral';
+  if(!e){e=document.createElementNS('http://www.w3.org/2000/svg','g');e.dataset.k=k;e.innerHTML=`<g class="ch out"><g class="in"></g></g>`;g.appendChild(e);requestAnimationFrame(()=>requestAnimationFrame(()=>e.firstChild.classList.remove('out')))}
+  e.setAttribute('transform',`translate(${x} ${y}) scale(${s})`);
+  if(e.dataset.f!==f){e.dataset.f=f;const n=e.querySelector('.in');n.innerHTML=tubuh(p,f);n.classList.remove('shake');if(f==='marah'){void n.getBoundingClientRect();n.classList.add('shake')}}})}
+const bicara=k=>document.querySelectorAll('#org .ch').forEach(e=>e.classList.toggle('talk',e.parentNode.dataset.k===k));
+function gelembung(w,t,ket,selesai,langsung){
+ const p=$('#panel'),o=C.cast[w],me=w==='me';clearTimeout(tim);
+ p.innerHTML=`<div id="say" class="${me?'me':''}"><div class="who"><span></span><small></small></div><div class="tx" aria-live="polite"></div></div><div id="bw"></div>`;
+ $('#say .who span').textContent=me?(t[0]==='('?'':'Kamu'):`${o.nama}, ${o.umur} tahun`;$('#say .who small').textContent=ket;p.scrollTop=0;
+ const el=$('#say .tx');let i=0,done=0;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const beres=()=>{if(done)return;done=1;clearTimeout(tim);el.textContent=t;bicara(null);selesai()};
+ const tik=()=>{i+=2;el.textContent=t.slice(0,i);if(!me&&i%4===0&&/\p{L}/u.test(t[i]||''))nada(NADA[o.tp]*rnd(.9,1.15)*(C.muka[w]==='marah'?1.18:1),.055,.035,'triangle');if(i>=t.length)return beres();tim=setTimeout(tik,24)};
+ bicara(me?null:w);calm||langsung?beres():tik();
+ $('#say').onclick=()=>{if(!done)beres();else{const b=$('#bw .go');b&&b.click()}}}
+function baris(){const b=node.l[li];if(b.w!=='me')C.muka[b.w]=b.f;gambarOrang();
+ gelembung(b.w,b.t,li<node.l.length-1?'Ketuk untuk lanjut':'',()=>{
+  if(li<node.l.length-1){$('#bw').innerHTML=`<div class="opts"><button class="go">Lanjut</button></div>`;$('#bw .go').onclick=()=>{li++;baris()}}
+  else opsi()})}
+const jawab=(t,n)=>{C.kata=t;gelembung('me',t,'',()=>{tim=setTimeout(lanjutN,t[0]==='('?800:650)},true);function lanjutN(){node=n();li=0;simpan();segarBar();baris()}};
+function opsi(){const w=$('#bw');segarBar();
+ if(node.pick){const L=adaStok().slice().reverse();
+  w.innerHTML=`<p class="lab">Pilih HP yang kamu tawarkan</p><div class="pickr">${L.map((m,i)=>`<button data-i="${i}">${phoneSVG(m)}${esc(m.nama)}<small>${rp(m.harga)}</small><small>${PART.cam[1][m.cam][0]}, ${PART.bat[1][m.bat][0]}</small></button>`).join('')}</div><div class="opts"><button data-x="1" style="display:block;text-align:center">Belum ada yang cocok, maaf ya</button></div>`;
+  w.onclick=e=>{const b=e.target.closest('button');if(!b)return;w.onclick=null;
+   if(b.dataset.x)return jawab('Maaf, belum ada yang cocok buat itu.',()=>simpul(C,'jujurtolak'));
+   const m=L[b.dataset.i];jawab(`Kalau begitu, ${S.brand} ${m.nama}. Harganya ${ucap(m.harga)}.`,()=>pilihHP(C,m))};return}
+ if(node.o){w.innerHTML=`<div class="opts">${node.o.map((o,i)=>`<button data-i="${i}"><b>${i+1}</b><span>${esc(o[0])}</span></button>`).join('')}</div>`;
+  w.onclick=e=>{const b=e.target.closest('button');if(!b)return;w.onclick=null;const o=node.o[b.dataset.i];jawab(o[0],()=>pilihOpsi(C,o))};return}
+ // percakapan selesai
+ S.stat.npc++;if(C.sv>=1)S.stat.senang++;else if(C.sv<=-1)S.stat.kecewa++;
+ const sold=C.log.some(x=>x[1].startsWith('Terjual'));if(sold)cling();$('#mj').innerHTML=mejaSVG();
+ const chips=[C.sv>=1?['g','Pelanggan senang']:C.sv<=-1?['b','Pelanggan kecewa']:['','Biasa saja'],...C.log];
+ S.day.i++;simpan();segarBar();const last=S.day.i>=S.day.list.length;
+ w.innerHTML=`<div class="chips">${chips.map(([k,t])=>`<span class="${k}">${esc(t)}</span>`).join('')}</div><div class="opts"><button class="go">${last?'Tutup toko dan lihat laporan':'Pelanggan berikutnya'}</button></div>`;
+ $('#bw .go').onclick=()=>{$('#bw .go').onclick=null;document.querySelectorAll('#org .ch').forEach(e=>e.classList.add('out'));$('#say').onclick=null;tim=setTimeout(pelanggan,last?100:420)}}
+GEN.jujurtolak=c=>({fx:{r:.5,v:0},l:[`${c.sp}:netral:${G(c,'pergi')}`]});
+
+/* ---- laporan ---- */
+function laporan(){clearTimeout(tim);C=null;const r=tutupKuartal(),laba=r.omzet+r.lain-r.sewa-r.bunga-r.klaim;
+ const lay=r.svc>.2?'Pelayanan memuaskan':r.svc>.03?'Pelayanan baik':r.svc>-.05?'Pelayanan biasa':'Pelayanan mengecewakan';
+ let akhir=null;
+ if(S.rugi>=3)akhir={judul:'Merekmu bangkrut',isi:`${esc(S.brand)} kehabisan uang di tahun ${2010+Math.floor(S.t/4)} setelah menjual ${ribu(S.stat.unit)} HP. Coba lagi dengan stok lebih kecil dan harga yang menutup biaya.`};
+ else if(S.t>=64){const u=S.stat.unit,g=u>2500000?['Raja HP Nusantara','Merekmu ada di saku orang dari Sabang sampai Merauke']:u>700000?['Merek papan atas','Anak-anak yang dulu minta HP gaming kini jadi karyawanmu']:u>120000?['Merek yang disayang','Tidak sebesar raksasa, tapi pelanggan selalu kembali']:u>15000?['Pemain kecil yang bertahan','Enam belas tahun tanpa tumbang itu sudah hebat']:['Toko kenangan','Kecil, tapi warga sekitar tidak akan lupa'];
+  akhir={judul:g[0],isi:`${g[1]}. Dari 2010 sampai 2025: ${ribu(u)} HP terjual, omzet ${rp(S.stat.omzet)}, kas ${rp(S.uang)}, ${koma(1+S.rep/25,1)} bintang.`}}
+ S.tamat=akhir;simpan();kantor(akhir||S.news.length?'berita':'produk');
+ dialog(`<h2>Laporan ${KW[r.t%4]} ${2010+Math.floor(r.t/4)}</h2><p>${ribu(r.unit)} HP terjual, ${r.direct} di antaranya langsung olehmu.</p><div class="sum" style="margin-top:12px">${r.rows.map(x=>`<span>${esc(x.nama)}, ${ribu(x.u)} unit${x.habis?` <span class="min">(habis, kurang ± ${ribu(x.lebih)})</span>`:''}</span><b>${rp(x.o)}</b>`).join('')}${r.direct?`<span>Penjualan langsung</span><b>${rp(r.dOmzet)}</b>`:''}${r.lain?`<span>Lain-lain di toko</span><b class="${r.lain<0?'min':''}">${rp(r.lain)}</b>`:''}<span>Sewa dan gaji</span><b class="min">${rp(-r.sewa)}</b>${r.klaim?`<span>Klaim garansi</span><b class="min">${rp(-r.klaim)}</b>`:''}${r.bunga?`<span>Bunga bank</span><b class="min">${rp(-r.bunga)}</b>`:''}</div><div class="sum"><span><b>Masuk ke kas</b><br><span class="mut">Belum dikurangi biaya produksi</span></span><b class="${laba<0?'min':'plus'}" style="font-size:20px">${rp(laba)}</b></div><div class="sum"><span>${lay}</span><b class="${r.svc<0?'min':'plus'}">${r.svc>=0?'+':'−'}${Math.round(Math.abs(r.svc)*100)}% penjualan</b></div>${S.uang<0&&!akhir?`<p class="min" style="margin-bottom:12px"><b>Kas minus.</b> Kalau tiga kuartal berturut-turut minus, merekmu bangkrut. Turunkan harga stok lama atau pinjam di bank.</p>`:''}<button class="go" style="width:100%" id="lk">${akhir?'Lihat hasil akhir':`Lanjut ke ${KW[S.t%4]} ${2010+Math.floor(S.t/4)}`}</button>`,false);
+ $('#lk').onclick=tutupDialog}
+
+/* ---- mulai ---- */
+const boot=d=>{const s=d&&d.main&&muat();s?masuk(s):layarJudul()};
+try{window.claude?.hot?.snapshot(()=>({main:!!S}))}catch(e){}
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+</script>
+</body>
+</html>
