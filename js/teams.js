@@ -1,5 +1,5 @@
 // Default squads, opponents and saved custom team.
-const S = ['#ffe9dc', '#f7d3ba', '#e6b392', '#c98e6a', '#9c674a']; export const SKINS = S;
+const S = ['#fff1e8', '#fbdcc6', '#f0c4a6', '#dba585', '#b9805f']; export const SKINS = S;
 export const HAIRS = ['', '#2a1d18', '#5a3424', '#8c5a2e', '#d9a94e', '#e9e2d2', '#c23a2b', '#e87aa0', '#6d58c6', '#2f6fc4', '#2f9d8a', '#7fb24a'];
 export const CHARS = [['shibu', 'Shibu', 0], ['shino', 'Shino', 0], ['vicky', 'Vicky', 0], ['vivi', 'Vivi', 0], ['neko', 'Neko', 0], ['rubi', 'Rubi', 0], ['raka', 'Raka', 1], ['fumi', 'Fumi', 1], ['vito', 'Vito', 1], ['bima', 'Bima', 1]];
 export const POSN = { S: 'Setter', OH: 'Outside', MB: 'Middle', OPP: 'Opposite', L: 'Libero' };

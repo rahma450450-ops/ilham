@@ -215,6 +215,7 @@ def build(cid):
     pt=Tube(lowV[lowV[:,1]>crotch-.01],1,crotch-.02,hipy+.1*s,lambda y:.012*s,sm=2)
     def fs_(Q):
         A=Q.copy();A[:,0]=np.abs(A[:,0]);l=np.maximum(lt.f(A),.0035-A[:,0]);l=np.maximum(l,A[:,1]-crotch-.03);p=np.maximum(pt.f(Q),crotch-Q[:,1]);f=smin(l,p,.03*s);f=smin(f,bsdf(Q)-.008*s,.01*s)
+        y=Q[:,1];gap=(.007+.013*np.clip((crotch-y)/(crotch-sh),0,1))*s;f=np.maximum(f,gap-A[:,0]-3*np.maximum(0,y-crotch+.004)) # two separate legs
         return f+noise3(Q*[1,.5,1],60/s,9)*.0032*s
     # jersey
     hem=hipy-(.085 if male else .075)*s
@@ -242,8 +243,20 @@ def build(cid):
     def split(fr,V_,F_):
         a=np.unique(F_[fr]);b=np.unique(F_[~fr]);ma=np.full(len(V_),-1);mb=ma.copy();ma[a]=np.arange(len(a));mb[b]=np.arange(len(b))+len(a);return np.concatenate([a,b]),np.concatenate([ma[F_[fr]],mb[F_[~fr]]]),len(a)
     ix,jF2,na=split(fr,jV,jF);jV2=jV[ix];U=np.zeros((len(ix),2));U[:,1]=(top-jV2[:,1])/ht;U[:na,0]=.25+jV2[:na,0]/wd*.5;U[na:,0]=.75-jV2[na:,0]/wd*.5
-    jJ,jW=top4(jX[:,6:])
+    jJ,jW=top4(jX[:,6:][ix])
     C=np.zeros((len(ix),3));C[:,0]=trim[ix]
+    # ribbed collar: a smooth band swept along the fitted neck opening, it covers the raw cut edge
+    e_=np.concatenate([jF[:,[0,1]],jF[:,[1,2]],jF[:,[2,0]]]);k_=np.sort(e_,1);_,iv,ct=np.unique(k_,axis=0,return_inverse=True,return_counts=True);bd=np.unique(e_[ct[iv.reshape(-1)]==1]);Pb=jV[bd];rr=np.hypot(Pb[:,0],Pb[:,2]-nk[2]);Pb=Pb[(Pb[:,1]>shy-.03*s)&(rr<nkr*2.2)]
+    fb=lambda a:np.stack([np.ones_like(a)]+[g_(k*a) for k in(1,2,3) for g_ in(np.cos,np.sin)],1);cf=np.linalg.lstsq(fb(np.arctan2(Pb[:,0],Pb[:,2]-nk[2])),Pb,rcond=None)[0];nT=64;a_=np.linspace(0,2*np.pi,nT,endpoint=False);cc_=fb(a_)@cf;tg=np.roll(cc_,-1,0)-np.roll(cc_,1,0);tg/=np.linalg.norm(tg,axis=1)[:,None]
+    out_=np.stack([np.sin(a_),np.zeros(nT),np.cos(a_)],1);up=np.stack([-out_[:,0]*.62,np.full(nT,.78),-out_[:,2]*.62],1);nn=np.cross(tg,up);nn*=np.sign((nn*out_).sum(1))[:,None];nn/=np.linalg.norm(nn,axis=1)[:,None]
+    prof=[(-.016,.0005),(-.012,.0055),(0,.0075),(.010,.0068),(.0145,.0035),(.013,-.001),(0,-.003)];cV=np.concatenate([cc_+up*(a*s)+nn*(b*s) for a,b in prof]);cF=[]
+    for q in range(len(prof)-1):
+        for i in range(nT):
+            i2=(i+1)%nT;A0,A1,B0,B1=q*nT+i,q*nT+i2,(q+1)*nT+i,(q+1)*nT+i2;cF+=[[A0,A1,B1],[A0,B1,B0]]
+    cF=np.array(cF);cN=normals(cV,cF)
+    if (cN[2*nT:3*nT]*nn).sum()<0:cF=cF[:,::-1];cN=-cN
+    cD=cKDTree(jX[:,:3]).query(cV,k=6)[1];cJ,cW=top4(jX[:,6:][cD].mean(1));cU=np.stack([np.tile(a_*.12,len(prof)),np.repeat([p_[0] for p_ in prof],nT)],1)
+    nj=len(jV2);jV2=np.concatenate([jV2,cV]);jN=np.concatenate([jN[ix],cN]);ix=np.arange(len(jV2));U=np.concatenate([U,cU]);jJ=np.concatenate([jJ,cJ]);jW=np.concatenate([jW,cW]);C=np.concatenate([C,np.tile([1.,0,0],(len(cV),1))]);jF2=np.concatenate([jF2,cF+nj])
     jersey=dict(P=jV2,N=jN[ix],U=U,J=jJ[ix],W=jW[ix],F=jF2,C=C)
     # ---- gear: shorts, pads, socks, shoes. colour slot in C.r (index/8), C.g = seam shade
     G=[]
@@ -263,9 +276,9 @@ def build(cid):
     kz=P_('leftLowerLeg');pad=.082*s;kv=lowV[(lowV[:,0]>0)&(np.abs(lowV[:,1]-kny)<.14*s)]
     kt=Tube(kv,1,kny-pad-.02,kny+pad+.02,lambda y:(.002+.012*np.sqrt(max(0,1-((y-kny)/pad)**2)))*s,sm=1.2)
     def fk(Q):
-        t=(Q[:,1]-kny)/pad;f=kt.f(Q)-np.clip(Q[:,2]-kz[2],0,.05)*.22*np.clip(1-t*t,0,1);return f+.0012*np.sin(Q[:,1]*330/s)*(Q[:,2]<kz[2])
+        t=(Q[:,1]-kny)/pad;f=kt.f(Q)-np.clip(Q[:,2]-kz[2],0,.05)*.22*np.clip(1-t*t,0,1);f=np.maximum(f,.004*s-Q[:,0]);return f+.0012*np.sin(Q[:,1]*330/s)*(Q[:,2]<kz[2])
     for sd in(1,-1):
-        kV,kF=surface(fk,[.0,kny-pad-.015,-.12*s],[.17*s,kny+pad+.015,.13*s],.0075*s);kV,kF=clip(kV,kF,pad-np.abs(kV[:,1]-kny))
+        kV,kF=surface(fk,[-.012,kny-pad-.015,-.12*s],[.17*s,kny+pad+.015,.13*s],.0075*s);kV,kF=clip(kV,kF,pad-np.abs(kV[:,1]-kny));kV[:,0]=np.maximum(kV[:,0],.002)
         if sd<0:kV=kV*[-1,1,1];kF=kF[:,::-1]
         add(kV,kF,lambda V_:np.where((np.abs(V_[:,1]-kny)>pad*.86),5/8,4/8),[lambda V_:pad*.86-np.abs(V_[:,1]-kny)],ratio=.22)
     # socks: offset body skin
@@ -295,7 +308,7 @@ def build(cid):
     X=np.concatenate([bP,body['N'],body['U'],BW],1);f=body['F']
     def keep(V_):
         ax,y=np.abs(V_[:,0]),V_[:,1];inn=lambda *a:np.minimum.reduce(a)
-        h=np.maximum.reduce([inn(y-hem-.03*s,necky-.045*s-y,slv-.055*s-ax),inn(y-sh-.11*s,hipy+.05*s-y,.3*s-ax),sk1-.012*s-y,inn(pad*.72-np.abs(y-kny),.3*s-ax)]);return -h
+        h=np.maximum.reduce([inn(y-hem-.03*s,necky-.045*s-y,slv-.055*s-ax),inn(y-sh-.11*s,hipy+.05*s-y,.3*s-ax),inn(y-sh-.012*s,crotch+.03*s-y,(.007+.013*np.clip((crotch-y)/(crotch-sh),0,1)+.014)*s-ax),sk1-.012*s-y,inn(pad*.72-np.abs(y-kny),.3*s-ax)]);return -h
     X,f=clip(X,f,keep(X[:,:3]));bj,bw=top4(X[:,8:]);body=dict(P=X[:,:3],N=X[:,3:6],U=X[:,6:8],J=bj,W=bw,F=f,C=np.zeros((len(X),3)))
     # shrink the skin a touch near garment edges
     # ---- hair ----
@@ -365,6 +378,7 @@ def build(cid):
         u=np.unique(d['F']);mp=np.full(len(d['P']),-1);mp[u]=np.arange(len(u));F=mp[d['F']]
         P=d['P'][u].astype(np.float32);e=dict(n=len(u),t=len(F),P=put(P,'<f4'),N=put(np.round(d['N'][u]*127).clip(-127,127),np.int8),U=put(d['U'][u],'<f4'),J=put(d['J'][u],np.uint8),W=put(qw(d['W'][u]),np.uint8),C=put(np.round(np.clip(d['C'][u],0,1)*255),np.uint8),F=put(F,'<u2'))
         assert len(u)<65536
+        if nm in('hair','jersey','gear','body'):LF=msimp([(P,d['U'][u],F,int(len(F)*.30),0)])[0];e['L']=[put(LF,'<u2'),len(LF)] # distant version
         if d.get('M'):
             e['M']={}
             for k,m in d['M'].items():

@@ -4,7 +4,7 @@ import { loadTex, lightEnv, Avatar } from './avatar.js';
 import { Animator, C } from './anim.js';
 export const NET = 2.35, HALF = 9, SIDE = 4.5, BALL_R = .105;
 export const VENUES = {
-  kampung: { file: 'netball_court', name: 'Lapangan Tua Kampung Senja', sun: 1.5, sunC: '#ffc9a0', sunEl: .50, bg: 1.25, env: .95, amb: ['#a9b8cf', .30], turn: .10, court: ['#2f6f9e', '#24506b', '#1f3f52'], grass: null, wind: 'city-distant', h: 5 },
+  kampung: { file: 'netball_court', name: 'Lapangan Tua Kampung Senja', sun: 2.1, sunC: '#ffd0a6', sunEl: .50, bg: 1.4, env: 1.1, amb: ['#a9b8cf', .30], turn: .10, court: ['#2f6f9e', '#24506b', '#1f3f52'], grass: null, wind: 'city-distant', h: 5 },
   taman: { file: 'rooitou_park', name: 'Taman Rooi, sore hari', sun: 3.4, sunC: '#ffe0b0', sunEl: .52, bg: 1.35, env: .95, amb: ['#b9cce6', .30], turn: -.12, court: ['#c9643c', '#2c7a5a', '#b3522e'], grass: ['#5f8a1e', '#9cb83a'], wind: 'forest-morning', h: 5 },
   kota: { file: 'green_point_park', name: 'Taman Kota Green Point', sun: 3.0, sunC: '#fff1dc', sunEl: .8, bg: 1.35, env: 1, amb: ['#c4d2e8', .32], turn: .2, court: ['#d8a13a', '#35557d', '#c98d28'], grass: ['#4d7a22', '#7da238'], wind: 'wind-open', h: 5 },
   stadion: { file: 'stadium_01', name: 'Stadion Langit Terbuka', sun: 2.9, sunC: '#fff4e2', sunEl: .85, bg: 1.15, env: 1, amb: ['#c9d6ea', .34], turn: 0, court: ['#d9582b', '#1d5f8a', '#c64a20'], grass: ['#2f9e22', '#55bd35'], wind: 'wind-trees', h: 7 }
@@ -15,7 +15,7 @@ const cyl = (r, h, m, x, y, z, r2 = r) => { const o = new THREE.Mesh(new THREE.C
 export class World {
   constructor(renderer, scene) {
     this.r = renderer; this.scene = scene; this.group = new THREE.Group(); scene.add(this.group); this.pm = new THREE.PMREMGenerator(renderer);
-    const s = this.sun = new THREE.DirectionalLight('#fff', 3); s.castShadow = true; const c = s.shadow.camera; c.left = -13; c.right = 13; c.top = 15; c.bottom = -15; c.near = 1; c.far = 60; s.shadow.mapSize.set(2048, 2048); s.shadow.bias = -.0003; s.shadow.normalBias = .025; s.shadow.radius = 2.5; s.layers.enableAll(); scene.add(s, s.target);
+    const s = this.sun = new THREE.DirectionalLight('#fff', 3); s.castShadow = true; const c = s.shadow.camera; c.left = -13; c.right = 13; c.top = 15; c.bottom = -15; c.near = 1; c.far = 60; s.shadow.mapSize.set(2048, 2048); s.shadow.bias = -.0003; s.shadow.normalBias = .025; s.shadow.radius = 2.5; s.layers.enableAll(); scene.add(s, s.target); const fl = this.fill = new THREE.DirectionalLight('#fff3e4', 0); fl.layers.enableAll(); scene.add(fl, fl.target);
     this.time = { value: 0 }; this.cheer = { value: 0 }; this.shake = { value: new THREE.Vector4(0, 0, 0, 0) }; this.wind = new THREE.Vector3(.5, 0, .25);
   }
   async load(id, teams) {
@@ -35,7 +35,7 @@ export class World {
     // backdrop sphere with a flat floor
     const R = 90, hh = V.h, g = new THREE.SphereGeometry(R, 96, 72); g.scale(1, 1, -1); const p = g.attributes.position, t = new THREE.Vector3();
     for (let i = 0; i < p.count; i++) { t.fromBufferAttribute(p, i); if (t.y < 0) { const y1 = -hh * 1.5, f = t.y < y1 ? -hh / t.y : 1 - t.y * t.y / (3 * y1 * y1); t.multiplyScalar(f); p.setXYZ(i, t.x, t.y, t.z); } }
-    bg.wrapS = THREE.RepeatWrapping; bg.offset.x = V.turn; bg.needsUpdate = true;
+    if (this.bg && this.bg !== bg) this.bg.dispose(); this.bg = bg; bg.wrapS = THREE.RepeatWrapping; bg.offset.x = V.turn; bg.needsUpdate = true;
     const sky = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: bg, color: new THREE.Color(V.bg, V.bg, V.bg), depthWrite: false, fog: false })); sky.position.y = hh - .03; sky.renderOrder = -10; sky.frustumCulled = false; this.group.add(sky);
     const sg = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: .42 })); sg.rotation.x = -Math.PI / 2; sg.position.y = -.005; sg.receiveShadow = true; this.group.add(sg);
     this.buildCourt(V, wear, rn); this.buildNet(); this.buildProps(V, rd, wn, teams); if (V.grass) this.buildGrass(V);
@@ -127,5 +127,7 @@ export class World {
   update(dt) {
     this.time.value += dt; const s = this.shake.value; s.w += dt; s.z *= Math.exp(-dt * 2.6); const t = this.cheerT || 0; this.cheer.value += (t - this.cheer.value) * Math.min(1, dt * 5); if (this.cheerD > 0 && (this.cheerD -= dt) <= 0) this.cheerT = .05;
   }
+  /** soft frontal light for close-ups so faces never drown in shadow */
+  fillFrom(cam, k) { const f = this.fill; f.intensity += (k - f.intensity) * .2; f.target.position.copy(cam.position); cam.getWorldDirection(f.position).multiplyScalar(-6); f.position.y = Math.max(f.position.y, 0) + 2.2; f.position.add(cam.position); }
   excite(v, d) { this.cheerT = v; this.cheerD = d; }
 }

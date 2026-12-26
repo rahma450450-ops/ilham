@@ -9,5 +9,5 @@ const av=[];for(let i=0;i<ids.length;i++){const a=await loadCharacter(ids[i]);co
  if(q.get('pose')!=='t'){v.b.leftUpperArm.rotation.z=-1.2;v.b.rightUpperArm.rotation.z=1.2;}
  if(q.get('pose')==='squat'){v.b.leftUpperLeg.rotation.set(-1.1,0,.25);v.b.rightUpperLeg.rotation.set(-1.1,0,-.25);v.b.leftLowerLeg.rotation.x=v.b.rightLowerLeg.rotation.x=1.6;v.b.hips.position.y*=.68;v.b.spine.rotation.x=.4;}
  s.add(v.root);v.root.updateMatrixWorld(true);v.setExpr(JSON.parse(q.get('ex')||'{}'));v.updateFace(1);v.updateFace(1);v.updateHair(.02);av.push(v)}
-const c=new THREE.PerspectiveCamera(+(q.get('fov')||30),innerWidth/innerHeight,.05,50);const cy=+(q.get('y')||.95);c.position.set(+(q.get('x')||0),cy+ +(q.get('dy')||0),+(q.get('d')||9));c.lookAt(+(q.get('x')||0),cy,0);r.render(s,c);r.render(s,c);document.title='ok';
+if(q.get("hide"))for(const v of av)for(const k of q.get("hide").split(","))v.meshes[k].visible=false;const c=new THREE.PerspectiveCamera(+(q.get('fov')||30),innerWidth/innerHeight,.05,50);const cy=+(q.get('y')||.95);c.position.set(+(q.get('x')||0),cy+ +(q.get('dy')||0),+(q.get('d')||9));c.lookAt(+(q.get('x')||0),cy,0);r.render(s,c);r.render(s,c);document.title='ok';
 </script>

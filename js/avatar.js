@@ -35,6 +35,7 @@ export function loadCharacter(id) {
       g.setAttribute('skinWeight', new THREE.BufferAttribute(A(Uint8Array, e.W, 4), 4, true));
       g.setAttribute('mask', new THREE.BufferAttribute(A(Uint8Array, e.C, 3), 3, true));
       g.setIndex(new THREE.BufferAttribute(new Uint16Array(buf, o + e.F, e.t * 3), 1));
+      if (e.L) { const l = g.lod = new THREE.BufferGeometry(); for (const k in g.attributes) l.setAttribute(k, g.attributes[k]); l.setIndex(new THREE.BufferAttribute(new Uint16Array(buf, o + e.L[0], e.L[1] * 3), 1)); l.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, .9, 0), 2.2); }
       if (e.M) {
         g.morphTargetsRelative = true; g.morphAttributes.position = [];
         for (const [k, [off, sc]] of Object.entries(e.M)) {
@@ -145,7 +146,7 @@ export class Avatar {
     this.blinkT = 1 + Math.random() * 4; this.talk = 0; this.time = Math.random() * 9;
   }
   // ---- face ----
-  setExpr(o, dur) { this.mTarget = o; this.exprT = dur ?? Infinity; }
+  setExpr(o, dur) { if (o.extra && !('extra' in this.morphs)) o = { ...o, joy: .9, browSad: 1, mAngry: .5 }; this.mTarget = o; this.exprT = dur ?? Infinity; }
   updateFace(dt) {
     this.time += dt; if ((this.exprT -= dt) < 0) { this.mTarget = this.baseExpr || {}; this.exprT = Infinity; }
     const inf1 = this.meshes.face.morphTargetInfluences, inf2 = this.meshes.faceT.morphTargetInfluences, k = 1 - Math.exp(-dt * 16);
@@ -182,6 +183,7 @@ export class Avatar {
       par.getWorldQuaternion(Q2); Q3.copy(Q2).invert(); h.b.quaternion.copy(Q3).multiply(Q1).multiply(Q2); h.b.updateWorldMatrix(false, false);
     }
   }
+  setLod(far) { if (this.far === far) return; this.far = far; for (const k in this.meshes) { const g = this.asset.geo[k]; if (g.lod) this.meshes[k].geometry = far ? g.lod : g; } }
   setPale(v) { this.uPale.value = v; }
   shadows(on) { for (const k of ['body', 'jersey', 'gear', 'hair', 'face']) if (this.meshes[k]) this.meshes[k].castShadow = on; }
   dispose() { this.root.removeFromParent(); this.skeleton.dispose(); Object.values(this.mats).forEach(m => m && m.dispose()); }
