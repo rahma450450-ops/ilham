@@ -43,6 +43,11 @@ Sudah jadi dan diuji:
 
 Batasan uji: hanya di Chromium tanpa GPU. Belum dicoba di HP asli, Safari, atau GPU sungguhan; rasa main dan tingkat kesulitan belum dinilai manusia.
 
+## Kamera (permintaan "Tambahin kamera orang ke 2")
+- Tiga kamera: ke-1 (mata pemain), ke-2 (dari sisi lawan, menghadap pemain kita, ada panah kuning), ke-3 (dari belakang). Ke-3 adalah tambahan karena "orang ke-2" bisa berarti dua hal.
+- Ganti: tombol C, tombol kamera kanan atas, atau Pengaturan > Kamera. Pilihan tersimpan.
+- Gerak dan bidikan mengikuti arah layar di semua kamera. Kode: `outside()` di `js/game.js`.
+
 ## Link main
 - Artifact: https://claude.ai/artifact/8kHD3hXCLqRBaFZ72yqUuE (privat, hanya akun pemilik).
 - Berkas model `.bin` tidak dikirim ke pengunjung link publik, jadi game tidak akan jalan untuk mereka. Untuk dibagikan ke teman, pakai hosting statis seperti GitHub Pages dari repo ini.

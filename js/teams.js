@@ -16,7 +16,7 @@ export const OPP = {
   raja: { name: 'Raja Langit', c1: '#f2efe6', c2: '#3b2a78', c3: '#d6a532', pattern: 6, roster: R([['Nara', 8, 'S', 'shibu', '#6d58c6', 0, 1.80, 2, .6, .7], ['Arka', 1, 'OH', 'fumi', '#e9e2d2', 1, 1.90, 4, 1, .7], ['Selene', 11, 'OH', 'vicky', '#d9a94e', 0, 1.82, 3, .9, .7], ['Titan', 19, 'MB', 'bima', '#6d58c6', 2, 2.00, 0, .8, .4], ['Orion', 14, 'MB', 'vito', '#2f6fc4', 1, 1.97, 3, .8, .4], ['Vega', 7, 'OPP', 'rubi', '#6d58c6', 0, 1.84, 3, 1, .5], ['Komet', 4, 'L', 'neko', '#e9e2d2', 0, 1.60, 0, .1, 1]]) }
 };
 const KEY = 'skyball.v1'; export const clone = o => JSON.parse(JSON.stringify(o));
-export const save = { team: null, story: 0, set: { quality: 'auto', assist: 1, cine: 2, vol: .9, mus: .5, sens: 1, diff: 1 }, stat: { win: 0, lose: 0, sky: 0 }, seen: 0 };
+export const save = { team: null, story: 0, set: { quality: 'auto', assist: 1, cine: 2, vol: .9, mus: .5, sens: 1, diff: 1, view: 1 }, stat: { win: 0, lose: 0, sky: 0 }, seen: 0 };
 try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) { Object.assign(save.set, d.set); Object.assign(save.stat, d.stat); save.team = d.team; save.story = d.story | 0; save.seen = d.seen; } } catch { }
 export function persist() { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { } }
 export const myTeam = () => save.team || (save.team = clone(MY));

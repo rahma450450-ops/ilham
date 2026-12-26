@@ -18,6 +18,7 @@ Buka `http://localhost:8000`. Membuka `index.html` langsung dari folder tidak bi
 | Terima, umpan, lompat, smash, blok | Spasi / klik | tombol merah |
 | Bola tipuan | F / klik kanan | TIP |
 | Pilih servis atau penyerang | 1-5 | ketuk namanya |
+| Ganti kamera (orang ke-1, ke-2, ke-3) | C | tombol kamera |
 | Jeda | Esc | tombol jeda |
 
 Catatan diskusi, keputusan, dan peta berkas ada di `point.md`.
