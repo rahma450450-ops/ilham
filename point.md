@@ -31,6 +31,27 @@ Game voli realistis, 5 servis (1 skyball 7–21 m), kamera FPP 3D, pemain banyak
 - Aturan: rally point, selisih 2, rotasi 6 posisi, libero otomatis ganti middle di baris belakang.
 - Story 4 bab: Pasar Pagi, Elang Pesisir, Baja Utara, final Raja Langit.
 
+## Status (2026-12-26): bisa dimainkan
+Sudah jadi dan diuji:
+- Laga penuh sampai skor akhir di 4 lapangan luar: kampung, taman, kota, stadion.
+- 5 servis: Bawah, Float, Jump Float, Jump Topspin, Skyball (7-21 m), plus tombol Acak.
+- Gaya smash acak tiap pukulan, jurus saat bar Semangat penuh, cut-in wajah, tayangan ulang.
+- Sinematik servis, perkenalan tim, reaksi marah/kaget/nangis/komedi, balon kata.
+- Mode cerita 4 bab dengan dialog, cabang menang/kalah, dan tamat.
+- Tim Sendiri: nama, warna, 8 motif, 7 pemain (nama, nomor, posisi, karakter, rambut, kulit), pilih pemain yang dikendalikan. Tersimpan di browser.
+- Kontrol keyboard/mouse dan sentuh. Kualitas grafik otomatis turun kalau perangkat pelan.
+
+Batasan uji: hanya di Chromium tanpa GPU. Belum dicoba di HP asli, Safari, atau GPU sungguhan; rasa main dan tingkat kesulitan belum dinilai manusia.
+
+## Cara main
+- Gerak WASD/panah atau jempol kiri. Aksi: Spasi/klik/tombol merah. Tipuan: F/tombol TIP. Pilih servis 1-5. Jeda: Esc.
+- Servis: tahan lalu lepas di zona hijau. Skyball: makin lama ditahan makin tinggi.
+- Smash: tekan sekali untuk lompat, sekali lagi saat cincin pas dengan bola.
+- Kalau terlalu susah: Pengaturan > Bantuan "Penuh" dan Lawan "Santai".
+
+## Ide lanjutan
+- Suara karakter (teriakan) khusus, main berdua online, turnamen liga, model pemain tambahan.
+
 ## Peta berkas
 - `js/match.js` otak reli dan AI, `js/ball.js` fisika bola, `js/anim.js` animasi, `js/avatar.js` karakter, `js/kit.js` jersey, `js/world.js` venue, `js/audio.js` suara, `js/fx.js` efek, `js/teams.js` data tim.
 - Tes aturan tanpa grafik: `node --import ./tools/test/hooks.mjs tools/test/sim.mjs 20 skilled .6,.6`.

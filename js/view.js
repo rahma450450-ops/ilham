@@ -24,7 +24,7 @@ export class View {
   }
   resize() { const w = this.w = innerWidth || 800, h = this.h = innerHeight || 450; const cap = [1, 1.35, 1.6, 2][this.level]; this.pr = Math.min(devicePixelRatio || 1, cap) * (this.level === 0 ? .85 : 1); this.r.setPixelRatio(this.pr); this.r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); if (this.comp) { this.comp.setPixelRatio(this.pr); this.comp.setSize(w, h); } }
   /** drop one level when the frame rate stays low */
-  measure(dt) { if (!this.auto || document.hidden) return; this.ft.push(dt); if (this.ft.length < 150) return; const a = this.ft.slice().sort((x, y) => x - y)[110]; this.ft.length = 0; if (a > 1 / 38 && this.level > 0) { this.level--; this.apply(); this.onLevel?.(this.level); } }
+  measure(dt) { if (!this.auto || document.hidden) return; if (this.skipN > 0) { this.skipN--; return; } this.ft.push(dt); this.ftT = (this.ftT || 0) + dt; if (this.ft.length < 12 || this.ftT < 2.2) return; const a = this.ft.slice().sort((x, y) => x - y)[Math.floor(this.ft.length * .7)]; this.ft.length = 0; this.ftT = 0; if (a > 1 / 38 && this.level > 0) { this.level = Math.max(0, this.level - (a > 1 / 18 ? 2 : 1)); this.skipN = 6; this.apply(); this.onLevel?.(this.level); } }
   startCut(pl, c1, c2, dur = .8) { this.cut = { pl, t: 0, dur }; this.cu.c1.value.set(c1); this.cu.c2.value.set(c2); pl.av.root.traverse(o => o.layers.enable(2)); }
   endCut() { if (this.cut) { this.cut.pl.lookAt = null; this.cut.pl.av.root.traverse(o => o.layers.disable(2)); this.cut = null; } }
   render(dt) {

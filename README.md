@@ -1,1 +1,30 @@
-# ilham
+# SKYBALL: Langit Lapangan
+
+Game voli 3D sudut pandang orang pertama, karakter anime, di lapangan terbuka. Berjalan di browser, tanpa instalasi.
+
+## Menjalankan
+
+```
+python3 -m http.server 8000
+```
+
+Buka `http://localhost:8000`. Membuka `index.html` langsung dari folder tidak bisa, karena browser memblokir modul dari `file://`.
+
+## Kontrol
+
+| Aksi | Keyboard/mouse | Sentuh |
+| --- | --- | --- |
+| Gerak | WASD / panah | jempol kiri |
+| Terima, umpan, lompat, smash, blok | Spasi / klik | tombol merah |
+| Bola tipuan | F / klik kanan | TIP |
+| Pilih servis atau penyerang | 1-5 | ketuk namanya |
+| Jeda | Esc | tombol jeda |
+
+Catatan diskusi, keputusan, dan peta berkas ada di `point.md`.
+
+## Sumber aset
+
+- Suara: [earshot](assets/sfx/LICENSE-EARSHOT.md) oleh Leon Lin (MIT).
+- Karakter dasar: sampel VRoid (CC0), seragam dibuat lewat `tools/build_chars.py`.
+- Latar: Poly Haven (CC0).
+- three.js (MIT).

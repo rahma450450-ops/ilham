@@ -11,7 +11,7 @@ export class Hud {
   }
   show(on) { this.r.classList.toggle('hide', !on); this.vis = on; }
   reset() { this.bubs.forEach(b => b.e.remove()); this.bubs = []; for (const k of ['cardE', 'styE', 'altE', 'vsE', 'rpE', 'svE', 'seE', 'cutE']) { this[k]?.remove(); this[k] = null; } this.to.textContent = this.ti.textContent = ''; this.prompt(''); this.letter(false); this.r.classList.remove('sving'); this.altF = null; this.spirit(0); }
-  hideAll() { this.show(false); this.prompt(''); this.alt(null); this.serveUI(false); }
+  hideAll() { this.show(false); this.card(null); this.prompt(''); this.alt(null); this.serveUI(false); }
   names(t) { this.sb.forEach((d, i) => { d.children[0].textContent = t[i].name; d.style.setProperty('--k', t[i].c1); d.children[1].textContent = 0; }); }
   score(s, w) { this.sb.forEach((d, i) => { const p = d.children[1]; p.textContent = s[i]; p.classList.remove('bump'); if (i === w) { void p.offsetWidth; p.classList.add('bump'); } }); }
   serving(t) { this.sb.forEach((d, i) => d.classList.toggle('on', i === t)); }
