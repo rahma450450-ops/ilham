@@ -66,3 +66,9 @@ Belum diuji: kelancaran (FPS) dan suara di HP Android asli. Kalau berat, turunka
 1. Pemain mencoba di HP, catat yang terasa berat atau membingungkan.
 2. Kirim poin 1 sampai 9 spesifikasi asli supaya bagian yang ditebak bisa dicocokkan.
 3. Lanjut di akun lain: buka repo `ilham`, branch `claude/bold-planck-gl8mln`, minta Claude membaca `point.md`.
+
+## Tautan
+
+- Halaman main (privat, hanya akun pembuat): https://claude.ai/artifact/HyP1rEhNo8yexN8mi39tN6
+- Berkas mandiri: `dist/kedai-kartu.html`
+- Simpanan tidak ikut pindah antar perangkat atau antar halaman. Pakai Save/Load > kode ekspor untuk memindahkannya.
