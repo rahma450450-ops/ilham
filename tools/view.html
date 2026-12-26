@@ -1,0 +1,13 @@
+<!DOCTYPE html><body style="margin:0;background:#789"><script type="importmap">{"imports":{"three":"../vendor/three.module.min.js","three/addons/":"../vendor/addons/"}}</script>
+<base href="../"><script type="module">
+import * as THREE from 'three';import {loadCharacter,Avatar,loadTex} from '../js/avatar.js';import {jerseyTexture,kitPalette} from '../js/kit.js';
+const q=new URLSearchParams(location.search);const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);r.shadowMap.enabled=true;r.toneMapping=THREE.ACESFilmicToneMapping;document.body.append(r.domElement);
+const s=new THREE.Scene();s.background=new THREE.Color('#8fb0c8');const L=new THREE.DirectionalLight('#fff0dc',3);L.position.set(2,4,3);L.castShadow=true;L.shadow.camera.left=-4;L.shadow.camera.right=4;L.shadow.mapSize.set(2048,2048);L.shadow.bias=-.0004;L.shadow.normalBias=.02;s.add(L,L.target);s.add(new THREE.HemisphereLight('#cfe4ff','#8a7a60',1.2));
+const ids=(q.get('ids')||'shibu,shino,vicky,vivi,neko,rubi,raka,fumi,vito,bima').split(',');const fab=await loadTex('assets/tex/fabric_n.webp',{srgb:false,repeat:true});fab.repeat.set(9,9);
+const team={name:'Garuda',c1:'#c8102e',c2:'#14213d',c3:'#ffd166',pattern:+(q.get('p')||2)};
+const av=[];for(let i=0;i<ids.length;i++){const a=await loadCharacter(ids[i]);const v=new Avatar(a,{jersey:jerseyTexture(team,String(i+1),ids[i]),pal:kitPalette(team),fabric:fab,height:a.meta.male?1.85:1.7});v.root.position.x=(i-(ids.length-1)/2)*+(q.get('gap')||.95);v.root.rotation.y=+(q.get('ry')||0);
+ if(q.get('pose')!=='t'){v.b.leftUpperArm.rotation.z=-1.2;v.b.rightUpperArm.rotation.z=1.2;}
+ if(q.get('pose')==='squat'){v.b.leftUpperLeg.rotation.set(-1.1,0,.25);v.b.rightUpperLeg.rotation.set(-1.1,0,-.25);v.b.leftLowerLeg.rotation.x=v.b.rightLowerLeg.rotation.x=1.6;v.b.hips.position.y*=.68;v.b.spine.rotation.x=.4;}
+ s.add(v.root);v.root.updateMatrixWorld(true);v.setExpr(JSON.parse(q.get('ex')||'{}'));v.updateFace(1);v.updateFace(1);v.updateHair(.02);av.push(v)}
+const c=new THREE.PerspectiveCamera(+(q.get('fov')||30),innerWidth/innerHeight,.05,50);const cy=+(q.get('y')||.95);c.position.set(+(q.get('x')||0),cy+ +(q.get('dy')||0),+(q.get('d')||9));c.lookAt(+(q.get('x')||0),cy,0);r.render(s,c);r.render(s,c);document.title='ok';
+</script>

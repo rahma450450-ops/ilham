@@ -1,0 +1,11 @@
+<!DOCTYPE html><body style="margin:0"><script type="importmap">{"imports":{"three":"../vendor/three.module.min.js","three/addons/":"../vendor/addons/"}}</script>
+<base href="../"><script type="module">
+import * as THREE from 'three';import {loadCharacter,Avatar,loadTex} from '../js/avatar.js';import {jerseyTexture,kitPalette} from '../js/kit.js';import {Animator,C,P} from '../js/anim.js';
+const q=new URLSearchParams(location.search);const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);r.shadowMap.enabled=true;r.toneMapping=THREE.ACESFilmicToneMapping;document.body.append(r.domElement);
+const s=new THREE.Scene();s.background=new THREE.Color('#8fb0c8');const L=new THREE.DirectionalLight('#fff0dc',3);L.position.set(2,6,4);s.add(L);s.add(new THREE.HemisphereLight('#cfe4ff','#8a7a60',1.2));s.add(new THREE.GridHelper(40,40));
+const fab=await loadTex('assets/tex/fabric_n.webp',{srgb:false,repeat:true});fab.repeat.set(9,9);const team={name:'Garuda',c1:'#c8102e',c2:'#14213d',c3:'#ffd166',pattern:2};
+const list=eval(q.get('list'));const ids=['raka','neko','fumi','shino'];const cols=+(q.get('cols')||8),gx=1.5,gy=2.6;const rows=Math.ceil(list.length/cols);
+for(let i=0;i<list.length;i++){const [clip,t]=list[i];const a=await loadCharacter(ids[(q.get('mix')?i:0)%4]);const v=new Avatar(a,{jersey:jerseyTexture(team,String(i+1),'x'),pal:kitPalette(team),fabric:fab,height:1.8});const an=new Animator(v);if(Array.isArray(clip.keys)){an.clip=clip;an.ct=t}else an.idle=clip;an.update(.0001,{x:0,z:q.get('v')||0});if(q.get('v')){for(let k=0;k<40+i*3;k++)an.update(1/60,{x:0,z:+q.get('v')});}
+v.root.position.set((i%cols-(cols-1)/2)*gx,-(Math.floor(i/cols)-(rows-1)/2)*gy-.9+(clip.jump&&t>clip.jump&&t<clip.jump+.6?.35:0),0);v.root.rotation.y=+(q.get('ry')||.7);s.add(v.root);v.root.updateMatrixWorld(true)}
+const c=new THREE.PerspectiveCamera(20,innerWidth/innerHeight,.05,90);c.position.set(0,0,+(q.get('d')||rows*gy*2.9));c.lookAt(0,0,0);r.render(s,c);r.render(s,c);document.title='ok';
+</script>
