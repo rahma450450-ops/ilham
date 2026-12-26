@@ -17,9 +17,9 @@ export function paintJersey(g, x, y, w, h, team, num, name, back) {
   if (p === 7) { g.fillRect(0, 0, 130, 512); g.fillRect(382, 0, 130, 512); g.fillStyle = c3; g.fillRect(130, 0, 6, 512); g.fillRect(376, 0, 6, 512); }
   // number + name
   const ink = team.ink || (isDark(c1) ? '#ffffff' : '#14181f'); g.textAlign = 'center'; g.lineJoin = 'round';
-  const nY = back ? 268 : 232, sz = back ? 168 : 104; g.font = `800 ${sz}px "Saira Condensed","Arial Narrow",Impact,sans-serif`; g.lineWidth = sz * .1; g.strokeStyle = ink === '#ffffff' ? mix(c1, '#000000', .55) : '#ffffff'; g.strokeText(num, 256, nY); g.fillStyle = ink; g.fillText(num, 256, nY);
-  if (back) { g.font = '700 38px "Saira Condensed","Arial Narrow",Impact,sans-serif'; g.lineWidth = 5; const n = name.toUpperCase().slice(0, 12); g.strokeText(n, 256, 118, 190); g.fillText(n, 256, 118, 190); }
-  else { g.font = '700 26px "Saira Condensed","Arial Narrow",Impact,sans-serif'; g.lineWidth = 4; const n = team.name.toUpperCase(); g.strokeText(n, 256, 134, 170); g.fillText(n, 256, 134, 170); }
+  const nY = back ? 268 : 232, sz = back ? 168 : 104; g.font = `800 ${sz}px "Barlow Condensed","Arial Narrow",Impact,sans-serif`; g.lineWidth = sz * .1; g.strokeStyle = ink === '#ffffff' ? mix(c1, '#000000', .55) : '#ffffff'; g.strokeText(num, 256, nY); g.fillStyle = ink; g.fillText(num, 256, nY);
+  if (back) { g.font = '700 38px "Barlow Condensed","Arial Narrow",Impact,sans-serif'; g.lineWidth = 5; const n = name.toUpperCase().slice(0, 12); g.strokeText(n, 256, 118, 190); g.fillText(n, 256, 118, 190); }
+  else { g.font = '700 26px "Barlow Condensed","Arial Narrow",Impact,sans-serif'; g.lineWidth = 4; const n = team.name.toUpperCase(); g.strokeText(n, 256, 134, 170); g.fillText(n, 256, 134, 170); }
   g.restore();
 }
 export function jerseyTexture(team, num, name) {
