@@ -38,4 +38,8 @@
 **Status (27 Des):**
 - Preview lengkap sudah dicek; diperbaiki: error rotasi pinggul di adegan S08, syal/jubah yang melompat di awal adegan, bara api yang menutupi wajah Kala, posisi matahari di adegan akhir, dan sinar emas yang terlalu silau.
 - Musik + efek suara selesai (`tools/audio.py`, 150 BPM, disinkronkan dengan daftar kejadian film).
-- Render final 1080p berjalan. Cara render ulang ada di `anime-fight/README.md`.
+- **SELESAI.** Video final: `anime-fight/ARKA-x-KALA.mp4` (1920x1080, 24 fps, 120 detik, 63 MB, dengan suara). Versi kualitas tinggi 118 MB hanya dikirim lewat chat karena melebihi batas GitHub 100 MB. Cara render ulang ada di `anime-fight/README.md`.
+
+**Ide lanjutan (belum dikerjakan):** suara karakter/teriakan, versi vertikal 9:16 untuk TikTok/Reels, subtitle/dialog, ganti nama atau warna karakter, episode berikutnya.
+
+**Untuk melanjutkan di akun lain:** beri akses repo `ilham`, branch `claude/practical-hypatia-3rk1nk`, lalu minta baca `point.md` dan `anime-fight/README.md`. Model, klip gerakan, dan font tidak ada di repo, jadi harus diunduh ulang dari sumber yang tertulis di README.
