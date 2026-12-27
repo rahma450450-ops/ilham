@@ -39,7 +39,7 @@
 | `js/game.js` | pemain, kamera, jam sekolah, nilai, naik kelas, wisuda, simpanan |
 
 ### Cara menjalankan
-- Buka tautan artifact, atau jalankan server statis di folder repo (contoh `python3 -m http.server`) lalu buka `index.html`.
+- Buka artifact https://claude.ai/artifact/Qr1YNiyYgpGY7gvYDFoGx3 (privat, hanya pemilik akun), atau jalankan server statis di folder repo (contoh `python3 -m http.server`) lalu buka `index.html`.
 - Simpanan otomatis di browser tiap pergantian jam. Ada juga kode simpanan di menu Pengaturan untuk pindah perangkat atau akun.
 
 ### Kontrol
