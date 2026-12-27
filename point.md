@@ -33,11 +33,33 @@
 | `js/world.js` | gedung, lapangan, taman, navigasi, tabrakan |
 | `js/data.js` | siswa, guru, jadwal, soal, dialog, misi |
 | `js/npc.js` | perilaku siswa dan guru sesuai jadwal |
+| `js/audio.js` | musik, bel, dan efek suara (dibuat langsung oleh browser) |
+| `js/ui.js`, `css/game.css`, `index.html` | tampilan, menu, dialog, kuis, rapor |
+| `js/fight.js` | pertarungan, hindar, bos, guru yang melerai |
+| `js/game.js` | pemain, kamera, jam sekolah, nilai, naik kelas, wisuda, simpanan |
+
+### Cara menjalankan
+- Buka tautan artifact, atau jalankan server statis di folder repo (contoh `python3 -m http.server`) lalu buka `index.html`.
+- Simpanan otomatis di browser tiap pergantian jam. Ada juga kode simpanan di menu Pengaturan untuk pindah perangkat atau akun.
+
+### Kontrol
+- HP: geser kiri jalan, geser kanan lihat, tombol kuning interaksi, Pukul/Tendang/Hindar, tombol Kamera ganti FPP/TPP, "Antar aku" jalan otomatis ke tujuan, "Percepat" mempercepat waktu.
+- PC: WASD, Shift lari, E interaksi, klik/J pukul, K tendang, Spasi hindar, V kamera, F antar aku, M menu.
+
+### Keseimbangan (hasil simulasi)
+- Kekuatan awal 4. Bot asal pukul menang 1 dari 12 lawan satu anak geng; bot yang rajin menghindar menang 8 dari 10.
+- Tolla mulai bisa dikalahkan di kekuatan sekitar 24, Bagas sekitar 36. Syarat menantang bos: kalahkan 3 anak buahnya.
+- Kekuatan naik dari samsak, PJOK, push-up, makan, latihan bareng, dan menang bertarung.
 
 ### Status
-- [x] Karakter, animasi, dunia, data, perilaku NPC (sudah diuji 2 hari penuh tanpa NPC nyangkut)
-- [ ] Kontrol pemain, pertarungan, kuis, rapor, menu, suara, simpanan
-- [ ] Uji akhir dan publikasi
+- [x] Semua bagian permainan selesai.
+- [x] Diuji otomatis: puluhan hari sekolah di kelas X, XI, XII, rapor semester, naik kelas, tinggal kelas, kelulusan dan wisuda, bos, kontrol sentuh, keyboard, simpan/muat. Tanpa error.
+- [ ] Belum diuji di HP sungguhan (kelancaran gambar bisa berbeda). Kualitas gambar menyesuaikan otomatis, dan bisa diatur di Pengaturan.
+
+### Bug yang sudah diperbaiki
+- "Antar aku" macet di titik yang terhalang kursi dan tetap mengejar tujuan lama saat jam berganti.
+- Pukulan samsak mengenai teman di sebelah.
+- Kamera tertutup kepala siswa lain, pagar menghalangi kamera, dialog menutupi wajah di HP.
 
 ---
 
