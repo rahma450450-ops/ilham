@@ -232,7 +232,7 @@ SIM.stage=function(dow,ph){ // guru & staf
   bk.do({k:'keliling',m:'keliling',rute:PATROL2,s:{x:20,z:-12,y:.02}},2);kep.do({k:'jaga',s:{x:-22,z:-12,y:.02,yaw:Math.PI/2},pose:'rest'},3)};
 const PATROL=[[-12,-20,.15],[0,-20,.15],[13,-20,.15],[-10,-20,3.75],[4,-20,3.75],[14,-20,3.75]],PATROL2=[[-19.6,-10],[-19.6,6],[0,12.7],[19.6,6],[20,-10],[0,-17.8],[27,-1.6,.15],[-10,13]];
 SIM.step=function(dt){
-  this.t+=dt;this.pt+=dt;const G=this.grid;G.clear();for(const n of this.all){if(n.off)continue;const k=((n.pos.x+60)|0)*200+((n.pos.z+60)|0);let a=G.get(k);if(!a)G.set(k,a=[]);a.push(n)}
+  this.t+=dt;const G=this.grid;G.clear();for(const n of this.all){if(n.off)continue;const k=((n.pos.x+60)|0)*200+((n.pos.z+60)|0);let a=G.get(k);if(!a)G.set(k,a=[]);a.push(n)}
   let k=this.quiet?12:2;while(k>0&&this.q.length){const n=this.q.shift();if(n.off||!n.mv||n.mv.st!=='plan')continue;k--;const b=n.beh,s=n.target(),t=s.sit?{x:s.ax,z:s.az,y:s.y}:{x:s.x,z:s.z,y:s.y||0},p=findPath(n.pos,t);
     if(!p||!p.length){this.fail=(this.fail||0)+(p?0:1);if(!p){n.pos.set(t.x,groundY(t.x,t.z,t.y),t.z)}n.mv={st:'jalan',path:[{x:t.x,z:t.z,l:levelOf(t.y)}],i:0,len:1};continue}
     const L=p[p.length-1];if(navOpen(t.x,t.z,levelOf(t.y))||hyp(L.x-t.x,L.z-t.z)<.7){L.x=t.x;L.z=t.z}let len=0,px=n.pos.x,pz=n.pos.z;for(const w of p){len+=hyp(w.x-px,w.z-pz);px=w.x;pz=w.z}n.mv={st:'jalan',path:p,i:0,len};n.stuck=0}

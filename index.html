@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>SMA Nusantara 1</title>
+<meta name="claude:search" content="Game 3D sekolah SMA bergaya anime dalam bahasa Indonesia. Pemain menjadi siswa baru: ikut apel, duduk dan belajar di kelas, menjawab soal, jajan di kantin, berteman dengan 80 siswa, melawan geng sekolah, lalu naik kelas sampai lulus. Kamera bisa orang pertama atau orang ketiga, kontrol sentuh dan keyboard. School life simulator, open world anime high school game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#1b2a55">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<canvas id="c" aria-label="Dunia 3D SMA Nusantara 1"></canvas>
+<div id="hud" hidden>
+  <div id="stat"><div id="who"><b id="pname"></b><span id="pcls"></span></div>
+    <div class="bar hp"><i id="hpb"></i><span id="hpt"></span></div><div class="bar en"><i id="enb"></i></div><div id="uang"></div></div>
+  <div id="clock"><div id="jam"><b id="tm"></b><span id="dy"></span></div><div id="ph"></div><div id="pb"><i></i></div></div>
+  <div id="kanan"><canvas id="map" width="236" height="236" aria-label="Peta kecil"></canvas><div id="tb"><button id="bcam" type="button">Kamera</button><button id="bmenu" type="button">Menu</button></div></div>
+  <div id="goal"><span id="gt"></span><button id="bauto" type="button">Antar aku</button><button id="bff" type="button">Percepat</button></div>
+  <div id="boss" hidden><b></b><div class="bar hp"><i></i></div></div>
+  <div id="marks"></div><div id="sub" hidden><b></b><span></span></div><div id="toast" aria-live="polite"></div>
+  <div id="pad"><div id="stick"><i></i></div></div>
+  <div id="btns"><button id="bE" type="button" hidden></button><button id="bP" type="button">Pukul</button><button id="bK" type="button">Tendang</button><button id="bD" type="button">Hindar</button><button id="bR" type="button">Lari</button></div>
+  <div id="keys"></div>
+</div>
+<div id="flash"></div><div id="fade"></div>
+<div id="panel" hidden></div>
+<div id="load"><div class="logo"><small>Kehidupan sekolah, versi kamu</small><h1>SMA Nusantara 1</h1></div><div id="lb"><i></i></div><p id="lt">Memuat…</p></div>
+<script>window.onerror=function(m,s,l){var e=document.getElementById('lt');if(e)e.textContent='Ada masalah saat memuat: '+m+' ('+(s||'').split('/').pop()+':'+l+')'};</script>
+<script src="vendor/three.min.js"></script>
+<script src="js/core.js"></script><script src="js/mocap.js"></script><script src="js/charmesh.js"></script><script src="js/charanim.js"></script><script src="js/looks.js"></script><script src="js/world.js"></script><script src="js/data.js"></script><script src="js/npc.js"></script><script src="js/audio.js"></script><script src="js/ui.js"></script><script src="js/fight.js"></script><script src="js/game.js"></script>
+</body>
+</html>
