@@ -1,5 +1,48 @@
 # Catatan Diskusi
 
+> File ini dicatat terus supaya diskusi bisa dilanjutkan di akun lain. Unduh file ini, lalu buka repo `ilham` branch `claude/gracious-gauss-ob1ey1`.
+
+## 2026-12-26/27: Game 3D "SMA Nusantara 1"
+
+### Permintaan
+- Game 3D sekolah SMA gaya "AAA", karakter anime.
+- 80 siswa kelas 1–3, semua berbeda. Cara jalan dan duduk tidak kaku. Bisa belajar.
+- Kamera bisa FPP (orang pertama) dan luar (orang ketiga).
+- Guru dengan tubuh berbeda-beda, jadwal seperti sekolah nyata, apel, ekspresi siswa, pacaran antar siswa.
+- Bos gangster: Bagas dan Tolla, keduanya kelas XII.
+- Naik kelas dan kelulusan. 1 tahun ajaran = 8 jam dunia nyata.
+- Pemain bisa bertarung, tapi lemah.
+- Tiap kelas punya siswa Sangar, Baik, Cantik, Licik, Imut, Komedi.
+- Lengkap, kontrol gampang, jangan ada bug.
+
+### Keputusan
+- Dibuat sebagai game web (Three.js r160), jalan di browser HP dan PC tanpa instal. Semua kode di `js/`, pustaka di `vendor/`.
+- Gerakan manusia memakai data motion capture CMU (wajib dicantumkan di kredit).
+- 1 hari sekolah = 12 menit nyata, 40 hari = 1 tahun ajaran = tepat 8 jam. Ada pilihan kecepatan 1x/2x/4x.
+- 6 kelas: X-1, X-2, XI IPA, XI IPS, XII IPA, XII IPS. 12 guru mapel + kepsek, BK, satpam, ibu kantin, petugas UKS, penjaga.
+- Bagas dan Tolla tidak lulus-lulus sampai pemain sampai di kelas XII.
+- Pacaran dibuat polos: gandengan, duduk berdua, emote hati.
+- KKM 70, kehadiran minimal 75%, poin pelanggaran di bawah 100 untuk naik kelas.
+
+### Isi file
+| File | Isi |
+|---|---|
+| `js/core.js` | fungsi bantu |
+| `js/mocap.js` | 43 gerakan motion capture |
+| `js/charmesh.js`, `js/charanim.js`, `js/looks.js` | tubuh, rambut, wajah, animasi, penampilan |
+| `js/world.js` | gedung, lapangan, taman, navigasi, tabrakan |
+| `js/data.js` | siswa, guru, jadwal, soal, dialog, misi |
+| `js/npc.js` | perilaku siswa dan guru sesuai jadwal |
+
+### Status
+- [x] Karakter, animasi, dunia, data, perilaku NPC (sudah diuji 2 hari penuh tanpa NPC nyangkut)
+- [ ] Kontrol pemain, pertarungan, kuis, rapor, menu, suara, simpanan
+- [ ] Uji akhir dan publikasi
+
+---
+
+# Catatan lama
+
 ## 2026-12-26: Instalasi plugin `claude-code-setup`
 
 - Perintah `/plugin install claude-code-setup@claude-plugins-official` **gagal**: `/plugin` tidak tersedia di sesi cloud.
