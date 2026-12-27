@@ -9,6 +9,7 @@ UI.toast=function(t,c=''){const b=$('#toast');for(const e of b.children)if(e.tex
 UI.sub=function(n,t,d=3.2){const s=$('#sub');s.children[0].textContent=n||'';s.children[1].textContent=t;s.hidden=false;this.subT=d};
 UI.flash=function(o=.8){const f=$('#flash');f.style.transition='none';f.style.opacity=o;requestAnimationFrame(()=>{f.style.transition='opacity .5s';f.style.opacity=0})};
 UI.fade=function(on){$('#fade').style.opacity=on?1:0;return new Promise(r=>setTimeout(r,G.fast?0:460))};
+UI.sub0=function(){this.subT=0;$('#sub').hidden=true};
 UI.say=function(n,t,d){if(this.bub.length>4){const o=this.bub.shift();o.e.remove()}for(const b of this.bub)if(b.n===n){b.e.remove();b.t=0}this.bub=this.bub.filter(b=>b.t>0);const e=h('div',{className:'bub',textContent:t});$('#marks').append(e);this.bub.push({n,e,t:d})};
 UI.pop=function(x,y,z,t,c=''){if(this.num.length>9){this.num.shift().e.remove()}const e=h('div',{className:'num '+c,textContent:t});$('#marks').append(e);this.num.push({x,y,z,e,t:.95})};
 UI.set=function(id,v){const c=this.cache||(this.cache={});if(c[id]!==v){c[id]=v;$(id).textContent=v}};

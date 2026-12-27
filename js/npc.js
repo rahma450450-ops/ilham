@@ -215,7 +215,7 @@ SIM.free=function(st,ph){const R=rnd,done=new Set(),ek=ph.id==='ekskul';
   B.forEach((n,i)=>{const h=W.hoops[1],a=(i/Math.max(1,B.length-1)-.5)*1.7,r=i%2?4.2:5.6;n.do({k:'basket',m:'basket',s:{x:h.x-r*Math.cos(a),z:h.z+r*Math.sin(a),y:.02,yaw:Math.PI/2}},R.range(0,2))})};
 SIM.stroll=function(n,o){n.do({k:'gandeng',m:'gandeng',v:.95,s:{x:-10+rnd.range(-3,3),z:12.7,y:.02}},rnd.range(0,2));n.wantPair=o;o.do({k:'temui',m:'diam',s:{x:-10.6,z:13.2,y:.02}},rnd.range(0,2))};
 SIM.stage=function(dow,ph){ // guru & staf
-  const T=this.t,Tn=this.tea,G=W.spots.guru,seat=(n,i)=>{const s=G.find(q=>q.used===n)||G.find(q=>!q.used);if(s){s.used=n;if(!(n.beh&&n.beh.s===s&&!n.next))n.do({k:'guru',m:'guru',s,claim:[s]},rnd.range(0,4))}else n.do({k:'jaga',s:{x:-25.4,z:-14.6+(i%6)*1.05,y:W.FL0,yaw:-Math.PI/2}},2)};
+  const T=this.t,Tn=this.tea,G=W.spots.guru,seat=(n,i)=>{const s=G.find(q=>q.used===n)||G.find(q=>!q.used);if(s){s.used=n;if(!(n.beh&&n.beh.s===s&&!n.next))n.do({k:'guru',m:'guru',s,claim:[s]},rnd.range(0,4))}else n.do({k:'jaga',s:{x:-24.85,z:-14.6+(i%6)*1.05,y:W.FL0,yaw:-Math.PI/2}},2)};
   const S=this.by;for(const n of this.staff)if(n.off){n.off=false;n.ch.group.visible=true}
   if(!S.Satpam.beh)S.Satpam.do({k:'jaga',s:W.spots.satpam,pose:'rest',say:['Selamat pagi, Nak.','Topi dan dasi dipakai, ya.','Hati-hati di jalan.']});
   if(!S['Ibu Kantin'].beh)S['Ibu Kantin'].do({k:'dagang',s:W.spots.ibukantin});
@@ -249,5 +249,5 @@ SIM.basket=function(dt){const B=this.ball,m=B.m;B.ps=B.ps.filter(n=>n.beh&&n.beh
 // ---------- gambar & LOD ----------
 const _fr=new THREE.Frustum(),_pm=new THREE.Matrix4(),_sp=new THREE.Sphere(new THREE.Vector3(),1.3);
 SIM.draw=function(dt,cam,frame,Q3){const cp=cam.position,cr=roomOf(cp),A=[];_pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);_fr.setFromProjectionMatrix(_pm);
-  for(const n of this.all){if(n.off){n.ch.group.visible=false;if(n.emo)n.emo.visible=false;continue}const p=n.pos;n.dist=hyp(p.x-cp.x,p.y+1.2-cp.y,p.z-cp.z);const r=roomOf(p);let v=true;if(cr>=0&&r>=0&&r!==cr)v=false;else if(cr<0&&r>=0&&n.dist>24)v=false;else if(n.dist>85)v=false;n.rv=v;n.ch.U.uIn.value=r>=0?1:0;A.push(n)}
+  for(const n of this.all){if(n.off){n.ch.group.visible=false;if(n.emo)n.emo.visible=false;continue}const p=n.pos;n.dist=hyp(p.x-cp.x,p.y+1.2-cp.y,p.z-cp.z);const r=roomOf(p);let v=true;if(Math.abs(p.y+.9-cp.y)<1.5&&hyp(p.x-cp.x,p.z-cp.z)<(this.near||0)&&!n.keep)v=false;else if(cr>=0&&r>=0&&r!==cr)v=false;else if(cr<0&&r>=0&&n.dist>24)v=false;else if(n.dist>85)v=false;n.rv=v;n.ch.U.uIn.value=r>=0?1:0;A.push(n)}
   A.sort((a,b)=>a.dist-b.dist);let k=0;for(const n of A){let v=n.rv&&k<this.maxVis;_sp.center.set(n.pos.x,n.pos.y+.9,n.pos.z);const inF=v&&_fr.intersectsSphere(_sp);if(v&&!inF&&n.dist>this.shadowR)v=false;if(v)k++;const d=n.dist,e=!inF?6:d<9?1:d<20?2:d<38?3:5;if(v)n.ch.setLod(d<Q3.lod||n.fight?0:1,d<this.outR&&Q3.outline,Q3.shadow&&d<this.shadowR);n.draw(dt,v,(frame+n.fr)%e===0||!n.vis)}};
