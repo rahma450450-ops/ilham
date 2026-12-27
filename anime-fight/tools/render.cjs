@@ -1,0 +1,15 @@
+// node render.cjs sheet <out.jpg> f1,f2,...|S10:0,.3,.5 [w h]   |   node render.cjs seq <outdir> f0 f1 [w h ss]
+const {chromium}=require('playwright');const fs=require('fs');
+const [,,mode,out,...a]=process.argv;const PORT=process.env.PORT||8123;
+(async()=>{const seq=mode==='seq';const W=+(a[seq?2:1]||(seq?1920:640)),H=+(a[seq?3:2]||(seq?1080:360)),ss=+(a[seq?4:3]||1);
+const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-gpu-watchdog']});const p=await b.newPage({viewport:{width:W,height:H}});
+p.on('console',m=>{const t=m.text();if(!/GPU stall|ReadPixels|toNonIndexed/.test(t))console.log('>',t.slice(0,900))});p.on('pageerror',e=>console.log('ERR',e.message,(e.stack||'').slice(0,500)));
+await p.goto(`http://127.0.0.1:${PORT}/film.html`);await p.evaluate(()=>Promise.all([document.fonts.load('40px Anton'),document.fonts.load('20px Inter')]));
+const info=await p.evaluate(([W,H,ss])=>init(W,H,ss),[W,H,ss]);console.log(JSON.stringify(info));
+const grab=(q)=>p.evaluate(async q=>{const c=S.r.domElement;return c.toDataURL('image/jpeg',q).split(',')[1];},q);
+if(mode==='events'){fs.writeFileSync(out,JSON.stringify(await p.evaluate(()=>{frame(0,true);return events()})));}
+else if(mode==='seq'){fs.mkdirSync(out,{recursive:true});const f0=+a[0],f1=+a[1];for(let f=f0;f<f1;f++){const fn=`${out}/${String(f).padStart(5,'0')}.jpg`;const has=fs.existsSync(fn)&&fs.statSync(fn).size>0;const nx=`${out}/${String(f+1).padStart(5,'0')}.jpg`;if(has&&fs.existsSync(nx))continue;const t=Date.now();await p.evaluate(f=>{frame(f)},f);const d=await grab(.94);fs.writeFileSync(fn+'.tmp',Buffer.from(d,'base64'));fs.renameSync(fn+'.tmp',fn);if(f%24===0)console.log(f,Date.now()-t,'ms');}}
+else {let fr=[];for(const tok of a[0].split(';')){if(tok.includes(':')){const[n,ts]=tok.split(':');const[t0,dur]=await p.evaluate(n=>{const s=SHOTS.find(s=>s.n===n);return[s.t0,s.dur]},n);const L=ts.startsWith('*')?Array.from({length:+ts.slice(1)},(_,i,N=+ts.slice(1))=>dur*(i+.5)/N):ts.split(',').map(Number);for(const x of L)fr.push([Math.min(Math.floor((t0+x)*24),Math.ceil((t0+dur)*24)-1),n+' '+x.toFixed(2)]);}else for(const f of tok.split(','))fr.push([+f,f]);}
+ const im=[];for(const[f,l]of fr){const t=Date.now();await p.evaluate(f=>{frame(f)},f);im.push([await grab(.9),l]);if(process.env.V)console.log(l,Date.now()-t);}
+ const cols=+(process.env.COLS||4);const pg=await b.newPage({viewport:{width:cols*W,height:Math.ceil(im.length/cols)*H}});await pg.setContent('<body style="margin:0;background:#000;display:grid;grid-template-columns:repeat('+cols+','+W+'px)">'+im.map(([d,l])=>`<div style="position:relative;height:${H}px"><img width=${W} height=${H} src="data:image/jpeg;base64,${d}"><b style="position:absolute;left:4px;top:2px;color:#0f0;font:14px monospace;text-shadow:0 0 3px #000">${l}</b></div>`).join(''));await pg.screenshot({path:out,type:'jpeg',quality:85});}
+await b.close();})().catch(e=>{console.log('FAIL',e.message.slice(0,1500));process.exit(1)});
