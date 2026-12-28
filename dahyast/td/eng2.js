@@ -1,4 +1,4 @@
-const W=960,H=540,V3=(a,b,c)=>new T.Vector3(a,b,c),lerp=(a,b,u)=>a+(b-a)*u,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=x=>{x=cl(x);return x*x*(3-2*x)},eo=(x,p=3)=>1-Math.pow(1-cl(x),p),ei=(x,p=3)=>Math.pow(cl(x),p);
+const W=innerWidth,H=innerHeight,V3=(a,b,c)=>new T.Vector3(a,b,c),lerp=(a,b,u)=>a+(b-a)*u,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=x=>{x=cl(x);return x*x*(3-2*x)},eo=(x,p=3)=>1-Math.pow(1-cl(x),p),ei=(x,p=3)=>Math.pow(cl(x),p);
 const L=new T.LoadingManager(),GL=new GLTFLoader();GL.register(p=>new VRMLoaderPlugin(p));GL.register(p=>new VRMAnimationLoaderPlugin(p));
 const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(W,H);document.body.append(R.domElement);R.toneMapping=T.NoToneMapping;
 const S=new T.Scene(),C=new T.PerspectiveCamera(30,W/H,.05,200);const key=new T.DirectionalLight(0xffffff,2.6),amb=new T.AmbientLight(0xffffff,.7),rimL=new T.DirectionalLight(0xaa55ff,2);key.position.set(2,3.5,4);rimL.position.set(-3,3,-4);S.add(key,amb,rimL);

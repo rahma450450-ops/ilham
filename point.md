@@ -55,7 +55,9 @@
 - SFIGH: tubuh dari model yang sama, diperbesar; tiga kepala iblis (biru, abu, merah), zirah, kimono, dan katana semuanya bentuk 3D buatan kode. Rahang tiap kepala mengikuti suara.
 - Jumlah shot tetap 65, durasi 300 detik, suara dan subtitle sama dengan versi 1.
 - File: `dahyast/td/eng2.js` (mesin + karakter), `td/shots2.js` dan `td/shots3.js` (pose, kamera, latar tiap shot), `td/rend3.js` (render klip 3D), `anim3.py` (efek, teks, subtitle di atas klip), lalu `render.py` + `final.sh`.
-- Tiap shot dibuat 960x540 lalu diperbesar ke 1280x720. Kalau mau lebih tajam: ubah `W,H` di `eng2.js` dan `viewport` di `rend3.js`.
+- Shot 3D dirender 1280x720 asli (`RW`/`RH` untuk ukuran lain).
+- **Status: selesai dan dikirim ke user**: `dahyast.mp4` (225 MB) dan `dahyast_ringan.mp4` (61 MB), 300 detik, 7200 frame, audio -14,6 LUFS. Menunggu tanggapan user.
+- 11 shot tanpa karakter 3D (`prolog, galaxy, starsout, gate, cutuni, dark, kaboom, dust, m2, black, tbc`) masih memakai latar gambar, teks, dan efek dari versi 1.
 - Sumber pose: KayKit dan Quaternius (CC0), dari repo publik `madjin/vrm-samples` (file VRMA).
 - Lisensi model: metadata AvatarSample_C (VRoid) mengizinkan semua orang, adegan kekerasan, dan pemakaian komersial. Suara tetap tidak boleh komersial (lihat catatan di atas).
 - Keterbatasan: karakter mirip konsep user, bukan salinan persis gambarnya.

@@ -2,7 +2,7 @@
 import anim as v2
 from anim import *
 CUR = ['', 0.]
-P3 = lambda n: next((S + f'{d}/{n}.mp4' for d in ('v3b', 'v3') if os.path.exists(S + f'{d}/{n}.mp4')), None)
+P3 = lambda n: next((S + f'{d}/{n}.mp4' for d in ('v3c', 'v3b', 'v3') if os.path.exists(S + f'{d}/{n}.mp4')), None)
 @lru_cache(4)
 def clip3(n):
     c = cv2.VideoCapture(P3(n)); o = []; r = c.get(cv2.CAP_PROP_FPS)

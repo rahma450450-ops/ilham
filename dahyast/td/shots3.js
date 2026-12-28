@@ -5,4 +5,8 @@ Object.assign(SH,{
  cosmos:{d:7.5,th:'pur',bg:'cosmos',fog:[9,40],act:{},cam:fixc([-5,1.2,9],[0,2.6,-4],[4,2.4,3],[-2,3.2,-9],[50,42],[.08,-.05]),shake:.02},
  gate:{d:6.5,th:'red',bg:'gate',act:{},cam:fixc([0,.6,8],[0,3.4,-8],[0,1.4,2.5],[0,3.6,-12],[56,46]),shake:.05},
  redsky:{d:4,th:'red',bg:'redvoid',act:{F:{an:[[K+'Ranged_Magic_Raise',0,.03,.6,0]],kat:'r',ks:2.6,roar:()=>.8,p:()=>[0,0,-4]}},cam:fixc([-2.5,.4,5],[0,1,-4],[1.5,.7,3.2],[0,3.0,-4],[48,54],[.06,-.05]),shake:.04,wind:[1,6,-1]},
+ ...talkF('h3',2.3,2,[.75,.55],[Q+'Idle_Loop',0,.9],{o:[.32,.2,.12],d:[1.9,1.15],h:-.28,shake:.05,r:-.1,roar:()=>.75}),
+ ...talkF('h1b',3.4,0,[-.75,-.95],[Q+'Idle_Loop',0,.9],{bg:'gate',o:[-.35,.25,.15],d:[1.75,1.35],h:-.2,shake:.02}),
+ ...talkF('h3b',4.6,2,[.5,.8],[Q+'Idle_Loop',0,1],{bg:'explosion',o:[.33,.22,.13],d:[1.95,1.3],h:-.22,shake:.05,roar:up(3.4,3.7)}),
+ apa:{d:3.6,fps:12,th:'dark',bg:'blackvoid',key:1.0,amb:.45,act:{F:{an:[[K+'Hit_A',0,.4],[Q+'Idle_Loop',1.2,1.8]],lock:1,talk:1,roar:()=>.2,eye:1.5,r:(u,t)=>.3*Math.sin(t*3.2)}},cam:orbit('F','upperChest',{a:[.25,-.1],d:[2.7,2.1],h:-.1,f:36,o:[0,.12,0]}),shake:.02},
 });
