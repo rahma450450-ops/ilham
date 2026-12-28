@@ -21,3 +21,11 @@
 - Hasil cek container: **tidak ada GPU**. Hanya CPU Intel Xeon 2.30GHz (4 core) dan RAM 15 GB.
 - Model Claude berjalan di server terpisah, bukan di container ini. Hardware persis yang melayani sesi ini tidak bisa dilihat dari sini.
 - Kerja yang butuh GPU (render berat, training, Stable Diffusion) perlu PC sendiri yang punya GPU atau layanan GPU cloud.
+
+## 2026-12-28: Bikin video pakai Wan 2.2 (open source)
+
+- File Wan 2.2 TI2V-5B versi GGUF bisa diakses dari sesi cloud (repo Hugging Face `QuantStack/Wan2.2-TI2V-5B-GGUF`).
+- Ukuran: model Q4_K_M 3,43 GB + text encoder umt5 Q4_K_M 3,66 GB + VAE 1,41 GB = sekitar 8,5 GB. Di atas kertas muat di RAM 15 GB dan disk (sisa 60 GB).
+- **Belum diuji jalan.** Tanpa GPU, render lewat CPU 4 core bakal lambat; waktunya belum diukur.
+- Alternatif: konektor ElevenLabs punya Wan 2.5 dan Wan 2.6 (bukan 2.2, bukan lokal, memotong kredit).
+- Menunggu keputusan: jalur mana, dan ide/prompt videonya.
