@@ -45,4 +45,23 @@
 - Mesin: model video terbuka Wan 2.2 TI2V-5B varian Turbo (4 langkah), jalan di CPU. Satu klip 49 frame 832x480 sekitar 3 menit; total 62 klip, sekitar 3 jam.
 - Cara kerja: `kf.py` membuat gambar kunci (frame pertama), `mkjobs.py` berisi prompt gerak tiap klip, `prep.py` meng-encode, `vgen.py` membuat klip ke `vid/`, `anim.py` menyusun klip + efek + teks per shot, lalu `render.py` + `final.sh`.
 - Uji awal bagus: SFIGH (gambar asli user) ketiga kepalanya bergerak, Garron berjalan dan memukul.
-- Status: sisa klip sedang dibuat, lalu render akhir 5 menit.
+- **Status: ditolak user** ("jelek banget"). Jangan kembali ke video AI.
+
+## 2026-12-28 (lanjutan): versi 3, animasi 3D anime lewat kode
+
+- Permintaan user: buat pakai kode, cari pose supaya tidak kaku, waktu 30 menit, grafik harus bagus.
+- Mesin: three.js + three-vrm (gaya cel-shading dengan garis tepi) di Chromium tanpa layar. Karakter 3D bergerak dengan pose hasil rekaman gerak (mocap): pukulan, tendangan, tebasan, menghindar, jatuh, berjalan.
+- Garron: model VRoid AvatarSample_C diwarnai ulang (rambut hitam keunguan, mata ungu menyala) + zirah duri, lambang dada, dan jubah buatan kode.
+- SFIGH: tubuh dari model yang sama, diperbesar; tiga kepala iblis (biru, abu, merah), zirah, kimono, dan katana semuanya bentuk 3D buatan kode. Rahang tiap kepala mengikuti suara.
+- Jumlah shot tetap 65, durasi 300 detik, suara dan subtitle sama dengan versi 1.
+- File: `dahyast/td/eng2.js` (mesin + karakter), `td/shots2.js` dan `td/shots3.js` (pose, kamera, latar tiap shot), `td/rend3.js` (render klip 3D), `anim3.py` (efek, teks, subtitle di atas klip), lalu `render.py` + `final.sh`.
+- Tiap shot dibuat 960x540 lalu diperbesar ke 1280x720. Kalau mau lebih tajam: ubah `W,H` di `eng2.js` dan `viewport` di `rend3.js`.
+- Sumber pose: KayKit dan Quaternius (CC0), dari repo publik `madjin/vrm-samples` (file VRMA).
+- Lisensi model: metadata AvatarSample_C (VRoid) mengizinkan semua orang, adegan kekerasan, dan pemakaian komersial. Suara tetap tidak boleh komersial (lihat catatan di atas).
+- Keterbatasan: karakter mirip konsep user, bukan salinan persis gambarnya.
+
+### Cara melanjutkan versi 3
+
+1. Ambil model `.vrm` dan pose `.vrma` dari `madjin/vrm-samples`, taruh di `td/m/` dan `td/an/`. Pasang `three`, `@pixiv/three-vrm`, `@pixiv/three-vrm-animation`, lalu bundel `main.js` menjadi `lib.js` dengan esbuild.
+2. Klip 3D satu shot: `node rend3.js 8150 ../v3b vid nama_shot`. Pratinjau cepat: `./sheet2.sh hasil.jpg nama_shot:1.5`.
+3. Tambah efek dan teks: `python3 render.py 4 nama_shot`, lalu `./final.sh`.

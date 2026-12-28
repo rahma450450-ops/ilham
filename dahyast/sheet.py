@@ -1,6 +1,6 @@
 import sys,time
 from multiprocessing import Pool
-import anim as C
+import anim3 as C
 from fx import *
 def one(a):
     n,t=a; q=time.time()
