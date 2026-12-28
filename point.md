@@ -29,3 +29,11 @@
 - **Belum diuji jalan.** Tanpa GPU, render lewat CPU 4 core bakal lambat; waktunya belum diukur.
 - Alternatif: konektor ElevenLabs punya Wan 2.5 dan Wan 2.6 (bukan 2.2, bukan lokal, memotong kredit).
 - Menunggu keputusan: jalur mana, dan ide/prompt videonya.
+
+## 2026-12-28: Apakah Wan 2.2 5B setara Veo 3?
+
+- **Tidak setara.** Veo 3 di atasnya: gerakan, detail, kepatuhan ke prompt, dan bisa bikin audio + dialog sekaligus.
+- Wan 2.2 5B: 720p 24fps, klip sekitar 5 detik, tanpa suara. Versi 14B lebih bagus dari 5B, tapi umumnya masih di bawah Veo 3.
+- Kelebihan Wan 2.2: gratis, open source (Apache 2.0), bisa lokal, bisa dilatih LoRA.
+- Kalau butuh kualitas Veo: konektor ElevenLabs punya Veo 3.1 (memotong kredit).
+- Sumber: pengetahuan umum, bukan hasil tes sendiri.
