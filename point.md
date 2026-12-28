@@ -38,3 +38,11 @@
 3. Gambar AI (`gen/`) dan suara (`audio/`) harus dibuat ulang dengan `sdrun2.py` + `segall.py` dan `voices.py`, karena tidak ada di repo.
 4. Render: `python3 render.py 4`, lalu `./final.sh`. Satu shot saja: `python3 render.py 1 nama_shot`.
 5. Ide lanjutan: episode 2 (siapa suara misterius, apakah SFIGH benar-benar mati), versi 9:16 untuk TikTok/Shorts, suara SFIGH yang lebih jelas.
+
+## 2026-12-28 (lanjutan): versi 2, animasi sungguhan
+
+- User menolak versi 1 karena hanya gambar yang digerakkan kamera. Versi 2: tubuh karakter benar-benar bergerak.
+- Mesin: model video terbuka Wan 2.2 TI2V-5B varian Turbo (4 langkah), jalan di CPU. Satu klip 49 frame 832x480 sekitar 3 menit; total 62 klip, sekitar 3 jam.
+- Cara kerja: `kf.py` membuat gambar kunci (frame pertama), `mkjobs.py` berisi prompt gerak tiap klip, `prep.py` meng-encode, `vgen.py` membuat klip ke `vid/`, `anim.py` menyusun klip + efek + teks per shot, lalu `render.py` + `final.sh`.
+- Uji awal bagus: SFIGH (gambar asli user) ketiga kepalanya bergerak, Garron berjalan dan memukul.
+- Status: sisa klip sedang dibuat, lalu render akhir 5 menit.

@@ -1,7 +1,7 @@
 """render.py N [shot ...]  -> seg/<shot>.mp4 (N proses). Tanpa nama shot: semua yang belum ada."""
 import sys,os,subprocess,time
 from multiprocessing import Pool
-import scenes as C
+import anim as C
 from fx import *
 def one(n):
     t0=time.time(); a,b=round(C.ST[n]*FPS),round((C.ST[n]+C.INFO[n][0])*FPS); o=S+f'seg/{n}.mp4'
