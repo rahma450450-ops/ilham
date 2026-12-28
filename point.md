@@ -14,3 +14,10 @@
 1. Klik instal di kartu tersebut.
 2. Mulai sesi baru kalau plugin belum muncul di sesi ini.
 3. Repo `ilham` masih kosong (hanya `README.md`), jadi rekomendasi plugin baru berguna setelah ada kode.
+
+## 2026-12-28: GPU di sesi cloud Claude Code
+
+- Pertanyaan: Claude pakai GPU apa?
+- Hasil cek container: **tidak ada GPU**. Hanya CPU Intel Xeon 2.30GHz (4 core) dan RAM 15 GB.
+- Model Claude berjalan di server terpisah, bukan di container ini. Hardware persis yang melayani sesi ini tidak bisa dilihat dari sini.
+- Kerja yang butuh GPU (render berat, training, Stable Diffusion) perlu PC sendiri yang punya GPU atau layanan GPU cloud.
