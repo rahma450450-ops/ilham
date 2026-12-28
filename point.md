@@ -24,4 +24,15 @@
 - Suara SFIGH dan suara misterius: Piper bahasa Indonesia, diturunkan nadanya dan dilapis.
 - Gerakan: karakter dipotong per lapisan, kamera, mulut, petir, tebasan, pecahan layar, semuanya lewat skrip Python.
 - Kode ada di folder `dahyast/` (`timeline.py` = daftar 65 shot, `scenes.py` = isi tiap shot, `render.py` + `final.sh` = render dan gabung). Gambar, suara, dan video tidak disimpan di sini karena repo ini publik; dikirim lewat chat.
-- Status: audio selesai, rig dan efek selesai, sisa sekitar 20 gambar shot aksi lalu render akhir.
+- Gambar shot: 33 gambar baru selesai. Untuk shot aksi SFIGH dipakai gambar asli dari user (rig tiga kepala), karena hasil AI kurang mirip.
+- Kredit ElevenLabs terpakai 230 dari 250 (angka 239 yang sempat disebut di chat salah).
+- Lisensi: suara ElevenLabs paket gratis dan suara Piper Indonesia (dataset CC BY-NC-SA 4.0) tidak boleh untuk komersial. Kalau video mau dimonetisasi, ganti suaranya. Musik dan efek suara dibuat sendiri.
+- Kelemahan yang diketahui: beberapa kalimat SFIGH kurang jelas didengar karena suaranya sangat berat; subtitle menutupinya.
+
+### Cara melanjutkan di akun lain
+
+1. Unduh `dahyast.mp4` dari chat, dan siapkan dua gambar karakter asli.
+2. Berikan file ini + folder `dahyast/`. Ganti teks/durasi/suara di `timeline.py`, ganti gambar gerak di `scenes.py`.
+3. Gambar AI (`gen/`) dan suara (`audio/`) harus dibuat ulang dengan `sdrun2.py` + `segall.py` dan `voices.py`, karena tidak ada di repo.
+4. Render: `python3 render.py 4`, lalu `./final.sh`. Satu shot saja: `python3 render.py 1 nama_shot`.
+5. Ide lanjutan: episode 2 (siapa suara misterius, apakah SFIGH benar-benar mati), versi 9:16 untuk TikTok/Shorts, suara SFIGH yang lebih jelas.

@@ -29,6 +29,9 @@ def par(n, t, T, z=(1.02, 1.12), fx=(.5, .5), fy=(.5, .5), k=.05, sw=3., rot=(0,
     o = cam(b, X, Y, Z * (1 - k * .4 * u), Ro, dx * .6, dy * .6); M = mat(f.shape, X, Y, Z * (1 + k * u), Ro, dx, dy)
     if bk != 1: o = scale(o, bk)
     return over(o, cv2.warpAffine(f, M, (W, H), borderMode=cv2.BORDER_REFLECT), cv2.warpAffine(m, M, (W, H), borderMode=cv2.BORDER_REFLECT))
+def spot(n, nx, ny, t, T, z=(1.02, 1.12), fx=(.5, .5), fy=(.5, .5), k=.05, e=None, dx=0., dy=0.):
+    """posisi layar dari titik ternormalisasi pada karakter di par()"""
+    u = (e or ss)(t / T); h, w = im(n).shape[:2]; p = mat((h, w), lerp(*fx, u), lerp(*fy, u), lerp(*z, u) * (1 + k * u), 0, dx, dy) @ np.float32([nx * w, ny * h, 1]); return int(p[0]), int(p[1])
 def whip(f, t, d=.16, n=70, ang=0): return mblur(f, n * (1 - t / d), ang) if t < d else f
 def flash(f, t, t0, d=.25, col=(255, 255, 255), k=1.): return mixc(f, col, k * (1 - (t - t0) / d)) if t0 <= t < t0 + d else f
 def fade(f, t, T, a=.4, b=.4): return scale(f, ss(t / a if a else 1) * (ss((T - t) / b) if b else 1))
@@ -127,11 +130,21 @@ def bars(f, k):
 def g_eyes(t, T): f = par('g_eyes', t, T, (1.15, 1.28), k=.02, sw=2); f = bars(f, .56 * eo(t / .5) if t < 1.4 else lerp(.56, 1, eo((t - 1.4) / .4))); f = card(f, t - 1.5, 2.5, 'GARRON TI', 'PENGHANCUR UNIVERSAL', '破壊者', PURP) if t > 1.5 else f; f = flash(f, t, 1.45, .15, (255, 220, 245), .6); return finish(bloom(f, 190), t)
 def face2(t, T): b = bgc('gate', t, 1.5, .5, .35, blur=13, k=.6); return finish(bloom(gar(b, t, .264, 2.6 + .16 * ss(t / T), .5, 3, -40, 0, talk('face2', t)), 205), t)
 # =============================================================== SCENE 2
+def boss(b, t, z=.92, dx=0., dy=150., blades=(), col=CRIM, rot=0., **k):
+    """SFIGH asli + katana bercahaya di belakangnya; blades: (cx, cy, panjang, sudut)"""
+    if blades:
+        l = BLK.copy()
+        for q in blades: kat(l, q[0] + dx, q[1] + dy * .4, q[2], q[3], col, .024)
+        b = glowadd(b, l, 1, (5, 24))
+    return sfigh_on(b, t, .5, .5, z, rot, dx, dy, **k)
+def fan(u): return [(640 + (i - 1) * 190 * eo(cl(u * 2.6 - i * .35)), 470 - 60 * eo(cl(u * 2.6 - i * .35)), 640 * eo(cl(u * 2.6 - i * .35)), -90 + (i - 1) * 27) for i in range(3) if u * 2.6 > i * .35]
+def giant(t, lift=0.): return [(470, 210 - 30 * lift, 1250, -13 - 20 * lift)]
 def katana(t, T):
     if t < 1.15:
         i = int(cl((t - .1) / .4, 0, 2)); u = t - .1 - i * .4; f = scale(cam(im('katana'), (.3, .7, .5)[i], (.4, .5, .6)[i], (1.9, 1.7, 1.3)[i] + .3 * u, (12, -14, 3)[i]), .85); f = slashes(f, u, [(0, *((0, 600, 1280, 100), (1280, 640, 0, 60), (640, 760, 660, -40))[i], 30, 40)], life=.35); return finish(bloom(whip(f, max(0, u), .1, 50, (25, 150, 90)[i])), t)
-    u = t - 1.15; a = talk('katana', t); dx, dy = shake(t, 7 * a + 3); f = par('s_katana', u, T - 1.15, (1.28, 1.1), fy=(.42, .5), k=.05, dx=dx, dy=dy); f = rays(f, t, W / 2, 300, (70, 60, 255), .4); f = speed(f, t, 70, .85, (120, 120, 255), .4); return finish(bloom(motes(flash(f, u, 0, .2, (190, 190, 255)), t, 70, (60, 80, 255), (0, -110), (1, 4))), t)
-def t_exec(t, T): f = par('s_katana', t, T, (1.15, 1.35), k=.05); f = speed(f, t, 80, .7, (90, 90, 255), .6); f = title(scale(f, .7), t, T, 'DIMENSIONAL EXECUTION', 'JURUS RAJA SAMURAI', '次元処刑', CRIM); return finish(flash(bloom(f), t, 0, .2), t)
+    u = t - 1.15; a = talk('katana', t); dx, dy = shake(t, 7 * a + 3); b = rays(bgc('s_katana', t, 1.3 - .06 * u, blur=3, k=.62, mul=(.8, .8, 1.15)), t, W / 2, 330, (70, 60, 255), .4); f = boss(b, t, .9 + .02 * u, dx, 150 + dy, fan(u), talk=(a, a, a)); f = speed(f, t, 70, .85, (120, 120, 255), .35)
+    return finish(bloom(motes(flash(f, u, 0, .2, (190, 190, 255)), t, 70, (60, 80, 255), (0, -110), (1, 4))), t)
+def t_exec(t, T): f = boss(bgc('s_katana', t, 1.2, blur=3, k=.6), t, 1.0 + .06 * t, 0, 150, fan(2)); f = speed(f, t, 80, .7, (90, 90, 255), .6); f = title(scale(f, .75), t, T, 'DIMENSIONAL EXECUTION', 'JURUS RAJA SAMURAI', '次元処刑', CRIM); return finish(flash(bloom(f), t, 0, .2), t)
 def _sl(seed, n, t0, t1, big=True):
     r = R(seed, 71); o = []
     for i in range(n): a = r.uniform(0, math.pi); x, y = r.uniform(300, 980), r.uniform(160, 560); L = r.uniform(700, 1100) if big else r.uniform(200, 620); o.append((lerp(t0, t1, i / max(1, n)), x - math.cos(a) * L, y - math.sin(a) * L, x + math.cos(a) * L, y + math.sin(a) * L, r.uniform(14, 30) if big else r.uniform(5, 14), r.uniform(-90, 90)))
@@ -159,16 +172,16 @@ def unhurt(t, T):
 def h2b(t, T): a = talk('h2b', t); return finish(subs(closeS('h2b', t, T, 1, 2.85, .5, .22, 2, e=1 + .5 * math.sin(t * 22) * (t < 1.4), z1=1.1, sh=3), 'h2b', t), t)
 def face3(t, T): b = bgc('redvoid', t, 1.6, .3, .4, blur=13, k=.6, mul=(1.1, .7, .7)); return finish(bloom(gar(b, t, .262, 2.2 + .12 * ss(t / T), .5, 5, 150, 10, talk('face3', t)), 205), t)
 def finger(t, T):
+    FP = spot('g_finger', .79, .195, t, T, (1.05, 1.22), fy=(.5, .42), k=.05)
     f = par('g_finger', t, T, (1.05, 1.22), fy=(.5, .42), k=.05); 
     if t > 2.6: u = t - 2.6; f = scale(f, 1 - .35 * ss(u / .5)); f = aura(f, t, *FP, 10, 120 + 260 * u, 6, k=.9); l = BLK.copy(); cv2.circle(l, FP, int(8 + 16 * u + 4 * math.sin(t * 40)), (255, 235, 250), -1, cv2.LINE_AA); f = glowadd(f, l, 1, (8, 40)); f = speed(f, t, 70, .8, (255, 200, 235), .45 * ss(u)); f = flash(f, t, 2.6, .18, (255, 225, 245), .8)
     return finish(subs(bloom(motes(f, t, 40)), 'finger', t), t)
-FP = (640, 180)
 def dash(t, T):
     if t < .55: b = bgc('redvoid', t, 1.3, blur=6, k=.6); u = t / .55; f = gar(b, t, .34, 1.0, .5, 0, 0, 0); g = gar(b, t, .34, 1.0, .5, 0, -1500 * ei(u, 2), 0, mul=(1.5, 1.1, 1.4)); f = mix(f, mblur(g, 90), ss(u * 1.4)) if u > .25 else f; f = rush(f, t, 0, 50, (255, 210, 235), ss((u - .2) * 2)); return finish(bloom(f), t)
     u = t - .55; f = par('g_dash', u, T - .55, (1.02, 1.5), k=.14, e=lambda x: ei(x, 2)); f = zblur(f, .09 + .1 * u); f = speed(f, t, 130, .62, (255, 225, 245), .85); return finish(bloom(ca(whip(f, u, .12, 90), 4)), t)
-def punch(t, T): u = t / T; dx, dy = shake(t, 5 + 14 * u); f = par('g_punch', t, T, (1.04, 1.75), fx=(.5, .72), fy=(.5, .62), k=.2, dx=dx, dy=dy, e=lambda x: ei(x, 3)); f = zblur(f, .03 + .22 * ei(u, 2), W * .6, H * .55); f = aura(f, t, 760, 440, 60, 520, 6); f = speed(f, t, 130, .6, (255, 230, 250), .8); return finish(bloom(f), t)
+def punch(t, T): FP = spot('g_punch', .76, .6, t, T, (1.02, 1.6), (.5, .7), (.5, .6), .06, lambda x: ei(x, 4)); u = t / T; dx, dy = shake(t, 5 + 14 * u); f = par('g_punch', t, T, (1.02, 1.6), fx=(.5, .7), fy=(.5, .6), k=.06, dx=dx, dy=dy, e=lambda x: ei(x, 4)); f = zblur(f, .012 + .16 * ei(u, 4), *FP); f = aura(f, t, *FP, 60, 520, 6); f = speed(f, t, 110, .78, (255, 230, 250), .7); return finish(bloom(f), t)
 def hit(t, T):
-    b = par('s_hit', t, T, (1.35, 1.06), k=.04, dx=shake(t, 30 * math.exp(-t * 2.4))[0], dy=shake(t, 30 * math.exp(-t * 2.4))[1], e=eo)
+    a = 30 * math.exp(-t * 2.4); dx, dy = shake(t, a); r = eo(t / 1.4, 2); b = bgc('s_hit', t, 1.5 - .25 * r, blur=2, k=.85, dx=dx, dy=dy); b = sfigh_on(b, t, .5, .5, 1.22 - .22 * r, 3 + 5 * r, dx + 20 * r, 60 + dy - 20 * r, talk=(1.2, 1.2, 1.2), eyes=1.4); b = cracks(b, t, [(0, 640, 430, 640 + 560 * math.cos(q), 430 + 330 * math.sin(q), 60 + i, 4) for i, q in enumerate((-2.6, -1.1, .3, 1.2, 2.5))], (255, 205, 235))
     if t < .3: i = int(t * 24) // 2; return impact(b, (2, 1, 3, 0)[i % 4], 90)
     f = b; u = t - .3
     if t > 1.7: k = ei((t - 1.7) / 1.1, 2); r = sfigh_on(cam(im('redvoid'), .5, .45, 1.1 + .3 * k), t, .5, .5, lerp(1.1, .1, eo((t - 1.7) / 1.2, 2)), 40 * k, 0, -40 * k, talk=(1, 1, 1), sil=.35, soft=True); f = zblur(r, .12, W / 2, H * .45); f = speed(f, t, 130, .55, k=.8)
@@ -185,7 +198,8 @@ def dims(t, T):
     f = put(f, txt(str(i + 1), 'anton', 300, (255, 255, 255), 0, (0, 0, 0), 0, (40, 20, 60)), W - 150, H - 190, 1 + .9 * (1 - eo(u / .13)), 0, .92); f = put(f, txt('DIMENSI', 'sub', 46, (255, 255, 255), 4, (20, 8, 20), 8), W - 330, H - 110, 1, 0, .95); return finish(ca(bloom(f, 200), 9 * math.exp(-u * 5)), t)
 # =============================================================== SCENE 3
 def kneel(t, T):
-    u = eo(t / T, 2); dx, dy = shake(t, 22 * math.exp(-t * 2.2)); e = ss((t - 3.3) / .5); f = scale(par('s_kneel', t, T, (1.35, 1.08), fy=(.4, .5), k=.04, dx=dx, dy=dy), .55 + .3 * ss((t - 3) / 2.5)); f = fog(f, t, .8 * (1 - .6 * ss(t / 4)), (70, 52, 62), 46); f = debris(f, t + .02, 40, 640, 520, 700, 420, (26, 16, 24), (90, 70, 90), 30, 14); f = mixc(f, (40, 30, 160), .12 * e); f = flash(f, t, 0, .4); return finish(motes(f, t, 60, (60, 70, 230), (6, -46)), t)
+    dx, dy = shake(t, 22 * math.exp(-t * 2.2)); e = ss((t - 3.3) / .5); r = ss((t - 2.6) / 3.); f = scale(bgc('s_kneel', t, 1.5 - .15 * t / T, .5, .4, blur=2.5, dx=dx, dy=dy), .6); f = sfigh_on(f, t, .5, .5, 1.02, lerp(-13, 0, r), dx + lerp(-60, 0, r), lerp(400, 90, r) + dy, sil=.8 - .55 * ss((t - 3.2) / 2.4), silc=(22, 10, 16), eyes=1.4 * e, bob=.6 + r)
+    f = fog(f, t, .85 * (1 - .55 * ss(t / 4.5)), (70, 52, 62), 46); f = debris(f, t + .02, 40, 640, 520, 700, 420, (26, 16, 24), (90, 70, 90), 30, 14); f = flash(f, t, 0, .4); return finish(motes(f, t, 60, (60, 70, 230), (6, -46)), t)
 def laugh(t, T):
     a, b = talk('laugh', t), talk('laugh', t, 1); q = .5 + .5 * math.sin(t * 24); on = cl((t - .5) / .2) * cl((T - t) / .5); dx, dy = shake(t, 5 * on); u = t / T; bg = rays(cam(im('redvoid'), .5, .4, 1.25, 0, dx * .5, 0), t, W / 2, 250, (80, 70, 255), .45); f = sfigh_on(bg, t, .5, .44, 1.0 + .13 * u, -2 + 4 * u, dx, dy + 24, talk=(max(a, .8 * q) * on, max(a, b) * on, max(b, .8 * (1 - q)) * on), laugh=on)
     for i, (t0, x, y, r) in enumerate(((.55, 210, 170, -14), (1.05, 1080, 200, 12), (1.6, 380, 90, -6), (2.15, 1130, 430, 9), (2.7, 160, 400, -10), (3.2, 900, 90, 7), (3.8, 250, 200, -12), (4.3, 1090, 300, 10))): f = sfxtxt(f, t - t0, 'HA HA!' if i % 2 else 'HAHA!', x, y, 104, r, life=.75)
@@ -205,16 +219,16 @@ def merge(t, T):
         f = mixc(f, (255, 255, 255), ei((t - 3.75) / .25))
     else: u = t - 4; dx, dy = shake(t, 22 * math.exp(-u * 2.2)); kat(l, W / 2 + dx, 470 + dy, 800, -90, CRIM, .02); f = rays(b, t, W / 2, 330, (90, 80, 255), .75); f = glowadd(f, l, 1, (8, 40)); f = ring(f, u, W / 2, 330, 1300, col=(170, 170, 255)); f = aura(f, t, W / 2, 330, 50, 460, 6, CRIM, 3); f = flash(f, t, 4, .45)
     return finish(bloom(motes(f, t, 80, (60, 70, 255), (0, -150), (1, 4))), t)
-def ult(t, T): a = talk('ult', t); dx, dy = shake(t, 8 * a + 3); f = par('s_ult', t, T, (1.02, 1.2), fy=(.55, .45), k=.06, dx=dx, dy=dy); f = rays(f, t, W / 2, 200, (70, 60, 255), .4); f = aura(f, t, W / 2, 220, 60, 560, 4, CRIM, 3, .8) if two(t) % 3 else f; f = speed(f, t, 60, .9, (120, 120, 255), .4); return finish(subs(bloom(motes(flash(f, t, 0, .25, (190, 190, 255)), t, 90, (60, 80, 255), (0, -160), (1, 4.5))), 'ult', t), t)
-def t_king(t, T): f = par('s_ult', t, T, (1.2, 1.4), k=.06); f = speed(f, t, 90, .7, (90, 90, 255), .6); return finish(flash(bloom(title(scale(f, .65), t, T, 'FINAL SAMURAI', 'JURUS PAMUNGKAS : DIMENSIONAL KING', '最終侍', CRIM)), t, 0, .2), t)
+def ult(t, T): a = talk('ult', t); dx, dy = shake(t, 8 * a + 3); b = rays(bgc('s_ult', t, 1.25 + .1 * t / T, blur=3, k=.62), t, W / 2, 200, (70, 60, 255), .45); f = boss(b, t, .92 + .05 * t / T, dx, 185 + dy, giant(t, .15 * math.sin(t * 1.5)), talk=(a, a, a), eyes=1.2); f = aura(f, t, 660, 170, 60, 560, 4, CRIM, 3, .8) if two(t) % 3 else f; f = speed(f, t, 60, .9, (120, 120, 255), .35); return finish(subs(bloom(motes(flash(f, t, 0, .25, (190, 190, 255)), t, 90, (60, 80, 255), (0, -160), (1, 4.5))), 'ult', t), t)
+def t_king(t, T): f = boss(bgc('s_ult', t, 1.35, blur=3, k=.6), t, 1.02 + .05 * t, 0, 170, giant(t)); f = speed(f, t, 90, .7, (90, 90, 255), .6); return finish(flash(bloom(title(scale(f, .7), t, T, 'FINAL SAMURAI', 'JURUS PAMUNGKAS : DIMENSIONAL KING', '最終侍', CRIM)), t, 0, .2), t)
 def redsky(t, T):
     a = cam(im('blackvoid'), .5, .4, 1.2); b = cam(im('redvoid'), .5, lerp(.7, .35, ss(t / T)), 1.45 - .15 * t / T, 0, *shake(t, 6)); X, Y = grid(H, W); m = np.clip((t / 1.5 * 1.5 * W - np.sqrt((X - W * .5) ** 2 + (Y - H * .3) ** 2)) / 200, 0, 1).astype(np.float32); f = cv2.blendLinear(b, a, m, 1 - m); s = two(t); r = R(s, 4)
     if t < .5 or 1.8 < t < 2.3 or r.uniform() > .7: f = bolts(f, [((r.uniform(0, W), -10), (r.uniform(200, W - 200), r.uniform(350, 640)))], s, CRIM, 4); f = mixc(f, (120, 110, 255), .15)
     return finish(bloom(motes(f, t, 90, (60, 70, 255), (-50, -70), (1, 4))), t)
 def bigslash(t, T):
-    if t < 1.3: k = ei(t / 1.3, 2); f = scale(par('s_ult', t, 1.3, (1.25, 1.05), k=.05, dx=shake(t, 6 * k)[0]), 1 - .72 * k); l = BLK.copy(); x = lerp(300, 1000, t / 1.3); cv2.line(l, (int(x - 260 * k), 250), (int(x + 260 * k), 250 - int(60 * k)), (220, 220, 255), 3, cv2.LINE_AA); return finish(glowadd(f, l, 1, (6, 30)), t)
+    if t < 1.3: k = ei(t / 1.3, 2); f = scale(boss(bgc('redvoid', t, 1.25, blur=2, k=.7), t, .95, shake(t, 6 * k)[0], 185, giant(t, 1.6 * k), eyes=1.4), 1 - .6 * k); l = BLK.copy(); x = lerp(300, 1000, t / 1.3); cv2.line(l, (int(x - 260 * k), 250), (int(x + 260 * k), 250 - int(60 * k)), (220, 220, 255), 3, cv2.LINE_AA); return finish(glowadd(f, l, 1, (6, 30)), t)
     u = t - 1.3; b = cam(im('cosmos'), .5, .45, 1.15); dx, dy = shake(t, 34 * math.exp(-u * 1.8))
-    if u < .25: i = int(u * 24) // 2; return impact(slashes(par('s_ult', .1, 1, (1.1, 1.1)), u, [(0, -80, 700, W + 80, 30, 70, 120)], life=.6), (0, 2, 1)[i % 3], 110)
+    if u < .25: i = int(u * 24) // 2; return impact(slashes(boss(bgc('redvoid', t, 1.2), t, 1., 0, 150, talk=(1, 1, 1)), u, [(0, -80, 700, W + 80, 30, 70, 120)], life=.6), (0, 2, 1)[i % 3], 110)
     f = mixc(b, (60, 50, 230), .25 * math.exp(-u)); f = slashes(f, u - .25, [(0, -120, 730, W + 120, 40, 120, 160)], life=1.1); f = cracks(f, u - .5, [(0, 640, 390, -20, 60, 31, 5), (.1, 640, 390, 1300, 640, 32, 5), (.4, 640, 390, 520, -20, 33, 4), (.7, 640, 390, 800, 740, 34, 4)], (170, 170, 255)); f = cv2.warpAffine(f, np.float32([[1, 0, dx], [0, 1, dy]]), (W, H), borderMode=cv2.BORDER_REFLECT); f = sfxtxt(f, u - .25, 'KRRRRAAAAAAAK!!!', W / 2, 330, 190, -14, life=1.9); return finish(bloom(ca(f, 14 * math.exp(-u * 1.5))), t)
 def cutuni(t, T):
     z = lerp(1.35, 1.02, ss(t / T)); f = cam(im('cosmos'), .5, .48, z); o = eo(t / 3.5, 2); w = scale(cam(im('explosion'), .5, .5, 1.1 + .1 * t), 1.25); f = cut(f, 640, 370, -27, 120 * o, 10 + 150 * o, CRIM, w); dx, dy = shake(t, 14 * math.exp(-t * 1.3) + 3); f = debris(f, t, 60, 640, 370, 700, 0, (50, 26, 44), (180, 120, 200), 30, 21, .8)
@@ -225,8 +239,8 @@ def salah(t, T): b = bgc('redvoid', t, 1.4, .55, .35, blur=9, k=.75); b = rush(b
 # =============================================================== SCENE 4
 def fist(t, T):
     if t > 3.6: return finish(ring(BLK.copy(), t - 3.6, sp=1900, col=(255, 150, 215)), t) if t < 4.2 else BLK.copy()
-    k = ei((t - 1.6) / 2, 2); f = par('g_fist', t, T, (1.02, 1.3), k=.05, sw=0, dx=shake(t, 3 + 10 * k)[0], dy=shake(t, 3 + 10 * k)[1]); f = aura(f, t, W / 2, H / 2, 70, 260 + 420 * k, 4 + int(5 * k), k=.9) if t > .6 else f; X, Y = grid(H, W); d = np.sqrt((X - W / 2) ** 2 + (Y - H / 2) ** 2)
-    if k > 0: m = np.clip((lerp(1100, 0, k) - d) / 160 + .5, 0, 1).astype(np.float32); f = cv2.blendLinear(f, BLK, m, 1 - m); f = speed(f, -t, 100, .5, (255, 190, 230), .5 * k)
+    k = ei((t - 1.6) / 2, 2); FX = spot('g_fist', .86, .42, t, 3.7, (1.02, 1.55), (.5, .8), (.5, .45), .05); f = par('g_fist', t, 3.7, (1.02, 1.55), (.5, .8), (.5, .45), k=.05, sw=2, dx=shake(t, 3 + 10 * k)[0], dy=shake(t, 3 + 10 * k)[1]); f = aura(f, t, *FX, 90, 260 + 420 * k, 4 + int(5 * k), k=.9) if t > .6 else f; X, Y = grid(H, W); d = np.sqrt((X - FX[0]) ** 2 + (Y - FX[1]) ** 2)
+    if k > 0: m = np.clip((lerp(1300, 0, k) - d) / 160 + .5, 0, 1).astype(np.float32); f = cv2.blendLinear(f, BLK, m, 1 - m); f = speed(f, -t, 100, .5, (255, 190, 230), .5 * k)
     return finish(bloom(f), t)
 def dark(t, T):
     f = BLK.copy()
@@ -239,13 +253,12 @@ def namaku(t, T):
     for ex, ey in ((455, 354), (569, 354)): px, py = W / 2 + (ex - 512) * s, H / 2 + (ey - .262 * 1536) * s; m = m + np.exp(-(((X - px) / (48 * s)) ** 2 + ((Y - py) / (17 * s * max(.02, op))) ** 2) ** 2)
     m = np.clip(m, 0, 1).astype(np.float32) * op; bright = cv2.add(f, scale(f, .5)); f = cv2.blendLinear(bright, scale(g, ss((t - 1.2) / 1.5)), m, 1 - m); f = glowadd(f, cv2.subtract(cv2.blendLinear(bright, BLK, m, 1 - m), (95, 95, 95, 0)), .8 - .45 * lit, (8, 34)); return finish(subs(motes(f, t, 40, (255, 150, 210), (0, -20), k=lit * .8), 'namaku', t), t)
 def walk(t, T):
-    s = [.5, 1.4, 2.3, 3.2, 4.1]; n = sum(t >= q for q in s); u = t - (s[n - 1] if n else 0); z = 1.0 + .1 * (n - 1 + eo(u / .7) if n else 0); bob = 9 * math.sin(math.pi * cl(u / .85)); f = par('g_walk', t, T, (z, z), fy=(.55, .45), k=.0, sw=3.5, dy=bob); f = ring(f, u, W / 2, H * .87, 700, 12, 40, (255, 140, 210), .55, .22) if n else f; return finish(bloom(motes(fade(f, t, T, .5, 0), t, 60, (255, 150, 210), (0, -30))), t)
+    s = [.5, 1.4, 2.3, 3.2, 4.1]; n = sum(t >= q for q in s); u = t - (s[n - 1] if n else 0); z = 1.0 + .1 * (n - 1 + eo(u / .7) if n else 0); bob = 9 * math.sin(math.pi * cl(u / .85)); f = par('g_walk', t, T, (z, z), fy=(.5, .2), k=.0, sw=3.5, dy=bob); f = ring(f, u, W / 2, H * .87, 700, 12, 40, (255, 140, 210), .55, .22) if n else f; return finish(bloom(motes(fade(f, t, T, .5, 0), t, 60, (255, 150, 210), (0, -30))), t)
 def dimensi(t, T): b = scale(bgc('blackvoid', t, 1.4, .5, .5, blur=6), .9); f = gar(b, t, lerp(.3, .268, ss(t / T)), lerp(1.45, 2.3, ss(t / T)), .5, lerp(-3, 2, t / T), 0, 0, talk('dimensi', t)); f = aura(f, t, W / 2, 620, 80, 640, 4, k=.8) if t > 4.3 and two(t) % 3 else f; return finish(subs(bloom(motes(f, t, 50, (255, 150, 215), (0, -50), (1, 3.5)), 200), 'dimensi', t), t)
-def wind_(t, T): k = ei(t / T, 2); dx, dy = shake(t, 3 + 15 * k); f = par('g_wind', t, T, (1.02, 1.3), k=.06, sw=4, dx=dx, dy=dy); f = speed(f, -t, 110, .6, (255, 170, 225), .3 + .5 * k); f = aura(f, t, *WP, 40, 300 + 520 * k, 4 + int(6 * k), wd=2 + int(2 * k)); f = mixc(f, (255, 235, 250), .35 * ei((t - 3.2) / .8, 2)); return finish(bloom(zblur(f, .05 * k, *WP), 180), t)
-WP = (640, 360)
-def t_breaker(t, T): f = par('g_wind', t, T, (1.3, 1.5), k=.06); f = speed(f, t, 100, .7, (255, 170, 225), .6); f = aura(f, t, *WP, 60, 600, 5) if two(t) % 3 else f; return finish(flash(bloom(title(scale(f, .7), t, T, 'UNIVERSAL BREAKER', 'JURUS GARRON TI', '宇宙崩壊', PURP)), t, 0, .2), t)
+def wind_(t, T): WP = spot('g_wind', .27, .66, t, T, (1.02, 1.3), k=.06); k = ei(t / T, 2); dx, dy = shake(t, 3 + 15 * k); f = par('g_wind', t, T, (1.02, 1.3), k=.06, sw=4, dx=dx, dy=dy); f = speed(f, -t, 110, .6, (255, 170, 225), .3 + .5 * k); f = aura(f, t, *WP, 40, 300 + 520 * k, 4 + int(6 * k), wd=2 + int(2 * k)); f = mixc(f, (255, 235, 250), .35 * ei((t - 3.2) / .8, 2)); return finish(bloom(zblur(f, .05 * k, *WP), 180), t)
+def t_breaker(t, T): WP = spot('g_wind', .27, .66, t, T, (1.3, 1.5), k=.06); f = par('g_wind', t, T, (1.3, 1.5), k=.06); f = speed(f, t, 100, .7, (255, 170, 225), .6); f = aura(f, t, *WP, 60, 600, 5) if two(t) % 3 else f; return finish(flash(bloom(title(scale(f, .7), t, T, 'UNIVERSAL BREAKER', 'JURUS GARRON TI', '宇宙崩壊', PURP)), t, 0, .2), t)
 def breaker(t, T):
-    k = ei(t / T, 2); dx, dy = shake(t, 10 + 20 * k); f = par('g_breaker', t, T, (1.02, 1.7), k=.16, dx=dx, dy=dy, e=lambda x: ei(x, 2)); f = impact(f, 3 if int(t * 24) % 4 < 2 else 0, 110) if t < .17 else f; f = zblur(f, .06 + .2 * k); f = aura(f, t, W / 2, H / 2, 90, 700, 7, wd=3); f = speed(f, t, 140, .58, (255, 235, 250), .85); return finish(mixc(bloom(f), (255, 255, 255), ei((t - 1.5) / .9, 2)), t, .3)
+    k = ei(t / T, 2); dx, dy = shake(t, 10 + 20 * k); f = par('g_breaker', t, T, (1.02, 1.7), fx=(.5, .4), k=.12, dx=dx, dy=dy, e=lambda x: ei(x, 2)); f = impact(f, 3 if int(t * 24) % 4 < 2 else 0, 110) if t < .17 else f; f = zblur(f, .06 + .2 * k); f = aura(f, t, W * .16, H * .82, 60, 800, 7, wd=3); f = speed(f, t, 140, .58, (255, 235, 250), .85); return finish(mixc(bloom(f), (255, 255, 255), ei((t - 1.5) / .9, 2)), t, .3)
 def kaboom(t, T):
     if t < .7:
         l = BLK.copy(); cv2.circle(l, (W // 2, H // 2), int(5 + 3 * math.sin(t * 40)), (255, 255, 255), -1, cv2.LINE_AA); L = int(420 * ei(t / .7, 3)); cv2.line(l, (W // 2 - L, H // 2), (W // 2 + L, H // 2), (255, 220, 245), 2, cv2.LINE_AA); return glowadd(BLK.copy(), l, 1, (8, 40)) if t > .1 else np.full((H, W, 3), 255, np.uint8)
@@ -259,9 +272,10 @@ def kaboom(t, T):
 def scream(t, T):
     a = max(talk('scream', t), .75 * ss((2.6 - t) / .3)) if t > .2 else 0; dx, dy = shake(t, 20 * max(a, .25)); b = rays(cam(im('explosion'), .5, .5, 1.3), t, W / 2, 380, (255, 220, 245), .9); f = sfigh_on(scale(b, 1.3), t, .5, .45, 1.06 + .1 * t / T, 2 * math.sin(t * 9), dx, dy + 20, talk=(1.2 * a, 1.2 * a, 1.2 * a), eyes=1.4, laugh=.35); f = tint(f, (1.18, .95, 1.05)); f = cracks(f, t - .9, [(0, 640, 760, 700, 300, 51, 4), (.35, 560, 700, 200, 250, 52, 4), (.7, 740, 640, 1180, 160, 53, 4), (1.1, 640, 420, 640, 40, 54, 4)], (255, 235, 250)); f = sfxtxt(f, t - .25, 'AAAAAAAAAAAA!!!', W / 2, 600, 150, 4, life=2.7); f = flash(zblur(f, .022 * a), t, 0, .5); return finish(mixc(bloom(ca(f, 4 * a)), (255, 250, 255), .8 * ei((t - 3.4) / 1.1, 2)), t, .4)
 def armor(t, T):
-    f = par('s_shatter', t, T, (1.3, 1.06), k=.05, dx=shake(t, 6)[0], dy=shake(t, 6)[1], e=lambda x: eo(x, 2)); f = rays(f, t, W / 2, 360, (255, 200, 240), .4)
-    for i, q in enumerate((.4, 1.3, 2.2)): f = debris(flash(f, t, q, .25, (255, 235, 250), .75), t - q, 34, (560, 760, 640)[i], (420, 330, 460)[i], 900, 260, (60, 44, 34), (90, 190, 230), 36, 60 + i, .9) if t > q else f
-    f = ring(f, t - 3, sp=1000) if t > 3 else f; return finish(bloom(motes(f, t, 90, (240, 200, 255), (0, -90), (1, 4))), t)
+    b = rays(bgc('s_shatter', t, 1.3 - .1 * t / T, blur=4, k=.75, mul=(1.15, .85, .8)), t, W / 2, 360, (255, 200, 240), .5); dx, dy = shake(t, 7 if t < 2.2 else 2); cr = [(.05 + .16 * i, 640 + 60 * math.cos(q), 430, 640 + 700 * math.cos(q), 400 + 420 * math.sin(q), 70 + i, 5) for i, q in enumerate((-2.7, -1.6, -.5, .4, 1.5, 2.6, -2.1, -1.0, .1, 3.0))]
+    a = cracks(sfigh_on(b, min(t, 2.2), .5, .5, 1.0 + .05 * min(t, 2.2), 0, dx, 50 + dy, talk=(1, 1, 1), eyes=1.2 * (1 - .5 * ss(t / 2.2))), min(t, 2.2), cr, (255, 235, 250)); f = a if t < 2.2 else shatter(a, b, .12 + (t - 2.2) * .8, 77, 90, W / 2, 420, 330, 40, .12)
+    for i, q in enumerate((.4, 1.3, 2.2)): f = debris(flash(f, t, q, .25, (255, 235, 250), .75), t - q, 30, (520, 780, 640)[i], (420, 330, 460)[i], 900, 260, (60, 44, 34), (90, 190, 230), 30, 60 + i, .9) if t > q else f
+    f = ring(f, t - 2.25, sp=1000) if t > 2.25 else f; return finish(bloom(motes(f, t, 90, (240, 200, 255), (0, -90), (1, 4))), t)
 def dust(t, T):
     f = scale(bgc('blackvoid', t, 1.3), .8); f = rays(f, t, W / 2, 360, (150, 90, 200), .35); l = BLK.copy(); r = R(88); P = []
     for i in range(3):
@@ -287,7 +301,7 @@ def m1(t, T):
     return finish(subs(motes(f, t, 50, (150, 200, 240), (0, 14), (.6, 2)), 'm1', t), t, .75)
 def turn(t, T): f = par('g_turn', t, T, (1.06, 1.22), k=.04, sw=3); f = whip(f, t - .3, .22, 80) if t > .3 else scale(cam(im('g_turn'), .3, .5, 1.5), .5); return finish(bloom(motes(f, t, 30, (150, 200, 240)), 200), t, .65)
 def m2(t, T):
-    o = eo((t - .6) / 2.6, 2) if t > .6 else 0; f = cam(im('eye'), .5, .5, 1.05 + .16 * t / T, 0, *shake(t, 2.5)); X, Y = grid(H, W); e = 340 * o * np.sqrt(np.clip(1 - ((X - W / 2) / (W * .62)) ** 2, 0, 1)); m = np.clip((e - np.abs(Y - H / 2)) / 46 + .15, 0, 1).astype(np.float32) * float(o > 0); f = cv2.blendLinear(scale(f, .95), BLK, m, 1 - m); f = glowadd(f, cv2.subtract(f, (120, 120, 120, 0)), .5 + .2 * math.sin(t * 4), (10, 40)); return finish(subs(motes(f, t, 40, (150, 210, 250), (0, 10), (.6, 2)), 'm2', t), t, .6)
+    o = eo((t - .6) / 2.6, 2) if t > .6 else 0; f = cam(im('eye'), .49, .35, 1.45 + .4 * ss(t / T), 0, *shake(t, 2.5)); X, Y = grid(H, W); e = 340 * o * np.sqrt(np.clip(1 - ((X - W / 2) / (W * .62)) ** 2, 0, 1)); m = np.clip((e - np.abs(Y - H / 2)) / 46 + .15, 0, 1).astype(np.float32) * float(o > 0); f = cv2.blendLinear(scale(f, .95), BLK, m, 1 - m); f = glowadd(f, cv2.subtract(f, (120, 120, 120, 0)), .5 + .2 * math.sin(t * 4), (10, 40)); return finish(subs(motes(f, t, 40, (150, 210, 250), (0, 10), (.6, 2)), 'm2', t), t, .6)
 def face5(t, T): b = scale(bgc('blackvoid', t, 1.5, blur=10), .8); f = gar(b, t, .264, 2.4 + .3 * ss(t / T), .5, -3, 40, 0, talk('face5', t), wind=.6); k = 1 - .55 * ss(t / T); return finish(subs(motes(tint(f, (.85 * k, .92 * k, 1.05 * k)), t, 30, (150, 200, 240), (0, 12)), 'face5', t), t, .8)
 def black(t, T): return BLK.copy()
 def tbc(t, T):
