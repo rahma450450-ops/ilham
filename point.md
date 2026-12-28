@@ -29,6 +29,8 @@
 - Lisensi: suara ElevenLabs paket gratis dan suara Piper Indonesia (dataset CC BY-NC-SA 4.0) tidak boleh untuk komersial. Kalau video mau dimonetisasi, ganti suaranya. Musik dan efek suara dibuat sendiri.
 - Kelemahan yang diketahui: beberapa kalimat SFIGH kurang jelas didengar karena suaranya sangat berat; subtitle menutupinya.
 
+- **Status: video selesai.** `dahyast.mp4` (184 MB) dan `dahyast_ringan.mp4` (51 MB): 300 detik, 7200 frame, 1280x720, audio -14,6 LUFS. Bagian hitam 3:18-3:26 disengaja (naskah: tidak ada suara, cahaya, dimensi).
+
 ### Cara melanjutkan di akun lain
 
 1. Unduh `dahyast.mp4` dari chat, dan siapkan dua gambar karakter asli.
