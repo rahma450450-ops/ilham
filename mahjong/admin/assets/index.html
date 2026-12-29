@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font-family:sans-serif;margin:16px;background:#14503c;color:#fff}
+input,select,button,textarea{width:100%;box-sizing:border-box;font-size:16px;padding:12px;margin:6px 0;border:0;border-radius:8px}
+button{background:#ffc94d;font-weight:bold}
+li{margin:4px 0;font-size:13px}
+</style>
+</head>
+<body>
+<h2>Admin Koin</h2>
+<p>Buat kode <b>setelah</b> uang pembeli benar-benar masuk. Jangan bagikan aplikasi ini ke siapa pun.</p>
+<input id="id" placeholder="ID Perangkat pembeli" autocapitalize="characters" maxlength="10">
+<select id="koin">
+  <option value="50">50 koin (Rp5.000)</option>
+  <option value="120">120 koin (Rp10.000)</option>
+  <option value="350">350 koin (Rp25.000)</option>
+</select>
+<button id="make">Buat Kode</button>
+<textarea id="out" rows="4" readonly></textarea>
+<button id="copy">Salin Kode</button>
+<h3>Riwayat</h3>
+<ul id="log"></ul>
+<script>
+var log = JSON.parse(localStorage.getItem("log") || "[]");
+function $(i) { return document.getElementById(i); }
+function render() {
+  $("log").innerHTML = "";
+  log.slice().reverse().forEach(function (l) {
+    var li = document.createElement("li"); li.textContent = l; $("log").appendChild(li);
+  });
+}
+$("make").onclick = function () {
+  var id = $("id").value.replace(/\s+/g, "").toUpperCase(), koin = $("koin").value;
+  if (!/^[0-9A-F]{10}$/.test(id)) return alert("ID harus 10 karakter (0-9, A-F).");
+  var serial = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  var sig = Native.sign("MJ1|" + id + "|" + koin + "|" + serial);
+  if (!sig) return alert("Gagal membuat kode.");
+  $("out").value = "MJ1." + koin + "." + serial + "." + sig;
+  log.push(new Date().toLocaleString("id-ID") + " · " + id + " · " + koin + " koin");
+  localStorage.setItem("log", JSON.stringify(log)); render();
+};
+$("copy").onclick = function () { if ($("out").value) Native.copy($("out").value); };
+render();
+</script>
+</body>
+</html>

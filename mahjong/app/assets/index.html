@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Mahjong Santai</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><button id="back" hidden>‹ Menu</button><span id="info"></span><span id="wallet"></span></header>
+
+<section id="menu">
+  <h1>Mahjong<br><small>Santai</small></h1>
+  <button class="big" data-level="0">Mudah · 64 ubin</button>
+  <button class="big" data-level="1">Sedang · 116 ubin</button>
+  <button class="big" data-level="2">Sulit · 144 ubin</button>
+  <button class="big alt" data-go="bet">Taruhan Poin (gratis)</button>
+  <button class="big alt" data-go="shop">Isi Koin & Toko Tema</button>
+  <button class="link" id="sound"></button>
+</section>
+
+<section id="bet" hidden>
+  <h2>Taruhan Poin</h2>
+  <p>Selesaikan papan Mudah dalam <b>3 menit</b>. Menang: taruhan kembali dua kali lipat. Kalah: taruhan hangus. Petunjuk dan acak dimatikan.</p>
+  <p class="note">Poin ini gratis, tidak bisa dibeli, ditukar, atau diuangkan. Poin di bawah 100 diisi ulang jadi 500 setiap hari.</p>
+  <p>Poinmu: <b id="points"></b></p>
+  <div class="row"><button data-stake="50">50</button><button data-stake="100">100</button><button data-stake="250">250</button></div>
+</section>
+
+<section id="shop" hidden>
+  <h2>Isi Koin</h2>
+  <p class="note">Koin hanya untuk petunjuk, acak, dan tema. Tidak bisa diuangkan atau dipertaruhkan.</p>
+  <div id="packs"></div>
+  <div id="pay" class="card"></div>
+  <div class="card">
+    <p>ID Perangkat: <b id="device"></b> <button id="copyId">Salin</button></p>
+    <textarea id="code" rows="3" placeholder="Tempel kode koin di sini"></textarea>
+    <button id="redeem">Pakai Kode</button>
+  </div>
+  <h2>Tema</h2>
+  <div id="themes"></div>
+</section>
+
+<section id="game" hidden>
+  <div id="board"></div>
+  <nav><button id="hint">Petunjuk (10)</button><button id="shuffle">Acak (25)</button><button id="undo">Urungkan</button></nav>
+</section>
+
+<div id="modal" hidden><div><p id="msg"></p><button id="ok">OK</button></div></div>
+<script src="config.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
