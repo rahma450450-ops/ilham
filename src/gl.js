@@ -31,7 +31,9 @@ export class Prog {
   set(o) { const u = this.u; for (const k in o) { const f = u[k]; if (f && o[k] !== undefined && o[k] !== null) f(o[k]); } return this; }
 }
 const FSQ = `out vec2 vUv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);vUv=p;gl_Position=vec4(p*2.-1.,0.,1.);}`;
-export const bindTex = (u, t) => { gl.activeTexture(gl.TEXTURE0 + u); gl.bindTexture(t.tg, t.t); };
+export const bindTex = (u, t) => { gl.activeTexture(gl.TEXTURE0 + u); gl.bindTexture(t.tg, t.t); gl.bindSampler(u, t.s || null); };
+// salinan tekstur bayangan yang bisa dibaca mentah (tanpa pembandingan)
+export const rawTex = t => { const s = gl.createSampler(); for (const [k, v] of [[gl.TEXTURE_COMPARE_MODE, gl.NONE], [gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.samplerParameteri(s, k, v); return { ...t, s }; };
 export const quad = () => { gl.bindVertexArray(vw); gl.drawArrays(gl.TRIANGLES, 0, 3); };
 const FMT = () => ({ rgba8: [gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, 4], srgb8: [gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, 4], rgb10: [gl.RGB10_A2, gl.RGBA, gl.UNSIGNED_INT_2_10_10_10_REV, 4], r11: [gl.R11F_G11F_B10F, gl.RGB, gl.HALF_FLOAT, 4], rgba16f: [gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT, 8], rgba32f: [gl.RGBA32F, gl.RGBA, gl.FLOAT, 16], rg16f: [gl.RG16F, gl.RG, gl.HALF_FLOAT, 4], r16f: [gl.R16F, gl.RED, gl.HALF_FLOAT, 2], r32f: [gl.R32F, gl.RED, gl.FLOAT, 4], r8: [gl.R8, gl.RED, gl.UNSIGNED_BYTE, 1], rg8: [gl.RG8, gl.RG, gl.UNSIGNED_BYTE, 2], d24: [gl.DEPTH_COMPONENT24, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, 4], d16: [gl.DEPTH_COMPONENT16, gl.DEPTH_COMPONENT, gl.UNSIGNED_SHORT, 2], d32: [gl.DEPTH_COMPONENT32F, gl.DEPTH_COMPONENT, gl.FLOAT, 4], bc1: [0x8C4C, 0, 0, .5], bc3: [0x83F3, 0, 0, 1], bc3s: [0x8C4F, 0, 0, 1] });
 let F_ = null; export let vram = 0;
