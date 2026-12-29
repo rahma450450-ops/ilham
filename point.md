@@ -88,8 +88,18 @@ bash test/e.sh 9333 'await import("/test/bantu.js"); return await fast(8)'   # p
 curl -s localhost:9333/shot -d /tmp/a.jpg
 ```
 
+## Update sesi 4: cerita tamat teruji, halaman sudah dibuat
+
+- **Link main**: https://claude.ai/artifact/T9UhxNoBiEefVf5mPGvFeq (privat, dibagikan lewat tombol Share di claude.ai). Slug `d3bca13b-ed40-44c1-8b70-af3bb49fd582`.
+- **Semua 30 langkah cerita sudah dimainkan sampai tamat**, termasuk kedua akhir cerita, layar statistik, dan mode bebas setelah tamat (bangun lagi di unit 704).
+- Halaman claude.ai menolak file `.bin`, jadi paket model disimpan sebagai teks base64 (`assets/*.txt`) dan suara jadi satu `assets/sfx/sfx.mp3`. Sudah dicek: game sampai ke layar judul di sana.
+- Perbaikan: mobil lebih kuat dan bisa dipakai di mana saja, lampu mobil dan stadion, asap dan api tanpa tepi keras, zombie tidak lagi nyangkut di sudut tembok, sudut trotoar yang bolong ditutup.
+- **HP**: tata letak tegak dan mendatar dirapikan, tombol muncul sesuai keadaan (isi peluru hanya saat pegang senjata api, dan seterusnya).
+- Menyebarkan versi baru: `bash tools/terbit.sh <folder>` lalu unggah file yang berubah ke artifact yang sama.
+
 ## Berikutnya
 
-1. Uji semua langkah cerita sampai ending, simpan/muat, mobil, semua senjata, mode sentuh, 4 preset.
-2. Publikasi artifact privat, cek `.bin` dan worker di sana.
-3. Perbarui `README.md`, `docs/ARSITEKTUR.md`, `CREDITS.md`, lalu commit.
+1. Uji: tidur, Mode 3+, semua senjata dan barang genggam, preset sedang/tinggi/ultra, suara.
+2. Polesan: rak minimarket masih kotak polos, pola berulang di lereng bukit basah.
+3. Perbarui `README.md`, `docs/ARSITEKTUR.md`, `CREDITS.md`, lalu commit dan perbarui halaman.
+4. FPS nyata belum pernah diukur karena container ini tidak punya GPU.
