@@ -107,6 +107,9 @@ curl -s localhost:9333/shot -d /tmp/a.jpg
 - **Patah-patah 140 ms** saat mendekati rumah tertentu hilang, memori yang ditahan turun dari 341 MB ke 33 MB.
 - **Resolusi dinamis** ditulis ulang: hanya turun kalau memang membantu.
 - **Hasil uji**: 30 langkah cerita dimuat tanpa galat, bab 1 dan 2 dimainkan ulang dengan kontrol sungguhan, 181 denah tanpa ruangan buntu, 7 rute jalan lulus, preset sedang/tinggi/ultra jalan. Beban CPU median 3,8 ms per bingkai.
+- **Adegan pembuka** bisa dilewati dengan Enter, atau di HP dengan mengetuk teks percakapan. Adegan bangun tidur sekarang berakhir menghadap jendela kamar (dulu ke tembok kosong).
+- **Halaman main sudah diperbarui** ke versi ini: https://claude.ai/artifact/T9UhxNoBiEefVf5mPGvFeq (privat). Setelah itu preset rendah, sedang, tinggi, dan ultra dicek ulang tanpa galat, juga layar catatan di ukuran HP.
+- Permintaan game yang sama dikirim tiga kali; semuanya merujuk ke game ini, tidak ada permintaan baru di dalamnya.
 - `README.md` (dengan foto di `docs/gambar/`) dan `docs/ARSITEKTUR.md` sudah sesuai kode terbaru.
 
 ## Berikutnya
