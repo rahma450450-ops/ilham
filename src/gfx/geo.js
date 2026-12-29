@@ -32,9 +32,9 @@ void main(){uint K=vM.y;vec3 P=vR+uCam.xyz,n=normalize(vN),T=normalize(vT-n*dot(
   if(w.r>.01){t=texture(tMA,vec3(ux/uTile[21],21.));float k=smoothstep(.35,.65,w.r+(y.g-.5)*.7);c=mix(c,t.rgb,k);r=mix(r,.92,k);}
   if(w.g>.01){t=texture(tMA,vec3(ux/uTile[22],22.));float k=smoothstep(.35,.65,w.g+(y.r-.5)*.7);c=mix(c,t.rgb,k);r=mix(r,.95,k);x=mix(x,texture(tMN,vec3(ux/uTile[22],22.)).xy*2.-1.,k);}
   if(w.b>.01){vec2 ur=abs(n.x)>abs(n.z)?P.zy:P.xy;ur=n.y>.8?P.xz:ur;ur/=uTile[24];vec2 u2=mat2(.62,.785,-.785,.62)*ur*.43+.29;t=mix(texture(tMA,vec3(ur,24.)),texture(tMA,vec3(u2,24.)),smoothstep(.35,.65,z.a*.6+y.b*.4));float k=smoothstep(.35,.62,w.b+(y.a-.5)*.4);c=mix(c,t.rgb*mix(.72,1.18,nz(P.xz*.021+P.y*.013).g),k);r=mix(r,.8,k);vec2 m2=texture(tMN,vec3(u2,24.)).xy*2.-1.;x=mix(x,(texture(tMN,vec3(ur,24.)).xy*2.-1.)*.55+(mat2(.62,-.785,.785,.62)*m2)*.55,k);}
-  // jalan tanah ke menara: dihitung per piksel supaya tegas dari dekat dan tetap terbaca dari jauh
+  // bahu tanah jalan ke menara: dihitung per piksel supaya tegas dari dekat dan tetap terbaca dari jauh
   float rk=0.;if(P.z<-1630.&&P.z>-2240.&&P.x>-790.&&P.x<-400.){float e=1e3;for(int i=0;i<RD.length();i++){vec2 b=RD[i].zw,p=P.xz-RD[i].xy;e=min(e,length(p-b*sat(dot(p,b)/dot(b,b))));}
-   if(e<5.){rk=smoothstep(3.1,2.4,e+(y.r-.5)*1.2+(z.g-.5)*.8);t=texture(tMA,vec3(P.xz/2.6,21.));float ru=smoothstep(.46,.18,abs(e-.95)),md=smoothstep(.46,.14,e+(y.b-.5)*.4);vec3 rc=mix(vec3(lum(t.rgb)),t.rgb,.55)*vec3(1.40,1.20,1.06)*mix(1.,.60,ru);rc=mix(rc,c,md*.7);c=mix(c,rc,rk);r=mix(r,mix(.93,.78,ru),rk);x=mix(x,texture(tMN,vec3(P.xz/2.6,21.)).xy*2.-1.,rk*.8);}}
+   if(e<8.){rk=smoothstep(5.8,4.3,e+(y.r-.5)*2.2+(z.g-.5)*1.4);t=texture(tMA,vec3(P.xz/2.6,21.));c=mix(c,mix(vec3(lum(t.rgb)),t.rgb,.55)*vec3(1.30,1.12,1.),rk);r=mix(r,.93,rk);x=mix(x,texture(tMN,vec3(P.xz/2.6,21.)).xy*2.-1.,rk*.8);}}
   x*=mix(1.,.30,smoothstep(12.,90.,length(vR)));
   c*=mix(vec3(.72,.78,.66),vec3(1.12,1.05,.98),z.r);float fd=smoothstep(55.,240.,length(vR))*(1.-w.b)*smoothstep(-1.,4.,P.y);vec4 fz=nz(P.xz*.0031);c=mix(c,mix(vec3(.030,.046,.015),vec3(.058,.072,.024),fz.g)*(.65+.7*y.g),fd*max(w.g,.55+.45*fz.r)*(1.-rk*.8));}
  else if(K==1u||K==9u){float w=vC.g*63.75,u=(vC.r-.5)*w,v=vC.a<.5?P.x:P.z,au=fwidth(u)+1e-3,av=fwidth(v)+1e-3;ao=1.;float k=0.,yl=0.;int t=int(vC.b*255.+.5);float e=w*.5;
