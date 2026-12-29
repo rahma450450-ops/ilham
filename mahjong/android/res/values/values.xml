@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="bg">#08110d</color><color name="icon_bg">#8c1512</color>
+  <style name="App" parent="@android:style/Theme.Material.NoActionBar.Fullscreen"><item name="android:windowBackground">@color/bg</item></style>
+</resources>
