@@ -1,0 +1,41 @@
+// Mesin suara: potongan MP3 earshot, suara 3D (HRTF), redaman tembok, gema ruangan, ambient berlapis.
+import { BASE } from './assets.js';
+const rnd = (a, b) => a + Math.random() * (b - a);
+export class Audio {
+  constructor() { this.ok = false; this.buf = new Map(); this.ld = new Map(); this.var = {}; this.last = {}; this.loops = new Map(); this.vol = { master: 0.9, sfx: 1, amb: 0.8, music: 0.7 }; this.L = [0, 0, 0]; this.n = 0; this.env = { in: 0, size: 0.5 }; }
+  async load(cb) { const [j, b] = await Promise.all([fetch(BASE + 'sfx/sfx.json').then(r => r.json()), fetch(BASE + 'sfx/sfx.bin').then(r => { if (!r.ok) throw Error('sfx ' + r.status); return r.arrayBuffer(); })]); this.meta = j; this.bin = b; for (const k in j) { const m = /^(.*)\.(\d+)$/.exec(k); if (m) (this.var[m[1]] ||= []).push(k); } cb?.(); }
+  // dipanggil dari klik pertama
+  start() {
+    if (this.ctx) { this.ctx.resume?.(); return; } const A = window.AudioContext || window.webkitAudioContext; if (!A || !this.bin) return; let c; try { c = this.ctx = new A({ latencyHint: 'interactive' }); } catch (e) { return; }
+    const g = (v, to) => { const n = c.createGain(); n.gain.value = v; n.connect(to); return n; }; const cp = c.createDynamicsCompressor(); cp.threshold.value = -14; cp.knee.value = 12; cp.ratio.value = 5; cp.attack.value = 0.002; cp.release.value = 0.18; cp.connect(c.destination); this.out = g(this.vol.master, cp); this.duck = g(1, this.out); this.bus = { sfx: g(this.vol.sfx, this.duck), amb: g(this.vol.amb, this.duck), music: g(this.vol.music, this.out), ui: g(0.8, this.out) };
+    // dua gema: ruangan & kota
+    const ir = (len, dec, lp) => { const n = c.sampleRate * len | 0, b = c.createBuffer(2, n, c.sampleRate); for (let k = 0; k < 2; k++) { const d = b.getChannelData(k); let y = 0; for (let i = 0; i < n; i++) { const t = i / n, w = (Math.random() * 2 - 1) * Math.pow(1 - t, dec); y += (w - y) * (lp + (1 - lp) * (1 - t) * 0.5); d[i] = y; } } const v = c.createConvolver(); v.buffer = b; return v; };
+    this.rvI = ir(0.9, 3.2, 0.5); this.rvO = ir(2.6, 4.5, 0.18); this.gI = g(0, this.bus.sfx); this.gO = g(0.5, this.bus.sfx); this.rvI.connect(this.gI); this.rvO.connect(this.gO); this.ok = true; c.resume?.();
+    for (const k of ['shot_pistol', 'swing', 'hit_flesh', 'ui_tap', 'z_alert', 'z_attack', 'hurt', 'door_open', 'pickup', 'glass']) this.pre(k);
+  }
+  set(k, v) { this.vol[k] = v; if (!this.ok) return; const t = this.ctx.currentTime; (k === 'master' ? this.out : this.bus[k]).gain.setTargetAtTime(v, t, 0.05); }
+  pre(n) { for (const k of this.var[n] || [n]) this.get(k); }
+  get(k) { const b = this.buf.get(k); if (b) return b; if (!this.ok || this.ld.has(k) || !this.meta[k]) return null; const [o, l] = this.meta[k]; const p = this.ctx.decodeAudioData(this.bin.slice(o, o + l)).then(b => { this.buf.set(k, b); return b; }, () => null); this.ld.set(k, p); return p; }
+  pick(n) { const v = this.var[n]; if (!v) return n; let i = Math.random() * v.length | 0; if (v.length > 1 && i === this.last[n]) i = (i + 1) % v.length; this.last[n] = i; return v[i]; }
+  // posisi & arah telinga; indoor 0..1
+  listen(p, f, u, indoor, size = 0.5) { this.L = p; if (!this.ok) return; const l = this.ctx.listener, t = this.ctx.currentTime; if (l.forwardX) { l.positionX.value = 0; l.positionY.value = 0; l.positionZ.value = 0; l.forwardX.value = f[0]; l.forwardY.value = f[1]; l.forwardZ.value = f[2]; l.upX.value = u[0]; l.upY.value = u[1]; l.upZ.value = u[2]; } else { l.setPosition(0, 0, 0); l.setOrientation(...f, ...u); } this.gI.gain.setTargetAtTime(indoor * 0.55, t, 0.3); this.gO.gain.setTargetAtTime(0.42 * (1 - indoor * 0.85), t, 0.3); for (const v of this.mv || []) this.place(v); }
+  place(v) { const p = v.p, L = this.L; if (v.pn.positionX) { const t = this.ctx.currentTime; v.pn.positionX.setTargetAtTime(p[0] - L[0], t, 0.03); v.pn.positionY.setTargetAtTime(p[1] - L[1], t, 0.03); v.pn.positionZ.setTargetAtTime(p[2] - L[2], t, 0.03); } else v.pn.setPosition(p[0] - L[0], p[1] - L[1], p[2] - L[2]); }
+  // o: p posisi dunia, v volume, r acuan jarak, rate, bus, wet, far batas jarak, d tunda (detik)
+  play(n, o = {}) {
+    if (!this.ok) return null; const p = o.p; let dist = 0; if (p) { dist = Math.hypot(p[0] - this.L[0], p[1] - this.L[1], p[2] - this.L[2]); if (dist > (o.far || 90)) return null; } if (this.n > 56 && !o.pr) return null; const k = this.pick(n), b = this.get(k); if (!b) return null; const h = { stop() { this.off = 1; } }; if (b.then) { b.then(q => q && !h.off && this.go(q, o, h, dist)); return h; } this.go(b, o, h, dist); return h;
+  }
+  go(b, o, h, dist) {
+    const c = this.ctx, s = c.createBufferSource(); s.buffer = b; s.playbackRate.value = (o.rate || 1) * (o.fix ? 1 : rnd(0.94, 1.06)); const g = c.createGain(); g.gain.value = o.v ?? 1; let x = s; if (o.p) { const m = this.occ ? this.occ(o.p, dist) : 1; const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = (300 + 15000 * m * m) * Math.exp(-dist * 0.012); g.gain.value *= 0.45 + 0.55 * m; const pn = c.createPanner(); pn.panningModel = dist < 26 && this.n < 22 && !this.lite ? 'HRTF' : 'equalpower'; pn.distanceModel = 'inverse'; pn.refDistance = o.r || 2.4; pn.rolloffFactor = o.ro || 1.1; pn.maxDistance = 400; x.connect(lp); lp.connect(g); g.connect(pn); h.pn = pn; h.p = o.p; const P = this.L; if (pn.positionX) { pn.positionX.value = o.p[0] - P[0]; pn.positionY.value = o.p[1] - P[1]; pn.positionZ.value = o.p[2] - P[2]; } else pn.setPosition(o.p[0] - P[0], o.p[1] - P[1], o.p[2] - P[2]); x = pn; if (o.follow) (this.mv ||= new Set()).add(h); } else { x.connect(g); x = g; }
+    const bus = this.bus[o.bus || 'sfx']; x.connect(bus); const w = o.wet ?? (o.bus ? 0 : 0.35); if (w > 0) { const q = c.createGain(); q.gain.value = w; x.connect(q); q.connect(this.rvI); q.connect(this.rvO); } this.n++; h.s = s; h.g = g; h.stop = (f = 0.08) => { h.off = 1; try { g.gain.setTargetAtTime(0, c.currentTime, f / 3); s.stop(c.currentTime + f); } catch (e) { } }; s.onended = () => { this.n--; h.off = 1; this.mv?.delete(h); g.disconnect(); }; s.start(c.currentTime + (o.d || 0));
+  }
+  // lapisan ambient berulang mulus (silang 1,2 detik). v 0 = pudar lalu berhenti
+  loop(n, v, o = {}) {
+    if (!this.ok) return; const id = o.id || n; let l = this.loops.get(id); if (!l) { if (v <= 0.004) return; const c = this.ctx, g = c.createGain(), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 20000; g.gain.value = 0; lp.connect(g); if (o.p) { const pn = c.createPanner(); pn.panningModel = 'equalpower'; pn.distanceModel = 'inverse'; pn.refDistance = o.r || 3; pn.rolloffFactor = 1.2; g.connect(pn); pn.connect(this.bus[o.bus || 'amb']); l = { pn }; } else { g.connect(this.bus[o.bus || 'amb']); l = {}; } Object.assign(l, { id, n, g, lp, next: 0, src: [] }); this.loops.set(id, l); }
+    const t = this.ctx.currentTime; l.v = v; l.g.gain.setTargetAtTime(v, t, o.tc || 0.6); l.lp.frequency.setTargetAtTime(o.lp || 20000, t, 0.3); l.rate = o.rate || 1; if (l.src.length && o.rate) for (const s of l.src) s.playbackRate.setTargetAtTime(o.rate, t, 0.08); if (l.pn && o.p) { l.p = o.p; this.place(l); }
+  }
+  // jadwalkan sambungan loop; panggil tiap bingkai
+  tick() {
+    if (!this.ok) return; const c = this.ctx, t = c.currentTime; for (const [id, l] of this.loops) { if (l.v <= 0.004) { l.dead = (l.dead || t); if (t - l.dead > 3) { for (const s of l.src) try { s.stop(); } catch (e) { } this.loops.delete(id); l.g.disconnect(); } continue; } l.dead = 0; if (t < l.next - 0.4) continue; const b = this.get(l.n); if (!b || b.then) continue; const x = Math.min(1.2, b.duration * 0.25), at = Math.max(t, l.next), s = c.createBufferSource(), g = c.createGain(), dur = b.duration / (l.rate || 1); s.buffer = b; s.playbackRate.value = l.rate || 1; s.connect(g); g.connect(l.lp); const first = !l.next; g.gain.setValueAtTime(first ? 1 : 0, at); if (!first) g.gain.linearRampToValueAtTime(1, at + x); g.gain.setValueAtTime(1, at + dur - x); g.gain.linearRampToValueAtTime(0, at + dur - 0.02); s.start(at); s.stop(at + dur); l.src.push(s); s.onended = () => { l.src.splice(l.src.indexOf(s), 1); g.disconnect(); }; l.next = at + dur - x; }
+  }
+  pause(v) { if (!this.ok) return; const t = this.ctx.currentTime; this.duck.gain.setTargetAtTime(v ? 0.12 : 1, t, 0.15); }
+}
