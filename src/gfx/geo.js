@@ -12,10 +12,17 @@ void wallS(inout vec3 c,inout float r,inout vec2 x,vec2 q,vec4 z,vec4 y,vec3 t,f
  float lk=smoothstep(.50,.92,s*.7+s2*.42)*wear*o;c*=1.-.46*lk;r=mix(r,.96,lk);float ml=smoothstep(.60,.86,z.g+dn*.35)*wear*o;c=mix(c,vec3(.030,.034,.020)*(.6+y.r),ml*.42);c=mix(c,vec3(.075,.060,.042),dn*(.4+.6*y.g)*.8);
  float pl=smoothstep(.775,.79,nz(q*.063+.11).r*.8+y.a*.2+wear*.17-.02*(1.-eo))*step(.35,wear);if(pl>0.){vec2 b=vec2(q.x,-q.y)/uTile[8];vec4 br=textureLod(tMA,vec3(b,8.),1.),bn=textureLod(tMN,vec3(b,8.),1.);c=mix(c,(br.rgb*1.5+.05)*(.75+.6*y.r),pl);r=mix(r,.93,pl);x=mix(x,bn.xy*2.-1.,pl);float ed=pl*(1.-pl)*4.;c*=1.-.5*ed;x+=ed*vec2(.0,.7);}}`;
 INC.wmat = `#include <wallS>
+uniform sampler2DArray tLb;
 in vec3 vR,vN,vT;in vec4 vC;flat in uvec4 vM;in vec2 vUV;in float vS;
 float ln(float d,float h,float a){return sat((h-abs(d))/a+.5)*min(1.,2.*h/a);}
 void main(){uint K=vM.y;vec3 P=vR+uCam.xyz,n=normalize(vN),T=normalize(vT-n*dot(vT,n)),B=cross(n,T);float L=float(vM.x),wear=float(vM.z)/255.,pr=float(vM.w)/255.,ex=vS;
  if(K==4u){gEmit(vC.rgb*vC.rgb*(pr*pr*60.+.02),n);return;}
+ // kemasan: vS = u label (negatif: sisi polos), vC.a = v, vM.w = lapisan | kelas<<6
+ if(K==11u){uint id=vM.w&63u,cs=vM.w>>6u;vec3 c=vC.rgb*vC.rgb*2.,N=n;vec4 lb=texture(tLb,vec3(max(vS,0.),1.-vC.a,float(id))),y=nz(P.xz*.83+P.y*vec2(.61,.37));float r=cs==0u?.58:cs==1u?.36:cs==2u?.30:.20,cl=0.;
+  if(vS>=0.)c=lb.rgb*.8;else if(cs==0u&&id<28u&&n.y<.5){vec2 u=vec2(-vS,vC.a),e=smoothstep(vec2(.10),vec2(.12),u)*smoothstep(vec2(.10),vec2(.12),vec2(1.,.72)-u);float k=e.x*e.y,f=u.y*22.;c=mix(c,vec3(.62,.61,.57),k*.9);c=mix(c,vec3(.10),k*.55*step(.55,fract(f))*step(u.x,.5+.38*fract(floor(f)*.618))*sat(1.5-fwidth(f)*2.));}
+  if(cs==1u&&(vS<-.6||vC.a>.955||vC.a<.045)){c=vec3(.58,.58,.56);cl=1.;r=.34;}
+  if(cs==2u&&vS>-.45){vec4 w=nz(P.xy*1.9+P.z*1.3);N=normalize(n+T*(w.r-.5)*.55+B*(w.g-.5)*.55);}
+  float du=sat((.10+.62*sat(n.y)+.42*smoothstep(.45,.8,y.b)+.30*smoothstep(.5,.9,y.r))*wear*1.5);c=mix(c,vec3(.150,.135,.110),du);r=mix(r,.9,du);gOut(c,.74,N,r,cl);return;}
  bool gr=abs(n.y)>.7;vec2 q=gr?P.xz:vec2(dot(P,T),P.y),uv=vUV;vec4 a=texture(tMA,vec3(uv,L)),m=texture(tMN,vec3(uv,L)),z=nz(q*.0131+.37),y=nz(q*.107);float ao=vC.a,po=.75,cl=0.;
  if(K==1u||K==3u||K==9u||K==10u){vec2 u2=mat2(.8,.6,-.6,.8)*uv*.79+.37;vec4 a2=texture(tMA,vec3(u2,L)),m2=texture(tMN,vec3(u2,L));float k=smoothstep(.40,.60,z.g*.75+y.r*.25);a=mix(a,a2,k);m=mix(m,vec4((mat2(.8,-.6,.6,.8)*(m2.xy*2.-1.))*.5+.5,m2.zw),k);}
  vec3 c=a.rgb;float r=m.b;vec2 x=m.xy*2.-1.;

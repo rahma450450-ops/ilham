@@ -10,7 +10,13 @@ uniform sampler2D tG;out vec4 o;void main(){ivec2 ip=ivec2(gl_FragCoord.xy);vec4
  for(int s=0;s<2;s++){float ph=(float(s)+b.x)*PI*.5;vec2 dr=vec2(cos(ph),sin(ph));vec3 D=vec3(dr,0),ax=normalize(cross(D,V)),pn=N-ax*dot(N,ax),oD=D-dot(D,V)*V;float l=length(pn),cn=clamp(dot(pn,V)/max(l,1e-4),-1.,1.),n=sign(dot(oD,pn))*acos(cn);float hc[2];hc[0]=-1.;hc[1]=-1.;
   for(int k=0;k<2;k++){float sg=k==0?1.:-1.;for(int j=0;j<4;j++){float t=(float(j)+b.y)/4.;vec2 of=dr*sg*(1.+t*t*rp);ivec2 sp=ip+ivec2(round(of));if(any(lessThan(sp,ivec2(0)))||any(greaterThanEqual(sp,ivec2(hs))))break;float z=texelFetch(tG,sp,0).x;vec3 S=vpos(huv(sp),z)-P;float d2=dot(S,S),iv=inversesqrt(d2+1e-8),c=dot(S,V)*iv,f=sat(1.6-1.6*sqrt(d2)/R);hc[k]=max(hc[k],mix(-1.,c,f));}}
   float a=n+max(-acos(hc[1])-n,-PI*.5),c=n+min(acos(hc[0])-n,PI*.5);vis+=l*.25*(-cos(2.*a-n)+cn+2.*a*sin(n)-cos(2.*c-n)+cn+2.*c*sin(n));}
- o=vec4(sat(vis*.5),0,0,1);}`;
+ o=vec4(sat(vis*.5),g.x,0,1);}`;
+// penghalus AO 5x5: bobot = jarak ke bidang permukaan titik tengah (r = AO, g = kedalaman)
+export const AOB = H + `#include <vpos>
+uniform sampler2D tG,tC;out vec4 o;
+void main(){ivec2 ip=ivec2(gl_FragCoord.xy),hs=ivec2(uRes.xy*.5);vec4 g=texelFetch(tG,ip,0);if(g.x>5e4){o=vec4(1);return;}vec3 N=normalize(mat3(uV)*octD(g.yz)),P=vpos(huv(ip),g.x);float dp=dot(P,N)-1e-5,S=0.,W=0.,q=1./(.006*g.x+.004);
+ for(int y=-2;y<3;y++)for(int x=-2;x<3;x++){ivec2 e=ip+ivec2(x,y);if(any(lessThan(e,ivec2(0)))||any(greaterThanEqual(e,hs)))continue;vec2 a=texelFetch(tC,e,0).rg;float r=dot(vpos(huv(e),1.),N),w=(x==0&&y==0?1.:exp(-min(abs(a.g-dp/(abs(r)<1e-5?-1e-5:r))*q,40.)))*(1.-.09*float(x*x+y*y));S+=a.r*w;W+=w;}
+ o=vec4(S/W,0,0,1);}`;
 // pemantul sinar di layar: maju linear di ruang layar pada kedalaman separuh
 INC.ssr = `uniform sampler2D tG,tPG,tPC;
 bool ssm(vec3 p,vec3 d,float md,int N,float j,bool ref,out vec3 hp){vec4 a=uVP*vec4(p,1.),b=uVP*vec4(p+d*md,1.);if(b.w<.12){float t=(a.w-.12)/(a.w-b.w);b=mix(a,b,t*.98);md*=t*.98;}vec3 s0=vec3(a.xy/a.w*.5+.5,1./a.w),s1=vec3(b.xy/b.w*.5+.5,1./b.w);float pt=0.,pz=a.w;hp=vec3(0);ivec2 hs=ivec2(uRes.xy*.5);
@@ -42,7 +48,19 @@ uniform sampler2D tG,tPG,tC,tH,tD;uniform float uMax;layout(location=0)out vec4 
 void main(){ivec2 ip=ivec2(gl_FragCoord.xy);vec4 g=texelFetch(tG,ip,0);if(g.x>5e4){o=vec4(0);return;}vec3 n=octD(g.yz),c=texelFetch(tC,ip,0).rgb;vec2 uv=huv(ip);float dp=texelFetch(tD,ip*2,0).r,w=g.x;vec2 pu=isVM(dp)?uv:prevUV(relPos(uv,dp),w)+uJit.xy;vec2 f=(pu*uRes.xy-.5)*.5;ivec2 b=ivec2(floor(f)),hs=ivec2(uRes.xy*.5);f-=vec2(b);vec4 h=vec4(0);float s=0.;
  if(w>0.)for(int i=0;i<4;i++){ivec2 e=ivec2(i&1,i>>1),q=b+e;if(any(lessThan(q,ivec2(0)))||any(greaterThanEqual(q,hs)))continue;vec4 r=texelFetch(tPG,q,0);float k=(e.x==1?f.x:1.-f.x)*(e.y==1?f.y:1.-f.y);if(abs(r.x-w)>.05*w+.02||dot(octD(r.yz),n)<.85)continue;h+=texelFetch(tH,q,0)*k;s+=k;}
  float len=1.;if(s>.02){h/=s;len=min(h.a+1.,uMax);}else h.rgb=c;o=vec4(mix(h.rgb,c,1./len),len);}`;
-export const AVG = `uniform sampler2D tC;in vec2 vUv;out vec4 o;void main(){vec4 c=textureLod(tC,vUv,0.);o=c.a>0.?vec4(min(c.rgb,vec3(30)),1):vec4(0);}`;
+// probe cahaya ruangan: 32x32 sinar ke segala arah dari mata, dirata-rata lewat mip. Dipakai untuk sinar yang mengenai benda di luar layar
+export const PRB = H + `#include <bn>
+#include <vpos>
+#include <sky>
+#include <shadow>
+#include <csh>
+#include <rt>
+#include <ssr>
+#include <hitl>
+uniform float uK;out vec4 o;
+void main(){ivec2 ip=ivec2(gl_FragCoord.xy);vec4 b=bn(ip,37);float z=1.-(float(ip.y)+b.x)/16.,a=(float(ip.x)+b.y)*PI/16.,k=sqrt(max(0.,1.-z*z));vec3 d=vec3(cos(a)*k,z,sin(a)*k),L=vec3(0),c;Hit h;
+ if(trace(uBO.xyz,d,uBO.w,h)){if(h.t>0.){vec3 q=d*h.t;if(prevCol(q,c))L=c;else{L=hitL(q,h.n,h.c)+h.c*h.e;q+=h.n*.02;for(int i=0;i<int(uCnt.x);i++){if(uLC[i].w>.5)continue;vec3 l=uLP[i].xyz-q;float d2=dot(l,l),R=uLP[i].w,dl=sqrt(d2);if(d2>R*R)continue;l/=dl;float nl=dot(h.n,l);if(nl>0.&&!occl(q+uBO.xyz,l,dl-.12))L+=h.c*uLC[i].rgb*nl*sq(sat(1.-sq(d2/(R*R))))/(d2+.04);}}}}else L=env(d,1.);
+ float m=lum(L),cl=uFog2.z;if(m>cl)L*=cl/m;vec4 p=texelFetch(tAv,ip,0);o=p.a>.5&&uK<1.?mix(p,vec4(L,1),uK):vec4(L,1);}`;
 export const ATR = H + `#include <vpos>
 uniform sampler2D tG,tC;uniform float uSt,uPhi;out vec4 o;
 void main(){ivec2 ip=ivec2(gl_FragCoord.xy),hs=ivec2(uRes.xy*.5);vec4 g=texelFetch(tG,ip,0);if(g.x>5e4){o=vec4(0);return;}vec4 c=texelFetch(tC,ip,0);vec3 wn=octD(g.yz),n=mat3(uV)*wn,P=vpos(huv(ip),g.x);float lc=lum(c.rgb),W=1.,ps=uPhi*(1.+6./c.a);vec3 S=c.rgb;int st=int(uSt);

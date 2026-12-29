@@ -1,0 +1,8 @@
+<!doctype html><title>label</title><body style="margin:0;background:#444"><script type="module">
+import { initGL, gl } from '/src/gl.js'; const cv=document.createElement('canvas'); initGL(cv);
+const A = await import('/src/gfx/atlas.js'), G = await import('/src/world/goods.js');
+// potret lapisan lewat pembacaan tekstur
+const t = A.labels(1), f = gl.createFramebuffer(); const out = document.createElement('canvas'); out.width = 256*9; out.height = 256*4; const x = out.getContext('2d');
+for (let i=0;i<36;i++){ gl.bindFramebuffer(gl.FRAMEBUFFER,f); gl.framebufferTextureLayer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, t.t, 0, i); const d=new Uint8Array(256*256*4); gl.readPixels(0,0,256,256,gl.RGBA,gl.UNSIGNED_BYTE,d); const o=G.GOODS[i]; const im=new ImageData(new Uint8ClampedArray(d.buffer),256,256); const c=document.createElement('canvas'); c.width=c.height=256; c.getContext('2d').putImageData(im,0,0); let w=256,h=256; if(o){const pw=(o[2]==='k'||o[2]==='t')?o[3]*1.75:o[3]; const q=256/Math.max(pw,o[4]); w=pw*q; h=o[4]*q;} x.drawImage(c,(i%9)*256+(256-w)/2,(i/9|0)*256+(256-h)/2,w,h); }
+document.body.append(out); window.DONE=1;
+</script>
