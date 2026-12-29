@@ -70,7 +70,26 @@ Judul **LANTAI 7**, "Nusapura, hari kesembilan". Pemain tinggal di unit 704. Tok
 5. Menara Radio: jeriken bensin, nyalakan generator, siarkan panggilan, gerombolan.
 6. Stadion: suar, bertahan 3 menit, bos, pilihan akhir.
 
+## Update sesi 3: gameplay, cerita, antarmuka sudah tersambung
+
+- **Game sudah jalan di browser** lewat `index.html` + `src/main.js`: layar judul (pemandangan fajar dari balkon 704), mulai cerita, lanjutkan simpanan, jeda, tas, peta, catatan, pengaturan, kontrol sentuh.
+- **Gameplay** (`src/game/`): pemain (jalan, lari, jongkok, lompat, memanjat, lapar/haus), 7 senjata + lempar, 6 tipe zombie (jalan, lari, merangkak, penjerit, kurus, raksasa), loot di semua gedung, racik barang, mobil, cuaca dan siang/malam, simpan otomatis.
+- **Cerita** (`src/game/story.js`): 6 bab, 30 langkah misi, dialog, catatan, misi sampingan obat jantung Pak Harun, 2 ending.
+- **UI**: gaya rambu "Jalur Evakuasi". Ikon barang dirender dari model 3D: `assets/ic/icons.webp`.
+- Sudah dicoba di browser: boot, judul, intro, radio, ambil linggis dan tas, Pak Harun, lawan zombie pertama. Sisa langkah cerita sedang diuji.
+
+### Cara menguji cepat
+
+```
+export NODE_PATH=$(npm root -g)
+node test/repl.cjs 9333 "uji&q=rendah&s=0.4&mt=256&dyn=0" 960 540 &   # sesi browser tetap hidup
+bash test/w.sh 9333            # tunggu siap
+bash test/e.sh 9333 'await import("/test/bantu.js"); return await fast(8)'   # percepat 8 detik permainan
+curl -s localhost:9333/shot -d /tmp/a.jpg
+```
+
 ## Berikutnya
 
-1. Gameplay (`src/game/`): pemain, senjata, zombie, barang, simpan. 2. Cerita dan misi. 3. UI + suara + kontrol sentuh. 4. Uji di browser, publikasi artifact privat, commit.
-Rancangan teknis ada di `docs/ARSITEKTUR.md`. Cara uji cepat: `bash test/multi.sh <folder> "nama|test/world.html?mark=home:6:radio|960|540"`.
+1. Uji semua langkah cerita sampai ending, simpan/muat, mobil, semua senjata, mode sentuh, 4 preset.
+2. Publikasi artifact privat, cek `.bin` dan worker di sana.
+3. Perbarui `README.md`, `docs/ARSITEKTUR.md`, `CREDITS.md`, lalu commit.
