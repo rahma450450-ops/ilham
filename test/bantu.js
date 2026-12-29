@@ -50,3 +50,9 @@ window.setir = async (q, o = {}) => {
     const b = [...c.p]; g.tick(1 / 30); L += HY(c.p[0] - b[0], c.p[2] - b[2]); vm = Math.max(vm, Math.abs(c.v)); if (g.t - st > 2.4) { if (HY(c.p[0] - sb[0], c.p[2] - sb[2]) < 1.2 && back <= 0) { back = 38; if (++mund > 14) return end('macet'); } sb = [...c.p]; st = g.t; } if (++k % 2) await sl(0);
   }
 };
+// naik mobil id (default patroli) yang diletakkan di titik p menghadap yaw
+window.naik = async (p, yaw, id = 'patroli') => { let c = g.cars.find(c => c.id === id) || g.addCar(id, 'polisi', p, yaw, { fuel: 90, t: [185, 185, 185, 0] }); Object.assign(c, { p: [...p], yaw, hp: 100, dead: 0, used: 1, v: 0 }); c.fuel = Math.max(60, c.fuel); c.it.t = [185, 185, 185, 0]; c.sync(); const f = c.f; await tp([p[0] + f[2] * 2, p[1], p[2] - f[0] * 2]); await fast(0.4, () => look([c.p[0], c.p[1] + 0.9, c.p[2]])); const t = g.tg?.t; inp.I.use = inp.I.useE = true; await fast(1, () => { if (!g.car) look([c.p[0], c.p[1] + 0.9, c.p[2]]); }); inp.I.use = inp.I.useE = false; return [t, !!g.car]; };
+// ganti skala render (1 = penuh) untuk memeriksa gambar
+window.tajam = s => { r.scale = s; r.resize(innerWidth, innerHeight); };
+// tunggu n bingkai tergambar
+window.bingkai = async n => { const a = r.frame ?? 0; const t = performance.now(); while ((r.frame ?? 0) - a < n && performance.now() - t < 60000) await new Promise(q => setTimeout(q, 50)); return Math.round(performance.now() - t); };
