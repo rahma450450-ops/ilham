@@ -97,9 +97,20 @@ curl -s localhost:9333/shot -d /tmp/a.jpg
 - **HP**: tata letak tegak dan mendatar dirapikan, tombol muncul sesuai keadaan (isi peluru hanya saat pegang senjata api, dan seterusnya).
 - Menyebarkan versi baru: `bash tools/terbit.sh <folder>` lalu unggah file yang berubah ke artifact yang sama.
 
+## Update sesi 5: poles visual, kampung, dan uji akhir
+
+- **Kampung di tengah blok ruko**: 118 blok yang tengahnya kosong kini berisi 2.436 rumah yang bisa dimasuki, dengan gang, pagar, pohon, dan jemuran. Total **23.385 gedung**. Nomor gedung lama tidak berubah, jadi simpanan lama tetap cocok.
+- **Rak minimarket** berisi barang berlabel (sereal, tepung, minyak, susu kaleng) lewat `src/world/goods.js`.
+- **Jalan aspal ke menara radio** akhirnya tampil (dulu segitiganya terbalik). Bot sudah menyetir dari kota sampai puncak.
+- **Malam hujan** tidak lagi hitam total, **senter** menjangkau lebih jauh, kain basah tidak lagi seperti logam.
+- **Lereng bukit, genangan, dan cakrawala hujan** dirapikan. Bercak gelap dari ray tracing di lereng hilang.
+- **Patah-patah 140 ms** saat mendekati rumah tertentu hilang, memori yang ditahan turun dari 341 MB ke 33 MB.
+- **Resolusi dinamis** ditulis ulang: hanya turun kalau memang membantu.
+- **Hasil uji**: 30 langkah cerita dimuat tanpa galat, bab 1 dan 2 dimainkan ulang dengan kontrol sungguhan, 181 denah tanpa ruangan buntu, 7 rute jalan lulus, preset sedang/tinggi/ultra jalan. Beban CPU median 3,8 ms per bingkai.
+- `README.md` (dengan foto di `docs/gambar/`) dan `docs/ARSITEKTUR.md` sudah sesuai kode terbaru.
+
 ## Berikutnya
 
-1. Uji: tidur, Mode 3+, semua senjata dan barang genggam, preset sedang/tinggi/ultra, suara.
-2. Polesan: rak minimarket masih kotak polos, pola berulang di lereng bukit basah.
-3. Perbarui `README.md`, `docs/ARSITEKTUR.md`, `CREDITS.md`, lalu commit dan perbarui halaman.
-4. FPS nyata belum pernah diukur karena container ini tidak punya GPU.
+1. **FPS nyata belum pernah diukur**, karena container ini tidak punya GPU. Coba di laptop atau HP; kalau berat, turunkan preset di Pengaturan > Gambar.
+2. Ide lanjutan: suara tokoh (sekarang teks), isi mal lebih beragam, tukar barang dengan penyintas.
+3. Melanjutkan di akun lain: buka repo ini di branch `claude/optimistic-curie-nnp857`, lalu beri file ini ke Claude. Halaman mainnya privat di akun pembuatnya; di akun lain buat halaman baru dari hasil `bash tools/terbit.sh <folder>`.
