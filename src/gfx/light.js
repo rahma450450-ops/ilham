@@ -89,7 +89,7 @@ void main(){ivec2 ip=ivec2(gl_FragCoord.xy),hs=textureSize(tC,0);vec4 c=vec4(0),
 export const CLOUD = H + `#include <bn>
 #include <cloud>
 uniform sampler2D tD;uniform float uCS_;layout(location=0)out vec4 o;layout(location=1)out vec4 o2;
-void main(){ivec2 ip=ivec2(gl_FragCoord.xy);vec2 uv=(vec2(ip)+.5)*uCS_*uRes.zw;ivec2 fp=min(ivec2(uv*uRes.xy),ivec2(uRes.xy)-1);float d=min(min(texelFetch(tD,fp,0).r,1.),1.),m=0.;for(int i=0;i<4;i++)m=max(m,texelFetch(tD,min(fp+ivec2(i&1,i>>1)*2-1,ivec2(uRes.xy)-1),0).r);if(m<1.&&uCam.y<C0){o=vec4(0,0,0,1);o2=vec4(6e4,0,0,1);return;}
+void main(){ivec2 ip=ivec2(gl_FragCoord.xy);vec2 uv=(vec2(ip)+.5)*uCS_*uRes.zw;ivec2 fp=min(ivec2(uv*uRes.xy),ivec2(uRes.xy)-1);float d=min(min(texelFetch(tD,fp,0).r,1.),1.),m=0.;for(int y=-2;y<3;y++)for(int x=-2;x<3;x++)m=max(m,texelFetch(tD,clamp(fp+ivec2(vec2(x,y)*uCS_*.55),ivec2(0),ivec2(uRes.xy)-1),0).r);if(m<1.&&uCam.y<C0){o=vec4(0,0,0,1);o2=vec4(6e4,0,0,1);return;}
  float ta;o=cMarch(uCam.xyz,vdir(uv),m>=1.?1e6:length(relPos(uv,d)),bn(ip,5).x,CN,uSun.xyz,ta);float f=exp(-sq(ta/42000.));o=vec4(o.rgb*f,mix(1.,o.a,f));o2=vec4(ta,0,0,1);}`;
 export const CLOUDT = H + `uniform sampler2D tC,tCz,tH;uniform float uRst;out vec4 o;
 void main(){ivec2 ip=ivec2(gl_FragCoord.xy),hs=textureSize(tC,0);vec4 c=texelFetch(tC,ip,0),m=vec4(0),v=vec4(0);for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec4 k=texelFetch(tC,clamp(ip+ivec2(x,y)*2,ivec2(0),hs-1),0);m+=k;v+=k*k;}m/=9.;v=sqrt(max(vec4(0),v/9.-m*m));vec2 uv=(vec2(ip)+.5)/vec2(hs);float w;vec2 pu=prevUV(vdir(uv)*min(texelFetch(tCz,ip,0).r,5e4),w);if(uRst<.5&&w>0.&&all(greaterThan(pu,vec2(0)))&&all(lessThan(pu,vec2(1)))){vec4 h=textureLod(tH,pu,0.);h=clamp(h,m-v*2.2-.01,m+v*2.2+.01);c=mix(h,c,.07);}o=c;}`;
