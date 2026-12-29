@@ -22,3 +22,9 @@ export async function layers(dir, names, size, { conc = 8, aniso = 8, wrap } = {
   await Promise.all(Array.from({ length: conc }, run)); mip(A); mip(N); return { a: A, n: N, size };
 }
 export function clips(p) { const o = {}; for (const c of p.clips) { const n = c.n, Q = new Int16Array(dec(p.bin, c.Q, n * 21, 8).buffer), H = new Int16Array(dec(p.bin, c.H, n, 8).buffer); o[c.name] = { ...c, Q, H, dur: (c.loop ? n : n - 1) / c.fps }; } return o; }
+// lembar atlas: <base><s>_a.webp berisi grid×grid sel; diunggah jadi lapisan array
+export async function sheets(base, n, cell, grid, size, { aniso = 8, conc = 3 } = {}) {
+  const per = grid * grid, mk = f => tex({ w: size, h: size, d: n, arr: true, f, mips: true, wrap: gl.REPEAT, aniso }), A = mk('srgb8'), N = mk('rgba8'), q = []; for (let s = 0; s * per < n; s++) q.push([A, `${base}${s}_a.webp`, s], [N, `${base}${s}_n.webp`, s]); prog.t += q.length;
+  const run = async () => { for (let j; (j = q.shift());) { const [t, f, s] = j, im = await createImageBitmap(await get(f, 'blob'), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); for (let i = 0; i < per && s * per + i < n; i++) { const c = await createImageBitmap(im, (i % grid) * cell, ((i / grid) | 0) * cell, cell, cell, { resizeWidth: size, resizeHeight: size, resizeQuality: 'high', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); sub(t, c, 0, 0, size, size, s * per + i); c.close(); } im.close(); tick(); } };
+  await Promise.all(Array.from({ length: conc }, run)); mip(A); mip(N); return { a: A, n: N, size };
+}

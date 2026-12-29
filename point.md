@@ -30,7 +30,7 @@
 
 | Topik | Keputusan | Alasan |
 |---|---|---|
-| Platform | Game web (WebGL2 + three.js), desktop dan HP | Bisa langsung dimainkan tanpa instal; container ini tidak punya Unreal/GPU |
+| Platform | Game web (WebGL2 mentah, tanpa three.js saat jalan), desktop dan HP | Bisa langsung dimainkan tanpa instal; container ini tidak punya Unreal/GPU |
 | earshot | Tool `Leonxlnx/earshot` di GitHub (MIT, hasil render bebas dipakai) | Itu SFX generator untuk coding agent |
 | "3+" | Ditafsirkan: minimal 3 tipe zombie dan 3 bab, plus opsi "Mode 3+" (tanpa darah) | Kalimatnya ambigu, jadi semua tafsir dipenuhi |
 | freesound.org | Tidak dipakai | robots.txt mereka melarang bot |
@@ -42,3 +42,17 @@
 - Mocap jalan zombie: 100STYLE CC BY 4.0 (gaya `Zombie`), lewat HF `codepawl/100style-glb`.
 - Mobil, senjata, furnitur: Objaverse (hanya CC BY / CC0), lewat HF `allenai/objaverse`.
 - Atribusi lengkap akan ada di `CREDITS.md`.
+
+## Status aset (selesai)
+
+- 22 karakter (18 manusia/zombie Rocketbox + ghoul, kurus, raksasa, penjerit), masing-masing 3 LOD: `assets/chars.*`, `assets/ch`.
+- 37 klip animasi: `assets/clips.*`. 34 material PBR: `assets/mat`.
+- 141 properti (mobil, perabot, barang, tanaman) 3 LOD: `assets/props.*`, `assets/pr`. Daftar di `tools/props.list.mjs`.
+- 5 senjata orang pertama beranimasi (pistol, shotgun, karabin, AK, linggis) + golok dan kapak: `assets/fps.*`, `assets/fp`.
+- 231 SFX earshot, dicek dengan model pendengar earshot: `assets/sfx` (8,6 MB MP3).
+- Total aset ±39 MB. Kredit lengkap: `CREDITS.md`.
+
+## Berikutnya
+
+1. Engine render (`src/gfx/`), 2. dunia 5 km (`src/world/`), 3. gameplay (`src/game/`), 4. cerita, 5. uji dan publikasi.
+Rancangan teknis ada di `docs/ARSITEKTUR.md`.
