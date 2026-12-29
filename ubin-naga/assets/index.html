@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Ubin Naga</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; user-select:none; -webkit-tap-highlight-color:transparent; }
+  html,body { height:100%; overflow:hidden; background:#2a0606; color:#ffe9b0; font-family:sans-serif; }
+  #app { height:100%; max-width:520px; margin:0 auto; display:flex; flex-direction:column;
+    background:radial-gradient(ellipse at 50% 30%, #8c1c13 0%, #4a0b08 55%, #220403 100%); }
+  header { display:flex; align-items:center; gap:8px; padding:10px 12px 4px; }
+  h1 { flex:1; font-size:22px; letter-spacing:2px; color:#ffd45e; text-shadow:0 2px 0 #7a3b00,0 0 12px #ff9d00aa; }
+  .icon { width:38px; height:38px; border-radius:50%; border:2px solid #d9a441; background:#3b0a07; color:#ffd45e; font-size:17px; }
+  .icon.off { opacity:.4; }
+  #tag { text-align:center; font-size:11px; opacity:.75; }
+  #mults { display:flex; justify-content:center; gap:22px; padding:6px; font-weight:bold; font-size:22px; }
+  #mults span { color:#b9825a; transition:.2s; }
+  #mults span.on { color:#fff3a8; transform:scale(1.35); text-shadow:0 0 14px #ffb300; }
+  #board { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; padding:0 6px; position:relative; }
+  canvas { border:3px solid #d9a441; border-radius:12px; background:#0f3b2c; box-shadow:0 0 24px #000a, inset 0 0 20px #000; }
+  #banner { text-align:center; height:42px; line-height:42px; font-size:21px; font-weight:bold; color:#fff1a1; text-shadow:0 0 10px #ff8c00; white-space:nowrap; }
+  .info { display:flex; gap:6px; padding:0 8px; }
+  .info div { flex:1; background:#1d0303cc; border:1px solid #a8741f; border-radius:10px; text-align:center; padding:4px; font-size:11px; }
+  .info b { display:block; font-size:16px; color:#ffd45e; }
+  .controls { display:flex; align-items:center; justify-content:space-around; padding:10px 8px calc(14px + env(safe-area-inset-bottom)); }
+  .btn { width:52px; height:52px; border-radius:50%; border:2px solid #d9a441; background:linear-gradient(#7a1c10,#3b0a07); color:#ffe9b0; font-size:22px; font-weight:bold; }
+  .btn small { display:block; font-size:9px; }
+  .btn.on { background:linear-gradient(#d99a1f,#8a5200); color:#fff; }
+  #spin { width:88px; height:88px; font-size:40px; border-width:4px; background:radial-gradient(circle at 40% 30%,#ffe27a,#d98a00 60%,#7a4300); color:#4a1500; box-shadow:0 4px 14px #000a, 0 0 18px #ffb30066; }
+  .btn:disabled { opacity:.45; }
+  .overlay { position:fixed; inset:0; background:#000c; display:none; align-items:center; justify-content:center; z-index:9; padding:20px; }
+  .overlay.show { display:flex; }
+  .card { background:linear-gradient(#6e140d,#2c0505); border:3px solid #e3b04b; border-radius:18px; padding:20px; width:100%; max-width:360px; text-align:center; }
+  .card h2 { color:#ffd45e; margin-bottom:10px; }
+  .card table { width:100%; font-size:14px; text-align:left; line-height:1.9; }
+  .card td:last-child { text-align:right; font-weight:bold; }
+  .card p { font-size:12px; line-height:1.5; margin-top:10px; opacity:.85; }
+  .card button { margin-top:14px; padding:10px 26px; border-radius:22px; border:2px solid #ffd45e; background:#b8740f; color:#fff; font-weight:bold; font-size:15px; }
+  #bigTitle { font-size:34px; color:#ffe27a; text-shadow:0 0 18px #ff8c00; }
+  #bigValue { font-size:42px; font-weight:bold; margin-top:8px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>UBIN NAGA</h1>
+    <button class="icon" id="bMusic" aria-label="Musik">♫</button>
+    <button class="icon" id="bSfx" aria-label="Efek suara">🔊</button>
+    <button class="icon" id="bStats" aria-label="Statistik">📊</button>
+  </header>
+  <div id="tag">Koin mainan · tidak bisa dibeli atau diuangkan · tanpa internet</div>
+  <div id="mults"></div>
+  <div id="board"><canvas id="cv"></canvas></div>
+  <div id="banner">Ketuk putar untuk mulai</div>
+  <div class="info">
+    <div>KOIN<b id="vBal"></b></div>
+    <div>TARUHAN<b id="vBet"></b></div>
+    <div>MENANG<b id="vWin">0</b></div>
+  </div>
+  <div class="controls">
+    <button class="btn" id="bMinus">−</button>
+    <button class="btn" id="bTurbo">⚡<small>TURBO</small></button>
+    <button class="btn" id="spin">⟳</button>
+    <button class="btn" id="bAuto">▶<small>OTOMATIS</small></button>
+    <button class="btn" id="bPlus">+</button>
+  </div>
+</div>
+<div class="overlay" id="big"><div class="card"><div id="bigTitle"></div><div id="bigValue"></div><button id="bigOk">LANJUT</button></div></div>
+<div class="overlay" id="stats"><div class="card">
+  <h2>Statistik Jujur</h2>
+  <table id="statTable"></table>
+  <p>Peluang dibuat seperti slot sungguhan: rata-rata hanya sekitar 95% taruhan yang kembali, jadi makin lama bermain makin tekor.</p>
+  <button id="statClose">TUTUP</button>
+</div></div>
+<script src="logic.js"></script>
+<script src="audio.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
