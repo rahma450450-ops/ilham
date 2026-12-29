@@ -57,7 +57,7 @@ float sunS(vec3 p,vec3 n,float nz,int N){float ndl=dot(n,uSun.xyz);for(int i=0;i
  float r=1.3*tx,ph=nz*6.2831853;if(i<3){float bz=0.,bc=0.,sr=min(.35,R*.06);for(int k=0;k<6;k++){float a=float(k)*GA+ph,q=sqrt((float(k)+.5)/6.)*sr/(2.*R);float z=textureLod(tSMz,vec3(s.xy+vec2(cos(a),sin(a))*q,float(i)),0.).r;if(z<s.z-.00012){bz+=z;bc++;}}if(bc<.5)return 1.;r=clamp((s.z-bz/bc)*uOcc.w*uSun.w,1.1*tx,sr);}
  float v=0.;for(int k=0;k<N;k++){float a=float(k)*GA+ph,q=sqrt((float(k)+.5)/float(N))*r/(2.*R);v+=smTap(vec3(s.xy+vec2(cos(a),sin(a))*q,s.z-.00004),i);}return v/float(N);}return 1.;}
 float flCone(vec3 p,out float d2){vec3 l=p-uFLP.xyz;d2=dot(l,l);float c=dot(l,uFLD.xyz)/sqrt(d2);float a=sat((c-uFLD.w)/(1.-uFLD.w));return a*a*(3.-2.*a)*(.55+.45*smoothstep(.5,1.,a))*(1.-.35*smoothstep(.86,.93,a)*(1.-smoothstep(.95,.985,a)));}
-float flS(vec3 p,float nz,int N){vec4 c=uFL*vec4(p,1.);if(c.w<=0.)return 0.;vec3 s=c.xyz/c.w;float v=0.;for(int k=0;k<N;k++){float a=float(k)*GA+nz*6.28,q=sqrt((float(k)+.5)/float(N))*.0022;v+=texture(tFL,vec3(s.xy+vec2(cos(a),sin(a))*q,s.z-.00025/c.w-.00002));}return v/float(N);}`;
+float flS(vec3 p,float nz,int N){vec4 c=uFL*vec4(p,1.);if(c.w<=0.)return 0.;vec3 s=c.xyz/c.w;float v=0.,R=.0016+.0045*sat(c.w*.06);for(int k=0;k<N;k++){float a=float(k)*GA+nz*6.28,q=sqrt((float(k)+.5)/float(N))*R;v+=texture(tFL,vec3(s.xy+vec2(cos(a),sin(a))*q,s.z-.00025/c.w-.00002));}return v/float(N);}`;
 // ---- ray tracing: BVH kotak berarah, pointer lompat ----
 INC.rt = `uniform sampler2D tBV,tBL;struct Hit{float t;vec3 n,c;float e;};
 vec3 safeInv(vec3 d){return 1./(mix(vec3(-1),vec3(1),step(0.,d))*max(abs(d),vec3(1e-6)));}

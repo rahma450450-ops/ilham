@@ -10,7 +10,7 @@ INC.wallS = `uniform sampler2DArray tMA,tMN;uniform float uTile[40];
 // kotoran, lelehan, jamur, plester lepas pada dinding. q: (mendatar, tinggi) dunia
 void wallS(inout vec3 c,inout float r,inout vec2 x,vec2 q,vec4 z,vec4 y,vec3 t,float wear,bool ou){float o=ou?1.:.45,eo=ou?1.:0.;c=mix(c,vec3(lum(c)),.35)*t*mix(.80,1.12,z.r);float s=nz(vec2(q.x*.37,q.y*.021)).g,s2=nz(vec2(q.x*1.7,q.y*.05)).a,dn=exp(-max(q.y,0.)*1.5)*eo;
  float lk=smoothstep(.50,.92,s*.7+s2*.42)*wear*o;c*=1.-.62*lk;r=mix(r,.96,lk);float ml=smoothstep(.60,.86,z.g+dn*.35)*wear*o;c=mix(c,vec3(.030,.034,.020)*(.6+y.r),ml*.75);c=mix(c,vec3(.075,.060,.042),dn*(.4+.6*y.g)*.8);
- float pl=smoothstep(.735,.75,nz(q*.063+.11).r*.8+y.a*.2+wear*.17-.02*(1.-eo))*step(.35,wear);if(pl>0.){vec2 b=vec2(q.x,-q.y)/uTile[8];vec4 br=textureLod(tMA,vec3(b,8.),1.),bn=textureLod(tMN,vec3(b,8.),1.);c=mix(c,br.rgb*(.5+.6*y.r),pl);r=mix(r,.93,pl);x=mix(x,bn.xy*2.-1.,pl);float ed=pl*(1.-pl)*4.;c*=1.-.5*ed;x+=ed*vec2(.0,.7);}}`;
+ float pl=smoothstep(.735,.75,nz(q*.063+.11).r*.8+y.a*.2+wear*.17-.02*(1.-eo))*step(.35,wear);if(pl>0.){vec2 b=vec2(q.x,-q.y)/uTile[8];vec4 br=textureLod(tMA,vec3(b,8.),1.),bn=textureLod(tMN,vec3(b,8.),1.);c=mix(c,(br.rgb*1.5+.05)*(.75+.6*y.r),pl);r=mix(r,.93,pl);x=mix(x,bn.xy*2.-1.,pl);float ed=pl*(1.-pl)*4.;c*=1.-.5*ed;x+=ed*vec2(.0,.7);}}`;
 INC.wmat = `#include <wallS>
 in vec3 vR,vN,vT;in vec4 vC;flat in uvec4 vM;in vec2 vUV;in float vS;
 float ln(float d,float h,float a){return sat((h-abs(d))/a+.5)*min(1.,2.*h/a);}
@@ -44,7 +44,7 @@ const WV = TOP + V0 + `layout(location=0)in vec3 aP;layout(location=1)in vec4 aN
 const BV = TOP + V0 + `layout(location=0)in vec3 aP;layout(location=1)in vec4 aN;layout(location=8)in vec4 iP;layout(location=9)in vec4 iQ;layout(location=10)in vec4 iH;layout(location=11)in uvec4 iM;layout(location=12)in vec4 iC;vec3 qr(vec4 q,vec3 v){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
 void main(){vec3 l=aP*iH.xyz,n=aN.xyz,T=tg(n),B=cross(n,T);vR=iP.xyz+qr(iQ,l);vN=qr(iQ,n);vT=qr(iQ,T);vC=iC;vM=iM;vS=iH.w;vUV=vec2(dot(l,T),-dot(l,B))/uTile_[iM.x]+iP.w;gl_Position=uVP*vec4(vR,1.);}`;
 const WF = '#include <geo>\n#include <wmat>';
-const NOF = 'void main(){}', WS = `layout(location=0)in vec3 aP;uniform vec3 uO;uniform mat4 uSVP;void main(){gl_Position=uSVP*vec4(aP+uO,1.);}`, WT = `layout(location=0)in vec3 aP;uniform vec3 uO;uniform mat4 uSVP;out float vY;void main(){vec3 p=aP+uO;vY=p.y;gl_Position=uSVP*vec4(p,1.);}`;
+const NOF = 'void main(){}', WS = `layout(location=0)in vec3 aP;uniform vec3 uO;uniform mat4 uSVP;void main(){gl_Position=uSVP*vec4(aP+uO,1.);}`, WT = `layout(location=0)in vec3 aP;uniform vec3 uO;uniform mat4 uSVP;out float vY;uniform float uCy;void main(){vec3 p=aP+uO;vY=p.y+uCy;gl_Position=uSVP*vec4(p,1.);}`;
 const BSs = `layout(location=0)in vec3 aP;layout(location=8)in vec4 iP;layout(location=9)in vec4 iQ;layout(location=10)in vec4 iH;uniform mat4 uSVP;vec3 qr(vec4 q,vec3 v){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}void main(){gl_Position=uSVP*vec4(iP.xyz+qr(iQ,aP*iH.xyz),1.);}`;
 const f8 = (b, n, s, o) => [b, n, gl.UNSIGNED_BYTE, { n: 1, s, o }], cube = () => { const P = [], N = [], I = [], F = [[1, 0, 0, 0, 0, -1, 0, 1, 0], [-1, 0, 0, 0, 0, 1, 0, 1, 0], [0, 1, 0, 1, 0, 0, 0, 0, -1], [0, -1, 0, 1, 0, 0, 0, 0, 1], [0, 0, 1, 1, 0, 0, 0, 1, 0], [0, 0, -1, -1, 0, 0, 0, 1, 0]]; F.forEach((f, k) => { for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { P.push(f[0] + f[3] * a + f[6] * b, f[1] + f[4] * a + f[7] * b, f[2] + f[5] * a + f[8] * b); N.push(f[0] * 127, f[1] * 127, f[2] * 127, 127); } I.push(k * 4, k * 4 + 1, k * 4 + 2, k * 4, k * 4 + 2, k * 4 + 3); }); return { p: buf(new Float32Array(P)), n: buf(new Int8Array(N)), i: buf(new Uint16Array(I), undefined, gl.ELEMENT_ARRAY_BUFFER) }; };
 const distB = (c, b) => Math.hypot(Math.max(b[0] - c[0], 0, c[0] - b[3]), Math.max(b[1] - c[1], 0, c[1] - b[4]), Math.max(b[2] - c[2], 0, c[2] - b[5]));
@@ -57,7 +57,7 @@ export class Statics {
   pick(pl, c, R, sh) { const q = [], ds = this.r.q.dist; for (const o of this.L) { if (!o.on || (sh && o.sh === false)) continue; const b = o.b, d = distB(c, b); if (d > (o.far || 1e9) * ds || (sh && d > R) || d < (o.near || 0) * ds) continue; if (!M.inBox(pl, b[0] - c[0], b[1] - c[1], b[2] - c[2], b[3] - c[0], b[4] - c[1], b[5] - c[2])) continue; o.d = d; q.push(o); } return sh ? q : q.sort((a, b) => a.d - b.d); }
   gbuf(VP, pl) { const c = this.r.cam.p; this.pg.use(this.C); this.draw(this.pg, this.pick(pl, c), c); }
   shadow(VP, pl, i, R) { const c = this.r.cam.p; this.ps.use({ uSVP: VP }); this.draw(this.ps, this.pick(pl, c, R * 2.2, true), c); }
-  top(VP) { const c = this.r.cam.p; this.pt.use({ uSVP: VP }); this.draw(this.pt, this.pick(M.planes(VP), c, 70, true), c); }
+  top(VP) { const c = this.r.cam.p; this.pt.use({ uSVP: VP, uCy: c[1] }); this.draw(this.pt, this.pick(M.planes(VP), c, 70, true), c); }
 }
 // kotak dinamis (pintu, papan, puing): objek {p,q,h,l,k,t,sky,wear,on}
 export class Boxes {
