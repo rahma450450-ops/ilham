@@ -24,8 +24,8 @@ vec3 S(vec2 u){vec3 c=textureLod(tC,u,0.).rgb;return c/(1.+lum(c));}
 void main(){vec2 uv=vUv,px=uRes.zw,q=uv-.5;float r2=dot(q,q);vec3 c;
  float ca=(.0011*r2*4.+uM.x*.004*r2*4.);c=S(uv);vec3 n=S(uv+vec2(0,px.y)),s=S(uv-vec2(0,px.y)),e=S(uv+vec2(px.x,0)),w=S(uv-vec2(px.x,0)),mn=min(c,min(min(n,s),min(e,w))),mx=max(c,max(max(n,s),max(e,w)));vec3 am=sqrt(sat(min(mn,1.-mx)/max(mx,vec3(1e-4))));vec3 k=-am*uG.w;c=sat((c+(n+s+e+w)*k)/(1.+4.*k));if(ca>1e-4){c.r=mix(c.r,S(uv+q*ca*2.).r,.8);c.b=mix(c.b,S(uv-q*ca*2.).b,.8);}
  c=c/max(1e-3,1.-lum(c));vec3 b=textureLod(tB,uv,0.).rgb;c=mix(c,b,uG.x);float ex=texelFetch(tE,ivec2(0),0).r;c*=ex;
- c=aces(c*1.55);float l=lum(c);c=mix(vec3(l),c,uG.y);c=mix(c,c*vec3(.86,1.,1.1)+vec3(-.004,.002,.008),(1.-smoothstep(0.,.45,l))*uG.z);c=mix(c,c*vec3(1.07,1.,.9),smoothstep(.35,.95,l)*uG.z);
- float vg=1.-smoothstep(.12,.72,r2*1.35)*.62;c*=vg;
+ c=aces(c*1.55);float l=lum(c);c=mix(vec3(l),c,uG.y);c=mix(c,c*vec3(.90,1.,1.07)+vec3(-.0006,.0004,.0016),(1.-smoothstep(0.,.45,l))*uG.z);c=mix(c,c*vec3(1.07,1.,.9),smoothstep(.35,.95,l)*uG.z);
+ float vg=1.-smoothstep(.14,.80,r2*1.35)*.36;c*=vg;
  if(uM.x>0.){float h=textureLod(tNz,uv*vec2(1.6,.9),0.).g;float m=smoothstep(.16,.62,r2*1.5+uM.x*.30+h*.12-.12)*uM.x;c=mix(c,c*vec3(.75,.05,.03)+vec3(.09,0,0)*m,m*.85);}
  c=mix(c,vec3(lum(c))*vec3(1.05,.98,.95),uM.w*.7);c=mix(c,vec3(1),uM.z);c*=1.-uM.y;
- vec4 g=texelFetch(tBN2,(ivec2(gl_FragCoord.xy)+ivec2(uFrame*13,uFrame*29))&63,0);c=sat(c+(g.rgb-.5)*(.026*(1.-l*.6)));c=mix(12.92*c,1.055*pow(max(c,vec3(1e-5)),vec3(1./2.4))-.055,step(.0031308,c));o=vec4(c+(g.a-.5)/255.,1);}`;
+ vec4 g=texelFetch(tBN2,(ivec2(gl_FragCoord.xy)+ivec2(uFrame*13,uFrame*29))&63,0);c=sat(c);c=mix(12.92*c,1.055*pow(max(c,vec3(1e-5)),vec3(1./2.4))-.055,step(.0031308,c));o=vec4(c+(g.r+g.g-1.)*(.013-.007*l)+(g.a-.5)/255.,1);}`;

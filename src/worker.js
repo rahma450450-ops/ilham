@@ -1,0 +1,1 @@
+import { handle } from './world/jobs.js'; onmessage = e => { const { id, t, a } = e.data; try { const [res, tr] = handle(t, a); if (id >= 0) postMessage({ id, res }, tr); } catch (x) { postMessage({ id, err: String(x.stack || x) }); } };

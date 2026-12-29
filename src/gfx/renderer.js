@@ -9,7 +9,7 @@ export const PRESET = {
 const SR = 900; // rentang kedalaman bayangan (m)
 export class Renderer {
   constructor(canvas, q) {
-    this.cv = canvas; this.q = q; this.fr = new Frame(); this.layers = []; this.frame = 0; this.time = 0; this.reset = 1; this.scale = q.scale; this.lights = []; this.exp = [0.02, 9, 0.17]; this.grade = [0.055, 1.02, 0.85, 0.16]; this.over = [0, 0, 0, 0];
+    this.cv = canvas; this.q = q; this.fr = new Frame(); this.layers = []; this.frame = 0; this.time = 0; this.reset = 1; this.scale = q.scale; this.lights = []; this.exp = [0.02, 9, 0.21]; this.grade = [0.055, 1.1, 0.7, 0.16]; this.over = [0, 0, 0, 0];
     this.cam = { p: [0, 1.7, 0], q: [0, 0, 0, 1], fov: 72, vmFov: 56 }; this.env = { sun: [0.5, 0.2, 0.3], moon: [-0.4, 0.6, 0.3], night: 0, cover: 0.45, cdens: 0.8, ctype: 0.6, haze: 3, fog: 0.0007, fogGlow: 1, fogLum: 1, vol: 0.006, volFall: 0.03, volMax: 110, wet: 0, rain: 0, puddle: 0, flash: 0, wind: [0.8, 0.6, 0.5], indoor: 0, sunC: null };
     this.fl = { p: [0, 0, 0], d: [0, 0, -1], on: 0, cos: 0.86, c: [1, 0.93, 0.8] }; this.sky = new Sky({ cloudN: q.cloudN, envSize: q.env });
     const sm = q.sm; this.tSM = tex({ w: sm, h: sm, d: 4, arr: true, f: 'd24', cmp: true }); this.tSMz = rawTex(this.tSM); this.fSM = [0, 1, 2, 3].map(i => fbo([], this.tSM, i)); this.tFL = tex({ w: 1024, h: 1024, f: 'd24', cmp: true }); this.fFL = fbo([], this.tFL); bindF(this.fFL); gl.clearDepth(1); gl.clear(gl.DEPTH_BUFFER_BIT);

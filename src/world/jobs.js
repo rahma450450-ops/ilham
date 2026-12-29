@@ -1,0 +1,11 @@
+// Pekerjaan berat dunia: dijalankan di worker, atau di thread utama bila worker tidak tersedia.
+import { block } from './plan.js'; import { buildFloor } from './floors.js'; import { detail, terrain, ground, hillRoad } from './outdoor.js'; import { buildBVH } from '../gfx/bvh.js';
+let dim; const bufs = (o, out = new Set(), k = 0) => { if (!o || typeof o !== 'object' || k > 2) return out; for (const v of Object.values(o)) if (ArrayBuffer.isView(v)) out.add(v.buffer); else if (v && typeof v === 'object' && !Array.isArray(v)) bufs(v, out, k + 1); return out; };
+const F = { dim: a => { dim = a; return 1; }, det: ([i, j]) => detail(i, j, dim), flo: ([i, j, k, f, op]) => buildFloor(block(i, j).B[k], f, dim, op), ter: a => terrain(...a), gnd: a => ground(...a), hill: () => hillRoad(), bvh: ([B, n, o]) => buildBVH(B, n, o) };
+export function handle(t, a) { const r = F[t](a); return [r, [...bufs(r)]]; }
+export class Pool {
+  constructor(n, d) { this.d = d; this.q = new Map(); this.id = 0; this.W = []; this.busy = []; this.dead = false; handle('dim', d); for (let i = 0; i < n; i++) try { const w = new Worker(new URL('../worker.js', import.meta.url), { type: 'module' }); w.onmessage = e => { const { id, res, err } = e.data, c = this.q.get(id); this.q.delete(id); this.busy[i]--; if (!c) return; err ? c.no(Error(err)) : c.ok(res); }; w.onerror = e => { e.preventDefault?.(); this.fall(i); }; w.postMessage({ id: -1, t: 'dim', a: d }); this.W.push(w); this.busy.push(0); } catch (e) { this.fall(i); } }
+  // worker gagal: kerjakan ulang semuanya di thread utama
+  fall(i) { const w = this.W[i]; this.W[i] = null; w?.terminate?.(); if (this.W.some(x => x)) { for (const [id, c] of this.q) if (c.w === i) { this.q.delete(id); this.run(c.t, c.a).then(c.ok, c.no); } return; } if (this.dead) return; this.dead = true; for (const [id, c] of [...this.q]) { this.q.delete(id); this.run(c.t, c.a).then(c.ok, c.no); } }
+  run(t, a) { let b = -1; this.W.forEach((w, i) => { if (w && (b < 0 || this.busy[i] < this.busy[b])) b = i; }); if (b < 0) return new Promise((ok, no) => setTimeout(() => { try { ok(handle(t, a)[0]); } catch (e) { no(e); } }, 0)); return new Promise((ok, no) => { const id = this.id++; this.q.set(id, { ok, no, t, a, w: b }); this.busy[b]++; this.W[b].postMessage({ id, t, a }); }); }
+}
