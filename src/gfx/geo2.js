@@ -39,7 +39,7 @@ void main(){vec3 P=vR+uCam.xyz,V=normalize(vR),n=vF;int sty=int(vC.x&15u),fr=int
  vec3 T=vec3(n.z,0,-n.x);float hw=abs(T.x)*vB.x+abs(T.z)*vB.y,W=2.*hw,qx=dot(vL,T)+hw,qy=vL.y;int face=n.z>.5?0:n.x>.5?1:n.z<-.5?2:3,f=qy<gh?0:1+int((qy-gh)/fh);
  if(f<32&&((vM>>f)&1u)!=0u)discard;
  vec2 q=vec2(dot(P,T),P.y),uv=vec2(q.x,-q.y)/uTile[vC.y];float L=float(vC.y),r,cl=0.,ao=1.;vec4 a=texture(tMA,vec3(uv,L)),m=texture(tMN,vec3(uv,L)),z=nz(q*.0131+.37),y=nz(q*.107);vec3 c=a.rgb;r=m.b;vec2 x=m.xy*2.-1.;wallS(c,r,x,q,z,y,tn,min(wear,.8),true);
- float FH=f==0?gh:fh,fy=f==0?qy:(qy-gh)-float(f-1)*fh;vec4 S=STA[sty];int nb=max(1,int(floor(W/S.x+.5)));float b=W/float(nb);int i=clamp(int(qx/b),0,nb-1);float xx=qx-(float(i)+.5)*b,fw=max(fwidth(qx),fwidth(qy)),dt=1.-smoothstep(.10,.5,fw);uint h=hs(sd*8+face,i,f);
+ float FH=f==0?gh:fh,fy=f==0?qy:(qy-gh)-float(f-1)*fh;vec4 S=STA[sty];int nb=max(1,int(floor(W/S.x+.5)));float b=W/float(nb);int i=clamp(int(qx/b),0,nb-1);float xx=qx-(float(i)+.5)*b,fw=max(fwidth(qx),fwidth(qy)),dt=1.-smoothstep(.34,1.5,fw);uint h=hs(sd*8+face,i,f);
  vec3 N=normalize(T*x.x+vec3(0,1,0)*x.y+n*sqrt(max(.04,1.-dot(x,x))));
  if(f<nf){int w=winT(sd,face,i,f,sty,burn);if(((face^fr)&1)==1&&(sty==1||(sty==4&&!(nb%2==1&&i==nb/2))))w=4;int gt=f==0?STB[sty].y:0;vec4 rc=vec4(-S.y*.5,S.z,S.y*.5,min(S.w,FH-.25));bool door=f==0&&face==fr&&i==nb/2,shop=false;if(sty==2&&f>0&&(face==fr||face==((fr+2)&3))&&(i&1)==1&&w!=4)rc.y=.08;
   if(gt==1){if(face==fr){shop=true;rc=vec4(-b*.5+.22,0.,b*.5-.22,FH-.75);}}else if(gt==2&&face==fr){rc=vec4(-b*.5+.12,.1,b*.5-.12,FH-.6);if(w>1)w=w==4?4:1;}else if(gt==3&&f==0){if(face==fr&&(i&1)==0){shop=true;rc=vec4(-2.,0.,2.,4.);}}

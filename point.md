@@ -52,7 +52,25 @@
 - 231 SFX earshot, dicek dengan model pendengar earshot: `assets/sfx` (8,6 MB MP3).
 - Total aset ±39 MB. Kredit lengkap: `CREDITS.md`.
 
+## Status kode (update 29 Des 2026, sesi 2)
+
+- **Engine render selesai** (`src/gfx/`): G-buffer PBR, bayangan bertingkat, GI + pantulan ray tracing (BVH kotak), awan volumetrik, kabut volumetrik, partikel GPU, hujan, TAA, bloom, eksposur otomatis. Preset: rendah, sedang, tinggi, ultra.
+- **Dunia 5 km selesai** (`src/world/`): 20.949 gedung, semua lantai semua gedung bisa dimasuki, pintu, tangga, loot, rak terisi, jalan, sungai, pantai, bukit, menara radio, stadion. Digenerate di Web Worker, dimuat per area.
+- **Tabrakan + navigasi zombie bertingkat** (`src/world/collide.js`): lolos uji jalan dari unit 704 ke lobi, ke minimarket, atap, polisi, RSUD, menara.
+- **Kalibrasi visual**: albedo semua material disamakan ke nilai nyata, plafon hitam sudah diperbaiki (pelat lantai atas 2 cm terlalu tebal), cahaya pantul dalam ruangan dinaikkan.
+- Belum dicek di GPU asli (container ini hanya punya rasteriser CPU), jadi FPS nyata belum terukur.
+
+## Cerita (rencana final)
+
+Judul **LANTAI 7**, "Nusapura, hari kesembilan". Pemain tinggal di unit 704. Tokoh: Pak Harun (706), Dinda (adik), dr. Ratna, Sersan Bagas.
+1. Unit 704: bangun, radio, linggis, Pak Harun, turun 7 lantai.
+2. Minimarket 24: makanan, obat, Bagas menjawab di radio.
+3. Polres: kunci gudang senjata, pistol + shotgun, tahan serangan.
+4. RSUD: genset, Dinda + dr. Ratna, bos Raksasa, sampel serum.
+5. Menara Radio: jeriken bensin, nyalakan generator, siarkan panggilan, gerombolan.
+6. Stadion: suar, bertahan 3 menit, bos, pilihan akhir.
+
 ## Berikutnya
 
-1. Engine render (`src/gfx/`), 2. dunia 5 km (`src/world/`), 3. gameplay (`src/game/`), 4. cerita, 5. uji dan publikasi.
-Rancangan teknis ada di `docs/ARSITEKTUR.md`.
+1. Gameplay (`src/game/`): pemain, senjata, zombie, barang, simpan. 2. Cerita dan misi. 3. UI + suara + kontrol sentuh. 4. Uji di browser, publikasi artifact privat, commit.
+Rancangan teknis ada di `docs/ARSITEKTUR.md`. Cara uji cepat: `bash test/multi.sh <folder> "nama|test/world.html?mark=home:6:radio|960|540"`.

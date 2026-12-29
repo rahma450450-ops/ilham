@@ -23,7 +23,7 @@ void main(){uint K=vM.y;vec3 P=vR+uCam.xyz,n=normalize(vN),T=normalize(vT-n*dot(
   if(w.r>.01){t=texture(tMA,vec3(ux/uTile[21],21.));float k=smoothstep(.35,.65,w.r+(y.g-.5)*.7);c=mix(c,t.rgb,k);r=mix(r,.92,k);}
   if(w.g>.01){t=texture(tMA,vec3(ux/uTile[22],22.));float k=smoothstep(.35,.65,w.g+(y.r-.5)*.7);c=mix(c,t.rgb,k);r=mix(r,.95,k);x=mix(x,texture(tMN,vec3(ux/uTile[22],22.)).xy*2.-1.,k);}
   if(w.b>.01){vec2 ur=abs(n.x)>abs(n.z)?P.zy:P.xy;ur=n.y>.8?P.xz:ur;t=texture(tMA,vec3(ur/uTile[24],24.));float k=smoothstep(.35,.62,w.b+(y.a-.5)*.4);c=mix(c,t.rgb,k);r=mix(r,.8,k);x=mix(x,texture(tMN,vec3(ur/uTile[24],24.)).xy*2.-1.,k);}
-  c*=mix(vec3(.72,.78,.66),vec3(1.12,1.05,.98),z.r);}
+  c*=mix(vec3(.72,.78,.66),vec3(1.12,1.05,.98),z.r);float fd=smoothstep(110.,380.,length(vR))*(1.-w.b)*smoothstep(-1.,4.,P.y);vec4 fz=nz(P.xz*.0031);c=mix(c,mix(vec3(.030,.046,.015),vec3(.058,.072,.024),fz.g)*(.65+.7*y.g),fd*max(w.g,.55+.45*fz.r));}
  else if(K==1u||K==9u){float w=vC.g*63.75,u=(vC.r-.5)*w,v=vC.a<.5?P.x:P.z,au=fwidth(u)+1e-3,av=fwidth(v)+1e-3;ao=1.;float k=0.,yl=0.;int t=int(vC.b*255.+.5);float e=w*.5;
   if(K==9u){float s=abs(fract(u/1.1)-.5)*1.1;k=ln(s,.27,au);}
   else{if(t==1){float d=abs(mod(v,9.)-4.5);k=ln(u,.07,au)*sat((2.-d)/av+.5);k=max(k,ln(abs(u)-e+.32,.06,au));}
