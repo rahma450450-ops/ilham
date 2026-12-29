@@ -1,4 +1,4 @@
-# python pack_sfx.py <folder wav> <keluaran assets/sfx>: pangkas, MP3, gabung jadi sfx.bin + sfx.json
+# python pack_sfx.py <folder wav> <keluaran assets/sfx>: pangkas, MP3, gabung jadi sfx.mp3 + sfx.json
 import sys, json, subprocess, os, numpy as np, wave
 from concurrent.futures import ThreadPoolExecutor
 S, O = sys.argv[1], sys.argv[2]; L = json.load(open(f'{S}/list.json')); os.makedirs(O, exist_ok=True)
@@ -19,6 +19,6 @@ def job(it):
     return name, p.stdout, round(len(x) / sr, 3), int(loop)
 items = [(k, v) for k, v in (L.items() if isinstance(L, dict) else L)]
 with ThreadPoolExecutor(4) as ex: R = list(ex.map(job, items))
-o, idx = 0, {}; f = open(f'{O}/sfx.bin', 'wb')
+o, idx = 0, {}; f = open(f'{O}/sfx.mp3', 'wb')
 for n, b, d, l in R: f.write(b); idx[n] = [o, len(b), d] + ([1] if l else []); o += len(b)
 f.close(); json.dump(idx, open(f'{O}/sfx.json', 'w'), separators=(',', ':')); print(len(R), 'suara', round(o / 1e6, 2), 'MB'); print([ (n, round(len(b) / 1e3)) for n, b, d, l in sorted(R, key=lambda r: -len(r[1]))[:12]])

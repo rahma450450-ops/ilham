@@ -3,7 +3,7 @@ import { get } from './assets.js';
 const rnd = (a, b) => a + Math.random() * (b - a);
 export class Audio {
   constructor() { this.ok = false; this.buf = new Map(); this.ld = new Map(); this.var = {}; this.last = {}; this.loops = new Map(); this.vol = { master: 0.9, sfx: 1, amb: 0.8, music: 0.7 }; this.L = [0, 0, 0]; this.n = 0; this.env = { in: 0, size: 0.5 }; }
-  async load(cb) { const [j, b] = await Promise.all([get('sfx/sfx.json', 'json'), get('sfx/sfx.bin', 'arrayBuffer')]); this.meta = j; this.bin = b; for (const k in j) { const m = /^(.*)\.(\d+)$/.exec(k); if (m) (this.var[m[1]] ||= []).push(k); } cb?.(); }
+  async load(cb) { const [j, b] = await Promise.all([get('sfx/sfx.json', 'json'), get('sfx/sfx.mp3', 'arrayBuffer')]); this.meta = j; this.bin = b; for (const k in j) { const m = /^(.*)\.(\d+)$/.exec(k); if (m) (this.var[m[1]] ||= []).push(k); } cb?.(); }
   // dipanggil dari klik pertama
   start() {
     if (this.ctx) { this.ctx.resume?.(); return; } const A = window.AudioContext || window.webkitAudioContext; if (!A || !this.bin) return; let c; try { c = this.ctx = new A({ latencyHint: 'interactive' }); } catch (e) { return; }

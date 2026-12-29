@@ -1,6 +1,6 @@
 // analisis klip senjata: rentang diam dan gerak bagian relatif terhadap badan senjata
 import fs from 'fs'; import { MeshoptDecoder as D } from 'meshoptimizer'; await D.ready;
-const C = JSON.parse(fs.readFileSync('assets/fps.json')), bin = fs.readFileSync('assets/fps.bin'), only = process.argv[2];
+const C = JSON.parse(fs.readFileSync('assets/fps.json')), bin = Buffer.from(fs.readFileSync('assets/fps.txt', 'utf8'), 'base64'), only = process.argv[2];
 const dec = ([o, l], n) => { const t = new Uint8Array(n * 8); D.decodeVertexBuffer(t, n, 8, bin.subarray(o, o + l)); return new Int16Array(t.buffer); };
 const run = a => { const r = []; let s = -1; for (let i = 0; i <= a.length; i++) { if (a[i] && s < 0) s = i; if (!a[i] && s >= 0) { r.push([s, i - 1]); s = -1; } } return r.map(([a, b]) => `${(a / 30).toFixed(2)}–${(b / 30).toFixed(2)}`).join('  '); };
 for (const w of C.w) { if (only && w.name !== only) continue; const n = w.nj, f = w.nf, P = dec(w.P, n * f), Q = dec(w.Q, n * f), p = (j, k) => [0, 1, 2].map(i => P[(j * f + k) * 4 + i] / 32767 * w.r), q = (j, k) => [0, 1, 2, 3].map(i => Q[(j * f + k) * 4 + i] / 32767), rot = ([x, y, z, W], [a, b, c]) => { const tx = 2 * (y * c - z * b), ty = 2 * (z * a - x * c), tz = 2 * (x * b - y * a); return [a + W * tx + y * tz - z * ty, b + W * ty + z * tx - x * tz, c + W * tz + x * ty - y * tx]; };

@@ -1,4 +1,4 @@
-// Library bersama untuk pipeline aset (Node). Semua keluaran: paket .bin (stream meshopt) + .json + webp.
+// Library bersama untuk pipeline aset (Node). Semua keluaran: paket .txt (stream meshopt dalam base64) + .json + webp.
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { metalRough } from '@gltf-transform/functions';
@@ -127,7 +127,7 @@ export class Pack {
     if (g.bi) { r.J = this.vbuf(Uint8Array.from(g.bi), n, 4); const w = new Uint8Array(n * 4); for (let i = 0; i < n; i++) { let s = 0, mx = 0; for (let k = 0; k < 4; k++) { w[i * 4 + k] = Math.round(g.bw[i * 4 + k] * 255); s += w[i * 4 + k]; if (w[i * 4 + k] > w[i * 4 + mx]) mx = k; } w[i * 4 + mx] += 255 - s; } r.W = this.vbuf(w, n, 4); }
     r.I = this.put(MeshoptEncoder.encodeIndexBuffer(new Uint8Array(g.idx.buffer, g.idx.byteOffset, g.idx.byteLength), g.idx.length, 4)); return r;
   }
-  save(path, meta) { const u = new Uint8Array(this.off); let o = 0; for (const c of this.chunks) { u.set(c, o); o += c.length; } fs.writeFileSync(path + '.bin', u); fs.writeFileSync(path + '.json', JSON.stringify(meta)); console.log(path, (u.length / 1e6).toFixed(2) + 'MB bin,', (fs.statSync(path + '.json').size / 1e3).toFixed(0) + 'KB json'); }
+  save(path, meta) { const u = new Uint8Array(this.off); let o = 0; for (const c of this.chunks) { u.set(c, o); o += c.length; } fs.writeFileSync(path + '.txt', Buffer.from(u).toString('base64')); fs.writeFileSync(path + '.json', JSON.stringify(meta)); console.log(path, (u.length / 1e6).toFixed(2) + 'MB bin,', (fs.statSync(path + '.json').size / 1e3).toFixed(0) + 'KB json'); }
 }
 // ---- gambar ----
 export async function rgba(tex, w, h, fallback = [255, 255, 255, 255]) { // -> Uint8 RGBA ukuran w x h
