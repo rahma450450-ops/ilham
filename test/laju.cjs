@@ -1,0 +1,9 @@
+// Uji pengatur kelancaran HP dengan GPU tiruan: node test/laju.cjs. Biaya bingkai = cpu + piksel; layar 60 Hz.
+const { chromium, devices } = require('playwright'), serve = require('./serve.cjs');
+(async () => {
+  const s = await serve(0), b = await chromium.launch(), c = await b.newContext({ ...devices['Galaxy S9+'], viewport: { width: 800, height: 360 }, deviceScaleFactor: 2 }), p = await c.newPage(); p.on('pageerror', e => console.log('GALAT', String(e))); p.on('console', m => m.type() === 'error' && console.log('GALAT', m.text()));
+  await p.goto(`http://localhost:${s.port}/index.html?uji`); await p.waitForFunction(() => window.DONE === 1, null, { timeout: 110000 });
+  console.log(JSON.stringify(await p.evaluate(() => { window.requestAnimationFrame = () => 0; r.resize = () => { }; r.render = () => { }; const O = {};
+    for (const [n, cpu, gpu] of [['kencang', 4, 8], ['sedang', 8, 16], ['lambat', 12, 40], ['berat', 14, 70], ['cpu saja', 30, 4]]) { Object.assign(hp, { on: true, lv: 2, cap: 0, e: 0, slow: 0, ok: 0, t: 0, w: 30, up: -99 }); dyn.k = 0.84; let t = 0, ubah = 0, lv = 2, lambat = 0, k = 0; const jejak = []; while (t < 300) { const lt = r.lite, ms = cpu * [1, 1, 0.85, 0.7][lt] + gpu * dyn.k ** 2 * [1, 0.95, 0.88, 0.85][lt] * (1 + 0.12 * Math.sin(t / 7)), kunci = hp.cap || 60; let dt = Math.ceil(ms / 16.667) * 16.667; dt = Math.max(dt, kunci === 30 ? 33.333 : 16.667) / 1000; t += dt; laju(dt); k++; if (t > 60 && dt > 0.034) lambat++; if (hp.lv !== lv) { ubah++; lv = hp.lv; if (jejak.length < 14) jejak.push(`${t.toFixed(0)}s:${lv}`); } } O[n] = { fps: hp.cap, tingkat: hp.lv, skala: dyn.k, ubah, 'bingkai telat setelah 1 menit %': +(100 * lambat / k).toFixed(1), jejak: jejak.join(' ') }; } return O; }), null, 1));
+  await b.close(); s.close?.(); process.exit(0);
+})();

@@ -53,9 +53,11 @@ export const delTex = o => { if (o) { gl.deleteTexture(o.t); vram -= o.bytes; } 
 export function fbo(cols, depth, layer = 0, level = 0) {
   const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); const at = (p, t, l) => t.d ? gl.framebufferTextureLayer(gl.FRAMEBUFFER, p, t.t, level, l) : gl.framebufferTexture2D(gl.FRAMEBUFFER, p, t.tg, t.t, level);
   cols.forEach((t, i) => at(gl.COLOR_ATTACHMENT0 + i, t, layer)); if (depth) at(gl.DEPTH_ATTACHMENT, depth, layer); gl.drawBuffers(cols.length ? cols.map((_, i) => gl.COLOR_ATTACHMENT0 + i) : [gl.NONE]); if (!cols.length) gl.readBuffer(gl.NONE);
-  const s = gl.checkFramebufferStatus(gl.FRAMEBUFFER); if (s !== gl.FRAMEBUFFER_COMPLETE) throw Error('FBO tidak lengkap 0x' + s.toString(16) + ' ' + cols.map(c => c.f)); const t = cols[0] || depth; return { f, w: Math.max(1, t.w >> level), h: Math.max(1, t.h >> level) };
+  const s = gl.checkFramebufferStatus(gl.FRAMEBUFFER); if (s !== gl.FRAMEBUFFER_COMPLETE) throw Error('FBO tidak lengkap 0x' + s.toString(16) + ' ' + cols.map(c => c.f)); const t = cols[0] || depth; return { f, n: cols.length, w: Math.max(1, t.w >> level), h: Math.max(1, t.h >> level) };
 }
 export const bindF = (o, vp) => { gl.bindFramebuffer(gl.FRAMEBUFFER, o ? o.f : null); if (o && vp !== false) gl.viewport(0, 0, o.w, o.h); };
+// ikat FBO yang akan ditimpa penuh: isi lama dibuang supaya GPU HP (tile) tidak memuatnya kembali
+export const bindW = o => { bindF(o); gl.invalidateFramebuffer(gl.FRAMEBUFFER, INV[o.n || 1]); }; const INV = { 1: [0x8CE0], 2: [0x8CE0, 0x8CE1] };
 export const buf = (data, usage, tg = gl.ARRAY_BUFFER) => { const b = gl.createBuffer(); gl.bindVertexArray(null); gl.bindBuffer(tg, b); gl.bufferData(tg, data, usage ?? gl.STATIC_DRAW); return b; };
 export const upd = (b, data, off = 0, tg = gl.ARRAY_BUFFER) => { gl.bindBuffer(tg, b); gl.bufferSubData(tg, off, data); };
 // atribut: [lokasi, buffer, ukuran, tipe, {n:normalisasi,i:integer,s:stride,o:offset,d:divisor}]
