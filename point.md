@@ -112,6 +112,15 @@ curl -s localhost:9333/shot -d /tmp/a.jpg
 - Permintaan game yang sama dikirim tiga kali; semuanya merujuk ke game ini, tidak ada permintaan baru di dalamnya.
 - `README.md` (dengan foto di `docs/gambar/`) dan `docs/ARSITEKTUR.md` sudah sesuai kode terbaru.
 
+## Update sesi 6: gagal dimuat di HP Android, sudah diperbaiki
+
+- **Laporan**: di HP muncul "shader deferred: The number of fragment samplers (17) is greater than the maximum number allowed (16)".
+- **Sebab**: shader cahaya memakai 17 tekstur, GPU HP (dan banyak PC Windows) hanya mengizinkan 16. Browser tes mengizinkan 32, jadi tidak ketahuan.
+- **Perbaikan**: AO dititipkan di alfa tekstur pantulan, dan tekstur yang tidak dipakai preset dibuang. Sekarang 15 di preset rendah, paling banyak 16 di preset lain. Gambar tetap sama.
+- **Tes baru** `node test/batas.cjs <preset|auto> [hp|pc] [foto.png]` meniru batas GPU HP. Jalankan setiap kali shader berubah.
+- Bilah nyawa tidak lagi tertimpa tombol senter di layar selebar 360 px.
+- Belum diketahui: FPS di HP itu.
+
 ## Berikutnya
 
 1. **FPS nyata belum pernah diukur**, karena container ini tidak punya GPU. Coba di laptop atau HP; kalau berat, turunkan preset di Pengaturan > Gambar.
