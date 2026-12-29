@@ -40,7 +40,11 @@ Lalu buka `http://localhost:8080`. Butuh browser dengan WebGL2; kartu grafis ter
 | 1 sampai 6, roda mouse, Q | ganti senjata |
 | Tab, M, Esc | tas dan rakitan, peta, jeda |
 
-Di HP, tombol sentuh muncul sendiri.
+Di HP, tombol sentuh muncul sendiri. Kelancaran diatur otomatis (Pengaturan > Gambar).
+
+## APK Android
+
+`tools/apk/buat.sh` merakit APK dari game ini tanpa Gradle (Android 7 ke atas, main tanpa internet). Cara pakai dan paket yang dibutuhkan ada di kepala berkasnya. Kunci tanda tangan tidak disimpan di repo.
 
 ## Folder
 
@@ -48,8 +52,8 @@ Di HP, tombol sentuh muncul sendiri.
 |---|---|
 | `src/` | kode game (`gfx` render, `world` kota, `game` permainan, `ui` antarmuka) |
 | `assets/` | model, animasi, tekstur, dan suara yang sudah dipaket |
-| `tools/` | pembuat aset; `tools/terbit.sh <folder>` mengumpulkan berkas yang dibutuhkan pemain |
-| `test/` | uji dunia tanpa browser: `floorcheck.mjs`, `outcheck.mjs`, `walk.mjs`; bot uji di browser: `repl.cjs`, `bantu.js` |
+| `tools/` | pembuat aset; `tools/terbit.sh <folder>` mengumpulkan berkas yang dibutuhkan pemain; `tools/apk/` merakit APK |
+| `test/` | uji dunia tanpa browser: `floorcheck.mjs`, `outcheck.mjs`, `walk.mjs`; bot uji di browser: `repl.cjs`, `bantu.js`; batas GPU HP: `batas.cjs`; beban: `ukur.cjs`, `tahap.cjs`, `laju.cjs`; isi APK: `apk.cjs` |
 | `docs/` | [catatan arsitektur](docs/ARSITEKTUR.md) |
 
 Aset pihak ketiga dan lisensinya ada di [CREDITS.md](CREDITS.md). Catatan pengerjaan ada di [point.md](point.md).

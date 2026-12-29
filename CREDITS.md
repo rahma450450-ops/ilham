@@ -92,3 +92,5 @@ Semua SFX dan ambient dirender dengan **earshot** (https://github.com/Leonxlnx/e
 ## Pustaka
 - **meshoptimizer** decoder (https://github.com/zeux/meshoptimizer), MIT, © Arseny Kapoulkine.
 - Alat bangun saja (tidak ikut dikirim): glTF-Transform, sharp, three.js, Draco.
+
+Huruf **Overpass** (Delve Fonts, SIL Open Font License 1.1) ikut di dalam APK: `tools/apk/font/overpass.woff2`.

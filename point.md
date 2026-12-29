@@ -121,8 +121,20 @@ curl -s localhost:9333/shot -d /tmp/a.jpg
 - Bilah nyawa tidak lagi tertimpa tombol senter di layar selebar 360 px.
 - Belum diketahui: FPS di HP itu.
 
+## Update sesi 7: diringankan untuk HP dan jadi APK
+
+- **Permintaan**: "Lag Bng gua mau grafik bagus tapi tidak lag. Dan langsung jadikan APK Lantai 7".
+- **Beban per bingkai turun sekitar separuh** di preset HP (resolusi sama, gambar praktis sama): perintah gambar 444-707 jadi 227-289, segitiga 0,9-1,2 juta jadi 0,41-0,71 juta, waktu render di komputer tes turun 27-31%.
+- **Yang dipangkas**: atap hanya digambar untuk gedung beratap miring, bukit jauh digabung (380 perintah jadi puluhan), bayangan jauh tidak dihitung tiap bingkai, efek layar penuh versi hemat (`hemat: 1` di `src/gfx/renderer.js`, `RINGAN` di shader).
+- **Pengatur kelancaran HP** (`laju()` di `src/main.js`): mengunci 60 atau 30 FPS yang rata, lalu memilih 1 dari 8 tingkat detail yang sanggup dijalankan HP itu. Pilihannya diingat. Setelan: Pengaturan > Gambar > "Laju gambar di HP".
+- **APK**: `Lantai-7.apk` (43,5 MB, Android 7 ke atas, main tanpa internet). Dirakit dengan `tools/apk/buat.sh`, petunjuk ada di kepala berkas itu.
+- **Kunci tanda tangan** (`kunci-lantai7.zip`) dikirim lewat chat dan sengaja TIDAK ada di repo. Simpan: tanpa kunci yang sama, versi baru tidak bisa menimpa versi lama dan simpanan hilang. Naikkan `versionCode` di `tools/apk/AndroidManifest.xml` setiap versi.
+- **Tes baru**: `test/ukur.cjs` (beban per tempat), `test/tahap.cjs` (beban per tahap), `test/laju.cjs` (pengatur kelancaran dengan HP tiruan), `test/apk.cjs <apk>` (menjalankan isi APK seperti di WebView).
+- **Belum diuji**: APK dan FPS di HP sungguhan. Container ini tidak punya GPU maupun emulator Android. Yang sudah lulus: isi APK dijalankan di Chromium dengan alamat dan aturan yang sama, tanda tangan sah, tombol kembali, dan simpanan.
+- Halaman main di claude.ai juga sudah diperbarui ke versi ringan.
+
 ## Berikutnya
 
-1. **FPS nyata belum pernah diukur**, karena container ini tidak punya GPU. Coba di laptop atau HP; kalau berat, turunkan preset di Pengaturan > Gambar.
+1. **Minta tipe HP dan foto layar dengan FPS menyala** (Pengaturan > Gambar > Tampilkan FPS). Dari angka itu ketahuan apa yang masih perlu dipangkas.
 2. Ide lanjutan: suara tokoh (sekarang teks), isi mal lebih beragam, tukar barang dengan penyintas.
 3. Melanjutkan di akun lain: buka repo ini di branch `claude/optimistic-curie-nnp857`, lalu beri file ini ke Claude. Halaman mainnya privat di akun pembuatnya; di akun lain buat halaman baru dari hasil `bash tools/terbit.sh <folder>`.
