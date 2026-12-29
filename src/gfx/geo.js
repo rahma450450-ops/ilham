@@ -28,6 +28,7 @@ void main(){uint K=vM.y;vec3 P=vR+uCam.xyz,n=normalize(vN),T=normalize(vT-n*dot(
  bool gr=abs(n.y)>.7;vec2 q=gr?P.xz:vec2(dot(P,T),P.y),uv=vUV;vec4 a=texture(tMA,vec3(uv,L)),m=texture(tMN,vec3(uv,L)),z=nz(q*.0131+.37),y=nz(q*.107);float ao=vC.a,po=.75,cl=0.;
  if(K==1u||K==3u||K==9u||K==10u){vec2 u2=mat2(.8,.6,-.6,.8)*uv*.79+.37;vec4 a2=texture(tMA,vec3(u2,L)),m2=texture(tMN,vec3(u2,L));float k=smoothstep(.40,.60,z.g*.75+y.r*.25);a=mix(a,a2,k);m=mix(m,vec4((mat2(.8,-.6,.6,.8)*(m2.xy*2.-1.))*.5+.5,m2.zw),k);}
  vec3 c=a.rgb;float r=m.b;vec2 x=m.xy*2.-1.;
+ if(K==3u||K==9u){float fj=smoothstep(12.,75.,length(vR));x*=1.-.75*fj;c=mix(c,mix(c,textureLod(tMA,vec3(uv,L),5.).rgb,.8)*mix(.80,1.16,nz(P.xz*.019+.6).g),fj);} // jauh: pola ulang diredam, diganti noda besar
  if(K==10u){vec3 w=vC.rgb;vec2 ux=vUV*uTile[vM.x];vec4 t;float h=lum(c)*2.;
   if(w.r>.01){t=texture(tMA,vec3(ux/uTile[21],21.));float k=smoothstep(.35,.65,w.r+(y.g-.5)*.7);c=mix(c,t.rgb,k);r=mix(r,.92,k);}
   if(w.g>.01){t=texture(tMA,vec3(ux/uTile[22],22.));float k=smoothstep(.35,.65,w.g+(y.r-.5)*.7);c=mix(c,t.rgb,k);r=mix(r,.95,k);x=mix(x,texture(tMN,vec3(ux/uTile[22],22.)).xy*2.-1.,k);}

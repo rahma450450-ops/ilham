@@ -32,7 +32,7 @@ export class Player {
   }
   noise(r) { this.g.zom.noise(this.p, r); }
   surf() {
-    const { g, p } = this, r = g.world.roomAt(p); if (r) return WOOD.has(r.n) ? 'wood' : CON.has(r.n) ? 'concrete' : 'tile'; const [x, y, z] = p; if (y < W.WATER + 0.25) return 'water'; if (z < W.ZN - 6) return W.roadD(x, z)[0] < 4 ? 'concrete' : 'grass'; if (z > W.Z[W.R1] + 8) return 'dirt'; const [i, j] = W.cell(x, z); if (x - W.X[i] < W.rw(i) / 2 + 3 || z - W.Z[j] < W.rw(j) / 2 + 3) return 'concrete'; const n = W.zone(i, j); return n === 'taman' ? 'grass' : n === 'kampung' ? 'dirt' : 'concrete';
+    const { g, p } = this, r = g.world.roomAt(p); if (r) return WOOD.has(r.n) ? 'wood' : CON.has(r.n) ? 'concrete' : 'tile'; const [x, y, z] = p; if (y < W.WATER + 0.25) return 'water'; if (z < W.ZN - 6) return W.roadD(x, z)[0] < 4 ? 'concrete' : 'grass'; if (z > W.Z[W.R1] + 8) return 'dirt'; const [i, j] = W.cell(x, z); if (x - W.X[i] < W.rw(i) / 2 + 3 || z - W.Z[j] < W.rw(j) / 2 + 3) return 'concrete'; const n = W.zone(i, j), kp = n === 'ruko' && W.block(i, j).kampung; if (kp && x > kp.K[0] && x < kp.K[2] && z > kp.K[1] && z < kp.K[3]) return 'dirt'; return n === 'taman' ? 'grass' : n === 'kampung' ? 'dirt' : 'concrete';
   }
   // kebutuhan tubuh
   body(dt) {
