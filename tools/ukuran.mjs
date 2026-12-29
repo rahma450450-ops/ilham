@@ -1,0 +1,2 @@
+// jumlah byte aset yang dimuat saat awal -> assets/ukuran.json (untuk bilah progres)
+import fs from 'fs'; import path from 'path'; const A = new URL('../assets/', import.meta.url).pathname; let t = 0; const w = d => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) { if (f.name !== 'ic') w(p); } else if (!/ukuran|kredit/.test(f.name)) t += fs.statSync(p).size; } }; w(A); fs.writeFileSync(A + 'ukuran.json', JSON.stringify({ total: t })); console.log((t / 1048576).toFixed(1) + ' MB');

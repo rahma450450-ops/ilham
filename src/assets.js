@@ -2,8 +2,11 @@
 import { gl, tex, sub, mip, buf, vao } from './gl.js';
 import { MeshoptDecoder as D } from '../lib/meshopt_decoder.js';
 export const BASE = new URL('../assets/', import.meta.url).href;
-export const prog = { n: 0, t: 0, cb: null }; const tick = () => { prog.n++; prog.cb?.(prog.n / Math.max(1, prog.t)); };
-async function get(p, k) { for (let i = 0; ; i++) try { const r = await fetch(BASE + p); if (!r.ok) throw Error(r.status + ' ' + p); return await r[k](); } catch (e) { if (i > 2) throw e; await new Promise(r => setTimeout(r, 400 * (i + 1))); } }
+export const prog = { n: 0, t: 0, b: 0, T: 0, cb: null }; const tick = () => { prog.n++; prog.cb?.(prog.n / Math.max(1, prog.t)); };
+// unduh dengan hitungan byte: prog.b = byte diterima, prog.T = total dari ukuran.json
+export async function get(p, k) {
+  for (let i = 0; ; i++) { let got = 0; try { const r = await fetch(BASE + p); if (!r.ok) throw Error(r.status + ' ' + p); if (!r.body?.getReader) { const o = await r[k](); prog.b += o.byteLength || o.size || 0; return o; } const R = r.body.getReader(), L = []; for (;;) { const { done, value } = await R.read(); if (done) break; L.push(value); got += value.length; prog.b += value.length; prog.cb?.(prog.n / Math.max(1, prog.t)); } const B = new Blob(L, { type: r.headers.get('content-type') || '' }); return k === 'blob' ? B : k === 'json' ? JSON.parse(await B.text()) : await B.arrayBuffer(); } catch (e) { prog.b -= got; if (i > 3) throw e; await new Promise(r => setTimeout(r, 500 * (i + 1) ** 2)); } }
+}
 export const json = p => get(p, 'json');
 export async function pack(p) { prog.t += 2; const [m, b] = await Promise.all([json(p + '.json').then(x => (tick(), x)), get(p + '.bin', 'arrayBuffer').then(x => (tick(), x))]); return { ...m, bin: new Uint8Array(b) }; }
 export const dec = (bin, [o, l], n, s) => { const t = new Uint8Array(n * s); D.decodeVertexBuffer(t, n, s, bin.subarray(o, o + l)); return t; };

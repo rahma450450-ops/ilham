@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Lantai 7</title>
+<meta name="claude:search" content="Lantai 7 adalah game 3D zombie orang pertama berbahasa Indonesia yang berjalan di browser. Pemain tinggal di apartemen lantai tujuh, menjelajah kota fiksi Nusapura seluas 5 km, masuk ke gedung dan rumah untuk mencari barang, merakit, mengemudi, dan menyelesaikan cerita enam bab. Tampilannya sinematik dengan cahaya ray tracing dan awan volumetrik. Mirip game survival horror dunia terbuka.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap">
+<link rel="stylesheet" href="src/ui/ui.css">
+</head>
+<body class="muat">
+<canvas id="c" tabindex="0" aria-label="Tampilan permainan"></canvas>
+
+<div id="hud" hidden>
+  <div id="kompas" aria-hidden="true"><div id="pita"></div><i id="ktuju"></i></div>
+  <div id="waktu"></div>
+  <div id="bos" hidden><span></span><b><i></i></b></div>
+  <div id="tuju"><p id="ob"></p><p id="sam"></p></div>
+  <div id="tanda" hidden><i></i><span></span></div>
+  <div id="luka"></div>
+  <div id="bidik"><i></i><i></i><i></i><i></i><b></b></div>
+  <svg id="kena" viewBox="0 0 40 40"><path d="M6 6l8 8M34 6l-8 8M6 34l8-8M34 34l-8-8"/></svg>
+  <div id="aksi" hidden><kbd>E</kbd><span></span><b><i></i></b></div>
+  <div id="ucap" hidden aria-live="polite"><b></b><span></span></div>
+  <div id="petunjuk" hidden></div>
+  <div id="toast" aria-live="polite"></div>
+  <div id="badan">
+    <div class="bar hp"><i></i></div>
+    <div class="kecil"><div class="bar mk"><i></i><span>Makan</span></div><div class="bar mn"><i></i><span>Minum</span></div></div>
+    <div class="bar st"><i></i></div>
+    <p id="status"></p>
+  </div>
+  <div id="senjata"><p id="wn"></p><p id="wa"><b></b><span></span></p><p id="lp"></p></div>
+  <section id="kotak" hidden><h2></h2><ul></ul><button id="kambil" type="button">Ambil semua</button><p id="kket"></p></section>
+  <div id="bab" hidden><b></b><p><span></span><strong></strong></p></div>
+</div>
+
+<div id="sentuh" hidden>
+  <div id="jari"><i></i></div>
+  <button data-a="use" class="tb guna" aria-label="Interaksi"><svg viewBox="0 0 24 24"><path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11m0-1V4a1.5 1.5 0 0 1 3 0v7m0-5.5a1.5 1.5 0 0 1 3 0V13m0-3.500a1.500 1.500 0 0 1 3 0V15c0 4-2.500 6.500-6.500 6.500-3 0-4.700-1.300-6-3.700L4.500 13.500c-.7-1.300 1-2.500 2-1.400L8 14"/></svg></button>
+  <button data-a="fire" class="tb tembak" aria-label="Serang"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.500"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></svg></button>
+  <button data-a="aim" class="tb bidikb" aria-label="Bidik atau dorong"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="1.500"/></svg></button>
+  <button data-a="reload" class="tb isi" aria-label="Isi peluru"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.300-5.200M19 3v5h-5"/></svg></button>
+  <button data-a="jump" class="tb lompat" aria-label="Lompat"><svg viewBox="0 0 24 24"><path d="M12 20V5M5.500 11.500 12 5l6.500 6.500"/></svg></button>
+  <button data-a="crouch" class="tb jongkok" aria-label="Jongkok"><svg viewBox="0 0 24 24"><path d="M12 4v15M5.500 12.500 12 19l6.500-6.500"/></svg></button>
+  <button data-a="next" class="tb ganti" aria-label="Ganti senjata"><svg viewBox="0 0 24 24"><path d="M4 8h14l-3.500-3.500M20 16H6l3.500 3.500"/></svg></button>
+  <button data-a="heal" class="tb obat" aria-label="Pakai perban"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <nav><button data-a="flash" aria-label="Senter"><svg viewBox="0 0 24 24"><path d="M8 3h8v4l-2 3v11h-4V10L8 7zM8 7h8M12 13v3"/></svg></button><button data-a="map" aria-label="Peta"><svg viewBox="0 0 24 24"><path d="m3 6 6-2.500 6 2.500 6-2.500V18l-6 2.500L9 18l-6 2.500zM9 3.500V18M15 6v14.500"/></svg></button><button data-a="bag" aria-label="Tas"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0v11H6zM9.500 5V3h5v2M9 14h6v3H9z"/></svg></button><button data-a="pause" aria-label="Jeda"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button></nav>
+</div>
+
+<main id="layar">
+  <section id="judul" class="lay" data-t="judul">
+    <div class="kiri">
+      <h1 aria-label="Lantai 7"><span>Lantai</span><canvas id="tujuh" width="720" height="820" aria-hidden="true"></canvas></h1>
+      <div id="muatan"><p id="mket">Menyiapkan kota</p><div class="garis"><i></i></div><p id="mbyte"></p></div>
+      <nav id="menu" hidden>
+        <button id="bl" type="button" hidden><strong>Lanjutkan</strong><small></small></button>
+        <button id="bm" type="button"><strong>Mulai cerita</strong><small>Hari kesembilan, Unit 704</small></button>
+        <button id="bs" type="button"><strong>Pengaturan</strong></button>
+        <button id="bk" type="button"><strong>Kontrol</strong></button>
+        <button id="bt" type="button"><strong>Tentang</strong></button>
+      </nav>
+    </div>
+    <p id="kaki">Berisi kekerasan dan adegan tegang. Mode 3+ tanpa darah ada di Pengaturan. Pakai headphone supaya arah suara terasa.</p>
+  </section>
+
+  <section id="jeda" class="lay" data-t="jeda" hidden><div class="kiri"><h2>Jeda</h2><nav><button id="jl" type="button"><strong>Kembali bermain</strong></button><button id="jt" type="button"><strong>Tas dan rakitan</strong></button><button id="jm" type="button"><strong>Peta</strong></button><button id="js" type="button"><strong>Simpan</strong><small></small></button><button id="jp" type="button"><strong>Pengaturan</strong></button><button id="jk" type="button"><strong>Kontrol</strong></button><button id="jj" type="button"><strong>Ke layar judul</strong></button></nav></div></section>
+
+  <section id="mati" class="lay" data-t="mati" hidden><div class="kiri"><h2>Kamu mati</h2><p id="msebab"></p><nav><button id="ml" type="button"><strong>Muat simpanan terakhir</strong><small></small></button><button id="mj" type="button"><strong>Ke layar judul</strong></button></nav></div></section>
+
+  <section id="atur" class="lay penuh" data-t="atur" hidden><header><h2>Pengaturan</h2><button class="tutup" type="button">Tutup</button></header><div class="gulir"><form id="fatur"></form></div></section>
+
+  <section id="kontrol" class="lay penuh" data-t="kontrol" hidden><header><h2>Kontrol</h2><button class="tutup" type="button">Tutup</button></header><div class="gulir"><dl id="dkontrol"></dl></div></section>
+
+  <section id="tentang" class="lay penuh" data-t="tentang" hidden><header><h2>Tentang</h2><button class="tutup" type="button">Tutup</button></header><div class="gulir teks" id="ttentang"></div></section>
+
+  <section id="tas" class="lay penuh" data-t="tas" hidden><header><h2>Tas</h2><div id="berat"><i></i><span></span></div><button class="tutup" type="button">Tutup</button></header><div class="gulir dua"><div id="isitas"></div><aside><div id="rinci"></div><h3>Rakit</h3><ul id="resep"></ul></aside></div></section>
+
+  <section id="peta" class="lay penuh" data-t="peta" hidden><header><h2>Peta Nusapura</h2><button id="pzo" type="button" aria-label="Perkecil">−</button><button id="pzi" type="button" aria-label="Perbesar">+</button><button id="psa" type="button">Posisiku</button><button class="tutup" type="button">Tutup</button></header><canvas id="cpeta"></canvas></section>
+
+  <section id="catatan" class="lay" data-t="catatan" hidden><article><h2></h2><p></p><button class="tutup" type="button">Lipat catatan</button></article></section>
+
+  <section id="akhir" class="lay" data-t="akhir" hidden><div class="kiri"><div id="akteks"></div><div id="akstat" hidden></div><nav hidden><button id="ab" type="button"><strong>Bertahan di Nusapura</strong><small>Jelajah bebas</small></button><button id="aj" type="button"><strong>Ke layar judul</strong></button></nav></div></section>
+
+  <section id="galat" class="lay" data-t="galat" hidden><div class="kiri"><h2></h2><p></p><nav><button id="gu" type="button"><strong>Muat ulang</strong></button></nav></div></section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

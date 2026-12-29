@@ -41,14 +41,14 @@ export class Arms {
     if (!w) { this.V.on = false; this.ads = damp(this.ads, 0, 10, dt); return; }
     const can = free && !p.run, aim = free && I.aim && w.ads && this.st !== 'isi' && this.st !== 'cabut' && this.st !== 'simpan' && !this.st.startsWith('isi') && !p.run; this.ads = damp(this.ads, aim ? 1 : 0, 13, dt); p.zoom = lerp(1, w.zoom || 1, this.ads);
     // maju waktu animasi
-    if (this.st !== 'diam') { const t0 = this.t; this.t += dt * this.rt; for (const e of this.ev) if (e[0] >= t0 && e[0] < this.t) A.play(e[1], { v: 0.55 * (e[2] || 1), wet: 0.12 }); if (this.hitT && this.t >= this.hitT) { this.hitT = 0; this.st === 'lempar' ? this.release() : this.strike(); } if (this.t >= this.e) this.end(); } else if (w.melee) { this.t += dt * 0.8; if (this.t > w.idle[1]) this.t = w.idle[0]; } if (!this.id) return;
+    if (this.st !== 'diam') { const t0 = this.t; this.t += dt * this.rt; for (const e of this.ev) if (e[0] >= t0 && e[0] < this.t) A.play(e[1], { v: 0.55 * (e[2] || 1), wet: 0.12 }); if (this.hitT && this.t >= this.hitT) { this.hitT = 0; this.st === 'lempar' ? this.release() : this.st === 'pukul' ? this.shove() : this.strike(); } if (this.t >= this.e) this.end(); } else if (w.melee) { this.t += dt * 0.8; if (this.t > w.idle[1]) this.t = w.idle[0]; } if (!this.id) return;
     // pelatuk
     if (free) {
       if (I.fire && w.melee && !w.thr && this.cd <= 0 && (this.st === 'diam' || this.st === 'tebas' && this.t > this.e - 0.16)) { if (p.stam > w.st * 0.6) { const s = w.sw[this.combo++ % 4], r = w.spd * (p.stam < 25 ? 0.75 : 1); this.seg([s[0], s[1]], r, 'tebas'); this.hitT = s[2] - 0.05; p.stam = Math.max(0, p.stam - w.st); A.play('swing', { v: 0.55, rate: r * 0.85, d: 0.03 }); } }
       else if (I.fire && w.thr && this.st === 'diam' && !this.gone) { const s = w.sw[0]; this.seg([s[0], s[1]], 1.35, 'lempar'); this.hitT = s[2] - 0.06; if (this.id === 'molotov') A.play('fuse', { v: 0.4 }); }
       else if (w.am && (w.auto ? I.fire : I.fireE) && this.cd <= 0) { if (this.st === 'isi1' || this.st === 'isi2') { if (this.mag[this.id] > 0) this.seg(w.relX, 1.5, 'isi3'); } else if (this.st === 'diam' || this.st === 'tembak') { if (this.mag[this.id] > 0) this.shoot(); else { A.play('dry', { v: 0.6, wet: 0.1 }); this.cd = 0.3; if (g.bag.n(w.am)) this.reload(); else g.ui.toast('Peluru habis'); } } }
-      if (I.aimE && w.melee && !w.thr && this.cd <= 0 && p.stam > 12) this.shove(); I.fireE = I.aimE = false; if (I.reload) { I.reload = false; this.reload(); }
-    } else { I.fireE = I.aimE = false; }
+      if ((I.shove || I.aimE && w.melee && !w.thr) && this.cd <= 0 && p.stam > 12 && this.st === 'diam') { if (w.bash) { this.seg(w.bash, 1.25, 'pukul'); this.hitT = lerp(w.bash[0], w.bash[1], 0.38); } else this.shove(); } I.fireE = I.aimE = I.shove = false; if (I.reload) { I.reload = false; this.reload(); }
+    } else { I.fireE = I.aimE = I.shove = false; }
     this.draw(dt);
   }
   end() {

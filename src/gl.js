@@ -3,7 +3,7 @@ export let gl = null; export const ext = {}, INC = {}; let vw = 0;
 export function initGL(canvas) {
   gl = canvas.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance', desynchronized: false });
   if (!gl) return null;
-  for (const [k, n] of Object.entries({ cbf: 'EXT_color_buffer_float', flin: 'OES_texture_float_linear', aniso: 'EXT_texture_filter_anisotropic', s3tc: 'WEBGL_compressed_texture_s3tc', srgb3: 'WEBGL_compressed_texture_s3tc_srgb', timer: 'EXT_disjoint_timer_query_webgl2', dbg: 'WEBGL_debug_renderer_info', half: 'EXT_color_buffer_half_float' })) ext[k] = gl.getExtension(n);
+  for (const [k, n] of Object.entries({ cbf: 'EXT_color_buffer_float', flin: 'OES_texture_float_linear', aniso: 'EXT_texture_filter_anisotropic', s3tc: 'WEBGL_compressed_texture_s3tc', srgb3: 'WEBGL_compressed_texture_s3tc_srgb', timer: 'EXT_disjoint_timer_query_webgl2', dbg: 'WEBGL_debug_renderer_info', half: 'EXT_color_buffer_half_float', par: 'KHR_parallel_shader_compile', lose: 'WEBGL_lose_context' })) ext[k] = gl.getExtension(n);
   ext.maxAniso = ext.aniso ? gl.getParameter(ext.aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT) : 1; ext.gpu = ext.dbg ? gl.getParameter(ext.dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
   vw = gl.createVertexArray(); return gl;
 }
@@ -27,6 +27,8 @@ export class Prog {
     }
     const b = gl.getUniformBlockIndex(this.p, 'F'); if (b !== gl.INVALID_INDEX) gl.uniformBlockBinding(this.p, b, 0); this.sh.forEach(s => gl.deleteShader(s)); this.ok = true; return this;
   }
+  // sudah selesai dikompilasi di latar? (tanpa menunggu)
+  get rdy() { return this.ok || !ext.par || gl.getProgramParameter(this.p, 0x91B1); }
   use(o) { if (!this.ok) this.done(); gl.useProgram(this.p); if (o) this.set(o); return this; }
   set(o) { const u = this.u; for (const k in o) { const f = u[k]; if (f && o[k] !== undefined && o[k] !== null) f(o[k]); } return this; }
 }
@@ -35,10 +37,10 @@ export const bindTex = (u, t) => { gl.activeTexture(gl.TEXTURE0 + u); gl.bindTex
 // salinan tekstur bayangan yang bisa dibaca mentah (tanpa pembandingan)
 export const rawTex = t => { const s = gl.createSampler(); for (const [k, v] of [[gl.TEXTURE_COMPARE_MODE, gl.NONE], [gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.samplerParameteri(s, k, v); return { ...t, s }; };
 export const quad = () => { gl.bindVertexArray(vw); gl.drawArrays(gl.TRIANGLES, 0, 3); };
-const FMT = () => ({ rgba8: [gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, 4], srgb8: [gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, 4], rgb10: [gl.RGB10_A2, gl.RGBA, gl.UNSIGNED_INT_2_10_10_10_REV, 4], r11: [gl.R11F_G11F_B10F, gl.RGB, gl.HALF_FLOAT, 4], rgba16f: [gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT, 8], rgba32f: [gl.RGBA32F, gl.RGBA, gl.FLOAT, 16], rg16f: [gl.RG16F, gl.RG, gl.HALF_FLOAT, 4], r16f: [gl.R16F, gl.RED, gl.HALF_FLOAT, 2], r32f: [gl.R32F, gl.RED, gl.FLOAT, 4], r8: [gl.R8, gl.RED, gl.UNSIGNED_BYTE, 1], rg8: [gl.RG8, gl.RG, gl.UNSIGNED_BYTE, 2], d24: [gl.DEPTH_COMPONENT24, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, 4], d16: [gl.DEPTH_COMPONENT16, gl.DEPTH_COMPONENT, gl.UNSIGNED_SHORT, 2], d32: [gl.DEPTH_COMPONENT32F, gl.DEPTH_COMPONENT, gl.FLOAT, 4], bc1: [0x8C4C, 0, 0, .5], bc3: [0x83F3, 0, 0, 1], bc3s: [0x8C4F, 0, 0, 1] });
+const FMT = () => ({ rgba8: [gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, 4], srgb8: [gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, 4], rgb10: [gl.RGB10_A2, gl.RGBA, gl.UNSIGNED_INT_2_10_10_10_REV, 4], r11: [gl.R11F_G11F_B10F, gl.RGB, gl.HALF_FLOAT, 4], rgba16f: [gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT, 8], rgba32f: [gl.RGBA32F, gl.RGBA, gl.FLOAT, 16], rg16f: [gl.RG16F, gl.RG, gl.HALF_FLOAT, 4], r16f: [gl.R16F, gl.RED, gl.HALF_FLOAT, 2], r32f: [gl.R32F, gl.RED, gl.FLOAT, 4], rgba16F: [gl.RGBA16F, gl.RGBA, gl.FLOAT, 8], r16F: [gl.R16F, gl.RED, gl.FLOAT, 2], r8: [gl.R8, gl.RED, gl.UNSIGNED_BYTE, 1], rg8: [gl.RG8, gl.RG, gl.UNSIGNED_BYTE, 2], d24: [gl.DEPTH_COMPONENT24, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, 4], d16: [gl.DEPTH_COMPONENT16, gl.DEPTH_COMPONENT, gl.UNSIGNED_SHORT, 2], d32: [gl.DEPTH_COMPONENT32F, gl.DEPTH_COMPONENT, gl.FLOAT, 4], bc1: [0x8C4C, 0, 0, .5], bc3: [0x83F3, 0, 0, 1], bc3s: [0x8C4F, 0, 0, 1] });
 let F_ = null; export let vram = 0;
-export function tex({ w, h, d = 0, arr = false, f = 'rgba8', mips = 1, min, mag, wrap, cmp, data, aniso }) {
-  F_ ||= FMT(); const [inf, fm, ty, bp] = F_[f], tg = d ? (arr ? gl.TEXTURE_2D_ARRAY : gl.TEXTURE_3D) : gl.TEXTURE_2D, t = gl.createTexture(), lv = mips === true ? 1 + Math.floor(Math.log2(Math.max(w, h, arr ? 0 : d))) : mips;
+export function tex({ w, h, d = 0, arr = false, rt = 0, f = 'rgba8', mips = 1, min, mag, wrap, cmp, data, aniso }) {
+  F_ ||= FMT(); if (!ext.cbf) f = f === 'r11' ? 'rgba16f' : rt ? { rgba32f: 'rgba16F', r32f: 'r16F' }[f] || f : f; const [inf, fm, ty, bp] = F_[f], tg = d ? (arr ? gl.TEXTURE_2D_ARRAY : gl.TEXTURE_3D) : gl.TEXTURE_2D, t = gl.createTexture(), lv = mips === true ? 1 + Math.floor(Math.log2(Math.max(w, h, arr ? 0 : d))) : mips;
   gl.activeTexture(gl.TEXTURE15); gl.bindTexture(tg, t); d ? gl.texStorage3D(tg, lv, inf, w, h, d) : gl.texStorage2D(tg, lv, inf, w, h); const dep = f[0] === 'd', L = gl.LINEAR;
   const nf = f === 'rgba32f' || f === 'r32f' ? (ext.flin ? L : gl.NEAREST) : dep && !cmp ? gl.NEAREST : L, P = (k, v) => gl.texParameteri(tg, k, v);
   P(gl.TEXTURE_MIN_FILTER, min ?? (lv > 1 ? gl.LINEAR_MIPMAP_LINEAR : nf)); P(gl.TEXTURE_MAG_FILTER, mag ?? nf); const wr = wrap ?? gl.CLAMP_TO_EDGE; P(gl.TEXTURE_WRAP_S, wr); P(gl.TEXTURE_WRAP_T, wr); if (d && !arr) P(gl.TEXTURE_WRAP_R, wr);

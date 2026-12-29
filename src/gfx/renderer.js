@@ -14,7 +14,7 @@ export class Renderer {
     this.fl = { p: [0, 0, 0], d: [0, 0, -1], on: 0, cos: 0.86, c: [1, 0.93, 0.8] }; this.sky = new Sky({ cloudN: q.cloudN, envSize: q.env });
     const sm = q.sm; this.tSM = tex({ w: sm, h: sm, d: 4, arr: true, f: 'd24', cmp: true }); this.tSMz = rawTex(this.tSM); this.fSM = [0, 1, 2, 3].map(i => fbo([], this.tSM, i)); this.tFL = tex({ w: 1024, h: 1024, f: 'd24', cmp: true }); this.fFL = fbo([], this.tFL); bindF(this.fFL); gl.clearDepth(1); gl.clear(gl.DEPTH_BUFFER_BIT);
     this.smA = [0, 1, 2, 3].map(() => ({ m: new Float64Array(16), c: [0, 0, 0], ok: false, pl: [] })); this.flPl = [];
-    this.tOM = tex({ w: 256, h: 256, f: 'r32f', min: gl.NEAREST, mag: gl.NEAREST }); { const d = new Float32Array(65536).fill(-1e4); sub(this.tOM, d); } this.occ = [0, 0, 1 / 64];
+    this.tOM = tex({ w: 256, h: 256, f: 'r32f', rt: 1, min: gl.NEAREST, mag: gl.NEAREST }); { const d = new Float32Array(65536).fill(-1e4); sub(this.tOM, d); } this.occ = [0, 0, 1 / 64];
     this.tBV = tex({ w: 1024, h: 32, f: 'rgba32f', min: gl.NEAREST, mag: gl.NEAREST }); this.tBL = tex({ w: 768, h: 32, f: 'rgba32f', min: gl.NEAREST, mag: gl.NEAREST }); this.bvN = 0; this.bvO = [0, 0, 0];
     const rt = { RTS: Math.max(8, q.rts), SSN: q.ssn, VN: q.vol, CN: q.cn }, p = (n, f, d) => new Prog(n, null, f, { ...rt, ...d }), R = this.pr = {};
     R.half = p('half', L.HALF); R.ao = p('gtao', L.GTAO); if (q.rt) { R.gi = p('gi', L.GI); R.git = p('gi-t', L.GIT); R.avg = p('gi-rata', L.AVG); R.atr = p('atrous', L.ATR); } if (q.refl) { R.rf = p('refl', L.REFL); R.rft = p('refl-t', L.RFT); }
