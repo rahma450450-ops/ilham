@@ -18,6 +18,11 @@ INC.frame = `layout(std140) uniform F{${decl}};\n#define uTime uCam.w\n#define u
 INC.util = `
 #define PI 3.14159265
 #define sat(x) clamp(x,0.,1.)
+#ifdef FWD
+#define FRD 0.
+#else
+#define FRD float(uFrame%8)
+#endif
 const float ZV=.04; // rentang kedalaman khusus model tangan
 vec2 octE(vec3 n){n/=abs(n.x)+abs(n.y)+abs(n.z);vec2 e=n.y>=0.?n.xz:(1.-abs(n.zx))*vec2(n.x>=0.?1.:-1.,n.z>=0.?1.:-1.);return e*.5+.5;}
 vec3 octD(vec2 e){e=e*2.-1.;vec3 n=vec3(e.x,1.-abs(e.x)-abs(e.y),e.y);float t=max(-n.y,0.);n.x+=n.x>=0.?-t:t;n.z+=n.z>=0.?-t:t;return normalize(n);}
@@ -53,7 +58,10 @@ INC.shadow = `uniform sampler2DArrayShadow tSM;uniform sampler2DArray tSMz;unifo
 const float GA=2.39996323;
 float smTap(vec3 s,int i){return texture(tSM,vec4(s.xy,float(i),s.z));}
 float sun1(vec3 p){for(int i=0;i<4;i++){vec3 s=(uSM[i]*vec4(p,1.)).xyz;if(all(lessThan(abs(s.xy-.5),vec2(.495))))return smTap(vec3(s.xy,s.z-.0006),i);}return 1.;}
-#ifdef RINGAN
+#ifdef FWD
+float sunS(vec3 p,vec3 n,float nz,int N){float ndl=dot(n,uSun.xyz);for(int i=0;i<4;i++){float R=uSplit[i],tx=2.*R/float(textureSize(tSM,0).x);vec3 s=(uSM[i]*vec4(p+n*tx*(1.3+2.4*(1.-ndl)),1.)).xyz;vec2 e=abs(s.xy-.5);if(max(e.x,e.y)>.49)continue;s.z-=.00006;if(i>1)return smTap(s,i);
+ float r=max(tx,i==0?.018:0.)/(2.*R);vec2 d=vec2(.92,.38)*r,q=vec2(-d.y,d.x);return(smTap(vec3(s.xy+d,s.z),i)+smTap(vec3(s.xy-d,s.z),i)+smTap(vec3(s.xy+q,s.z),i)+smTap(vec3(s.xy-q,s.z),i))*.25;}return 1.;}
+#elif defined(RINGAN)
 float sunS(vec3 p,vec3 n,float nz,int N){float ndl=dot(n,uSun.xyz);for(int i=0;i<4;i++){float R=uSplit[i],tx=2.*R/float(textureSize(tSM,0).x);vec3 s=(uSM[i]*vec4(p+n*tx*(1.2+2.2*(1.-ndl)),1.)).xyz;vec2 e=abs(s.xy-.5);if(max(e.x,e.y)>(i<3?.475+.02*nz:.495))continue;
  float a=nz*6.2831853,r=max(1.25*tx,i==0?.022:0.)/(2.*R);vec2 d=vec2(cos(a),sin(a))*r,q=vec2(-d.y,d.x);s.z-=.00004;return(smTap(vec3(s.xy+d,s.z),i)+smTap(vec3(s.xy-d,s.z),i)+smTap(vec3(s.xy+q*.55,s.z),i)+smTap(vec3(s.xy-q*.55,s.z),i))*.25;}return 1.;}
 #else

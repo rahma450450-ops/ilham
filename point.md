@@ -133,8 +133,22 @@ curl -s localhost:9333/shot -d /tmp/a.jpg
 - **Belum diuji**: APK dan FPS di HP sungguhan. Container ini tidak punya GPU maupun emulator Android. Yang sudah lulus: isi APK dijalankan di Chromium dengan alamat dan aturan yang sama, tanda tangan sah, tombol kembali, dan simpanan.
 - Halaman main di claude.ai juga sudah diperbarui ke versi ringan.
 
+## Update sesi 8: mesin gambar baru khusus HP (hasil vote)
+
+- **Laporan**: "Hp gua G99 LAG, RESO JUGA BURIK. Hilangkan yang membuat FPS turun 80% dan suruh aku vote". HP: Helio G99 (GPU Mali-G57 MC2), layar 720x1600.
+- **Hasil vote**: buang bloom, kabut cahaya, dan AO; awan 3D dibuat hampir diam; kejar 60 FPS; jarak pandang 300 m. Bayangan jauh dan noda tempel TETAP ada.
+- **Sebab burik**: pengatur kelancaran sesi 7 menurunkan resolusi sampai sekitar 430x190. Itu dibuang. Sekarang paling tinggi 720p asli dan tidak pernah di bawah sekitar 540p.
+- **Mesin baru** `src/gfx/hp.js` (preset `hp`, otomatis di HP): benda langsung diterangi dan digambar ke layar dalam satu tahap, tepi dihaluskan MSAA 4x. Tidak ada G-buffer, TAA, bloom, AO, dan kabut volumetrik. Shader material sama; hanya `gOut` yang diganti lewat `DEFS.FWD`.
+- **Awan** tetap bentuk 3D (raymarch), tapi disimpan di panorama dan digambar 1 dari 256 petak per bingkai.
+- **Angka (komputer tes, per bingkai, lama jadi baru)**: tahap gambar 27 jadi 7, perintah gambar 226-283 jadi 103-194, segitiga 0,41-0,62 juta jadi 0,25-0,44 juta, perintah WebGL di jalan raya 2.616 jadi 1.381.
+- **Pengatur kelancaran**: 5 tingkat, menurunkan jarak benda kecil dan resolusi sampai batas 540p sebelum menyerah ke 30 FPS. Kalau masih berat di tingkat terakhir, muat berikutnya tanpa MSAA (`noaa`).
+- Setelan HP lama otomatis pindah ke mode "HP, ringan dan tajam". Mode lain masih bisa dipilih di Pengaturan > Gambar > Kualitas.
+- **APK 1.1** (`versionCode` 2) memakai kunci yang sama, jadi bisa dipasang menimpa versi 1.0 dan simpanan tetap ada.
+- **Tes baru**: `test/bagian.cjs` (biaya per lapisan di preset hp). `batas.cjs` lolos: hp memakai 10 tekstur (batas 16).
+- **Belum diuji**: FPS di G99 sungguhan. Container tidak punya GPU HP.
+
 ## Berikutnya
 
-1. **Minta tipe HP dan foto layar dengan FPS menyala** (Pengaturan > Gambar > Tampilkan FPS). Dari angka itu ketahuan apa yang masih perlu dipangkas.
+1. **Minta foto layar G99 dengan FPS menyala** (Pengaturan > Gambar > Tampilkan FPS). Dari angka itu ketahuan apa yang masih perlu dipangkas.
 2. Ide lanjutan: suara tokoh (sekarang teks), isi mal lebih beragam, tukar barang dengan penyintas.
 3. Melanjutkan di akun lain: buka repo ini di branch `claude/optimistic-curie-nnp857`, lalu beri file ini ke Claude. Halaman mainnya privat di akun pembuatnya; di akun lain buat halaman baru dari hasil `bash tools/terbit.sh <folder>`.

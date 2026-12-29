@@ -1,7 +1,7 @@
 // Lapisan tipis di atas WebGL2: program, tekstur, FBO, VAO.
-export let gl = null; export const ext = {}, INC = {}; let vw = 0;
-export function initGL(canvas) {
-  gl = canvas.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance', desynchronized: false });
+export let gl = null; export const ext = {}, INC = {}, DEFS = {}; /* DEFS: #define untuk semua shader */ let vw = 0;
+export function initGL(canvas, lgs, aa) { // lgs: menggambar langsung ke layar (preset hp), butuh kedalaman dan MSAA
+  gl = canvas.getContext('webgl2', { antialias: !!(lgs && aa), alpha: false, depth: !!lgs, stencil: false, powerPreference: 'high-performance', desynchronized: false });
   if (!gl) return null;
   for (const [k, n] of Object.entries({ cbf: 'EXT_color_buffer_float', flin: 'OES_texture_float_linear', aniso: 'EXT_texture_filter_anisotropic', s3tc: 'WEBGL_compressed_texture_s3tc', srgb3: 'WEBGL_compressed_texture_s3tc_srgb', timer: 'EXT_disjoint_timer_query_webgl2', dbg: 'WEBGL_debug_renderer_info', half: 'EXT_color_buffer_half_float', par: 'KHR_parallel_shader_compile', lose: 'WEBGL_lose_context' })) ext[k] = gl.getExtension(n);
   ext.maxAniso = ext.aniso ? gl.getParameter(ext.aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT) : 1; ext.gpu = ext.dbg ? gl.getParameter(ext.dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
@@ -13,7 +13,7 @@ export const progs = [];
 export class Prog {
   constructor(name, vs, fs, def = {}) { this.name = name; this.src = [vs, fs]; this.def = def; this.ok = false; this.start(); progs.push(this); }
   start() {
-    const d = Object.entries(this.def).filter(([, v]) => v !== false && v !== undefined).map(([k, v]) => `#define ${k} ${v === true ? 1 : v}\n`).join(''), mk = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, HEAD + d + incl(s)); gl.compileShader(o); return o; };
+    const d = Object.entries({ ...DEFS, ...this.def }).filter(([, v]) => v !== false && v !== undefined).map(([k, v]) => `#define ${k} ${v === true ? 1 : v}\n`).join(''), mk = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, HEAD + d + incl(s)); gl.compileShader(o); return o; };
     this.p = gl.createProgram(); this.sh = [mk(gl.VERTEX_SHADER, this.src[0] || FSQ), mk(gl.FRAGMENT_SHADER, this.src[1])]; this.sh.forEach(s => gl.attachShader(this.p, s)); gl.linkProgram(this.p);
   }
   done() { // selesaikan link (dipanggil belakangan agar kompilasi paralel)
@@ -33,7 +33,9 @@ export class Prog {
   set(o) { const u = this.u; for (const k in o) { const f = u[k]; if (f && o[k] !== undefined && o[k] !== null) f(o[k]); } return this; }
 }
 const FSQ = `out vec2 vUv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);vUv=p;gl_Position=vec4(p*2.-1.,0.,1.);}`;
-export const bindTex = (u, t) => { gl.activeTexture(gl.TEXTURE0 + u); gl.bindTexture(t.tg, t.t); gl.bindSampler(u, t.s || null); };
+// ikatan yang sama tidak dikirim ulang (unit 15 dipakai juga untuk unggah, jadi selalu dikirim)
+const IK = Array.from({ length: 32 }, () => new Map()), IS = [];
+export const bindTex = (u, t) => { const m = IK[u], s = t.s || null; if (u === 15 || m.get(t.tg) !== t.t) { m.set(t.tg, t.t); gl.activeTexture(gl.TEXTURE0 + u); gl.bindTexture(t.tg, t.t); } if (IS[u] !== s) { IS[u] = s; gl.bindSampler(u, s); } };
 // salinan tekstur bayangan yang bisa dibaca mentah (tanpa pembandingan)
 export const rawTex = t => { const s = gl.createSampler(); for (const [k, v] of [[gl.TEXTURE_COMPARE_MODE, gl.NONE], [gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.samplerParameteri(s, k, v); return { ...t, s }; };
 export const quad = () => { gl.bindVertexArray(vw); gl.drawArrays(gl.TRIANGLES, 0, 3); };
@@ -44,12 +46,12 @@ export function tex({ w, h, d = 0, arr = false, rt = 0, f = 'rgba8', mips = 1, m
   gl.activeTexture(gl.TEXTURE15); gl.bindTexture(tg, t); d ? gl.texStorage3D(tg, lv, inf, w, h, d) : gl.texStorage2D(tg, lv, inf, w, h); const dep = f[0] === 'd', L = gl.LINEAR;
   const nf = f === 'rgba32f' || f === 'r32f' ? (ext.flin ? L : gl.NEAREST) : dep && !cmp ? gl.NEAREST : L, P = (k, v) => gl.texParameteri(tg, k, v);
   P(gl.TEXTURE_MIN_FILTER, min ?? (lv > 1 ? gl.LINEAR_MIPMAP_LINEAR : nf)); P(gl.TEXTURE_MAG_FILTER, mag ?? nf); const wr = wrap ?? gl.CLAMP_TO_EDGE; P(gl.TEXTURE_WRAP_S, wr); P(gl.TEXTURE_WRAP_T, wr); if (d && !arr) P(gl.TEXTURE_WRAP_R, wr);
-  if (cmp) { P(gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE); P(gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL); } if (aniso && ext.aniso) P(ext.aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(aniso, ext.maxAniso));
+  if (cmp) { P(gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE); P(gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL); } if (aniso && ext.aniso) P(ext.aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(aniso, ext.batasAniso || 16, ext.maxAniso));
   const o = { t, tg, w, h, d, f, fm, ty, lv, bytes: w * h * (d || 1) * bp * (lv > 1 ? 1.333 : 1) }; vram += o.bytes; if (data) sub(o, data); return o;
 }
 export function sub(o, data, x = 0, y = 0, w = o.w, h = o.h, z = 0) { gl.activeTexture(gl.TEXTURE15); gl.bindTexture(o.tg, o.t); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); o.d ? gl.texSubImage3D(o.tg, 0, x, y, z, w, h, o.tg === gl.TEXTURE_3D && z === 0 && data.length > w * h * 4 ? o.d : 1, o.fm, o.ty, data) : gl.texSubImage2D(o.tg, 0, x, y, w, h, o.fm, o.ty, data); }
 export const mip = o => { gl.activeTexture(gl.TEXTURE15); gl.bindTexture(o.tg, o.t); gl.generateMipmap(o.tg); };
-export const delTex = o => { if (o) { gl.deleteTexture(o.t); vram -= o.bytes; } };
+export const delTex = o => { if (o) { for (const m of IK) if (m.get(o.tg) === o.t) m.delete(o.tg); gl.deleteTexture(o.t); vram -= o.bytes; } };
 export function fbo(cols, depth, layer = 0, level = 0) {
   const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); const at = (p, t, l) => t.d ? gl.framebufferTextureLayer(gl.FRAMEBUFFER, p, t.t, level, l) : gl.framebufferTexture2D(gl.FRAMEBUFFER, p, t.tg, t.t, level);
   cols.forEach((t, i) => at(gl.COLOR_ATTACHMENT0 + i, t, layer)); if (depth) at(gl.DEPTH_ATTACHMENT, depth, layer); gl.drawBuffers(cols.length ? cols.map((_, i) => gl.COLOR_ATTACHMENT0 + i) : [gl.NONE]); if (!cols.length) gl.readBuffer(gl.NONE);
