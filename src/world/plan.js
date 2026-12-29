@@ -8,7 +8,7 @@ export const cell = (x, z) => { let i = clamp(Math.floor((x + HALF) / CS), 0, N 
 // ---- medan ----
 const vn = (x, z, s) => { const i = Math.floor(x), j = Math.floor(z), u = x - i, v = z - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v), h = (p, q) => h01(p, q, s); return (h(i, j) * (1 - a) + h(i + 1, j) * a) * (1 - b) + (h(i, j + 1) * (1 - a) + h(i + 1, j + 1) * a) * b; };
 export const fbm = (x, z, s = 3, o = 4) => { let r = 0, a = 0.5, f = 1; for (let k = 0; k < o; k++) { r += (vn(x * f, z * f, s + k) - 0.5) * 2 * a; a *= 0.5; f *= 2.03; } return r; };
-export const TOWER = [-600, -2200], ZN = Z[R0], WATER = -1.6, RIVY = -3.2;
+export const TOWER = [-600, -2200], TOWY = 137, ZN = Z[R0], WATER = -2.2, RIVY = -2.2;
 // jalur jalan bukit ke menara radio (titik x,z,y)
 export const HILLRD = [[X[15], ZN + 5, 0], [X[15], -1760, 6], [-560, -1850, 24], [-430, -1930, 45], [-470, -2030, 70], [-640, -2070, 92], [-760, -2130, 112], [-720, -2210, 128], [-630, -2215, 136]];
 const segD = (x, z, a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1], t = clamp(((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz)); return [Math.hypot(x - a[0] - dx * t, z - a[1] - dz * t), a[2] + (b[2] - a[2]) * t]; };
@@ -30,7 +30,7 @@ export const blockRect = (i, j) => [X[i] + rw(i) / 2, Z[j] + rw(j) / 2, X[i + 1]
 const PAL = { rumah: [[1.45, 1.4, 1.25], [1.3, 1.5, 1.4], [1.5, 1.25, 0.95], [1.1, 1.35, 1.5], [1.5, 1.5, 1.5], [1.5, 1.1, 1.0], [1.35, 1.5, 1.05]], ruko: [[1.4, 1.35, 1.2], [1.1, 1.2, 1.3], [1.45, 1.2, 0.85], [0.95, 1.2, 1.05], [1.3, 1.0, 0.9], [1.5, 1.45, 1.4]], kantor: [[1, 1.02, 1.05], [0.75, 0.8, 0.85], [1.2, 1.15, 1.05], [0.9, 0.85, 0.75]], gudang: [[0.8, 1, 1.15], [1, 1, 0.95], [0.75, 1.05, 0.85], [1.1, 0.85, 0.7]] };
 export const DIM = { rumah: [3, 3], ruko: [4, 3.3], apartemen: [4.2, 3.1], kantor: [4.4, 3.6], publik: [3.9, 3.5], gudang: [8.6, 3], minimarket: [4.3, 3], polos: [2.8, 3] };
 export function mk(t, x, z, w, d, fr, nf, seed, o = {}) { // w = lebar muka, d = kedalaman
-  const R = new Rng(hash(seed, 91, 7)), sty = STY[o.sty || t] ?? 0, [gh, fh] = DIM[o.sty || t], P = PAL[t === 'rumah' ? 'rumah' : t === 'gudang' ? 'gudang' : t === 'kantor' || t === 'publik' ? 'kantor' : 'ruko'], sw = fr & 1; const b = { t, x, z, y: 0, hx: (sw ? d : w) / 2, hz: (sw ? w : d) / 2, fr, nf, gh, fh, sty, rt: t === 'rumah' ? (R.ok(0.7) ? 1 : 2) : t === 'gudang' ? 2 : 0, wl: t === 'gudang' ? (R.ok(0.6) ? MAT.corrugated : MAT.concrete) : t === 'kantor' ? R.pick([MAT.facadeTile, MAT.concrete, MAT.plaster]) : R.pick([MAT.plaster, MAT.plaster, MAT.plaster, MAT.plasterMold, MAT.concrete]), t3: R.pick(P), wear: R.i(70, 185), seed: seed & 255, W: w, D: d, ...o, sty }; if (R.ok(0.07) && !o.safe) b.wear = R.i(215, 250); b.h = gh + (nf - 1) * fh + (b.rt ? 0 : 1); b.tint = tint(...b.t3).slice(0, 3); b.b = [x - b.hx, 0, z - b.hz, x + b.hx, b.h, z + b.hz]; return b; }
+  const R = new Rng(hash(seed, 91, 7)), sty = STY[o.sty || t] ?? 0, [gh, fh] = DIM[o.sty || t], P = PAL[t === 'rumah' ? 'rumah' : t === 'gudang' ? 'gudang' : t === 'kantor' || t === 'publik' ? 'kantor' : 'ruko'], sw = fr & 1; const b = { t, x, z, y: 0, hx: (sw ? d : w) / 2, hz: (sw ? w : d) / 2, fr, nf, gh, fh, sty, rt: t === 'rumah' ? (R.ok(0.7) ? 1 : 2) : t === 'gudang' ? 2 : 0, wl: t === 'gudang' ? (R.ok(0.6) ? MAT.corrugated : MAT.concrete) : t === 'kantor' ? R.pick([MAT.facadeTile, MAT.concrete, MAT.plaster]) : R.pick([MAT.plaster, MAT.plaster, MAT.plaster, MAT.plasterMold, MAT.concrete]), t3: R.pick(P), wear: R.i(70, 185), seed: seed & 255, W: w, D: d, ...o, sty }; if (R.ok(0.07) && !o.safe) b.wear = R.i(215, 250); b.h = gh + (nf - 1) * fh + (b.rt ? 0 : 1); b.y ||= 0; b.tint = tint(...b.t3).slice(0, 3); b.b = [x - b.hx, b.y, z - b.hz, x + b.hx, b.y + b.h, z + b.hz]; return b; }
 const cache = new Map();
 export function block(i, j) {
   const key = i * 64 + j; let o = cache.get(key); if (o) return o; const zn = zone(i, j), r = blockRect(i, j), [x0, z0, x1, z1] = r, a0 = x0 + SW, b0 = z0 + SW, a1 = x1 - SW, b1 = z1 - SW, W = a1 - a0, D = b1 - b0, R = new Rng(hash(i, j, 1234)), B = [], add = (t, x, z, w, d, fr, nf, op) => { const b = mk(t, x, z, w, d, fr, nf, hash(i * 97 + j, B.length, 3), op); b.id = (i * N + j) * 64 + B.length; b.ci = i; b.cj = j; B.push(b); return b; };
@@ -52,11 +52,17 @@ export function block(i, j) {
     case 'mal': add('kantor', (a0 + a1) / 2, (b0 + b1) / 2, Math.round((W - 24) / 3) * 3, D - 34, 0, 4, { nm: 'NUSA PLAZA', sty: 'kantor' }); o.plaza = 1; break;
     case 'spbu': add('minimarket', (a0 + a1) / 2, b0 + 12, 16, 11, 0, 1, { nm: 'SPBU' }); o.spbu = [(a0 + a1) / 2, b1 - 30]; strip(2, b0, a0, (a0 + a1) / 2 - 12, 13, [2, 3]); break;
     case 'stadion': o.evac = 1; o.field = [a0 + 14, b0 + 14, a1 - 14, b1 - 14]; break;
+    case 'hutan': if (i === 15 && j === 2) { add('publik', TOWER[0] + 27, TOWER[1] + 22, 14.4, 12.6, 2, 1, { nm: 'STASIUN PEMANCAR', story: 'menara', y: TOWY, safe: 1, wl: MAT.concrete, t3: [1.1, 1.1, 1.05] }); o.tower = 1; } break;
     case 'taman': o.park = 1; break; case 'pinggir': o.edge = 1; break;
   }
   cache.set(key, o); return o;
 }
-export const allBlocks = f => { for (let i = 0; i < N; i++) for (let j = R0; j <= R1; j++) f(block(i, j)); };
+export const allBlocks = f => { f(block(15, 2)); for (let i = 0; i < N; i++) for (let j = R0; j <= R1; j++) f(block(i, j)); };
 export const nearRiver = (x, z) => x > X[RC] && x < X[RC + 1];
 export const NAMES = { ruko: ['TOKO BAROKAH', 'APOTEK SEHAT', 'WARUNG BU SITI', 'BENGKEL JAYA', 'SALON MELATI', 'RUMAH MAKAN PADANG', 'TOKO EMAS MULIA', 'FOTOKOPI CEPAT', 'TOKO BANGUNAN', 'LAUNDRY KILAT', 'DEPOT AIR', 'KLINIK GIGI', 'TOKO ELEKTRONIK', 'KONTER PULSA', 'BAKSO MAS JOKO', 'TOKO BUKU ILMU', 'PET SHOP', 'TAILOR RAPI', 'KOPI NUSA', 'AGEN SEMBAKO'], minimarket: ['MINIMARKET 24', 'NUSAMART', 'TOKO SERBA ADA'], kantor: ['BANK NUSA', 'GRAHA CAKRA', 'MENARA BAHARI', 'ASURANSI ABADI', 'PT KARYA MAJU', 'DINAS KOTA', 'WISMA ANGKASA'], gudang: ['GUDANG 1', 'PT LOGISTIK LAUT', 'GUDANG BERAS', 'CV BAJA KUAT', 'EKSPEDISI CEPAT'], apartemen: ['APARTEMEN MELUR', 'RUSUN HARAPAN', 'APARTEMEN BAHARI'], publik: ['KANTOR KELURAHAN', 'PUSKESMAS', 'BALAI WARGA', 'KANTOR POS'] };
 export const nameOf = b => b.nm || (NAMES[b.t] ? NAMES[b.t][hash(b.id, 5, 1) % NAMES[b.t].length] : '');
+
+// tinggi tanah dasar (tanpa gedung/benda): jalan 0, trotoar 0.15, halaman 0.13, selain kota ikut medan
+export function groundY(x, z) { if (z < ZN - 4.7) return H(x, z); const [i, j] = cell(x, z); if (i === 0 || i === N - 1) { if (x < X[1] - rw(1) / 2 || x > X[N - 1] + rw(N - 1) / 2) return H(x, z); return 0; } if (j > R1) return (i < 24 && i > 5) && z < Z[R1 + 1] ? 0.13 : Math.min(H(x, z), 0.05); const r = blockRect(i, j); if (x < r[0] || x > r[2] || z < r[1] || z > r[3]) return i === RC && x > X[RC] + rw(RC) / 2 && x < X[RC + 1] - rw(RC + 1) / 2 && !art(z < r[1] ? j : j + 1) ? riv(x, r) : 0; if (i === RC) return riv(x, r); if (x < r[0] + SW || x > r[2] - SW || z < r[1] + SW || (z > r[3] - SW && j !== R1)) return 0.15; const zn = zone(i, j); return zn === 'pantai' ? Math.min(H(x, z), 0.13) : 0.13; }
+const riv = (x, r) => x < r[0] + SW || x > r[2] - SW ? 0.15 : -5;
+export const SHORE = Z[R1] + 105;
