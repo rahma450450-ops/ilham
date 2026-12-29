@@ -1,0 +1,5 @@
+// server statis kecil + pengambil screenshot. node test/serve.cjs 8123
+const http = require('http'), fs = require('fs'), path = require('path'), root = path.resolve(__dirname, '..');
+const T = { html: 'text/html', js: 'text/javascript', mjs: 'text/javascript', json: 'application/json', css: 'text/css', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', mp3: 'audio/mpeg', bin: 'application/octet-stream', wasm: 'application/wasm' };
+module.exports = port => new Promise(r => { const s = http.createServer((q, a) => { const p = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (!p.startsWith(root)) { a.writeHead(403); return a.end(); } fs.readFile(p.endsWith('/') ? p + 'index.html' : p, (e, d) => { if (e) { a.writeHead(404); return a.end(); } a.writeHead(200, { 'content-type': T[(p.endsWith('/') ? 'html' : path.extname(p).slice(1))] || 'application/octet-stream', 'cache-control': 'no-store' }); a.end(d); }); }).listen(port || 0, () => r({ port: s.address().port, close: () => s.close() })); });
+if (require.main === module) module.exports(+process.argv[2] || 8123).then(s => console.log('http://localhost:' + s.port));

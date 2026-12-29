@@ -1,0 +1,24 @@
+// Pemuat aset: paket geometri meshopt, tekstur array, klip animasi.
+import { gl, tex, sub, mip, buf, vao } from './gl.js';
+import { MeshoptDecoder as D } from '../lib/meshopt_decoder.js';
+export const BASE = new URL('../assets/', import.meta.url).href;
+export const prog = { n: 0, t: 0, cb: null }; const tick = () => { prog.n++; prog.cb?.(prog.n / Math.max(1, prog.t)); };
+async function get(p, k) { for (let i = 0; ; i++) try { const r = await fetch(BASE + p); if (!r.ok) throw Error(r.status + ' ' + p); return await r[k](); } catch (e) { if (i > 2) throw e; await new Promise(r => setTimeout(r, 400 * (i + 1))); } }
+export const json = p => get(p, 'json');
+export async function pack(p) { prog.t += 2; const [m, b] = await Promise.all([json(p + '.json').then(x => (tick(), x)), get(p + '.bin', 'arrayBuffer').then(x => (tick(), x))]); return { ...m, bin: new Uint8Array(b) }; }
+export const dec = (bin, [o, l], n, s) => { const t = new Uint8Array(n * s); D.decodeVertexBuffer(t, n, s, bin.subarray(o, o + l)); return t; };
+// lokasi atribut mesh: 0 P(u16x4 int) 1 N(i8x4) 2 U(u16x2) 3 J 4 W; instance mulai 8
+export function mesh(bin, g, { keep = false } = {}) {
+  const P = dec(bin, g.P, g.n, 8), N = dec(bin, g.N, g.n, 4), U = dec(bin, g.U, g.n, 4), ib = new Uint8Array(g.i * 4); D.decodeIndexBuffer(ib, g.i, 4, bin.subarray(g.I[0], g.I[0] + g.I[1])); let I = new Uint32Array(ib.buffer); const small = g.n < 65536; if (small) I = Uint16Array.from(I);
+  const at = [[0, buf(P), 4, gl.UNSIGNED_SHORT, { i: 1 }], [1, buf(N), 4, gl.BYTE, { n: 1 }], [2, buf(U), 2, gl.UNSIGNED_SHORT, { n: 1 }]]; if (g.J) at.push([3, buf(dec(bin, g.J, g.n, 4)), 4, gl.UNSIGNED_BYTE, { i: 1 }], [4, buf(dec(bin, g.W, g.n, 4)), 4, gl.UNSIGNED_BYTE, { n: 1 }]);
+  const ix = buf(I, gl.STATIC_DRAW, gl.ELEMENT_ARRAY_BUFFER), b = g.b, o = { at, ix, n: g.i, ty: small ? gl.UNSIGNED_SHORT : gl.UNSIGNED_INT, b, b0: b.slice(0, 3), be: [b[3] - b[0], b[4] - b[1], b[5] - b[2]], uv: [g.u[0], g.u[1]] };
+  if (keep) o.cpu = { P: new Uint16Array(P.buffer), I }; return o;
+}
+export const inst = (m, extra) => vao([...m.at, ...extra], m.ix);
+// tekstur array: list nama berkas (tanpa _a/_n) -> {a: albedo sRGB, n: normal/rough}
+export async function layers(dir, names, size, { conc = 8, aniso = 8, wrap } = {}) {
+  const n = names.length, mk = f => tex({ w: size, h: size, d: n, arr: true, f, mips: true, wrap: wrap ?? gl.REPEAT, aniso }), A = mk('srgb8'), N = mk('rgba8'); prog.t += n * 2; const q = []; names.forEach((s, i) => q.push([A, s + '_a.webp', i], [N, s + '_n.webp', i]));
+  const run = async () => { for (let j; (j = q.shift());) { const [t, f, i] = j, b = await get(dir + f, 'blob'), im = await createImageBitmap(b, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); let src = im; if (im.width !== size || im.height !== size) { src = await createImageBitmap(im, { resizeWidth: size, resizeHeight: size, resizeQuality: 'high', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); im.close(); } gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); sub(t, src, 0, 0, size, size, i); src.close(); tick(); } };
+  await Promise.all(Array.from({ length: conc }, run)); mip(A); mip(N); return { a: A, n: N, size };
+}
+export function clips(p) { const o = {}; for (const c of p.clips) { const n = c.n, Q = new Int16Array(dec(p.bin, c.Q, n * 21, 8).buffer), H = new Int16Array(dec(p.bin, c.H, n, 8).buffer); o[c.name] = { ...c, Q, H, dur: (c.loop ? n : n - 1) / c.fps }; } return o; }
