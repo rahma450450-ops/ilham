@@ -27,7 +27,8 @@ export class Arms {
   json() { return { id: this.id, mag: { ...this.mag } }; }
   load(o) { this.mag = { ...this.mag, ...o.mag }; if (o.id && this.g.bag.has(o.id)) this.equip(o.id, 1); }
   slot(s) { const a = this.avail(s); if (!a.length) return false; const i = a.indexOf(this.id); this.equip(a[(i + 1) % a.length]); return true; }
-  next(d) { const L = [1, 2, 3, 4, 5, 6].flatMap(s => this.avail(s)); if (!L.length) return; const i = L.indexOf(this.id); this.equip(L[(i + d + L.length) % L.length]); }
+  all() { return [1, 2, 3, 4, 5, 6].flatMap(s => this.avail(s)); }
+  next(d) { const L = this.all(); if (!L.length) return; const i = L.indexOf(this.id); this.equip(L[(i + d + L.length) % L.length]); }
   equip(id, now) { if (id === this.id && !now) return; if (!id) { this.id = null; this.st = 'kosong'; this.V.on = false; return; } if (this.id && !now && this.st !== 'simpan') { this.to = id; this.seg(this.w.hol, 1.7, 'simpan'); return; } if (this.st === 'simpan' && !now) { this.to = id; return; } this.id = id; this.to = null; this.pk = 0; this.gone = 0; this.seg(this.w.draw, 1.25, 'cabut'); this.pk = 0; this.ev = this.w.drawS ? [[...this.w.drawS, 0.8]] : []; if (id === 'karabin' || id === 'ak') this.ev = [[this.w.draw[0] + 0.65, 'reload_mag', 0.8]]; this.g.audio.play(this.w.melee ? 'pickup_metal' : 'pickup_gun', { v: 0.35, wet: 0.1 }); this.g.ui?.weapon(); }
   // peluru habis: pindah ke senjata api lain yang masih ada isinya, kalau tidak ke senjata tangan
   other() { const L = [1, 2, 3, 4, 5].flatMap(s => this.avail(s)), G = L.filter(k => k !== this.id && WP[k].am && (this.mag[k] > 0 || this.g.bag.n(WP[k].am) > 0)), T = L.filter(k => WP[k].melee); const k = G.at(-1) || T.at(-1); if (k) this.equip(k); }
