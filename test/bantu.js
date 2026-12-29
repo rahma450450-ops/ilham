@@ -56,3 +56,5 @@ window.naik = async (p, yaw, id = 'patroli') => { let c = g.cars.find(c => c.id 
 window.tajam = s => { r.scale = s; r.resize(innerWidth, innerHeight); };
 // tunggu n bingkai tergambar
 window.bingkai = async n => { const a = r.frame ?? 0; const t = performance.now(); while ((r.frame ?? 0) - a < n && performance.now() - t < 60000) await new Promise(q => setTimeout(q, 50)); return Math.round(performance.now() - t); };
+// lompat ke langkah cerita i di posisi p (memakai simpanan yang ada)
+window.lompat = async (i, p, x = {}) => { const s = JSON.parse(localStorage['lantai7-simpan']); s.story.i = i; if (p) s.pl.p = p; Object.assign(s.story.fl, x.fl || {}); if (x.tod != null) s.wx[0] = x.tod; if (x.w) s.wx[2] = x.w; for (const k in x.bag || {}) { const m = new Map(s.bag); m.set(k, x.bag[k]); s.bag = [...m]; } Object.assign(s.pl, { hp: 100, food: 90, water: 90, ...(x.pl || {}) }); await begin(s); await fast(0.5); return state(); };

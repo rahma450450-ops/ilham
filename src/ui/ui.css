@@ -65,3 +65,4 @@ aside{position:sticky;top:0}#rinci{min-height:176px}#rinci>div:first-child{displ
 @media(max-width:520px){.set{grid-template-columns:minmax(0,1fr)}input[type=checkbox]{justify-self:start}#tuju{max-width:44vw}#badan{width:150px}#ucap{font-size:16px}.penuh header{flex-wrap:wrap;gap:8px}.penuh header h2{flex-basis:100%;font-size:22px}#berat{width:auto;flex:1}}
 @media(max-height:480px){#judul .kiri{flex-direction:row;align-items:flex-end;width:100%;gap:5vw}#judul h1{font-size:34px}#tujuh{height:44vh}#menu,#muatan{flex:1;max-width:420px;margin:0}.lay nav button{min-height:44px;padding-block:7px 5px}.lay nav strong{font-size:17px}#kaki{font-size:13px;margin-top:8px}.lay{overflow:auto}#jeda .kiri,#mati .kiri{margin-block:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-height:760px){#akhir.stat #akteks p:not(:last-child){display:none}}
