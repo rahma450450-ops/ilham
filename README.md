@@ -16,7 +16,10 @@ Buka `http://localhost:8000`. Membuka `index.html` langsung dari folder tidak bi
 | --- | --- | --- |
 | Gerak | WASD / panah | jempol kiri |
 | Terima, umpan, lompat, smash, blok | Spasi / klik | tombol merah |
+| Servis | tahan, lepas di zona hijau, tekan lagi saat tangan lurus | sama, tombol merah |
+| Terima Skyball | tahan Spasi / klik sampai bola kena tangan | tahan tombol merah |
 | Bola tipuan | F / klik kanan | TIP |
+| Dorong teman yang pusing | F / klik kanan | DORONG |
 | Pilih servis atau penyerang | 1-5 | ketuk namanya |
 | Ganti kamera (orang ke-1, ke-2, ke-3) | C | tombol kamera |
 | Jeda | Esc | tombol jeda |

@@ -1,7 +1,6 @@
-// Outdoor venues: photo panoramas projected on the ground, painted court, net, stands and crowd.
+// Outdoor venues: photo panoramas projected on the ground, painted court, net and benches.
 import * as THREE from 'three';
-import { loadTex, lightEnv, Avatar } from './avatar.js';
-import { Animator, C } from './anim.js';
+import { loadTex, lightEnv } from './avatar.js';
 export const NET = 2.35, HALF = 9, SIDE = 4.5, BALL_R = .105;
 export const VENUES = {
   kampung: { file: 'netball_court', name: 'Lapangan Tua Kampung Senja', sun: 2.1, sunC: '#ffd0a6', sunEl: .50, bg: 1.4, env: 1.1, amb: ['#a9b8cf', .30], turn: .10, court: ['#2f6f9e', '#24506b', '#1f3f52'], grass: null, wind: 'city-distant', h: 5 },
@@ -16,7 +15,7 @@ export class World {
   constructor(renderer, scene) {
     this.r = renderer; this.scene = scene; this.group = new THREE.Group(); scene.add(this.group); this.pm = new THREE.PMREMGenerator(renderer);
     const s = this.sun = new THREE.DirectionalLight('#fff', 3); s.castShadow = true; const c = s.shadow.camera; c.left = -13; c.right = 13; c.top = 15; c.bottom = -15; c.near = 1; c.far = 60; s.shadow.mapSize.set(2048, 2048); s.shadow.bias = -.0003; s.shadow.normalBias = .025; s.shadow.radius = 2.5; s.layers.enableAll(); scene.add(s, s.target); const fl = this.fill = new THREE.DirectionalLight('#fff3e4', 0); fl.layers.enableAll(); scene.add(fl, fl.target);
-    this.time = { value: 0 }; this.cheer = { value: 0 }; this.shake = { value: new THREE.Vector4(0, 0, 0, 0) }; this.wind = new THREE.Vector3(.5, 0, .25);
+    this.time = { value: 0 }; this.shake = { value: new THREE.Vector4(0, 0, 0, 0) }; this.wind = new THREE.Vector3(.5, 0, .25);
   }
   async load(id, teams) {
     const V = VENUES[id]; this.id = id; this.v = V; this.clear();
@@ -40,7 +39,7 @@ export class World {
     const sg = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: .42 })); sg.rotation.x = -Math.PI / 2; sg.position.y = -.005; sg.receiveShadow = true; this.group.add(sg);
     this.buildCourt(V, wear, rn); this.buildNet(); this.buildProps(V, rd, wn, teams); if (V.grass) this.buildGrass(V);
   }
-  clear() { this.group.traverse(o => { if (o.geometry) o.geometry.dispose(); }); this.group.clear(); this.crowd = null; }
+  clear() { this.group.traverse(o => { if (o.geometry) o.geometry.dispose(); }); this.group.clear(); }
   buildCourt(V, wear, rn) {
     rn.repeat.set(12, 20); const m = new THREE.MeshStandardMaterial({ roughness: .72, normalMap: rn, normalScale: new THREE.Vector2(.55, .55), envMapIntensity: .8 }), col = V.court.map(c => new THREE.Color(c));
     m.onBeforeCompile = s => {
@@ -81,16 +80,10 @@ export class World {
   netHit(x, y, a) { this.shake.value.set(x, y, a, 0); }
   buildProps(V, wood, woodN, teams) {
     const g = this.group, met = new THREE.MeshStandardMaterial({ color: '#c9ced4', roughness: .4, metalness: .85 }), dark = new THREE.MeshStandardMaterial({ color: '#2b2f36', roughness: .6, metalness: .3 }), wd = new THREE.MeshStandardMaterial({ map: wood, normalMap: woodN, roughness: .85, color: '#d9c7a6' }); wood.repeat.set(1, 6); woodN.repeat.set(1, 6);
-    // referee stand
-    for (const [x, z] of [[-5.75, .32], [-5.75, -.32], [-6.45, .32], [-6.45, -.32]]) g.add(cyl(.025, 1.35, met, x, .67, z)); g.add(box(.85, .05, .75, wd, -6.1, 1.2, 0)); for (let i = 1; i < 4; i++) g.add(box(.05, .03, .6, met, -6.48 - .0, i * .3, 0));
-    g.add(box(.03, .03, .7, met, -5.72, 2.15, 0)); for (const z of [.35, -.35]) g.add(cyl(.018, .95, met, -5.72, 1.68, z));
     // benches + ball cart
     for (const z of [6, -6]) { g.add(box(.42, .05, 4, wd, -7.6, .45, z)); for (const d of [-1.7, 0, 1.7]) g.add(box(.36, .44, .06, met, -7.6, .22, z + d)); }
-    // bleachers both sides
-    const seats = []; for (const s of [1, -1]) for (let r = 0; r < 4; r++) { const x = s * (10.6 + r * .85), y = .35 + r * .42; if (s < 0 && V === VENUES.kampung && r > 1) continue; g.add(box(.42, .05, 19, wd, x, y + .4, 0), box(.5, .04, 19, met, x - s * .42, y, 0)); for (let z = -9; z <= 9; z += 3) g.add(box(.05, y + .4, .05, met, x, (y + .4) / 2, z)); for (let z = -9.1; z < 9.2; z += .62) if (Math.random() < .86) seats.push([x - s * .30 + Math.random() * .08, y, z + Math.random() * .2 - .1]); }
-    this.seats = seats;
     // ad boards
-    const bc = document.createElement('canvas'); bc.width = 2048; bc.height = 128; const b = bc.getContext('2d'); const txt = ['PIALA LANGIT TERBUKA', 'SKYBALL', teams ? teams[0].name.toUpperCase() : 'GARUDA', 'SERVIS 21 METER', teams ? teams[1].name.toUpperCase() : 'RIVAL'], cl = ['#0f3d5c', '#e8452c', '#f4f1e8', '#f0b429', '#0f3d5c'];
+    const bc = document.createElement('canvas'); bc.width = 2048; bc.height = 128; const b = bc.getContext('2d'); const txt = ['PIALA LANGIT TERBUKA', 'SKYBALL', teams ? teams[0].name.toUpperCase() : 'GARUDA', 'SKYBALL 12 METER', teams ? teams[1].name.toUpperCase() : 'RIVAL'], cl = ['#0f3d5c', '#e8452c', '#f4f1e8', '#f0b429', '#0f3d5c'];
     b.font = '800 italic 78px "Barlow Condensed",sans-serif'; b.textAlign = 'center'; b.textBaseline = 'middle'; txt.forEach((s, i) => { b.fillStyle = cl[i]; b.fillRect(i * 410, 0, 410, 128); b.fillStyle = i === 2 || i === 3 ? '#13212e' : '#fff'; b.fillText(s, i * 410 + 205, 68, 380); });
     const bt = new THREE.CanvasTexture(bc); bt.colorSpace = THREE.SRGBColorSpace; bt.anisotropy = 8; const bm = new THREE.MeshStandardMaterial({ map: bt, roughness: .55 }); for (const s of [1, -1]) { const o = new THREE.Mesh(new THREE.BoxGeometry(15.6, .75, .06), [dark, dark, dark, dark, bm, bm]); o.position.set(0, .42, s * 13.4); o.castShadow = true; g.add(o); }
     // scoreboard
@@ -108,26 +101,9 @@ export class World {
     for (let i = 0; i < n; i++) { const d = Math.random() ** 2 * 2.2, per = Math.random() * 2 * (16.6 + 28.2); let x, z; if (per < 16.6) { x = per - 8.3; z = 14.15 + d; } else if (per < 33.2) { x = per - 24.9; z = -14.15 - d; } else if (per < 61.4) { z = per - 47.3; x = 8.35 + d; } else { z = per - 75.5; x = -8.35 - d; } const s = .5 + Math.random() * .9; M.compose(new THREE.Vector3(x, -.03, z), q.setFromEuler(e.set((Math.random() - .5) * .8, Math.random() * 6.3, (Math.random() - .5) * .8)), new THREE.Vector3(s * 1.6, s, s)); I.setMatrixAt(i, M); I.setColorAt(i, c.copy(c1).lerp(c2, Math.random())); }
     I.receiveShadow = true; this.group.add(I);
   }
-  /** Spectators are billboards baked from the real character models */
-  buildCrowd(assets, mk, density = 1) {
-    const poses = [[C.emo.cross, .2], [C.emo.cheer, .31], [C.emo.pump, .25], [C.emo.sad, .4]], n = assets.length, W = 128, H = 224, rt = new THREE.WebGLRenderTarget(W * n, H * poses.length, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, samples: 4 });
-    const sc = new THREE.Scene(); sc.environment = this.scene.environment; const L = new THREE.DirectionalLight(this.sun.color, this.sun.intensity * .8); L.position.set(1, 2, 2.5); sc.add(L); const cam = new THREE.OrthographicCamera(-.62, .62, 2.17, 0, .1, 10); cam.position.z = 4; const r = this.r, old = r.getRenderTarget(), oa = r.getClearAlpha(), oc = new THREE.Color(); r.getClearColor(oc);
-    r.setRenderTarget(rt); r.setClearColor(0, 0); r.clear(); const tm = r.toneMapping, ac = r.autoClear; r.autoClear = false; r.toneMapping = THREE.NoToneMapping; rt.scissorTest = true;
-    assets.forEach((a, i) => { const av = new Avatar(a, mk(i, a)); av.shadows(false); const an = new Animator(av); sc.add(av.root); poses.forEach(([cl, t], j) => { an.clip = cl; an.ct = t; an.update(1e-4, { x: 0, z: 0 }); av.root.updateMatrixWorld(true); av.updateHair(.01); av.setExpr(j === 3 ? { sorrow: 1 } : j ? { joy: 1, a: .6 } : {}); av.updateFace(.5); rt.viewport.set(i * W, j * H, W, H); rt.scissor.set(i * W, j * H, W, H); r.setRenderTarget(rt); r.render(sc, cam); }); av.dispose(); });
-    r.autoClear = ac; r.toneMapping = tm; r.setRenderTarget(old); r.setClearColor(oc, oa);
-    const seats = this.seats.filter(() => Math.random() < density), g = new THREE.InstancedBufferGeometry(), pl = new THREE.PlaneGeometry(1.24, 2.17); pl.translate(0, 1.085, 0); g.index = pl.index; g.attributes.position = pl.attributes.position; g.attributes.uv = pl.attributes.uv;
-    const o = new Float32Array(seats.length * 3), d = new Float32Array(seats.length * 3); seats.forEach((s, i) => { o.set(s, i * 3); d.set([Math.floor(Math.random() * n), Math.random(), .9 + Math.random() * .16], i * 3); }); g.setAttribute('off', new THREE.InstancedBufferAttribute(o, 3)); g.setAttribute('dat', new THREE.InstancedBufferAttribute(d, 3)); g.instanceCount = seats.length;
-    const m = new THREE.ShaderMaterial({ uniforms: { map: { value: rt.texture }, uT: this.time, uC: this.cheer, n: { value: n }, uL: { value: 1.0 } }, side: THREE.DoubleSide, vertexShader: `attribute vec3 off, dat; uniform float uT, uC, n; varying vec2 vU; varying float vS;
-      void main() { float ph = dat.y * 6.28, act = step(dat.y, uC), pose = act * (1. + step(.5, fract(dat.y * 7.3))); if (uC < -.01) pose = step(dat.y, -uC) * 3.;
-        float hop = act * abs(sin(uT * (6. + dat.y * 3.) + ph)) * .16 + sin(uT * 1.5 + ph) * .008; vec3 r = normalize(vec3(viewMatrix[0][0], 0., viewMatrix[2][0]));
-        vec3 p = off + r * position.x * dat.z + vec3(0., position.y * dat.z * (1. + .015 * sin(uT * 2. + ph)) + hop, 0.); vU = vec2((dat.x + uv.x) / n, (pose + uv.y) / 4.); vS = .72 + .28 * smoothstep(0., 1.2, position.y); gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.); }`,
-      fragmentShader: `uniform sampler2D map; varying vec2 vU; varying float vS; uniform float uL; void main() { vec4 c = texture2D(map, vU); if (c.a < .5) discard; gl_FragColor = vec4(c.rgb / c.a * vS * uL, 1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}` });
-    const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; this.group.add(mesh); this.crowd = mesh; this.crowdRT?.dispose(); this.crowdRT = rt;
-  }
   update(dt) {
-    this.time.value += dt; const s = this.shake.value; s.w += dt; s.z *= Math.exp(-dt * 2.6); const t = this.cheerT || 0; this.cheer.value += (t - this.cheer.value) * Math.min(1, dt * 5); if (this.cheerD > 0 && (this.cheerD -= dt) <= 0) this.cheerT = .05;
+    this.time.value += dt; const s = this.shake.value; s.w += dt; s.z *= Math.exp(-dt * 2.6);
   }
   /** soft frontal light for close-ups so faces never drown in shadow */
   fillFrom(cam, k) { const f = this.fill; f.intensity += (k - f.intensity) * .2; f.target.position.copy(cam.position); cam.getWorldDirection(f.position).multiplyScalar(-6); f.position.y = Math.max(f.position.y, 0) + 2.2; f.position.add(cam.position); }
-  excite(v, d) { this.cheerT = v; this.cheerD = d; }
 }

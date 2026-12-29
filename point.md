@@ -24,7 +24,7 @@ Game voli realistis, 5 servis (1 skyball 7–21 m), kamera FPP 3D, pemain banyak
 
 ## Keputusan
 - Three.js 0.184 disimpan di `vendor/`, tanpa bundler. Buka lewat server statis: `python3 -m http.server` lalu `http://localhost:8000`.
-- "7m–21m" ditafsirkan sebagai **tinggi puncak skyball** (tahan tombol makin lama = makin tinggi). HUD menampilkan tinggi dan jarak.
+- Tinggi puncak skyball sekarang **5–12 m** (awalnya 7–21 m, diganti 2026-12-29). HUD menampilkan tinggi dan jarak.
 - SFX: library **earshot** karya Leon Lin (MIT) diambil dari paket npm `@storytype/sounds-earshot`.
 - Karakter: 10 model dari sampel VRoid CC0, baju/celana/sepatu dibuat sendiri lewat `tools/build_chars.py`.
 - Latar: panorama HDR Poly Haven (CC0): kampung, taman, kota, stadion.
@@ -34,7 +34,7 @@ Game voli realistis, 5 servis (1 skyball 7–21 m), kamera FPP 3D, pemain banyak
 ## Status (2026-12-26): bisa dimainkan
 Sudah jadi dan diuji:
 - Laga penuh sampai skor akhir di 4 lapangan luar: kampung, taman, kota, stadion.
-- 5 servis: Bawah, Float, Jump Float, Jump Topspin, Skyball (7-21 m), plus tombol Acak.
+- 5 servis: Bawah, Float, Jump Float, Jump Topspin, Skyball (5-12 m), plus tombol Acak.
 - Gaya smash acak tiap pukulan, jurus saat bar Semangat penuh, cut-in wajah, tayangan ulang.
 - Sinematik servis, perkenalan tim, reaksi marah/kaget/nangis/komedi, balon kata.
 - Mode cerita 4 bab dengan dialog, cabang menang/kalah, dan tamat.
@@ -42,6 +42,15 @@ Sudah jadi dan diuji:
 - Kontrol keyboard/mouse dan sentuh. Kualitas grafik otomatis turun kalau perangkat pelan.
 
 Batasan uji: hanya di Chromium tanpa GPU. Belum dicoba di HP asli, Safari, atau GPU sungguhan; rasa main dan tingkat kesulitan belum dinilai manusia.
+
+## Perombakan gerak dan Skyball (2026-12-29)
+Permintaan: gerakan jangan kaku, skyball realistis 5–12 m, servis harus pas (tangan lurus ke depan, miring sedikit belok keluar), bola skyball bisa terpental jadi harus ditahan, pemain pusing/didorong/ketabrak, hapus NPC.
+- **Gerak**: pose disambung kurva mulus, pergantian animasi meneruskan momentum, kaki menapak di tempat (tidak meluncur), badan condong saat mulai lari dan mengerem. Terukur: langkah yang meluncur 57% -> 14%, sentakan tangan ekstrem turun sekitar 3x.
+- **Servis**: jarum arah tangan setelah meteran tenaga; lingkaran bidik ikut bergeser (hijau = lurus, kuning = belok, merah = keluar). Angka per servis ada di `SERVES` (`tol`, `sway`, `zone`, `veer`) di `js/match.js`.
+- **Skyball turun**: tahan tombol 0,4-1,7 detik sebelum bola tiba. Lebih lama dari itu tangan lelah. Fungsi: `firm()`, `popChance()`, `ricochet()`.
+- **Pusing**: tim penerima yang lihat ke atas makin pusing, 1-2 teman berdiri menghalangi. Bisa tertabrak (kadang jatuh) atau didorong. Fungsi: `lookers()`, `gazeUp()`, `bump()`, `shove()`.
+- **NPC**: ditafsirkan sebagai penonton dan wasit. Keduanya dihapus beserta tribun dan suara penonton. Pemain, cadangan, dan tokoh cerita tetap ada. Peluit tetap bunyi sebagai tanda.
+- Tantangan Bab 3 jadi "Skyball di atas 10 meter".
 
 ## Kamera (permintaan "Tambahin kamera orang ke 2")
 - Tiga kamera: ke-1 (mata pemain), ke-2 (dari sisi lawan, menghadap pemain kita, ada panah kuning), ke-3 (dari belakang). Ke-3 adalah tambahan karena "orang ke-2" bisa berarti dua hal.
@@ -55,7 +64,9 @@ Batasan uji: hanya di Chromium tanpa GPU. Belum dicoba di HP asli, Safari, atau 
 
 ## Cara main
 - Gerak WASD/panah atau jempol kiri. Aksi: Spasi/klik/tombol merah. Tipuan: F/tombol TIP. Pilih servis 1-5. Jeda: Esc.
-- Servis: tahan lalu lepas di zona hijau. Skyball: makin lama ditahan makin tinggi.
+- Servis dua langkah: (1) tahan lalu lepas di zona hijau, (2) tekan lagi saat tangan lurus ke depan. Miring = bola belok, bisa keluar.
+- Terima Skyball: lari ke lingkaran, lalu tahan tombol sampai bola kena tangan. Kurang kuat = terpental acak.
+- Dorong teman yang pusing: F / tombol DORONG.
 - Smash: tekan sekali untuk lompat, sekali lagi saat cincin pas dengan bola.
 - Kalau terlalu susah: Pengaturan > Bantuan "Penuh" dan Lawan "Santai".
 

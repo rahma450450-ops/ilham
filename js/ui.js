@@ -22,7 +22,9 @@ export class Ui {
   how() { const m = this.app.view.mobile, k = (...a) => a.map(x => `<kbd>${x}</kbd>`).join(' '); const d = el('div', 'how'); d.innerHTML = `<div><h3>Gerak</h3><p>${m ? 'Geser jempol kiri untuk jalan. Geser sisi kanan untuk melihat atau membidik.' : k('W', 'A', 'S', 'D') + ' untuk jalan, mouse untuk membidik.'} Kamera mengikuti bola sendiri, dan pemainmu otomatis menuju bola kalau kamu diam.</p></div>
       <div><h3>Satu tombol</h3><p>${m ? 'Tombol merah' : k('Klik') + ' atau ' + k('Spasi')} dipakai untuk terima, umpan, lompat, smash, dan blok. Tekan saat cincin putih mengecil sampai pas dengan bola.</p></div>
       <div><h3>Smash</h3><p>Tekan sekali untuk lompat, sekali lagi untuk memukul. Bidik lingkaran oranye di lapangan lawan. ${m ? 'TIP' : k('F')} untuk bola tipuan. Gaya smash selalu acak.</p></div>
-      <div><h3>Servis</h3><p>Pilih satu dari lima servis, tahan tombol, lepas di zona hijau. Untuk Skyball, makin lama ditahan makin tinggi: 7 sampai 21 meter.</p></div>
+      <div><h3>Servis</h3><p>Dua langkah. Tahan tombol lalu lepas di zona hijau. Setelah itu tanganmu bergoyang: tekan sekali lagi saat lurus ke depan. Miring sedikit, bola belok keluar.</p></div>
+      <div><h3>Skyball</h3><p>Naik 5 sampai 12 meter. Untuk menerimanya, lari ke lingkaran lalu <b>tahan</b> tombol sampai bola kena tangan. Kurang kuat, bola terpental ke mana saja.</p></div>
+      <div><h3>Pusing dan dorong</h3><p>Pemain yang lama melihat ke langit jadi pusing dan menghalangi jalan. Bisa tertabrak. ${m ? 'Tombol DORONG' : k('F')} untuk mendorongnya minggir.</p></div>
       <div><h3>Umpan</h3><p>Kalau kamu yang mengumpan, pilih penyerang dengan ${m ? 'mengetuk namanya' : k('1') + ' sampai ' + k('4')}.</p></div>
       <div><h3>Semangat</h3><p>Isi dengan receive bagus dan poin. Kalau penuh, smash berikutnya jadi jurus.</p></div>
       <div><h3>Libero</h3><p>Pemain berjersey beda warna. Otomatis masuk menggantikan middle di baris belakang, tidak boleh menyerang dari depan.</p></div>
