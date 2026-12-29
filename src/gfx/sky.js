@@ -20,7 +20,7 @@ vec4 cMarch(vec3 ro,vec3 d,float tm,float j,int N,vec3 L,out float tav){float a,
    float se=dn*.045,o=od*.045,hf=sat((al-C0)/(C1-C0));vec3 S=uCS*(p0*exp(-o)+.55*p1*exp(-o*.35)+.32*p2*exp(-o*.12))*3.4*(1.-.6*exp(-dn*9.))+uCA*(.35+.65*hf);
    float dt=exp(-se*ds);C+=T*S*(1.-dt);float w=T*(1.-dt);wt+=w;ts+=w*t;T*=dt;if(T<.012){T=0.;break;}}t+=ds;}
  if(wt>0.)tav=ts/wt;return vec4(C,T);}`;
-INC.csh = `uniform sampler2D tCSh;uniform vec4 uCSh;float cloudSh(vec3 p){vec2 q=p.xz+uCam.xz-uSun.xz*((p.y+uCam.y)/max(uSun.y,.08));q=(q-uCSh.xy)*uCSh.z+.5;vec2 e=abs(q-.5);return mix(textureLod(tCSh,q,0.).r,1.,smoothstep(.4,.5,max(e.x,e.y)));}`;
+INC.csh = `uniform sampler2D tCSh;uniform vec4 uCSh;float cloudSh(vec3 p){vec2 q=p.xz+uCam.xz-uSun.xz*((p.y+uCam.y)/max(uSun.y,.08));q=(q-uCSh.xy)*uCSh.z+.5;return textureLod(tCSh,q,0.).r;}`;
 const TR = `#include <util>
 #include <atmo>
 in vec2 vUv;out vec4 o;void main(){float H=sqrt(RT*RT-RG*RG),rho=H*vUv.y,r=sqrt(rho*rho+RG*RG),a=RT-r,b=rho+H,d=a+vUv.x*(b-a),mu=d<=1e-4?1.:clamp((H*H-rho*rho-d*d)/(2.*r*d),-1.,1.);vec3 p=vec3(0,r,0),q=vec3(sqrt(1.-mu*mu),mu,0),t=vec3(0);float L=hitS(p,q,RT);for(int i=0;i<40;i++){vec3 s=p+q*(float(i)+.5)/40.*L,sr,ex;float sm;med(max(0.,length(s)-RG),sr,sm,ex);t+=ex;}o=vec4(exp(-t*L/40.),1);}`;
@@ -46,18 +46,20 @@ const N2 = NG + `uniform float uZ;in vec2 vUv;out vec4 o;void main(){vec3 p=vec3
 const CSH = `#include <frame>
 #include <util>
 #include <cloud>
-uniform vec4 uCSh;in vec2 vUv;out vec4 o;void main(){vec2 p=(vUv-.5)/uCSh.z+uCSh.xy;vec3 L=vec3(uSun.x,max(uSun.y,.08),uSun.z);float od=0.;for(int i=0;i<10;i++){float a=C0+(C1-C0)*(float(i)+.5)/10.;od+=cDens(p+L.xz/L.y*a,a,1.,false);}o=vec4(mix(.1,1.,exp(-od*(C1-C0)/10.*.045*.8)),0,0,1);}`;
+uniform vec4 uCSh;in vec2 vUv;out vec4 o;void main(){vec2 p=(vUv-.5)/uCSh.z+uCSh.xy;vec3 L=vec3(uSun.x,max(uSun.y,.08),uSun.z);float od=0.;for(int i=0;i<10;i++){float a=C0+(C1-C0)*(float(i)+.5)/10.;od+=cDens(p+L.xz/L.y*a,a,1.,false);}o=vec4(mix(.004,1.,exp(-od*(C1-C0)/10.*.045*.8)),0,0,1);}`;
 const ENV = `#include <frame>
 #include <util>
 #include <sky>
 #include <cloud>
-in vec2 vUv;out vec4 o;void main(){vec3 d=octD(vUv);vec3 c=skyLUT(vec3(d.x,max(d.y,.003),d.z));if(d.y>0.){float t;vec4 k=cMarch(uCam.xyz,normalize(vec3(d.x,max(d.y,.03),d.z)),1e6,.5,14,uSun.xyz,t);float f=exp(-sq(t/30000.));c=c*mix(1.,k.a,f)+k.rgb*f;}
+in vec2 vUv;out vec4 o;void main(){vec3 d=octD(vUv);vec3 c=skyLUT(vec3(d.x,max(d.y,.003),d.z));if(d.y>0.){float t;vec4 k=cMarch(uCam.xyz,normalize(vec3(d.x,max(d.y,.03),d.z)),1e6,.5,14,uSun.xyz,t);float f=mix(exp(-sq(t/30000.)),1.,uAmb.w);c=c*mix(1.,k.a,f)+k.rgb*f;}
  else{vec3 up=skyLUT(vec3(0,1,0));c=mix(c,(uSunC.rgb*max(uSun.y,0.)+up*.8)*vec3(.16,.15,.135),smoothstep(0.,-.12,d.y));}o=vec4(min(c,vec3(60.)),1);}`;
 INC.skydraw = `
 vec3 stars(vec3 d,float k){if(k<=0.)return vec3(0);vec3 c=vec3(0);vec3 r=vec3(d.x,d.y*.8+d.z*.6,d.z*.8-d.y*.6);for(int l=0;l<2;l++){vec3 q=r*(l==0?85.:170.);ivec3 i=ivec3(floor(q));vec3 f=q-vec3(i);uint h=hs(i.x+500,i.y+500,i.z*3+l);if((h&31u)<2u){vec3 o=vec3(h1(h,8),h1(h,16),h1(h,24))*.6+.2;float a=length(f-o),b=pow(h1(h,12),6.)*2.5+.12;c+=mix(vec3(1.,.8,.6),vec3(.7,.85,1.),h1(h,20))*b*smoothstep(.14,.0,a)*(.75+.25*sin(uTime*(2.+h1(h,9)*5.)+float(h&63u)));}}
  float mw=exp(-sq(dot(r,normalize(vec3(.3,.45,-.84))))*18.);c+=vec3(.12,.14,.2)*mw*(.35+textureLod(tNz,r.xz*1.7,0.).r*textureLod(tNz,r.xy*3.1,0.).g);return c*k*smoothstep(0.,.18,d.y);}
 vec3 moonD(vec3 d,vec3 M,float k){float c=dot(d,M);if(k<=0.||c<.98)return vec3(0);vec3 x=normalize(cross(vec3(0,1,0),M)),y=cross(M,x);vec2 q=vec2(dot(d,x),dot(d,y))/.0135;float r=dot(q,q);vec3 h=vec3(.55,.68,1.)*pow(max(c,0.),6000.)*.5;if(r<1.){float z=sqrt(1.-r),t=.55+.6*textureLod(tNz,q*.13+.3,1.).r-.35*textureLod(tNz,q*.07+.6,2.).g;h+=vec3(1.,.97,.9)*t*sat(z*1.2)*9.;}return h*k;}
-vec3 skyBG(vec3 d){vec3 c=skyLUT(d),S=vec3(uSky.x,uSky.z,uSky.y);float s=dot(d,S);if(uSky.z>-.03&&d.y>-.03)c+=uSunC.rgb*sat(uSky.z*30.+1.)*(smoothstep(.99995,.99999,s)*700.+pow(max(s,0.),1500.)*4.+pow(max(s,0.),80.)*.12);return c+(stars(d,uSky.w)+moonD(d,uMoon.xyz,uMoon.w))*.02;}`;
+vec3 skyBG(vec3 d){return skyLUT(d)+(stars(d,uSky.w)+moonD(d,uMoon.xyz,uMoon.w))*.02;}
+// cakram & lingkar cahaya matahari: dipisah supaya tidak tembus awan tebal
+vec3 sunD(vec3 d){float s=dot(d,vec3(uSky.x,uSky.z,uSky.y));return uSky.z>-.03&&d.y>-.03?uSunC.rgb*sat(uSky.z*30.+1.)*(smoothstep(.99995,.99999,s)*700.+pow(max(s,0.),1500.)*4.+pow(max(s,0.),80.)*.12):vec3(0);}`;
 export class Sky {
   constructor(q) {
     const K = { f: 'rgba16f' }; this.tT = tex({ w: 256, h: 64, ...K }); this.tM = tex({ w: 32, h: 32, ...K }); this.tSky = tex({ w: 192, h: 108, ...K }); this.fT = fbo([this.tT]); this.fM = fbo([this.tM]); this.fS = fbo([this.tSky]);
