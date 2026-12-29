@@ -1,12 +1,7 @@
 // Fasad gedung (LOD jauh dengan interior mapping), atap, papan nama, decal, kaca, air.
 import { gl, INC, Prog, tex, buf, vao, st, sub, mip } from '../gl.js'; import * as M from '../m.js';
 const TOP = '#include <frame>\n#include <util>\n';
-// gaya fasad: lebar petak, lebar jendela, ambang bawah, ambang atas, peluang petak tanpa jendela (0..255), lantai dasar (0 biasa, 1 toko/rolling door, 2 kaca, 3 pintu gudang)
-export const STY = { rumah: 0, ruko: 1, apartemen: 2, kantor: 3, publik: 4, gudang: 5, minimarket: 6, polos: 7 };
-export const ST = [[3.2, 1.5, 0.9, 2.2, 40, 0], [4, 2.2, 0.85, 2.35, 10, 1], [3.6, 1.7, 0.85, 2.3, 14, 2], [3, 2.7, 0.4, 3.05, 0, 2], [3.6, 2.3, 1, 2.5, 12, 0], [6, 2.6, 4.3, 5.3, 90, 3], [4, 3.6, 0.12, 2.75, 0, 2], [6, 1, 1, 2, 255, 0]];
-// jenis jendela, HARUS sama di JS dan GLSL: 0 kaca, 1 pecah, 2 dipapan, 3 tirai, 4 tembok, 5 terbakar
-export function winT(seed, face, i, f, sty, burn) { const h = M.hash(seed * 8 + face, i, f), u = h & 255, v = (h >>> 8) & 255, w = (h >>> 16) & 255; if (w < ST[sty][4]) return 4; if (v < burn) return 5; if (u < 24) return 1; if (u < (f === 0 ? 90 : 34)) return sty === 3 || sty === 6 ? 1 : 2; if (u < 150 && sty !== 3 && sty !== 6) return 3; return 0; }
-export const bays = (W, sty) => { const n = Math.max(1, Math.floor(W / ST[sty][0] + 0.5)); return { n, b: W / n }; };
+import { STY, ST } from '../world/sty.js'; export { STY };
 const f = v => Number.isInteger(v) ? v + '.' : String(v);
 INC.fas = `const vec4 STA[8]=vec4[8](${ST.map(s => `vec4(${s.slice(0, 4).map(f)})`)});const ivec2 STB[8]=ivec2[8](${ST.map(s => `ivec2(${s[4]},${s[5]})`)});
 int winT(int sd,int face,int i,int f,int sty,int burn){uint h=hs(sd*8+face,i,f);int u=int(h&255u),v=int((h>>8)&255u),w=int((h>>16)&255u);if(w<STB[sty].x)return 4;if(v<burn)return 5;if(u<24)return 1;if(u<(f==0?90:34))return sty==3||sty==6?1:2;if(u<150&&sty!=3&&sty!=6)return 3;return 0;}`;
@@ -46,8 +41,8 @@ void main(){vec3 P=vR+uCam.xyz,V=normalize(vR),n=vF;int sty=int(vC.x&15u),fr=int
  vec2 q=vec2(dot(P,T),P.y),uv=vec2(q.x,-q.y)/uTile[vC.y];float L=float(vC.y),r,cl=0.,ao=1.;vec4 a=texture(tMA,vec3(uv,L)),m=texture(tMN,vec3(uv,L)),z=nz(q*.0131+.37),y=nz(q*.107);vec3 c=a.rgb;r=m.b;vec2 x=m.xy*2.-1.;wallS(c,r,x,q,z,y,tn,min(wear,.8),true);
  float FH=f==0?gh:fh,fy=f==0?qy:(qy-gh)-float(f-1)*fh;vec4 S=STA[sty];int nb=max(1,int(floor(W/S.x+.5)));float b=W/float(nb);int i=clamp(int(qx/b),0,nb-1);float xx=qx-(float(i)+.5)*b,fw=max(fwidth(qx),fwidth(qy)),dt=1.-smoothstep(.10,.5,fw);uint h=hs(sd*8+face,i,f);
  vec3 N=normalize(T*x.x+vec3(0,1,0)*x.y+n*sqrt(max(.04,1.-dot(x,x))));
- if(f<nf){int w=winT(sd,face,i,f,sty,burn),gt=f==0?STB[sty].y:0;vec4 rc=vec4(-S.y*.5,S.z,S.y*.5,min(S.w,FH-.25));bool door=f==0&&face==fr&&i==nb/2,shop=false;
-  if(gt==1){if(face==fr){shop=true;rc=vec4(-b*.5+.22,0.,b*.5-.22,FH-.75);}}else if(gt==2&&face==fr){rc=vec4(-b*.5+.12,.1,b*.5-.12,FH-.6);if(w>1)w=1;}else if(gt==3&&f==0){if(face==fr&&(i&1)==0){shop=true;rc=vec4(-2.,0.,2.,4.);}}
+ if(f<nf){int w=winT(sd,face,i,f,sty,burn),gt=f==0?STB[sty].y:0;vec4 rc=vec4(-S.y*.5,S.z,S.y*.5,min(S.w,FH-.25));bool door=f==0&&face==fr&&i==nb/2,shop=false;if(sty==2&&f>0&&(face==fr||face==((fr+2)&3))&&(i&1)==1&&w!=4)rc.y=.08;
+  if(gt==1){if(face==fr){shop=true;rc=vec4(-b*.5+.22,0.,b*.5-.22,FH-.75);}}else if(gt==2&&face==fr){rc=vec4(-b*.5+.12,.1,b*.5-.12,FH-.6);if(w>1)w=w==4?4:1;}else if(gt==3&&f==0){if(face==fr&&(i&1)==0){shop=true;rc=vec4(-2.,0.,2.,4.);}}
   if(door&&!shop){rc=vec4(-.95,0.,.95,2.4);w=6;}if(shop)w=7;
   // garis pelat lantai
   float bd=smoothstep(.15,.13,fy)*float(f>0&&sty!=0&&sty!=5);c=mix(c,vec3(.30,.29,.27)*(.6+.6*y.r),bd*.7);ao*=1.-.35*smoothstep(.0,.35,FH-fy)*smoothstep(.45,.0,FH-fy)*float(sty!=0);

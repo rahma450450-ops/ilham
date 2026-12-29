@@ -4,7 +4,7 @@ import * as M from '../m.js'; import { mesh, inst } from '../assets.js'; import 
 INC.nmap = `vec3 nmap(vec3 wp,vec2 t,vec3 n,vec2 x,float s){vec3 e1=dFdx(wp),e2=dFdy(wp);vec2 d1=dFdx(t),d2=dFdy(t);vec3 r1=cross(e2,n),r2=cross(n,e1),T=r1*d1.x+r2*d2.x,B=r1*d1.y+r2*d2.y;float k=inversesqrt(max(dot(T,T),dot(B,B))+1e-12);return normalize(T*k*x.x-B*(k*x.y*s)+n*sqrt(max(.0,1.-dot(x,x))));}`;
 INC.geo = '#include <frame>\n#include <util>\n#include <nz>\n#include <wet>\n#include <gout>\n'; const TOP = '#include <frame>\n#include <util>\n';
 // jenis (K): 0 umum, 1 jalan bermarka, 2 dinding luar, 3 tanah, 4 emisif, 5 kaca gelap, 6 logam, 7 kain, 8 dinding dalam, 9 zebra, 10 medan
-export const K = { std: 0, road: 1, ext: 2, ground: 3, emit: 4, glass: 5, metal: 6, cloth: 7, wall: 8, zebra: 9, terrain: 10 };
+import { K } from '../world/kinds.js'; export { K };
 export const VS = 24; // byte per titik dunia
 INC.wallS = `uniform sampler2DArray tMA,tMN;uniform float uTile[40];
 // kotoran, lelehan, jamur, plester lepas pada dinding. q: (mendatar, tinggi) dunia
