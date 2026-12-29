@@ -52,7 +52,7 @@ const ENV = `#include <frame>
 #include <sky>
 #include <cloud>
 in vec2 vUv;out vec4 o;void main(){vec3 d=octD(vUv);vec3 c=skyLUT(vec3(d.x,max(d.y,.003),d.z));if(d.y>0.){float t;vec4 k=cMarch(uCam.xyz,normalize(vec3(d.x,max(d.y,.03),d.z)),1e6,.5,14,uSun.xyz,t);float f=mix(exp(-sq(t/30000.)),1.,uAmb.w);c=c*mix(1.,k.a,f)+k.rgb*f;}
- else{vec3 up=skyLUT(vec3(0,1,0));c=mix(c,(uSunC.rgb*max(uSun.y,0.)+up*.8)*vec3(.16,.15,.135),smoothstep(0.,-.12,d.y));}o=vec4(min(c,vec3(60.)),1);}`;
+ else{vec3 up=skyLUT(vec3(0,1,0));c=mix(c,(uSunC.rgb*max(uSun.y,0.)*(1.-.985*uAmb.w)+up*.8*(1.-.65*uAmb.w))*vec3(.16,.15,.135),smoothstep(0.,-.12,d.y));}o=vec4(min(c,vec3(60.)),1);}`;
 INC.skydraw = `
 vec3 stars(vec3 d,float k){if(k<=0.)return vec3(0);vec3 c=vec3(0);vec3 r=vec3(d.x,d.y*.8+d.z*.6,d.z*.8-d.y*.6);for(int l=0;l<2;l++){vec3 q=r*(l==0?85.:170.);ivec3 i=ivec3(floor(q));vec3 f=q-vec3(i);uint h=hs(i.x+500,i.y+500,i.z*3+l);if((h&31u)<2u){vec3 o=vec3(h1(h,8),h1(h,16),h1(h,24))*.6+.2;float a=length(f-o),b=pow(h1(h,12),6.)*2.5+.12;c+=mix(vec3(1.,.8,.6),vec3(.7,.85,1.),h1(h,20))*b*smoothstep(.14,.0,a)*(.75+.25*sin(uTime*(2.+h1(h,9)*5.)+float(h&63u)));}}
  float mw=exp(-sq(dot(r,normalize(vec3(.3,.45,-.84))))*18.);c+=vec3(.12,.14,.2)*mw*(.35+textureLod(tNz,r.xz*1.7,0.).r*textureLod(tNz,r.xy*3.1,0.).g);return c*k*smoothstep(0.,.18,d.y);}

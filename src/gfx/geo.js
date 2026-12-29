@@ -4,7 +4,8 @@ import * as M from '../m.js'; import { mesh, inst } from '../assets.js'; import 
 INC.nmap = `vec3 nmap(vec3 wp,vec2 t,vec3 n,vec2 x,float s){vec3 e1=dFdx(wp),e2=dFdy(wp);vec2 d1=dFdx(t),d2=dFdy(t);vec3 r1=cross(e2,n),r2=cross(n,e1),T=r1*d1.x+r2*d2.x,B=r1*d1.y+r2*d2.y;float k=inversesqrt(max(dot(T,T),dot(B,B))+1e-12);return normalize(T*k*x.x-B*(k*x.y*s)+n*sqrt(max(.0,1.-dot(x,x))));}`;
 INC.geo = '#include <frame>\n#include <util>\n#include <nz>\n#include <wet>\n#include <gout>\n'; const TOP = '#include <frame>\n#include <util>\n';
 // jenis (K): 0 umum, 1 jalan bermarka, 2 dinding luar, 3 tanah, 4 emisif, 5 kaca gelap, 6 logam, 7 kain, 8 dinding dalam, 9 zebra, 10 medan
-import { K } from '../world/kinds.js'; export { K };
+import { K } from '../world/kinds.js'; export { K }; import { HILLRD } from '../world/plan.js';
+const RD = HILLRD.slice(1).map((b, i) => { const a = HILLRD[i]; return `vec4(${[a[0], a[1], b[0] - a[0], b[1] - a[1]].map(v => v.toFixed(2)).join()})`; }); // ruas jalan bukit: awal, arah
 export const VS = 24; // byte per titik dunia
 INC.wallS = `uniform sampler2DArray tMA,tMN;uniform float uTile[40];
 // kotoran, lelehan, jamur, plester lepas pada dinding. q: (mendatar, tinggi) dunia
@@ -12,6 +13,7 @@ void wallS(inout vec3 c,inout float r,inout vec2 x,vec2 q,vec4 z,vec4 y,vec3 t,f
  float lk=smoothstep(.50,.92,s*.7+s2*.42)*wear*o;c*=1.-.46*lk;r=mix(r,.96,lk);float ml=smoothstep(.60,.86,z.g+dn*.35)*wear*o;c=mix(c,vec3(.030,.034,.020)*(.6+y.r),ml*.42);c=mix(c,vec3(.075,.060,.042),dn*(.4+.6*y.g)*.8);
  float pl=smoothstep(.775,.79,nz(q*.063+.11).r*.8+y.a*.2+wear*.17-.02*(1.-eo))*step(.35,wear);if(pl>0.){vec2 b=vec2(q.x,-q.y)/uTile[8];vec4 br=textureLod(tMA,vec3(b,8.),1.),bn=textureLod(tMN,vec3(b,8.),1.);c=mix(c,(br.rgb*1.5+.05)*(.75+.6*y.r),pl);r=mix(r,.93,pl);x=mix(x,bn.xy*2.-1.,pl);float ed=pl*(1.-pl)*4.;c*=1.-.5*ed;x+=ed*vec2(.0,.7);}}`;
 INC.wmat = `#include <wallS>
+const vec4 RD[${RD.length}]=vec4[${RD.length}](${RD.join()});
 uniform sampler2DArray tLb;
 in vec3 vR,vN,vT;in vec4 vC;flat in uvec4 vM;in vec2 vUV;in float vS;
 float ln(float d,float h,float a){return sat((h-abs(d))/a+.5)*min(1.,2.*h/a);}
@@ -30,8 +32,11 @@ void main(){uint K=vM.y;vec3 P=vR+uCam.xyz,n=normalize(vN),T=normalize(vT-n*dot(
   if(w.r>.01){t=texture(tMA,vec3(ux/uTile[21],21.));float k=smoothstep(.35,.65,w.r+(y.g-.5)*.7);c=mix(c,t.rgb,k);r=mix(r,.92,k);}
   if(w.g>.01){t=texture(tMA,vec3(ux/uTile[22],22.));float k=smoothstep(.35,.65,w.g+(y.r-.5)*.7);c=mix(c,t.rgb,k);r=mix(r,.95,k);x=mix(x,texture(tMN,vec3(ux/uTile[22],22.)).xy*2.-1.,k);}
   if(w.b>.01){vec2 ur=abs(n.x)>abs(n.z)?P.zy:P.xy;ur=n.y>.8?P.xz:ur;ur/=uTile[24];vec2 u2=mat2(.62,.785,-.785,.62)*ur*.43+.29;t=mix(texture(tMA,vec3(ur,24.)),texture(tMA,vec3(u2,24.)),smoothstep(.35,.65,z.a*.6+y.b*.4));float k=smoothstep(.35,.62,w.b+(y.a-.5)*.4);c=mix(c,t.rgb*mix(.72,1.18,nz(P.xz*.021+P.y*.013).g),k);r=mix(r,.8,k);vec2 m2=texture(tMN,vec3(u2,24.)).xy*2.-1.;x=mix(x,(texture(tMN,vec3(ur,24.)).xy*2.-1.)*.55+(mat2(.62,-.785,.785,.62)*m2)*.55,k);}
+  // jalan tanah ke menara: dihitung per piksel supaya tegas dari dekat dan tetap terbaca dari jauh
+  float rk=0.;if(P.z<-1630.&&P.z>-2240.&&P.x>-790.&&P.x<-400.){float e=1e3;for(int i=0;i<RD.length();i++){vec2 b=RD[i].zw,p=P.xz-RD[i].xy;e=min(e,length(p-b*sat(dot(p,b)/dot(b,b))));}
+   if(e<5.){rk=smoothstep(3.1,2.4,e+(y.r-.5)*1.2+(z.g-.5)*.8);t=texture(tMA,vec3(P.xz/2.6,21.));float ru=smoothstep(.46,.18,abs(e-.95)),md=smoothstep(.46,.14,e+(y.b-.5)*.4);vec3 rc=mix(vec3(lum(t.rgb)),t.rgb,.55)*vec3(1.40,1.20,1.06)*mix(1.,.60,ru);rc=mix(rc,c,md*.7);c=mix(c,rc,rk);r=mix(r,mix(.93,.78,ru),rk);x=mix(x,texture(tMN,vec3(P.xz/2.6,21.)).xy*2.-1.,rk*.8);}}
   x*=mix(1.,.30,smoothstep(12.,90.,length(vR)));
-  c*=mix(vec3(.72,.78,.66),vec3(1.12,1.05,.98),z.r);float fd=smoothstep(55.,240.,length(vR))*(1.-w.b)*smoothstep(-1.,4.,P.y);vec4 fz=nz(P.xz*.0031);c=mix(c,mix(vec3(.030,.046,.015),vec3(.058,.072,.024),fz.g)*(.65+.7*y.g),fd*max(w.g,.55+.45*fz.r));}
+  c*=mix(vec3(.72,.78,.66),vec3(1.12,1.05,.98),z.r);float fd=smoothstep(55.,240.,length(vR))*(1.-w.b)*smoothstep(-1.,4.,P.y);vec4 fz=nz(P.xz*.0031);c=mix(c,mix(vec3(.030,.046,.015),vec3(.058,.072,.024),fz.g)*(.65+.7*y.g),fd*max(w.g,.55+.45*fz.r)*(1.-rk*.8));}
  else if(K==1u||K==9u){float w=vC.g*63.75,u=(vC.r-.5)*w,v=vC.a<.5?P.x:P.z,au=fwidth(u)+1e-3,av=fwidth(v)+1e-3;ao=1.;float k=0.,yl=0.;int t=int(vC.b*255.+.5);float e=w*.5;
   if(K==9u){float s=abs(fract(u/1.1)-.5)*1.1;k=ln(s,.27,au);}
   else{if(t==1){float d=abs(mod(v,9.)-4.5);k=ln(u,.07,au)*sat((2.-d)/av+.5);k=max(k,ln(abs(u)-e+.32,.06,au));}
@@ -94,7 +99,7 @@ const PF = `#include <geo>
 uniform sampler2DArray tA,tN_;uniform float uL,uNS;uniform vec2 uVg;in vec3 vN,vR;in vec4 vT,vE;in vec2 vU;void main(){vec4 a=texture(tA,vec3(vU,uL));bool vg=uVg.x>0.;if(a.a<(vg?.42:.35))discard;if(vE.w<.99&&hf(gl_FragCoord.xy+float(uFrame%8)*5.3)>vE.w)discard;vec4 m=texture(tN_,vec3(vU,uL));vec3 n=normalize(vN),P=vR+uCam.xyz;if(!gl_FrontFacing)n=-n;n=nmap(vR,vU,n,m.xy*2.-1.,uNS);vec3 c=a.rgb*vT.rgb*vT.rgb*2.;float r=m.b,cl=m.a>.5&&!vg?1.:0.;
  if(vg){cl=2.;c*=mix(.75,1.2,nz(P.xz*.02).r);r=max(r,.55);n=normalize(n+vec3(0,.35,0));}
  else{vec4 z=nz(vec2(P.x+P.z,P.y)*.31+vE.z);float d=smoothstep(.45,.95,z.g*.6+z.r*.5)*vE.y;c=mix(c,vec3(.085,.068,.05),d*.55);r=mix(r,.92,d*.7);if(vT.a>0.){float b=smoothstep(.0,.6,vT.a+(z.r-.5)*.5);c=mix(c,mix(vec3(.018),vec3(.11,.045,.02),smoothstep(.5,.7,z.g)),b*.93);r=mix(r,.9,b);if(b>.4)cl=0.;}}
- if(vE.x>.02)wetS(c,r,n,P,vg?0.:n.y*.95,vE.x*(uWet.x>0.?rainOcc(vR+vec3(0,.2,0)):0.),vg?.2:.5);gOut(c,1.,n,r,cl);}`;
+ if(vE.x>.02)wetS(c,r,n,P,vg?0.:n.y*.95,vE.x*(uWet.x>0.?rainOcc(vR+vec3(0,.2,0)):0.),vg?.2:.5);if(vg)r=max(r,.5);gOut(c,1.,n,r,cl);}`;
 const PSF = `uniform sampler2DArray tA;uniform float uL;uniform vec2 uVg;in vec2 vU;void main(){if(uVg.x>0.&&texture(tA,vec3(vU,uL)).a<.4)discard;}`;
 const IMPF = `#include <util>
 #include <nmap>

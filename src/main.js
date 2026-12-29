@@ -22,7 +22,18 @@ async function boot(data) {
 }
 function resize() { const [w, h] = size(); r.scale = PRESET[ui.q0].scale * (Q.has('s') ? 1 : ui.set.res) * dyn.k; if (Q.has('s')) r.scale = +Q.get('s'); r.resize(w, h); if (ui.cur === 'peta') ui.peta?.open(); if (mode === 'main' && ui.cur) r.render(0); }
 // ---- resolusi dinamis: jaga ~50 FPS ----
-const dyn = { k: 1, e: 0, t: 0, cap: 1, capT: 0 }; function pace(dt) { ui.fps = ui.fps ? ui.fps + (1 / dt - ui.fps) * 0.05 : 1 / dt; if (!ui.set.dyn || Q.has('s')) return; dyn.e = dyn.e ? dyn.e + (dt - dyn.e) * 0.045 : dt; dyn.t += dt; if (dyn.t < 2.2) return; const lo = coarse ? 1 / 34 : 1 / 48, hi = coarse ? 1 / 52 : 1 / 57; if (dyn.e > lo && dyn.k > 0.5) { dyn.cap = dyn.k * 0.97; dyn.capT = T + 25; dyn.k = Math.max(0.5, dyn.k * Math.max(0.75, Math.sqrt(lo / dyn.e))); dyn.t = 0; resize(); } else if (dyn.e < hi && dyn.k < 1 && (T > dyn.capT || dyn.k * 1.08 < dyn.cap)) { dyn.k = Math.min(1, dyn.k * 1.07); dyn.t = 0; resize(); } }
+// resolusi dinamis: turun bila lambat, naik bila longgar. Kalau penurunan tidak menolong sama sekali (dibatasi CPU atau layar 30 Hz),
+// kembali tajam lalu diam, makin lama tiap kali gagal. Naik yang gagal membuat jeda percobaan berikutnya makin panjang.
+const dyn = { k: 1, e: 0, t: 0, slow: 0, cap: 1, capT: 0, p: 0, k0: 1, hold: 0, hw: 45, w: 25, up: -99 };
+function pace(dt) {
+  ui.fps = ui.fps ? ui.fps + (1 / dt - ui.fps) * 0.05 : 1 / dt; if (!ui.set.dyn || Q.has('s')) return;
+  const lo = coarse ? 1 / 34 : 1 / 48, hi = coarse ? 1 / 52 : 1 / 57, f = dyn.e ? Math.min(dt, dyn.e * 2 + 0.02) : dt, to = k => { dyn.k = k; dyn.t = 0; resize(); };
+  dyn.e = dyn.e ? dyn.e + (f - dyn.e) * (1 - Math.exp(-f / 0.5)) : f; dyn.slow = dyn.e > lo ? dyn.slow + dt : 0; dyn.t += dt; if (dyn.t < 2.2) return;
+  if (dyn.slow > 1.8) { // lambat cukup lama, rata-ratanya sudah mengendap
+    if (dyn.p && dyn.k <= dyn.k0 * 0.78 && dyn.e > dyn.p * 0.9) { dyn.p = 0; dyn.hold = T + dyn.hw; dyn.hw = Math.min(600, dyn.hw * 2); return to(dyn.k0); } if (T < dyn.hold || dyn.k <= 0.5) return; if (!dyn.p) { dyn.k0 = dyn.k; dyn.p = dyn.e; }
+    if (T - dyn.up < 8) dyn.w = Math.min(240, dyn.w * 2); dyn.cap = dyn.k * 0.97; dyn.capT = T + dyn.w; to(Math.max(0.5, dyn.k * Math.max(0.75, Math.sqrt(lo / dyn.e))));
+  } else if (!dyn.slow) { dyn.p = 0; if (dyn.e < hi && dyn.k < 1 && (T > dyn.capT || dyn.k * 1.08 < dyn.cap)) { dyn.up = T; to(Math.min(1, dyn.k * 1.07)); } }
+}
 let tprev = 0; function loop(t) {
   raf = requestAnimationFrame(loop); const raw = Math.min(0.25, (t - tprev) / 1000); tprev = t; if (raw <= 0) return; T += raw; const dt = Math.min(0.05, raw); if (mode === 'judul') { if (ui.cur !== 'judul' && T % 0.5 > 0.06) return; scene(dt); } else if (mode === 'main') { if (ui.cur && !g.pl.dead && ui.cur !== 'akhir') return; inp.update(dt); g.tick(dt); if (T > (g.sv || 0)) { if (g.sv && !g.zom.chasing && !g.siege && !g.lock && !g.story.busy && !g.pl.dead && !g.car) g.save(0); g.sv = T + 120; } } else return; pace(raw); const e = Q.has('uji') && gl.getError(); if (e) console.error('GL', e);
 }
