@@ -1,0 +1,10 @@
+<!DOCTYPE html><meta charset=utf-8><style>body{margin:0}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three'; import {Chara} from '../js/chara.js'; import {CAST} from '../js/cast.js'; import {U} from '../js/toon.js'; import {Actor,Clips} from '../js/rig.js'; import {ACTS} from '../js/acts.js';
+const q=new URLSearchParams(location.search), W=innerWidth,H=innerHeight; const L0=(q.get('a')||'').split(','), cols=+q.get('cols')||10, id=q.get('id')||'ham';
+await Clips.load('../anim/'); const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(W,H); document.body.append(r.domElement); U.res.value.set(W,H/ (Math.ceil(L0.length/cols)));
+const s=new THREE.Scene(); s.background=new THREE.Color('#a9c4d8'); const L=new THREE.DirectionalLight('#fff4e6',2.3); L.position.set(2,4,4); s.add(L); s.add(new THREE.HemisphereLight('#c9d3ff','#b08a9a',1.5));
+const g=new THREE.GridHelper(4,8,'#666','#8aa'); s.add(g); const cam=new THREE.PerspectiveCamera(24,1,.1,50); const c=new Chara(id,CAST[id]); s.add(c.root); const A=new Actor(c); const rows=Math.ceil(L0.length/cols), cw=W/cols,ch=H/rows; r.setScissorTest(true); cam.aspect=cw/ch; cam.updateProjectionMatrix(); const ry=q.has('ry')?+q.get('ry'):.6;
+L0.forEach((a,i)=>{const [n,t]=a.split(':'); A.update({pos:[0,0,0],rot:0,acts:[{t0:0,n}],t:+(t??.5),look:null,ex:q.get('ex')||'tegas'},+(t??.5),0); const x=i%cols,y=Math.floor(i/cols); r.setViewport(x*cw,H-(y+1)*ch,cw,ch); r.setScissor(x*cw,H-(y+1)*ch,cw,ch); cam.position.set(Math.sin(ry)*5,1.2,Math.cos(ry)*5); cam.lookAt(0,.86,0); r.render(s,cam);}); window.done={n:L0.length};
+</script>
