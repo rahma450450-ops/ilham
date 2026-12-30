@@ -1,0 +1,69 @@
+// Pemain: gerak ala Source (akselerasi, bunny-hop), kamera, lampu senter, mati jadi ragdoll
+import { THREE, G, V, Q, UP, GRP, grp, clamp, damp, lerp, rnd, bus, smooth } from './core.js';
+import { R, H, raycast, entOf } from './physics.js'; import { sfx, play } from './audio.js'; import { fx } from './fx.js';
+import { makeModel, spawnNpc, ik2, unraw, saveRaw } from './npc.js';
+const HS = 1.74, HC = 1.05, RAD = .29, GR = grp(GRP.PLAYER, GRP.STATIC | GRP.PROP | GRP.NPC);
+const f = V(), r = V(), w = V(), t1 = V(), e1 = new THREE.Euler(0, 0, 0, 'YXZ');
+export class Player {
+  constructor(pos, yaw = 0) {
+    this.hp = 100; this.armor = 0; this.yaw = yaw; this.pitch = 0; this.v = V(); this.p0 = pos.clone(); this.pos = pos.clone(); this.h = HS; this.eye = 1.6; this.ground = false; this.air = 0; this.bobT = 0; this.bob = 0; this.dip = 0; this.stepY = 0; this.roll = 0; this.fovK = 0; this.punch = { x: 0, y: 0, vx: 0, vy: 0 }; this.cam3 = false; this.camD = 0; this.noclip = false; this.lastHurt = -9; this.kinV = V();
+    const W = G.world; this.body = W.createRigidBody(R.RigidBodyDesc.kinematicPositionBased().setTranslation(pos.x, pos.y + HS / 2, pos.z)); this.body.userData = 'player'; this.pos.y += HS / 2; this.p0.copy(this.pos);
+    this.col = W.createCollider(R.ColliderDesc.capsule(HS / 2 - RAD, RAD).setFriction(0).setCollisionGroups(grp(GRP.PLAYER, GRP.PROP | GRP.NPC | GRP.STATIC | GRP.DEBRIS)), this.body);
+    const c = this.cc = W.createCharacterController(.02); c.setUp(V(0, 1, 0)); c.setMaxSlopeClimbAngle(.87); c.setMinSlopeSlideAngle(.9); c.enableAutostep(.42, .18, true); c.enableSnapToGround(.35); c.setApplyImpulsesToDynamicBodies(true); c.setCharacterMass(85);
+    this.spawn = pos.clone(); this.spawnYaw = yaw;
+  }
+  get feetY() { return this.pos.y - this.h / 2; }
+  get speed() { return Math.hypot(this.v.x, this.v.z); }
+  eyePos(o = V()) { return o.set(this.pos.x, this.feetY + this.eye, this.pos.z); }
+  dir(o = V()) { return o.set(0, 0, -1).applyQuaternion(G.camera.quaternion); }
+  look(dx, dy) { if (this.dead) { this.yaw -= dx; this.pitch = clamp(this.pitch - dy, -1.5, 1.5); return; } const z = this.zoom ? .45 : 1; this.yaw -= dx * z; this.pitch = clamp(this.pitch - dy * z, -1.54, 1.54); }
+  kick(x, y = 0) { this.punch.vx += x; this.punch.vy += y; }
+  teleport(p, yaw) { this.pos.set(p.x, p.y + this.h / 2, p.z); this.p0.copy(this.pos); this.body.setTranslation(this.pos, true); this.v.set(0, 0, 0); if (yaw !== undefined) this.yaw = yaw; }
+  setH(h) { if (h === this.h) return true; if (h > this.h) { const u = raycast(V(this.pos.x, this.feetY + .4, this.pos.z), UP, h - .35, { groups: grp(GRP.PLAYER, GRP.STATIC | GRP.PROP) }); if (u) return false; } const y = this.feetY + (this.ground || h > this.h ? 0 : this.h - h); this.h = h; this.col.setHalfHeight(h / 2 - RAD); this.pos.y = y + h / 2; this.p0.y = this.pos.y; this.body.setTranslation(this.pos, true); return true; }
+  step(dt) {
+    this.p0.copy(this.pos); if (this.dead || this.car) return; const I = G.input, k = I.keys, v = this.v; f.set(-Math.sin(this.yaw), 0, -Math.cos(this.yaw)); r.set(Math.cos(this.yaw), 0, -Math.sin(this.yaw)); let mx = I.mv.x + (k.d ? 1 : 0) - (k.a ? 1 : 0), my = I.mv.y + (k.w ? 1 : 0) - (k.s ? 1 : 0); const ml = Math.hypot(mx, my); if (ml > 1) { mx /= ml; my /= ml; } w.set(0, 0, 0).addScaledVector(f, my).addScaledVector(r, mx);
+    const wl = Math.min(1, w.length()); if (wl > .001) w.normalize(); this.mvx = mx;
+    if (this.noclip) { const d = this.dir(t1), sp = k.run ? 34 : 13; const y = (k.jump ? 1 : 0) - (k.duck ? 1 : 0); f.copy(d).multiplyScalar(my).addScaledVector(r, mx); f.y += y; f.multiplyScalar(sp); v.x = damp(v.x, f.x, 9, dt); v.y = damp(v.y, f.y, 9, dt); v.z = damp(v.z, f.z, 9, dt); this.pos.addScaledVector(v, dt); this.pos.y = Math.max(this.pos.y, -20); this.body.setNextKinematicTranslation(this.pos); this.ground = false; this.fallV = 0; return; }
+    const crouch = !!k.duck; if (crouch) this.setH(HC); else this.setH(HS); this.crouched = this.h < HS - .1; const run = (k.run || I.autorun) && my > .1 && !this.crouched && !this.zoom; this.running = run && this.speed > 4.5; let top = (this.crouched ? 2 : run ? 7.6 : this.zoom ? 2.8 : 4.3) * wl; if (this.slow > 0) { this.slow -= dt; top *= .6; }
+    const wy = G.map.waterY, wet = wy !== undefined && G.map.inWater(this.pos) && this.feetY < wy; const deep = wet && this.pos.y + .35 < wy; this.under = wet && this.feetY + this.eye < wy; if (wet !== !!this.wet) { this.wet = wet; if (wet) { sfx.whoosh(1.4); fx.dust(V(this.pos.x, wy, this.pos.z), .8, [.75, .85, .9], 10); } }
+    if (deep) { const d = this.dir(t1); t1.multiplyScalar(my).addScaledVector(r, mx).multiplyScalar(3.8); if (k.jump) t1.y += 3.4; else if (Math.abs(my) < .1) t1.y -= .35; v.x = damp(v.x, t1.x, 4, dt); v.y = damp(v.y, t1.y, 4, dt); v.z = damp(v.z, t1.z, 4, dt); this.fallV = 0; }
+    else {
+      if (this.ground) { const s = this.speed; if (!(k.jump && !this.jl)) { const c = Math.max(s, 2.2), n = Math.max(0, s - c * 7.2 * dt); if (s > 0) { v.x *= n / s; v.z *= n / s; } } const cur = v.x * w.x + v.z * w.z, add = clamp(top - cur, 0, 11 * dt * Math.max(top, 2.6)); v.x += w.x * add; v.z += w.z * add; }
+      else { const cur = v.x * w.x + v.z * w.z, add = clamp(Math.min(top, .95) - cur, 0, 14 * dt * top); v.x += w.x * add; v.z += w.z * add; }
+      v.y -= 14 * dt; if (this.ground && v.y < 0) v.y = -1.2; this.air = this.ground ? 0 : this.air + dt;
+      if (k.jump && (this.ground || this.air < .1) && !this.jumped) { v.y = 5.35; this.jumped = true; this.ground = false; sfx.step(this.surf(), .8); } if (this.ground === true || !k.jump) this.jumped = this.jumped && !this.ground && k.jump && this.air < .05 ? true : false; if (wet) { v.y *= .985; }
+    }
+    this.jl = k.jump; const c = this.cc; if (v.y > .5 || deep) c.disableSnapToGround(); else c.enableSnapToGround(this.crouched ? .2 : .35); t1.copy(v).multiplyScalar(dt); const was = this.ground, y0 = this.pos.y; const heldB = this.phys?.e.body.handle; c.computeColliderMovement(this.col, t1, R.QueryFilterFlags.EXCLUDE_SENSORS, GR, heldB !== undefined ? q => q.parent()?.handle !== heldB : undefined); const m = c.computedMovement(); this.pos.x += m.x; this.pos.y += m.y; this.pos.z += m.z; this.body.setNextKinematicTranslation(this.pos); this.ground = c.computedGrounded() && v.y < 2;
+    const ax = m.x / dt, az = m.z / dt; if (Math.hypot(ax, az) < this.speed * .92) { v.x = lerp(v.x, ax, .6); v.z = lerp(v.z, az, .6); } if (v.y > 0 && m.y < t1.y * .3) v.y = 0; const dy = this.pos.y - y0; if (was && this.ground && Math.abs(dy) > .06) this.stepY -= dy;
+    if (!this.ground) this.fallV = Math.min(this.fallV || 0, v.y); else if (!was) { const fv = -(this.fallV || 0); this.fallV = 0; if (fv > 2.5) { this.dip = Math.min(.32, fv * .024); sfx.step(this.surf(), clamp(fv / 5, .6, 2)); } if (fv > 12.5) this.hurt((fv - 11.5) * 7.5); }
+    if (this.pos.y < -45) this.hurt(1e4);
+    if (this.ground && this.speed > .6) { this.stepT = (this.stepT || 0) - dt * this.speed; if (this.stepT < 0) { this.stepT = this.running ? 2.5 : this.crouched ? 1.5 : 1.9; sfx.step(this.surf(), this.crouched ? .3 : this.running ? 1.1 : .75); if (this.running) bus.emit('step', this.pos); } }
+    if (this.hp < 100 && G.time - this.lastHurt > 6) this.hp = Math.min(100, this.hp + dt * 5);
+  }
+  surf() { return G.map.surf?.(this.pos) || 'stone'; }
+  hurt(n, from, by) { if (this.dead || G.opts.god || this.noclip || n <= 0) return; if (this.car) n *= .35; this.hp -= n; this.lastHurt = G.time; G.fu.hurt.value = Math.min(1.1, G.fu.hurt.value + n / 38); this.kick(rnd(-1, 1) * Math.min(n, 30) * .02, rnd(-1, 1) * .3); this.slow = .3; if (from) bus.emit('hurtdir', from); play('body-fall-01', { vol: .5, gap: .15, rate: rnd(.9, 1.2) }); if (this.hp <= 0) this.die(by); }
+  blast(pos, rad, k) { if (this.dead) return; const d = t1.copy(this.pos).sub(pos), l = d.length(); if (l > rad || this.noclip) return; const q = Math.pow(1 - l / rad, 1.2) * Math.sqrt(k); d.y += .8; d.normalize(); if (!this.car) { this.v.addScaledVector(d, 13 * q); this.ground = false; } const c = raycast(pos.clone().add(V(0, .4, 0)), d.copy(this.pos).sub(pos).normalize(), l - .5, { groups: grp(GRP.PLAYER, GRP.STATIC) }); this.hurt(105 * q * (c ? .25 : 1), pos); if (l < rad * .6) play('tinnitus-tone-01', { vol: .12 * q, dur: 2.5, gap: 2 }); }
+  async die(by) { this.dead = true; this.hp = 0; this.phys = null; this.car?.exit?.(); this.deadT = 0; bus.emit('died', by); this.deathPos = this.eyePos(); const vel = this.v.clone(); this.col.setEnabled(false); if (this.model) this.model.obj.visible = false; const n = await spawnNpc('tentara', V(this.pos.x, this.feetY, this.pos.z), this.yaw + Math.PI, { rag: true, quiet: true, force: true }); if (n && this.dead) { this.corpse = n; n.side = 2; for (const e of Object.values(n.rag.bodies)) e.body.setLinvel(vel.clone().add(V(rnd(-1, 1), 1.5, rnd(-1, 1))), true); } else n?.remove(); }
+  respawn() { if (!this.dead) return; this.dead = false; this.hp = 100; this.corpse?.remove(); this.corpse = null; this.col.setEnabled(true); this.fallV = 0; this.pitch = 0; this.setH(HS); this.teleport(this.spawn, this.spawnYaw); G.fu.hurt.value = 0; bus.emit('respawn'); }
+  camera(dt) {
+    const c = G.camera, a = G.alpha, P = this.punch; const st = 130, dp = 15; for (const [x, vx] of [['x', 'vx'], ['y', 'vy']]) { P[vx] += (-P[x] * st - P[vx] * dp) * dt; P[x] += P[vx] * dt; }
+    this.eye = damp(this.eye, this.h < HS - .1 ? .93 : 1.6, 14, dt); this.stepY = damp(this.stepY, 0, 13, dt); this.dip = damp(this.dip, 0, 7, dt); this.dipS = damp(this.dipS || 0, this.dip, 22, dt); this.roll = damp(this.roll, -(this.mvx || 0) * .014 * Math.min(1, this.speed / 4), 8, dt);
+    const sp = this.ground && !this.noclip ? this.speed : 0; this.bob = damp(this.bob, clamp(sp / 7, 0, 1), 8, dt); this.bobT += dt * (5.4 + sp * .95) * (sp > .3 ? 1 : .3); this.fovK = damp(this.fovK, this.running ? 1 : 0, 6, dt); const fov = (this.zoom ? 42 : G.opts.fov) + this.fovK * 7 + (this.car ? clamp(this.car.kmh / 14, 0, 11) : 0); this.fov = damp(this.fov || fov, fov, 12, dt); if (Math.abs(c.fov - this.fov) > .02) { c.fov = this.fov; c.updateProjectionMatrix(); }
+    if (this.dead) { this.deadT += dt; const n = this.corpse?.rag, tgt = n ? n.bodies.Pelvis.obj ? n.bodies.Pelvis.pos : n.bodies.Pelvis.pos : this.deathPos; e1.set(this.pitch * .6 - .25, this.yaw, 0); c.quaternion.setFromEuler(e1); this.orbit(t1.copy(tgt).add(V(0, .5, 0)), 3.6, dt); return; }
+    if (this.car) { this.car.camera(dt, this); return; }
+    e1.set(this.pitch + P.x, this.yaw + P.y, this.roll + P.y * .4); c.quaternion.setFromEuler(e1); w.lerpVectors(this.p0, this.pos, a); w.y += -this.h / 2 + this.eye + this.stepY - this.dipS; const b = this.bob * (this.cam3 ? 0 : 1); r.set(1, 0, 0).applyQuaternion(c.quaternion); w.addScaledVector(r, Math.cos(this.bobT) * .028 * b); w.y += Math.abs(Math.sin(this.bobT)) * .052 * b;
+    if (this.cam3) { r.set(1, 0, 0).applyQuaternion(c.quaternion); this.orbit(w.addScaledVector(r, .42).add(V(0, .1, 0)), 2.7, dt); } else { this.camD = 0; c.position.copy(w); } this.shake(dt);
+  }
+  shake() { const s = G.shake; if (s < .01) return; const c = G.camera, t = G.time * 34, k = s * s * .06; c.rotateX(Math.sin(t * 1.1) * k + Math.sin(t * 2.3) * k * .5); c.rotateY(Math.sin(t * .93 + 2) * k); c.rotateZ(Math.sin(t * 1.3 + 4) * k * .9); c.position.y += Math.sin(t * 1.7) * k * .6; }
+  orbit(p, d, dt) { const c = G.camera; f.set(0, 0, 1).applyQuaternion(c.quaternion); const h = raycast(p, f, d + .25, { groups: grp(GRP.PLAYER, GRP.STATIC) }); const L = h ? Math.max(.3, h.t - .22) : d; this.camD = L < this.camD ? L : damp(this.camD, L, 6, dt); c.position.copy(p).addScaledVector(f, this.camD); }
+  // Tubuh pemain untuk mode orang ketiga
+  async loadBody() { if (this.loading) return; this.loading = 1; const g = G.mapGen, m = await makeModel('military-male-03', { clips: { idle: 'idle', walk: 'walk', run: 'run', back: 'back', side: 'side', cw: 'c_walk', ci: 'c_idle' } }); if (g !== G.mapGen) return; this.model = m; G.scene.add(m.obj); }
+  renderBody(dt) {
+    const on = this.cam3 && !this.dead && !this.car; if (on && !this.model) this.loadBody(); const m = this.model; if (!m) return; m.obj.visible = on; if (!on) return; const o = m.obj; o.position.lerpVectors(this.p0, this.pos, G.alpha); o.position.y += this.stepY - this.h / 2; const vx = this.v.x, vz = this.v.z, s = this.speed; const fw = -(vx * Math.sin(this.yaw) + vz * Math.cos(this.yaw)); let k = s < .4 ? (this.crouched ? 'ci' : 'idle') : this.crouched ? 'cw' : fw < -.5 ? 'back' : s > 3 ? 'run' : 'walk';
+    let off = 0; if (s > .4) { off = Math.atan2(vx, vz) - (this.yaw + Math.PI); off = Math.atan2(Math.sin(off), Math.cos(off)); if (k === 'back') off = Math.atan2(Math.sin(off + Math.PI), Math.cos(off + Math.PI)); off = clamp(off, -1.2, 1.2); } this.byaw = damp(this.byaw || 0, off, 9, dt); o.rotation.y = this.yaw + Math.PI + this.byaw;
+    if (this.ak !== k) { const A = m.acts[k], B = m.acts[this.ak]; A.reset().play(); if (B) A.crossFadeFrom(B, .2); this.ak = k; } const A = m.acts[k]; A.timeScale = s > .4 ? clamp(s / A.getClip().speed, .5, 2.3) : 1; unraw(m); m.mixer.update(dt); saveRaw(m); m.bip.position.y *= m.bipK; o.updateMatrixWorld(true);
+    // lengan memegang alat ke arah bidikan
+    const d = this.dir(V()), rt = V(1, 0, 0).applyQuaternion(G.camera.quaternion), at = o.position.clone().add(V(0, this.eye - .22, 0)).addScaledVector(d, .42).addScaledVector(rt, .1); G.weapons?.third?.(at, d); if (G.weapons?.cur?.none) return; ik2(m.bones['R UpperArm'], m.bones['R Forearm'], m.bones['R Hand'], at.clone().addScaledVector(d, -.12), V(0, -1, 0).addScaledVector(rt, .4)); ik2(m.bones['L UpperArm'], m.bones['L Forearm'], m.bones['L Hand'], at.clone().addScaledVector(d, .14).addScaledVector(rt, -.04), V(0, -1, 0).addScaledVector(rt, -.5));
+  }
+  dispose() { this.model?.obj.removeFromParent(); }
+}

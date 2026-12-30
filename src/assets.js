@@ -18,7 +18,7 @@ export function pbr(name, o = {}) {
   const k = name + JSON.stringify(o); if (mats.has(k)) return mats.get(k);
   const a = tex(name + '_a.webp');
   const m = new THREE.MeshStandardMaterial({ map: tex(name + '_d.webp', true), normalMap: tex(name + '_n.webp'), roughnessMap: a, metalnessMap: a, aoMap: a, metalness: o.metal ?? 1, roughness: o.rough ?? 1, color: o.color ?? 0xffffff, side: o.side ?? THREE.FrontSide });
-  if (o.ns) m.normalScale.set(o.ns, o.ns); if (o.env !== undefined) m.envMapIntensity = o.env;
+  if (o.gain) m.color.multiplyScalar(o.gain); if (o.ns) m.normalScale.set(o.ns, o.ns); if (o.env !== undefined) m.envMapIntensity = o.env;
   m.name = name; mats.set(k, m); return m;
 }
 // Panggang GLB jadi geometri float per material, terpusat di titik tengahnya

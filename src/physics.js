@@ -95,7 +95,7 @@ function one() {
     if (e.burn) burning(e); if (e.fuse) fusing(e); if (e.jet) jetting(e); if (e.dead) continue;
     const b = e.body; if (b.isSleeping() || b.isFixed()) { if (!e.still) { e.sync(true); e.place(1); e.still = true; } continue; } e.still = false; e.sync();
     if (e.p1.y < -60) { e.kind === 'npc' ? e.die?.({}) : 0; e.remove(); continue; }
-    if (e.kind === 'prop') { const v = b.linvel(); tv.set(v.x, v.y, v.z); const dv = tv.distanceTo(e.v1); if (dv > 1.6 && !e.held) { const k = clamp(dv / 9, .12, 1); sfx.hit(e.pos, k, e.metal); if (dv > 7) { e.damage((dv - 6) * 9); if (e.dead) continue; if (e.def.nuke && dv > 11) e.arm(3); if (dv > 9) fx.dust(e.pos, .5, [.5, .47, .42], 3); } } e.v1.copy(tv); }
+    if (e.kind === 'prop') { const v = b.linvel(); tv.set(v.x, v.y, v.z); const dv = tv.distanceTo(e.v1); if (dv > 1.6 && !e.held) { const k = clamp(dv / 9, .12, 1); sfx.hit(e.pos, k, e.metal); if (dv > 7 && !e.soft) { e.damage((dv - 6) * 9); if (e.dead) continue; if (e.def.nuke && dv > 11) e.arm(3); if (dv > 9) fx.dust(e.pos, .5, [.5, .47, .42], 3); } } e.v1.copy(tv); }
   }
 }
 Ent.prototype.place = function (a) { const o = this.obj; if (!o) return; o.position.lerpVectors(this.p0, this.p1, a); o.quaternion.slerpQuaternions(this.q0, this.q1, a); };

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kotak Kacau: Sandbox 3D</title>
+<meta name="claude:search" content="Kotak Kacau, game sandbox 3D di browser yang mirip Garry's Mod. Ada physgun, toolgun, senjata, bom nuklir, zombie dan monster dengan ragdoll, mobil, serta tiga peta termasuk rumah sakit horor. Bisa dimainkan di HP dan PC.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0c0d0f">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud" hidden>
+  <div id="cross"><i></i></div><div id="hit"></div><div id="hurt"></div>
+  <div id="obj" hidden></div><div id="toast"></div><div id="hint" hidden></div>
+  <div id="hp"><b>100</b><span><i></i></span></div>
+  <div id="wpn"><small></small><b></b><em></em></div>
+  <div id="bar"></div>
+  <div id="speed" hidden><b>0</b> km/j</div>
+  <div id="wave" hidden></div>
+</div>
+<div id="touch" hidden>
+  <div id="joy"><i></i></div>
+  <button class="tb fire" data-a="fire" aria-label="Tembak"></button>
+  <button class="tb alt" data-a="alt">Alt</button>
+  <button class="tb jump" data-k="jump">Lompat</button>
+  <button class="tb duck" data-t="duck">Jongkok</button>
+  <button class="tb use" data-c="use">Pakai</button>
+  <button class="tb rl" data-c="reload">Isi</button>
+  <button class="tb near" data-c="near">&minus;</button><button class="tb far" data-c="far">+</button><button class="tb rot" data-t="use">Putar</button>
+  <div id="ttop"><button data-c="menu">Spawn</button><button data-c="undo">Batal</button><button data-c="flash">Senter</button><button data-c="act">Aktif</button><button data-c="cam">Kamera</button><button data-c="fly">Terbang</button><button data-c="pause" aria-label="Jeda">II</button></div>
+</div>
+<section id="spawn" class="panel" hidden><nav></nav><div class="body"></div></section>
+<section id="pause" class="full" hidden></section>
+<section id="menu" class="full"></section>
+<section id="load" class="full" hidden><h2></h2><div class="lb"><i></i></div><p></p></section>
+<section id="end" class="full" hidden></section>
+<noscript>Game ini butuh JavaScript.</noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

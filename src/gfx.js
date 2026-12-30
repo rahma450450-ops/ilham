@@ -11,9 +11,9 @@ export const QUAL = {
 };
 export const TOD = {
   siang: { el: 46, az: 40, sun: [1, .94, .84], si: 3.6, zen: [.09, .25, .6], hor: [.6, .74, .9], fog: 0xa9bfd2, fd: .0019, hemi: .55, env: .85, exp: .92, cloud: .5, star: 0 },
-  senja: { el: 7.5, az: 62, sun: [1, .5, .22], si: 3.9, zen: [.1, .15, .36], hor: [1, .47, .24], fog: 0xb0785a, fd: .0032, hemi: .4, env: .8, exp: 1, cloud: .62, star: .1 },
+  senja: { el: 7.5, az: 62, sun: [1, .5, .22], si: 3.9, zen: [.1, .15, .36], hor: [1, .47, .24], fog: 0xa87860, fd: .0032, hemi: .7, env: 1.25, exp: 1.12, cloud: .62, star: .1 },
   malam: { el: 38, az: -50, sun: [.42, .56, 1], si: .55, zen: [.004, .008, .022], hor: [.016, .026, .055], fog: 0x0b1019, fd: .0075, hemi: .1, env: .55, exp: 1.25, cloud: .5, star: 1 },
-  gelap: { el: 60, az: 0, sun: [0, 0, 0], si: 0, zen: [.002, .003, .004], hor: [.004, .005, .006], fog: 0x040506, fd: .045, hemi: .05, env: .22, exp: 1.3, cloud: 0, star: 0 },
+  gelap: { el: 60, az: 0, sun: [0, 0, 0], si: 0, zen: [.006, .009, .011], hor: [.01, .013, .015], fog: 0x040506, fd: .045, hemi: .5, env: .9, exp: 1.45, cloud: 0, star: 0 },
 };
 const skyMat = new THREE.ShaderMaterial({
   side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { sd: { value: V(0, 1, 0) }, sc: { value: V(1, 1, 1) }, zen: { value: V() }, hor: { value: V() }, t: { value: 0 }, cl: { value: .5 }, st: { value: 0 }, si: { value: 1 }, disk: { value: 1 }, nuke: { value: 0 } },
@@ -57,7 +57,7 @@ export function initGfx(canvas) {
   // kolam lampu tetap: jumlah lampu tak pernah berubah, jadi shader tak perlu dikompilasi ulang
   G.fxLights = [...Array(G.q.fxl)].map(() => { const l = new THREE.PointLight(0xffaa55, 0, 60, 1.8); G.scene.add(l); return l; });
   G.lampLights = [...Array(G.q.lamps)].map(() => { const l = new THREE.PointLight(0xffe2b0, 0, 16, 1.7); G.scene.add(l); return l; }); G.lamps = [];
-  const f = G.flash = new THREE.SpotLight(0xfff1d8, 0, 48, .5, .55, 1.3); f.castShadow = G.qname !== 'low'; f.shadow.mapSize.setScalar(1024); f.shadow.bias = -.0006; f.shadow.camera.near = .25; f.shadow.camera.far = 40; f.position.set(.22, -.18, .1); f.target.position.set(0, -.02, -4); G.camera.add(f, f.target);
+  const f = G.flash = new THREE.SpotLight(0xfff1d8, 0, 48, .7, .95, 1.2); f.castShadow = G.qname !== 'low'; f.shadow.mapSize.setScalar(1024); f.shadow.bias = -.0006; f.shadow.camera.near = .25; f.shadow.camera.far = 40; f.position.set(.22, -.18, .1); f.target.position.set(0, -.02, -4); G.camera.add(f, f.target);
   const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: G.q.msaa });
   const comp = G.comp = new EffectComposer(r, rt); comp.addPass(new RenderPass(G.scene, G.camera));
   if (G.q.ao) { const ao = G.ao = new GTAOPass(G.scene, G.camera, 4, 4); ao.output = GTAOPass.OUTPUT.Default; ao.blendIntensity = .9; ao.updateGtaoMaterial({ radius: .55, distanceExponent: 1.4, thickness: 1, scale: 1.1, samples: 12 }); comp.addPass(ao); }
