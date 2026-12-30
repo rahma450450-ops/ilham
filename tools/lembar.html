@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf-8><style>body{margin:0;background:#222}#g{display:block}</style>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script>
+<canvas id=g></canvas><script type="module">
+// lembar kontak: ?a=awal&b=akhir (nomor shot) &w=lebar &c=kolom, atau ?t=detik,detik
+import {Show} from '../js/show.js';
+const q=new URLSearchParams(location.search), w=+q.get('w')||384, h=w*9/16, cols=+q.get('c')||5, A=document.createElement('canvas'), B=document.createElement('canvas'), g=document.getElementById('g');
+const err=[]; const s=new Show(A,B,{base:'../',q:.6,shadow:1024,samples:q.get('hq')?4:2}); const F=await s.load(); s.size(w,h,1);
+let L; if(q.get('t')) L=q.get('t').split(',').map(t=>[+t]); else { L=[]; for(let i=+q.get('a');i<=Math.min(+q.get('b'),F.shots.length-1);i++){const x=F.shots[i], d=x.t1-x.t0; const im=x.o.impact?.[0]; L.push([x.t0+Math.min(d*.55,im!=null&&im+.35<d?im+.35:1e9),x]);} }
+g.width=w*cols; g.height=(h+16)*Math.ceil(L.length/cols); const c=g.getContext('2d'); c.fillStyle='#222'; c.fillRect(0,0,g.width,g.height); c.font='11px sans-serif'; const T0=performance.now();
+for(let i=0;i<L.length;i++){ const X=i%cols*w,Y=(i/cols|0)*(h+16); try{ const T=L[i][0]; let r; s.last=-9; r=s.frame(T-.08); r=s.frame(T-.04); r=s.frame(T); c.drawImage(A,X,Y+16,w,h); c.drawImage(B,X,Y+16,w,h); const o=r.sh.o; c.fillStyle='#fff'; c.fillText(`${r.sh.id} ${T.toFixed(1)}s ${r.S.set} ${r.sh.who??''} ${typeof o.cam==='string'?o.cam:'obj'} ${r.sh.cam.s!=null?'s'+r.sh.cam.s.toFixed(1):''}`,X+3,Y+12); }catch(e){ err.push(e.message); c.fillStyle='#f66'; c.fillText(e.message.slice(0,70),X+3,Y+40); console.error(e.stack); } }
+window.done={n:L.length,err,ms:Math.round((performance.now()-T0)/L.length)};
+</script>

@@ -98,14 +98,14 @@ const tw = y => { const A = [[.98, 0], [1.07, 1], [1.19, 2], [1.285, 3], [1.42, 
 function torsoW(p, long = false) {
   let w = tw(p.y); const ax = Math.abs(p.x), s = p.x > 0;
   const k = smooth(.085, .165, ax) * smooth(1.27, 1.36, p.y) * .75; if (k > 0) w = [...w.map(([b, v]) => [b, v * (1 - k)]), [s ? B.leftShoulder : B.rightShoulder, k * .6], [s ? B.leftUpperArm : B.rightUpperArm, k * .4]];
-  if (long && p.y < .92) { const t = smooth(.92, .55, p.y) * .85, l = smooth(-.06, .06, p.x); w = [[0, 1 - t], [B.leftUpperLeg, t * l], [B.rightUpperLeg, t * (1 - l)]]; if (p.y < .5) { const q = smooth(.5, .25, p.y) * .5; w = [[0, 1 - t], [B.leftUpperLeg, t * l * (1 - q)], [B.rightUpperLeg, t * (1 - l) * (1 - q)], [B.leftLowerLeg, t * q * l], [B.rightLowerLeg, t * q * (1 - l)]].slice(0, 5); } }
+  if (long && p.y < .92) { const t = smooth(.95, .66, p.y) * .92, l = smooth(-.06, .06, p.x); w = [[0, 1 - t], [B.leftUpperLeg, t * l], [B.rightUpperLeg, t * (1 - l)]]; if (p.y < .5) { const q = smooth(.5, .25, p.y) * .5; w = [[0, 1 - t], [B.leftUpperLeg, t * l * (1 - q)], [B.rightUpperLeg, t * (1 - l) * (1 - q)], [B.leftLowerLeg, t * q * l], [B.rightLowerLeg, t * q * (1 - l)]].slice(0, 5); } }
   return w;
 }
 const M_T = [[.80, .166, .118, .122], [.90, .166, .120, .126], [1.0, .152, .110, .110], [1.08, .149, .108, .102], [1.18, .161, .118, .110], [1.27, .170, .123, .114], [1.335, .160, .107, .108], [1.383, .118, .080, .088], [1.412, .080, .062, .068], [1.43, .064, .056, .060]];
 const F_T = [[.80, .172, .122, .132], [.90, .168, .118, .130], [1.0, .134, .098, .100], [1.07, .126, .094, .092], [1.16, .134, .112, .096], [1.235, .142, .126, .101], [1.30, .138, .105, .098], [1.36, .112, .082, .086], [1.40, .072, .056, .062], [1.43, .054, .048, .052]];
 function buildBody(D, tex) {
   const O = D.outfit, g = new Geo(), fem = !!D.girl, bk = D.bulk ?? 1, sw = D.sh ?? 1, T = fem ? F_T : M_T, sx = fem ? .88 : 1, white = '#ffffff', long = O.hem != null && O.hem < .74;
-  const ring = (y, k = 1, add = 0) => { const [a, b, c] = curve(T, clamp(y, .8, 1.43)), up = smooth(1.15, 1.33, y), fl = y < .8 ? (.8 - y) * (O.flare ?? .16) : 0, bb = lerp(bk, 1, smooth(1.36, 1.43, y)); return { c: V(0, y, -.004), u: X, v: Z, ru: (a * lerp(1, sw, up) * bb + add + fl) * k, rv: (b * bb + add + fl * .8) * k, rv2: (c * bb + add + fl) * k, e: 2.25 }; };
+  const ring = (y, k = 1, add = 0) => { const [a, b, c] = curve(T, clamp(y, .8, 1.43)), up = smooth(1.15, 1.33, y), fl = (y < .8 ? (.8 - y) * (O.flare ?? .16) : 0) + (long ? .024 * smooth(1.0, .84, y) : 0), bb = lerp(bk, 1, smooth(1.36, 1.43, y)); return { c: V(0, y, -.004), u: X, v: Z, ru: (a * lerp(1, sw, up) * bb + add + fl) * k, rv: (b * bb + add + fl * .8) * k, rv2: (c * bb + add + fl) * k, e: 2.25 }; };
   const hem = O.hem ?? .80, wf = l => (r, u, an, p) => ({ uv: [lerp(.002, .498, 1 - u), lerp(.004, .996, clamp((p.y - .80) / .63))], w: torsoW(p, l) });
   const ysOf = (a, b) => { const o = [], n = Math.ceil((b - a) / .035); for (let i = 0; i <= n; i++) o.push(lerp(b, a, i / n)); return o; };
   const A0 = -PI / 2, A1 = PI * 1.5;

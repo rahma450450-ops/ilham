@@ -106,7 +106,7 @@ function wolfGeo() {
 }
 export class Wolf {
   constructor(hantu) {
-    const root = this.root = new THREE.Group(); this.id = 'wolf'; this.bones = WR.map((r, i) => { const b = new THREE.Bone(), p = WP[i]; b.position.copy(p < 0 ? V(...r) : V(...r).sub(V(...WR[p]))); return b; }); this.bones.forEach((b, i) => WP[i] >= 0 && this.bones[WP[i]].add(b)); root.add(this.bones[0]); root.updateMatrixWorld(true); const { g, t, eye } = wolfGeo(), I = ink(1.2); this.scale = 1.12; root.scale.setScalar(this.scale); this.hantu = hantu;
+    const root = this.root = new THREE.Group(); this.id = 'wolf'; this.bones = WR.map((r, i) => { const b = new THREE.Bone(), p = WP[i]; b.position.copy(p < 0 ? V(...r) : V(...r).sub(V(...WR[p]))); return b; }); this.bones.forEach((b, i) => WP[i] >= 0 && this.bones[WP[i]].add(b)); root.add(this.bones[0]); root.updateMatrixWorld(true); const { g, t, eye } = wolfGeo(), I = ink(1.2); this.scale = hantu ? 1.3 : .88; root.scale.setScalar(this.scale); this.hantu = hantu;
     const body = toon({ crackScale: 6.5, ...(hantu ? { transparent: true, opacity: .62, emissive: 0x2a1c8a } : {}) }, { crack: hantu ? '#b8a4ff' : '#ff2a1c', edge: .04, rim: hantu ? 2.4 : 1.3, tag: hantu ? 'hantu' : 'wolf' }); skin(g, this.bones, hantu ? [body] : [body, I], root); skin(t, this.bones, [toon(hantu ? { transparent: true, opacity: .7, emissive: 0x8a7aff } : {}, { edge: .1 })], root); this.ec = hantu ? '#e8e0ff' : '#ff3020'; this.eye = skin(eye, this.bones, [glowMat(this.ec, 3)], root)[0];
   }
   pose(a, t) { const f = WACT[a.n]; if (!f) throw new Error('aksi monster tidak ada: ' + a.n); return f((t - a.t0) * (a.sp ?? 1) + (a.o ?? 0)); }

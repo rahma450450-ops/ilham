@@ -19,7 +19,8 @@ class Track { // riwayat satu tokoh dalam satu adegan
 }
 export function direct(S) { // bangun lintasan satu adegan
   const T = {}, t0 = S.t0; for (const [id, c] of Object.entries({ ...S.cast, ...S.mon })) T[id] = new Track(id, c, t0);
-  for (const sh of S.shots) for (const [id, d] of Object.entries(sh.o.do ?? {})) if (!T[id]) { T[id] = new Track(id, { ...d, p: d.p ?? [0, 0], hide: 1, to: null }, t0); T[id].late = 1; T[id].hide.push([sh.t0, !!d.hide]); }
+  for (const sh of S.shots) for (const [id, d] of Object.entries(sh.o.do ?? {})) if (!T[id]) { T[id] = new Track(id, { ...d, r: typeof d.r === 'number' ? d.r : 0, p: d.p ?? [0, 0], hide: 1, to: null }, t0); T[id].late = 1; T[id].hide.push([sh.t0, !!d.hide]); }
+  for (const k of Object.values(T)) if (typeof k.rot[0][1] === 'string') { const q = T[k.rot[0][1]].posAt(t0), p = k.posAt(t0); k.rot[0][1] = Math.atan2(q[0] - p[0], q[2] - p[2]); }
   const nearMon = t => { for (const m of ['med', 'wolf']) if (T[m] && !T[m].at(T[m].hide, t)[1] && !T[m].hantu) return m; return null; }; let prev = null; const talkers = S.shots.filter(s => s.who && T[s.who]);
   S.shots.forEach((sh, si) => {
     const o = sh.o, t = sh.t0; sh.T = T; const m = nearMon(t);
