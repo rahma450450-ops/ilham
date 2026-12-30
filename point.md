@@ -37,6 +37,8 @@
 
 **Yang belum dites:** kelancaran (FPS) di HP/PC asli, suara didengar langsung, dan keseimbangan tingkat kesulitan.
 
+**Link main:** https://claude.ai/artifact/W3L2njNjXEbXfb2FkmiwWU (pribadi, hanya pemilik akun). Model 3D tidak terkirim ke pengunjung link publik, jadi untuk dibagikan ke teman lebih cocok pakai hosting lain, misalnya GitHub Pages.
+
 **Struktur kode (`src/`):** `main` (alur), `player`, `weapons`, `npc`, `physics`, `nuke`, `car`, `gfx`, `fx`, `audio`, `ui`, `build`, dan `map_*` (satu file per peta).
 
 **Ide lanjutan:** peta baru, senjata baru, simpan/muat bangunan, main bareng (perlu server).
