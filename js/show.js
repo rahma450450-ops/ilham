@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { V, lerp, clamp, smooth } from './geo.js';
 import { U } from './toon.js';
 import { Stage } from './stage.js';
-import { getSet } from './sets.js';
+import { getSet, hasSet } from './sets.js';
 import { CAST } from './cast.js';
 import { Chara } from './chara.js';
 import { Clips, Actor, hash } from './rig.js';
@@ -16,16 +16,20 @@ import { direct, warp, mouth, parseCam, solveCam, hashS } from './director.js';
 const MON = { med: 1, wolf: 1 }, noise = (t, k) => Math.sin(t * 1.3 + k * 7.1) * .5 + Math.sin(t * 2.17 + k * 3.7) * .3 + Math.sin(t * 3.9 + k * 1.3) * .2;
 const v0 = V(), v1 = V(), v2 = V(), c0 = new THREE.Color();
 export class Show {
-  constructor(cv3, cv2, { base = './', q = 1, shadow = 2048, samples = 4 } = {}) { this.base = base; this.q = q; this.st = new Stage(cv3, { shadow, samples }); this.ov = new Overlay(cv2); this.fx = new FX(this.st.scene); this.ch = new Map(); this.mon = {}; this.props = []; this.last = -99; this.heads = {}; this.sets = new Set(); }
+  constructor(cv3, cv2, { base = './', q = 1, shadow = 2048, samples = 4 } = {}) { this.base = base; this.q = q; this.st = new Stage(cv3, { shadow, samples }); this.ov = new Overlay(cv2); this.fx = new FX(this.st.scene); this.ch = new Map(); this.mon = {}; this.props = []; this.last = -99; this.heads = {};  }
   async load(step = () => {}) {
-    const f = [['500', 'kanit-latin-500-normal'], ['600', 'kanit-latin-600-normal'], ['800', 'kanit-latin-800-normal']].map(([w, n]) => new FontFace('Kanit', `url(${this.base}fonts/${n}.woff2)`, { weight: w })); f.push(new FontFace('Bangers', `url(${this.base}fonts/bangers-latin-400-normal.woff2)`)); await Promise.all(f.map(x => x.load().then(y => document.fonts.add(y)).catch(() => {}))); step(.1);
+    const f = [['400', 'bangers-latin-400-normal', 'Bangers'], ['500', 'kanit-latin-500-normal'], ['600', 'kanit-latin-600-normal'], ['800', 'kanit-latin-800-normal']] ; await Promise.all(f.map(async ([w, n, fam = 'Kanit']) => { try { const b = await (await fetch(`${this.base}fonts/${n}.woff2`)).arrayBuffer(); document.fonts.add(await new FontFace(fam, b, { weight: w }).load()); } catch { /* huruf bawaan perangkat dipakai */ } })); step(.1);
     const [voice] = await Promise.all([fetch(this.base + 'data/suara.json').then(r => r.json()), Clips.load(this.base + 'anim/')]); this.voice = voice; this.film = compile(voice); step(.4); return this.film;
   }
   size(w, h, dpr2 = 1, w2 = w, h2 = h) { this.st.size(w, h); this.ov.size(w2, h2, dpr2); }
   // ---- aset ----
   need(S) { const id = new Set(); for (const k of Object.keys(S.cast)) id.add(k); for (const sh of S.shots) for (const k of Object.keys(sh.o.do ?? {})) id.add(k); for (const k of Object.keys(S.mon ?? {})) id.add(k); return [...id]; }
   chara(id, S) { if (MON[id]) { const k = id + (S.mon?.[id]?.hantu ? 'h' : ''); return this.mon[k] ??= id === 'med' ? new Med() : new Wolf(!!S.mon[id].hantu); } let a = this.ch.get(id); if (!a) { if (!CAST[id]) throw new Error('tokoh tidak ada: ' + id); a = new Actor(new Chara(id, CAST[id], this.q)); this.ch.set(id, a); } return a; }
-  *prepare(E) { for (const S of E.scenes) { if (!this.sets.has(S.set) || S === E.scenes[0]) { getSet(S.set); this.sets.add(S.set); yield S.set; } for (const id of this.need(S)) { const had = MON[id] ? this.mon[id + (S.mon?.[id]?.hantu ? 'h' : '')] : this.ch.has(id); if (!had) { this.chara(id, S); yield id; } } } }
+  // Bangun aset satu bab sedikit demi sedikit, lalu "panaskan" tiap adegan (kompilasi shader + unggah geometri) sebelum tampil.
+  *prepare(E) {
+    for (const S of E.scenes) { if (!hasSet(S.set)) { getSet(S.set); yield S.set; } for (const id of this.need(S)) { const had = MON[id] ? this.mon[id + (S.mon?.[id]?.hantu ? 'h' : '')] : this.ch.has(id); if (!had) { this.chara(id, S); yield id; } } }
+    for (const S of E.scenes) { this.warm = true; try { this.frame(S.shots[0].t0 + .02); } finally { this.warm = false; } this.last = -99; yield 'uji ' + S.set; }
+  }
   enter(S) {
     if (this.S === S) return; if (this.S) for (const a of Object.values(this.A)) (a.c?.root ?? a.root).removeFromParent(); this.fx.clear(); for (const p of this.props) p.detach(); this.props = []; this.masks?.forEach(m => m.removeFromParent()); this.masks = []; this.S = S; this.A = {};
     if (!S.T) { direct(S); S.fx = []; for (const sh of S.shots) (sh.o.fx ?? []).forEach(([name, at, o], i) => S.fx.push({ k: sh.id + '_' + i, name, t0: sh.t0 + at, o, end: sh.t1, sEnd: S.t1, sh })); }
@@ -66,7 +70,7 @@ export class Show {
     if (cut && !sh.cam) { if (typeof o.cam === 'string') { const ts = warp(sh, sh.t0 + Math.min(.6, dur * .5)); this.pose(sh, ts, 0, true); this.pose(sh, ts, 0, true); const rot = {}, sp = parseCam(o.cam); for (const id in this.heads) { rot[id] = S.T[id].rotAt(ts); const a = this.A[id]; if (a.c && ['cu', 'mcu', 'low'].includes(sp.kind) && id === sp.a) { v0.set(0, 0, 1).transformDirection(a.c.bones[5].matrixWorld); let q = (Math.atan2(v0.x, v0.z) - rot[id]) % (2 * Math.PI); if (q > Math.PI) q -= 2 * Math.PI; if (q < -Math.PI) q += 2 * Math.PI; if (Math.abs(q) < 1.9) rot[id] += q * .72; } } if (!this.heads[sp.a]) throw new Error(`kamera: ${sp.a} tidak tampak (${o.cam}, shot ${sh.id})`); if (sp.b && !this.heads[sp.b]) throw new Error('kamera: ' + sp.b + ' tidak tampak'); const hd = Object.fromEntries(Object.entries(this.heads).map(([k, v]) => [k, v.clone()])); const r = solveCam(sp, hd, rot, this.set.bounds, 16 / 9, sh.id); sh.cam = { p: r.p, l: r.l, fov: r.fov, s: r.s, kind: sp.kind, lead: sp.a, p0: S.T[sp.a].posAt(ts) }; } else sh.cam = { obj: o.cam, kind: 'obj' }; const near = sh.near = new Set(); if (sh.cam.obj) { const q = o.cam; for (const id in S.T) if (!MON[id]) for (const f of [0, .35, .7, 1]) { const p = S.T[id].posAt(warp(sh, sh.t0 + dur * f)), x = lerp(q.p[0], q.p2?.[0] ?? q.p[0], f), y = lerp(q.p[1], q.p2?.[1] ?? q.p[1], f), z = lerp(q.p[2], q.p2?.[2] ?? q.p[2], f); const tt = warp(sh, sh.t0 + dur * f), ac = S.T[id].acts.findLast(q => q.t0 <= tt)?.n; if (Math.hypot(p[0] - x, p[2] - z) < .60 && y < 1.95 && !['terkapar', 'merangkak', 'berlutut', 'duduklantai'].includes(ac)) near.add(id); } } }
     if (cut) this.heads = {}; this.pose(sh, tl, dt, cut); if (cut) this.pose(sh, tl, 0, true); const lookAt = this.camera(sh, tl, x); this.shot = sh;
     const C = this.st.cam; this.fx.sync(S.fx, intro ? sh.t0 + .001 : o.slow ? t : tl, C); this.st.focus(lookAt.clone().lerp(C.position, .25), this.set.indoor ? 6 : clamp(C.position.distanceTo(lookAt) * 1.1, 6, 13)); this.st.sky.position.copy(C.position).setY(0);
-    this.post(sh, t, x, dur, S, E, intro); this.st.render(); this.over(sh, t, x, dur, S, E, intro); return { sh, S, E, intro };
+    this.post(sh, t, x, dur, S, E, intro); this.st.render(); if (!this.warm) this.over(sh, t, x, dur, S, E, intro); return { sh, S, E, intro };
   }
   post(sh, t, x, dur, S, E, intro) {
     const P = this.st.P, o = sh.o, c = sh.cam, lead = c.lead && this.heads[c.lead], M = this.st.M, k = { cu: 1, mcu: .85, ots: .8, low: .6, two: .55, ms: .5 }[c.kind] ?? .25; const fd = lead ? this.st.cam.position.distanceTo(lead) : this.st.cam.position.distanceTo(v2); P.dof.value.set(fd, k, fd * .35 + .5, fd * 1.6 + 2.5);

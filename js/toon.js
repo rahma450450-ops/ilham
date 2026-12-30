@@ -11,7 +11,7 @@ vec3 getGradientIrradiance( vec3 normal, vec3 lightDirection ) {
   return vec3( smoothstep( TOON_T - w, TOON_T + w, d ) );
 }`;
 export function toon(opt = {}, { edge = .08, hair = false, crack = null, rim = 1, tag = '' } = {}) {
-  const m = new THREE.MeshToonMaterial({ vertexColors: true, ...opt });
+  const { crackScale, ...asli } = opt, m = new THREE.MeshToonMaterial({ vertexColors: true, ...asli });
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, { uRim: U.rim, uRimK: U.rimK, uTime: U.time, uSil: U.sil, uSilCol: U.silCol, uNeu: U.neu });
     if (crack) { s.uniforms.uCrack = { value: new THREE.Color(crack) }; s.uniforms.uCK = U.crackK; }
@@ -28,13 +28,13 @@ export function toon(opt = {}, { edge = .08, hair = false, crack = null, rim = 1
         outgoingLight+=uRim*rm*(.35+diffuseColor.rgb*.8);
         ${hair ? `float band=smoothstep(.045,.02,abs(vEx-.80-.05*normal.x*normal.x))*smoothstep(.35,.7,dot(normal,vv));
         outgoingLight+=(diffuseColor.rgb*.9+.12)*band*.55*saturate(dot(outgoingLight,vec3(.6))*2.+.25);` : ''}
-        ${crack ? `float cr=vor(vObj*${(opt.crackScale ?? 7).toFixed(1)}); vec3 mp=vObj*2.1; float mk=sin(mp.x*2.3+sin(mp.y*1.9+1.))*sin(mp.y*2.7+sin(mp.z*2.2))*sin(mp.z*2.1+1.3+mp.x); mk=smoothstep(-.12,.38,mk+uCK*.5-.12); float ln=smoothstep(.055*mk+.001,.012*mk,cr)*mk; float gl=smoothstep(.34,.0,cr)*mk;
+        ${crack ? `float cr=vor(vObj*${(crackScale ?? 7).toFixed(1)}); vec3 mp=vObj*2.1; float mk=sin(mp.x*2.3+sin(mp.y*1.9+1.))*sin(mp.y*2.7+sin(mp.z*2.2))*sin(mp.z*2.1+1.3+mp.x); mk=smoothstep(-.12,.38,mk+uCK*.5-.12); float ln=smoothstep(.055*mk+.001,.012*mk,cr)*mk; float gl=smoothstep(.34,.0,cr)*mk;
         float pu=.75+.25*sin(uTime*3.+vObj.y*6.); outgoingLight=mix(outgoingLight,uCrack*1.6*pu,ln*vEx)+uCrack*gl*.16*pu*vEx;` : ''}
         outgoingLight=mix(outgoingLight,uSilCol,uSil);
         #include <opaque_fragment>`);
   };
-  m.customProgramCacheKey = () => ['toon', edge, hair, !!crack, opt.crackScale, rim, tag].join();
-  delete m.crackScale; return m;
+  m.customProgramCacheKey = () => ['toon', edge, hair, !!crack, crackScale, rim, tag].join();
+  return m;
 }
 const inkCache = new Map();
 export function ink(width = 1) { // garis tepi: lambung terbalik, tebalnya tetap di layar

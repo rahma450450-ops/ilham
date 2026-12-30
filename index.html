@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>SS+ anime</title>
+<meta name="claude:search" content="Film anime 24 menit berbahasa Indonesia yang digambar langsung di peramban dengan 3D bergaya cel shading. Penonton menekan putar, memilih episode, menyalakan subtitle, dan menonton cerita akademi hero dengan pertarungan melawan monster kartu. Ada pengisi suara, musik, efek bunyi, daftar tokoh, dan layar penuh. Sebutan lain: web anime, film pendek anime, serial SS+.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:Kanit;font-weight:500;font-display:swap;src:url(fonts/kanit-latin-500-normal.woff2)}
+@font-face{font-family:Kanit;font-weight:600;font-display:swap;src:url(fonts/kanit-latin-600-normal.woff2)}
+@font-face{font-family:Kanit;font-weight:800;font-display:swap;src:url(fonts/kanit-latin-800-normal.woff2)}
+@font-face{font-family:Bangers;font-display:swap;src:url(fonts/bangers-latin-400-normal.woff2)}
+:root{--tinta:#14102e;--api:#ffb43c;--merah:#c8142f;--dasar:#ffb43c;--huruf:#14102e;--garis:#14102e33;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--dasar);color:var(--huruf);font:500 16px/1.5 Kanit,"Trebuchet MS",sans-serif;overflow-x:clip;transition:background-color .9s,color .9s}
+body.nonton:has(.main){--dasar:#1d1640;--huruf:#ffe9c4;--garis:#ffe9c433}
+[hidden]{display:none!important}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--merah)}
+#pemutar{background:var(--tinta);color:#fff}
+#layar{position:relative;margin:auto;aspect-ratio:16/9;width:min(100%,calc((100dvh - 116px)*16/9));min-width:min(100%,320px);overflow:hidden;background:#0a0618;container-type:size;user-select:none;-webkit-user-select:none}
+#layar>canvas,#poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+#poster{object-fit:cover}
+.main #poster,.mulai-lewat #poster{display:none}
+#mulai{position:absolute;inset:0;display:grid;align-content:end;justify-items:start;gap:2.2cqh;padding:5cqh 4.5cqw;background:linear-gradient(90deg,#14102ee6,#14102e66 45%,transparent 70%)}
+#mulai h1{margin:0;font:400 min(34cqh,20cqw)/.86 Bangers,Impact,sans-serif;color:var(--api);-webkit-text-stroke:.028em var(--tinta);paint-order:stroke fill;filter:drop-shadow(.03em .04em 0 var(--merah))}
+#mulai p{margin:0;font-size:max(14px,3.6cqh);line-height:1.35;max-width:26em}
+#mulai div.aksi{display:flex;flex-wrap:wrap;gap:10px}
+#tekan,#lanjut{min-height:44px;padding:.35em 1.2em;border:0;font-weight:800;font-size:max(16px,4.4cqh);background:var(--api);color:var(--tinta);clip-path:polygon(.5em 0,100% 0,calc(100% - .5em) 100%,0 100%)}
+#lanjut{background:#fff;font-weight:600}
+#memuat{width:min(100%,22em)}
+#memuat i{display:block;height:8px;margin-top:6px;background:#ffffff33}
+#memuat i b{display:block;height:100%;width:2%;background:var(--api);transition:width .2s}
+#sub{position:absolute;left:4%;right:4%;bottom:4.5cqh;text-align:center;pointer-events:none;font-weight:600;font-size:max(13px,4.7cqh);line-height:1.28;text-wrap:balance;color:#fff;-webkit-text-stroke:.2em #120c26;paint-order:stroke fill;text-shadow:0 .08em .2em #000}
+#siapa{display:block;font-size:.74em;font-weight:800}
+#arti{display:block;font-size:.78em;color:#ffe08a}
+#status{position:absolute;top:4cqh;right:3cqw;padding:.2em .8em;background:#14102ed9;font-size:max(13px,3cqh)}
+#pesan{position:absolute;left:50%;top:14cqh;translate:-50% 0;width:max-content;max-width:86%;padding:.5em 1em;background:#fff;color:var(--tinta);font-size:15px}
+.bar{display:grid;grid-template-columns:auto auto auto minmax(0,1fr) auto auto auto auto;align-items:center;gap:4px;max-width:1500px;margin:auto;padding:4px 14px 10px}
+.bar button,.bar select{min-height:44px;padding:0 12px;border:0;background:transparent;color:#fff;font-weight:600;font-size:15px;white-space:nowrap}
+.bar button:hover:enabled,.bar select:hover{background:#ffffff22}
+.bar button:disabled,.bar input:disabled,.bar select:disabled{opacity:.45;cursor:default}
+.bar select{background:var(--tinta);max-width:9.5em}
+.bar button[aria-pressed=false]{color:#ffffff80;text-decoration:line-through}
+#putar{background:var(--api);color:var(--tinta);font-weight:800;min-width:5.2em}
+#putar:hover:enabled{background:#fff}
+#info{padding:0 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+#waktu{font-variant-numeric:tabular-nums;font-weight:600;margin-right:.7em}
+.jalur{grid-column:1/-1;position:relative;height:28px;display:block}
+.jalur span{position:absolute;inset:11px 0;display:flex;gap:3px;pointer-events:none}
+.jalur span i{height:6px;background:#ffffff40}
+.jalur em{position:absolute;left:0;top:11px;height:6px;width:0;background:var(--api);pointer-events:none}
+.jalur input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.jalur em::after{content:"";position:absolute;right:-8px;top:-5px;width:16px;height:16px;border-radius:50%;background:var(--api);border:3px solid var(--tinta);box-sizing:border-box}
+.jalur:focus-within em::after{outline:3px solid #fff}
+.teater{position:fixed;inset:0;z-index:9}
+.penuh .dalam{position:absolute;inset:0;display:grid;place-items:center;container-type:size}
+.penuh #layar{width:min(100cqw,177.78cqh)}
+.penuh .bar{position:absolute;left:0;right:0;bottom:0;max-width:none;background:linear-gradient(transparent,#0a0618e6 45%);padding-top:26px;transition:opacity .25s}
+.penuh.tidur{cursor:none}.penuh.tidur .bar{opacity:0;pointer-events:none}
+.penuh:not(.tidur) #sub{bottom:max(4.5cqh,100px)}
+@media(orientation:portrait) and (pointer:coarse){.penuh .dalam{inset:auto;top:0;left:100%;width:100vh;width:100dvh;height:100vw;transform-origin:0 0;rotate:90deg}}
+html.kunci{overflow:hidden}
+main{max-width:1320px;margin:auto;padding:clamp(24px,4vw,56px) max(4vw,16px) 0}
+h2{font-weight:800;font-size:clamp(30px,4vw,46px);line-height:1.05;margin:0 0 18px}
+#bab{display:grid;grid-template-columns:minmax(0,1fr);gap:26px 20px;margin:0 0 clamp(36px,5vw,72px);padding:0;list-style:none}
+@media(min-width:560px){#bab{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#bab button{display:block;width:100%;padding:0;border:0;background:none;text-align:left}
+#bab .foto{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--tinta)}
+#bab img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .3s}
+#bab button:hover img{scale:1.05}
+#bab .foto b{position:absolute;right:0;bottom:0;padding:1px 9px;background:var(--tinta);color:#fff;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+#bab .kini .foto{outline:5px solid var(--merah)}
+#bab strong{display:block;margin:9px 0 2px;font-size:19px;line-height:1.2;font-weight:800}
+#bab small{font-size:15px;line-height:1.42;display:block}
+#tokoh{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:18px 12px;margin:0 0 clamp(36px,5vw,72px);padding:0;list-style:none}
+#tokoh img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+#tokoh strong{display:block;margin-top:6px;font-weight:800;line-height:1.2}
+#tokoh small{display:block;font-size:14px;line-height:1.3}
+footer{background:var(--tinta);color:#ffe9c4;padding:clamp(24px,4vw,48px) max(4vw,16px)}
+footer div{max-width:1256px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px 36px;font-size:15px}
+footer h2{grid-column:1/-1;margin:0;color:var(--api)}
+footer h3{margin:0 0 3px;font-size:16px;font-weight:800;color:#fff}
+footer p{margin:0}footer a{color:var(--api)}
+@media(max-width:760px){
+#pemutar:not(.penuh) .bar{display:flex;flex-wrap:wrap;gap:4px;padding:4px 10px 10px}
+#pemutar:not(.penuh) .jalur,#pemutar:not(.penuh) #info{flex:0 0 100%;padding:0 2px}
+#pemutar:not(.penuh) #info{order:-1}#pemutar:not(.penuh) .jalur{order:-2}
+#layarpenuh{margin-left:auto}#mutu{order:3}
+#mulai p.latar{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<section id="pemutar" aria-label="Pemutar film SS+"><div class="dalam">
+  <div id="layar">
+    <canvas id="gl"></canvas><canvas id="atas"></canvas>
+    <img id="poster" src="img/poster.jpg" alt="Ham dan Hin berdiri di gerbang Akademi Hero yang penuh bunga sakura">
+    <div id="sub" hidden><span id="siapa"></span><span id="kata"></span><span id="arti" hidden></span></div>
+    <div id="mulai">
+      <h1>SS+</h1>
+      <p class="latar">Dua kakak beradik tanpa bakat masuk akademi hero. Malam itu, sesuatu di dalam mimpi menawarkan kekuatan.</p>
+      <div id="memuat"><span id="muatkata">Menyiapkan film…</span><i><b id="muat"></b></i></div>
+      <div class="aksi"><button id="tekan" hidden>Putar film</button><button id="lanjut" hidden></button></div>
+    </div>
+    <div id="status" role="status" hidden></div><div id="pesan" role="alert" hidden></div>
+  </div>
+  <div class="bar">
+    <label class="jalur"><span id="ruas"></span><em id="isi"></em><input id="geser" type="range" min="0" max="1440" step="0.1" value="0" aria-label="Posisi film" disabled></label>
+    <button id="putar" disabled aria-label="Putar">Putar</button><button id="mundur" disabled aria-label="Mundur 10 detik">−10</button><button id="majus" disabled aria-label="Maju 10 detik">+10</button>
+    <div id="info"><span id="waktu">0:00 / 24:00</span><span id="judulbab"></span></div>
+    <button id="teks" disabled aria-pressed="true">Subtitle</button><button id="bisu" disabled aria-pressed="true">Suara</button>
+    <select id="mutu" disabled aria-label="Kualitas gambar"><option value="auto">Gambar auto</option><option value="tinggi">Gambar tajam</option><option value="hemat">Gambar hemat</option></select>
+    <button id="layarpenuh" disabled>Layar penuh</button>
+  </div>
+  <audio id="suara" preload="auto"></audio>
+</div></section>
+<main>
+  <h2>Pilih episode</h2>
+  <ol id="bab"></ol>
+  <h2>Tokoh</h2>
+  <ul id="tokoh"></ul>
+</main>
+<footer><div>
+  <h2>Di balik layar</h2>
+  <section><h3>Gambar</h3><p>Semua tokoh, monster, dan latar dibentuk dari kode, lalu digambar langsung oleh perangkatmu dengan three.js (MIT). Tidak ada model jadi.</p></section>
+  <section><h3>Suara</h3><p>Supertonic 3, TTS open source (OpenRAIL-M). Semua dialog adalah suara sintetis buatan komputer.</p></section>
+  <section><h3>Musik dan bunyi</h3><p>Dikomposisi dari kode, dimainkan FluidSynth dengan FluidR3 GM (MIT). Efek bunyi disintesis dari nol.</p></section>
+  <section><h3>Data gerak</h3><p>Quaternius dan KayKit (CC0). The data used in this project was obtained from <a href="http://mocap.cs.cmu.edu">mocap.cs.cmu.edu</a>. The database was created with funding from NSF EIA-0196217. Konversi oleh open-vrma.</p></section>
+  <section><h3>Huruf</h3><p>Kanit dan Bangers (SIL Open Font License).</p></section>
+  <section><h3>Tombol cepat</h3><p>Spasi putar atau jeda, panah kiri dan kanan lompat 5 detik, F layar penuh, M suara, C subtitle.</p></section>
+</div></footer>
+<script>
+{
+const bab=[['op','Pembuka','0:00',36,'Lagu pembuka dan sekilas isi cerita.'],
+['ep1','Episode 1: Kemunculan Monster','0:36',253,'Ham dan Hin mendaftar ke akademi hero. Hasil tes bakat mereka kosong total.'],
+['ep2','Episode 2: Ham dan Hin vs Monster','4:49',268,'Evaluasi di hutan berubah jadi serangan serigala. Malamnya, ada suara asing di dalam mimpi.'],
+['kartu','Sistem Kartu Monster','9:17',43,'Pak Runuzo menjelaskan arti kartu, dan kenapa monster tanpa kartu paling ditakuti.'],
+['ep4','Episode 4: Seperti Sekolah Biasa','10:00',237,'Hari tenang di kelas berakhir ribut. Seisi Kelas 1C dihukum mencuci Penjara WC Monster.'],
+['ep5','Episode 5: Ronan vs Kenji','13:57',205,'Adu jotos di koridor sampai Kepala Sekolah turun tangan. Hukumannya di area bawah.'],
+['ep6','Episode 6: Monster Medium Kartu C','17:23',197,'Alarm berbunyi, 250 poin dipertaruhkan. Tiga kelas berangkat ke hutan.'],
+['ep7','Episode 7: Pertempuran Tragis','20:39',176,'Medium Kartu C jauh lebih kuat dari dugaan siapa pun.'],
+['ed','Penutup','23:36',24,'Lagu penutup dan kredit.']];
+document.getElementById('bab').innerHTML=bab.map(([i,n,w,,s])=>`<li><button data-bab="${i}"><span class="foto"><img src="img/${i}.jpg" alt="" width="640" height="360"><b>${w}</b></span><strong>${n}</strong><small>${s}</small></button></li>`).join('');
+document.getElementById('ruas').innerHTML=bab.map(b=>`<i style="flex:${b[3]} 1 0"></i>`).join('');
+const tokoh=[['ham','Ham','Kelas 1C, kakak'],['hin','Hin','Kelas 1C, adik'],['ronan','Ronan Hige','Kelas 1C, keras kepala'],['kenji','Kenji','Kelas 1C, tajam dan dingin'],['miyu','Miyu','Kelas 1C, cewek datar'],['kaito','Kaito','Kelas 1C, katanya lari kencang'],['kurogane','Kurogane','Pengajar Kelas 1C'],['aoi','Aoi','Penguji bakat'],['runuzo','Pak Runuzo','Guru pelajaran monster'],['kepsek','Kepala Sekolah','Akademi Hero'],['zosen','Zosen','Kelas 2A, peringkat fisik 6'],['ryo','Ryo','Kelas 1B'],['shizuka','Shizuka','Kelas 1B'],['hayato','Hayato','Kelas 1A'],['airi','Airi','Kelas 1A'],['toma','Toma','Kelas 1A']];
+document.getElementById('tokoh').innerHTML=tokoh.map(([i,n,k])=>`<li><img src="img/t-${i}.jpg" alt="${n}" width="320" height="400" loading="lazy"><strong>${n}</strong><small>${k}</small></li>`).join('');
+}
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

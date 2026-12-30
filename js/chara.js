@@ -211,7 +211,7 @@ export class Chara {
     this.skel = new THREE.Skeleton(allBones, inv);
     const mk = (geo, mat, outline, cast = true) => { const m = new THREE.SkinnedMesh(geo, mat); m.bind(this.skel, new THREE.Matrix4()); m.frustumCulled = false; m.castShadow = cast; m.receiveShadow = true; this.root.add(m); if (outline) { const o = new THREE.SkinnedMesh(geo, ink(outline)); o.bind(this.skel, new THREE.Matrix4()); o.frustumCulled = false; this.root.add(o); (this.inks ??= []).push(o); } return m; };
     const tt = paintTorso(D);
-    this.mBody = mk(body.build(), toon({ map: tt, side: THREE.DoubleSide }), 1); this.mHead = mk(gh, toon({ map: this.ft }, { edge: -.12, rim: .6, tag: 'face' }), 1); this.mHead.receiveShadow = false;
+    this.mBody = mk(body.build(), toon({ map: tt, side: THREE.DoubleSide }), 1); this.mHead = mk(gh, toon({ map: this.ft }, { edge: -.36, rim: .6, tag: 'face' }), 1); this.mHead.receiveShadow = false;
     this.mHair = mk(gr, toon({ side: THREE.DoubleSide }, { hair: true, edge: .02 }), .85);
     // tangan: beberapa bentuk siap pakai, tinggal ditukar
     this.hands = {}; for (const s of [1, -1]) for (const [n, c, p] of [['rileks', .34], ['kepal', 1], ['buka', .06], ['tunjuk', .95, true]]) { const G = new Geo(); hand(G, s, c, O_skin(D), p, D.girl ? .88 : lerp(1, D.bulk ?? 1, .7)); const geo = G.build(), m = mk(geo, shared ??= toon({}, {}), .7); m.visible = false; this.hands[(s > 0 ? 'L' : 'R') + n] = [m, this.inks[this.inks.length - 1]]; this.inks[this.inks.length - 1].visible = false; }

@@ -1,8 +1,8 @@
 // Potret halaman uji: node tools/shot.mjs keluar.png lebar tinggi "url" [tunggu]
 import { createRequire } from 'module'; import http from 'http'; import fs from 'fs'; import path from 'path';
 const require = createRequire(import.meta.url), { chromium } = require('playwright'); const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.mp3': 'audio/mpeg', '.bin': 'application/octet-stream', '.css': 'text/css', '.woff2': 'font/woff2' };
-export const serve = () => new Promise(ok => { const s = http.createServer((q, r) => { const f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0, () => ok([s, s.address().port])); });
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.mp3': 'audio/mpeg', '.bin': 'application/octet-stream', '.jpg': 'image/jpeg', '.css': 'text/css', '.woff2': 'font/woff2' };
+export const serve = () => new Promise(ok => { const s = http.createServer((q, r) => { const f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-length': fs.statSync(f).size, 'content-type': T[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0, () => ok([s, s.address().port])); });
 export const launch = () => chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
 if (process.argv[1] === new URL(import.meta.url).pathname) {
   const jobs = []; for (let i = 2; i < process.argv.length; i += 4) jobs.push(process.argv.slice(i, i + 4)); const [s, port] = await serve(), b = await launch();
