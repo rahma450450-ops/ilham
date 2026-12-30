@@ -52,6 +52,16 @@ Permintaan: gerakan jangan kaku, skyball realistis 5–12 m, servis harus pas (t
 - **NPC**: ditafsirkan sebagai penonton dan wasit. Keduanya dihapus beserta tribun dan suara penonton. Pemain, cadangan, dan tokoh cerita tetap ada. Peluit tetap bunyi sebagai tanda.
 - Tantangan Bab 3 jadi "Skyball di atas 10 meter".
 
+## Mode Nonton dan Arena Skyball (2026-12-30)
+Permintaan: bisa menonton jadi NPC dengan kamera bebas 360°, dan map servis skyball tanpa mengubah servis.
+- **Nonton** (menu utama): kedua tim dimainkan komputer. Kamu jadi penonton di pinggir lapangan, bisa jalan ke mana saja, terbang, melihat 360 derajat, dan zoom.
+  - Komputer: WASD jalan, seret mouse untuk melihat, roda untuk zoom, C terbang/jalan, F ikuti bola, Spasi lompat/naik, Q turun, Shift lebih cepat.
+  - HP: jempol kiri jalan, geser sisi kanan untuk melihat, cubit untuk zoom, tombol kamera untuk terbang, tombol BOLA/BEBAS, tombol LOMPAT/NAIK.
+  - Sinematik, cut-in, dan tayangan ulang mati di mode ini supaya kamera tidak direbut. Hasilnya tidak dihitung ke statistik menang/kalah.
+  - Kode: `js/roam.js` (`Roam`, `ghost`), `cfg.watch` di `js/main.js`.
+- **Arena Skyball** (pilihan Lapangan di Main Cepat dan Nonton): suasana senja, tiang ukur 5-12 m di kiri kanan net, lingkaran di tinggi 5 dan 12 m. Semua servis di sini Skyball. Cara servis, tenaga, dan arah tangan TIDAK diubah; lapangan lain tetap 5 servis. Kode: `VENUES.langit` dan `buildSky()` di `js/world.js`, `cfg.sky` di `js/match.js`.
+- Tes: `SKY=1` dan `WATCH=1` di depan perintah `sim.mjs`.
+
 ## Kamera (permintaan "Tambahin kamera orang ke 2")
 - Tiga kamera: ke-1 (mata pemain), ke-2 (dari sisi lawan, menghadap pemain kita, ada panah kuning), ke-3 (dari belakang). Ke-3 adalah tambahan karena "orang ke-2" bisa berarti dua hal.
 - Ganti: tombol C, tombol kamera kanan atas, atau Pengaturan > Kamera. Pilihan tersimpan.

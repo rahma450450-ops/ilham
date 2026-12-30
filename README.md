@@ -24,6 +24,8 @@ Buka `http://localhost:8000`. Membuka `index.html` langsung dari folder tidak bi
 | Ganti kamera (orang ke-1, ke-2, ke-3) | C | tombol kamera |
 | Jeda | Esc | tombol jeda |
 
+Mode Nonton: WASD jalan, seret mouse untuk melihat 360 derajat, roda untuk zoom, C terbang, F ikuti bola. Di HP: jempol kiri jalan, sisi kanan melihat, cubit untuk zoom.
+
 Catatan diskusi, keputusan, dan peta berkas ada di `point.md`.
 
 ## Sumber aset
