@@ -1,0 +1,167 @@
+{
+ "format_version": "1.20.20",
+ "sound_definitions": {
+  "ilham.excavator.start": {
+   "category": "neutral",
+   "min_distance": 4,
+   "max_distance": 48,
+   "sounds": [
+    {
+     "name": "sounds/excavator/start",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "ilham.excavator.stop": {
+   "category": "neutral",
+   "min_distance": 4,
+   "max_distance": 40,
+   "sounds": [
+    {
+     "name": "sounds/excavator/stop",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "ilham.excavator.idle": {
+   "category": "neutral",
+   "min_distance": 4,
+   "max_distance": 40,
+   "sounds": [
+    {
+     "name": "sounds/excavator/idle",
+     "volume": 0.75,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "ilham.excavator.work": {
+   "category": "neutral",
+   "min_distance": 5,
+   "max_distance": 56,
+   "sounds": [
+    {
+     "name": "sounds/excavator/work",
+     "volume": 0.85,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "ilham.excavator.hydraulic": {
+   "category": "neutral",
+   "min_distance": 4,
+   "max_distance": 32,
+   "sounds": [
+    {
+     "name": "sounds/excavator/hydraulic",
+     "volume": 0.55,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "ilham.excavator.track": {
+   "category": "neutral",
+   "min_distance": 4,
+   "max_distance": 36,
+   "sounds": [
+    {
+     "name": "sounds/excavator/track1",
+     "volume": 0.6,
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/excavator/track2",
+     "volume": 0.6,
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/excavator/track3",
+     "volume": 0.6,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "ilham.excavator.dig": {
+   "category": "neutral",
+   "min_distance": 5,
+   "max_distance": 44,
+   "sounds": [
+    {
+     "name": "sounds/excavator/dig1",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/excavator/dig2",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/excavator/dig3",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/excavator/dig4",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "ilham.excavator.dump": {
+   "category": "neutral",
+   "min_distance": 5,
+   "max_distance": 44,
+   "sounds": [
+    {
+     "name": "sounds/excavator/dump1",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/excavator/dump2",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "ilham.excavator.clank": {
+   "category": "neutral",
+   "min_distance": 5,
+   "max_distance": 44,
+   "sounds": [
+    {
+     "name": "sounds/excavator/clank",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "ilham.excavator.horn": {
+   "category": "neutral",
+   "min_distance": 6,
+   "max_distance": 72,
+   "sounds": [
+    {
+     "name": "sounds/excavator/horn",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "ilham.excavator.beep": {
+   "category": "neutral",
+   "min_distance": 4,
+   "max_distance": 40,
+   "sounds": [
+    {
+     "name": "sounds/excavator/beep",
+     "volume": 0.6,
+     "load_on_low_memory": true
+    }
+   ]
+  }
+ }
+}

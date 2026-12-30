@@ -1,0 +1,58 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ekskavator EX-200 [BP]",
+    "description": "Ekskavator realistis: gali, timbun, ratakan, bikin jalan aspal. Untuk Bedrock 1.26+",
+    "uuid": "e1f6d2b4-90c7-4c39-b0a5-15a7c3d28e03",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "0b9e4f7d-62a1-4be8-a2f6-d84c7e51fa04",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "93d27c6a-1f58-4e02-8c7b-a60e5b3d9c05",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "5a0c1c0e-7b1f-4f0a-9d53-2c1b8e6a7f01",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.5.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ]
+}

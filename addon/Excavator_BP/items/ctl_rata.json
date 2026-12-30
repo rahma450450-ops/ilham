@@ -1,0 +1,20 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ilham:ctl_rata",
+      "menu_category": {
+        "category": "none"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ilham_rata",
+      "minecraft:display_name": {
+        "value": "item.ilham:ctl_rata"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:interact_button": "button.ilham.rata",
+      "minecraft:can_destroy_in_creative": false
+    }
+  }
+}

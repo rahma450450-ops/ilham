@@ -1,0 +1,48 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ilham:excavator"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "IPL",
+      "BFB",
+      "MRM"
+    ],
+    "key": {
+      "I": {
+        "item": "minecraft:iron_ingot"
+      },
+      "P": {
+        "item": "minecraft:piston"
+      },
+      "L": {
+        "item": "minecraft:lever"
+      },
+      "B": {
+        "item": "minecraft:iron_block"
+      },
+      "F": {
+        "item": "minecraft:furnace"
+      },
+      "M": {
+        "item": "minecraft:minecart"
+      },
+      "R": {
+        "item": "minecraft:redstone_block"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:iron_block"
+      }
+    ],
+    "result": {
+      "item": "ilham:excavator_spawn_egg",
+      "count": 1
+    }
+  }
+}

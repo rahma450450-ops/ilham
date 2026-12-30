@@ -1,0 +1,95 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ilham:excavator",
+      "materials": {
+        "default": "entity",
+        "glass": "entity_alphablend"
+      },
+      "textures": {
+        "default": "textures/entity/excavator"
+      },
+      "geometry": {
+        "default": "geometry.ilham.excavator"
+      },
+      "scripts": {
+        "should_update_bones_and_effects_offscreen": true,
+        "initialize": [
+          "v.head=q.property('ilham:heading');",
+          "v.cab=q.property('ilham:cab');",
+          "v.b=q.property('ilham:boom');",
+          "v.s=q.property('ilham:stick');",
+          "v.k=q.property('ilham:bucket');",
+          "v.tilt=0;",
+          "v.load=0;",
+          "v.tl=0;",
+          "v.tr=0;",
+          "v.shake=0;"
+        ],
+        "pre_animation": [
+          "v.dt=math.min(q.delta_time,0.1);",
+          "v.f=1-math.exp(-11*v.dt);",
+          "v.head=math.lerprotate(v.head,q.property('ilham:heading'),v.f);",
+          "v.cab=math.lerprotate(v.cab,q.property('ilham:cab'),v.f);",
+          "v.b=math.lerp(v.b,q.property('ilham:boom'),v.f);",
+          "v.s=math.lerp(v.s,q.property('ilham:stick'),v.f);",
+          "v.k=math.lerp(v.k,q.property('ilham:bucket'),v.f);",
+          "v.tilt=math.lerp(v.tilt,q.property('ilham:tilt'),v.f*0.6);",
+          "v.load=math.lerp(v.load,q.property('ilham:load'),v.f*0.6);",
+          "v.tl=math.mod(v.tl+q.property('ilham:vl')*320*v.dt,48);",
+          "v.tr=math.mod(v.tr+q.property('ilham:vr')*320*v.dt,48);",
+          "v.shake=q.property('ilham:engine')>0?math.sin(q.life_time*2600)*0.035*q.property('ilham:engine'):0;",
+          "v.a1=math.atan2((32)*math.sin(v.b)+(3)*math.cos(v.b)-(-5),0+(32)*math.cos(v.b)-(3)*math.sin(v.b)-(10));",
+          "v.a2=math.atan2((-13)*math.sin(v.s)+(5)*math.cos(v.s)-(17),80.0+(-13)*math.cos(v.s)-(5)*math.sin(v.s)-(30));",
+          "v.a3=math.atan2((0)*math.sin(v.k)+(8)*math.cos(v.k)-(7),44.0+(0)*math.cos(v.k)-(8)*math.sin(v.k)-(4));"
+        ],
+        "animate": [
+          "pose",
+          "engine_ctrl",
+          "hyd_ctrl",
+          "track_ctrl",
+          "smoke_ctrl"
+        ]
+      },
+      "animations": {
+        "pose": "animation.ilham.excavator.pose",
+        "snd_start": "animation.ilham.excavator.snd_start",
+        "snd_stop": "animation.ilham.excavator.snd_stop",
+        "snd_idle": "animation.ilham.excavator.snd_idle",
+        "snd_work": "animation.ilham.excavator.snd_work",
+        "snd_hyd": "animation.ilham.excavator.snd_hyd",
+        "snd_track": "animation.ilham.excavator.snd_track",
+        "smoke": "animation.ilham.excavator.smoke",
+        "engine_ctrl": "controller.animation.ilham.excavator.engine",
+        "hyd_ctrl": "controller.animation.ilham.excavator.hyd",
+        "track_ctrl": "controller.animation.ilham.excavator.track",
+        "smoke_ctrl": "controller.animation.ilham.excavator.smoke"
+      },
+      "sound_effects": {
+        "start": "ilham.excavator.start",
+        "stop": "ilham.excavator.stop",
+        "idle": "ilham.excavator.idle",
+        "work": "ilham.excavator.work",
+        "hyd": "ilham.excavator.hydraulic",
+        "track": "ilham.excavator.track"
+      },
+      "particle_effects": {
+        "smoke": "ilham:exhaust"
+      },
+      "render_controllers": [
+        "controller.render.ilham.excavator.body",
+        {
+          "controller.render.ilham.excavator.lamp_on": "q.property('ilham:engine')>0"
+        },
+        {
+          "controller.render.ilham.excavator.lamp_off": "q.property('ilham:engine')<=0"
+        },
+        "controller.render.ilham.excavator.glass"
+      ],
+      "spawn_egg": {
+        "texture": "ilham_excavator"
+      }
+    }
+  }
+}

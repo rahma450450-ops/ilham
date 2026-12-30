@@ -1,0 +1,196 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "ilham:excavator",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "ilham:heading": {
+          "type": "float",
+          "range": [
+            0.0,
+            360.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "ilham:cab": {
+          "type": "float",
+          "range": [
+            0.0,
+            360.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "ilham:boom": {
+          "type": "float",
+          "range": [
+            -60.0,
+            80.0
+          ],
+          "default": 38.0,
+          "client_sync": true
+        },
+        "ilham:stick": {
+          "type": "float",
+          "range": [
+            -170.0,
+            0.0
+          ],
+          "default": -112.0,
+          "client_sync": true
+        },
+        "ilham:bucket": {
+          "type": "float",
+          "range": [
+            -175.0,
+            70.0
+          ],
+          "default": -60.0,
+          "client_sync": true
+        },
+        "ilham:tilt": {
+          "type": "float",
+          "range": [
+            -20.0,
+            20.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "ilham:vl": {
+          "type": "float",
+          "range": [
+            -1.0,
+            1.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "ilham:vr": {
+          "type": "float",
+          "range": [
+            -1.0,
+            1.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "ilham:load": {
+          "type": "float",
+          "range": [
+            0.0,
+            1.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "ilham:engine": {
+          "type": "int",
+          "range": [
+            0,
+            2
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "ilham:hyd": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "ilham_excavator",
+          "vehicle",
+          "inanimate"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 3.0,
+        "height": 2.9
+      },
+      "minecraft:physics": {},
+      "minecraft:health": {
+        "value": 500,
+        "max": 500
+      },
+      "minecraft:movement": {
+        "value": 0.0
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {
+        "jump_power": 0.0
+      },
+      "minecraft:variable_max_auto_step": {
+        "base_value": 1.0625,
+        "controlled_value": 1.0625,
+        "jump_prevented_value": 1.0625
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:is_collidable": {},
+      "minecraft:persistent": {},
+      "minecraft:fire_immune": {},
+      "minecraft:nameable": {},
+      "minecraft:breathable": {
+        "breathes_water": true,
+        "breathes_lava": true,
+        "breathes_air": true,
+        "breathes_solids": true
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "all",
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:inventory": {
+        "container_type": "container",
+        "inventory_size": 54,
+        "can_be_siphoned_from": false
+      },
+      "minecraft:rideable": {
+        "seat_count": 1,
+        "family_types": [
+          "player"
+        ],
+        "interact_text": "action.interact.ilham.drive",
+        "pull_in_entities": false,
+        "rider_can_interact": true,
+        "seats": [
+          {
+            "position": [
+              0.875,
+              1.2,
+              0.28
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 1,
+            "third_person_camera_radius": 11.0,
+            "camera_relax_distance_smoothing": 6.0
+          }
+        ]
+      },
+      "minecraft:conditional_bandwidth_optimization": {
+        "default_values": {
+          "max_optimized_distance": 60.0,
+          "max_dropped_ticks": 0,
+          "use_motion_prediction_hints": true
+        }
+      }
+    }
+  }
+}

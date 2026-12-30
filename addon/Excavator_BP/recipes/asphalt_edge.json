@@ -1,0 +1,32 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ilham:asphalt_edge"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "W  ",
+      "AAA"
+    ],
+    "key": {
+      "A": {
+        "item": "ilham:asphalt"
+      },
+      "W": {
+        "item": "minecraft:white_dye"
+      }
+    },
+    "unlock": [
+      {
+        "item": "ilham:asphalt"
+      }
+    ],
+    "result": {
+      "item": "ilham:asphalt_edge",
+      "count": 3
+    }
+  }
+}

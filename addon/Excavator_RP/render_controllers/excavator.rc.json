@@ -1,0 +1,97 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.ilham.excavator.body": {
+      "geometry": "Geometry.default",
+      "textures": [
+        "Texture.default"
+      ],
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "glass": false
+        },
+        {
+          "lamps": false
+        },
+        {
+          "beacon": false
+        },
+        {
+          "load": "v.load>0.02"
+        }
+      ]
+    },
+    "controller.render.ilham.excavator.lamp_on": {
+      "geometry": "Geometry.default",
+      "textures": [
+        "Texture.default"
+      ],
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "lamps": true
+        },
+        {
+          "beacon": true
+        }
+      ],
+      "ignore_lighting": true
+    },
+    "controller.render.ilham.excavator.lamp_off": {
+      "geometry": "Geometry.default",
+      "textures": [
+        "Texture.default"
+      ],
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "lamps": true
+        },
+        {
+          "beacon": true
+        }
+      ]
+    },
+    "controller.render.ilham.excavator.glass": {
+      "geometry": "Geometry.default",
+      "textures": [
+        "Texture.default"
+      ],
+      "materials": [
+        {
+          "*": "Material.glass"
+        }
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "glass": true
+        }
+      ]
+    }
+  }
+}

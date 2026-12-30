@@ -1,0 +1,132 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.ilham.excavator.engine": {
+      "initial_state": "off",
+      "states": {
+        "off": {
+          "transitions": [
+            {
+              "start": "q.property('ilham:engine')>0"
+            }
+          ]
+        },
+        "start": {
+          "animations": [
+            "snd_start"
+          ],
+          "transitions": [
+            {
+              "stop": "q.property('ilham:engine')<=0"
+            },
+            {
+              "idle": "q.all_animations_finished"
+            }
+          ]
+        },
+        "idle": {
+          "animations": [
+            "snd_idle"
+          ],
+          "transitions": [
+            {
+              "stop": "q.property('ilham:engine')<=0"
+            },
+            {
+              "work": "q.property('ilham:engine')>1"
+            }
+          ]
+        },
+        "work": {
+          "animations": [
+            "snd_work"
+          ],
+          "transitions": [
+            {
+              "stop": "q.property('ilham:engine')<=0"
+            },
+            {
+              "idle": "q.property('ilham:engine')==1"
+            }
+          ]
+        },
+        "stop": {
+          "animations": [
+            "snd_stop"
+          ],
+          "transitions": [
+            {
+              "off": "q.all_animations_finished"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.ilham.excavator.hyd": {
+      "initial_state": "off",
+      "states": {
+        "off": {
+          "transitions": [
+            {
+              "on": "q.property('ilham:hyd')"
+            }
+          ]
+        },
+        "on": {
+          "animations": [
+            "snd_hyd"
+          ],
+          "transitions": [
+            {
+              "off": "!q.property('ilham:hyd')"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.ilham.excavator.track": {
+      "initial_state": "off",
+      "states": {
+        "off": {
+          "transitions": [
+            {
+              "on": "math.abs(q.property('ilham:vl'))+math.abs(q.property('ilham:vr'))>0.03"
+            }
+          ]
+        },
+        "on": {
+          "animations": [
+            "snd_track"
+          ],
+          "transitions": [
+            {
+              "off": "math.abs(q.property('ilham:vl'))+math.abs(q.property('ilham:vr'))<=0.03"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.ilham.excavator.smoke": {
+      "initial_state": "off",
+      "states": {
+        "off": {
+          "transitions": [
+            {
+              "on": "q.property('ilham:engine')>0"
+            }
+          ]
+        },
+        "on": {
+          "animations": [
+            "smoke"
+          ],
+          "transitions": [
+            {
+              "off": "q.property('ilham:engine')<=0"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

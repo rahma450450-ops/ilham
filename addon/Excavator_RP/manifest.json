@@ -1,0 +1,32 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ekskavator EX-200 [RP]",
+    "description": "Ekskavator realistis: gali, timbun, ratakan, bikin jalan aspal. Untuk Bedrock 1.26+",
+    "uuid": "5a0c1c0e-7b1f-4f0a-9d53-2c1b8e6a7f01",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "c7b0a5a2-3a52-4a76-8a43-6f1de4a90b02",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "capabilities": [
+    "pbr"
+  ]
+}

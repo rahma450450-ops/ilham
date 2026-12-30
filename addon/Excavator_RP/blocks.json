@@ -1,0 +1,21 @@
+{
+  "format_version": "1.21.40",
+  "ilham:asphalt": {
+    "sound": "stone"
+  },
+  "ilham:asphalt_dash": {
+    "sound": "stone"
+  },
+  "ilham:asphalt_edge": {
+    "sound": "stone"
+  },
+  "ilham:asphalt_slab": {
+    "sound": "stone"
+  },
+  "ilham:asphalt_dash_slab": {
+    "sound": "stone"
+  },
+  "ilham:asphalt_edge_slab": {
+    "sound": "stone"
+  }
+}

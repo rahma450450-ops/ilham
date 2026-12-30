@@ -1,0 +1,36 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ilham:asphalt"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "GCG",
+      "CSC",
+      "GCG"
+    ],
+    "key": {
+      "G": {
+        "item": "minecraft:gravel"
+      },
+      "C": {
+        "item": "minecraft:coal"
+      },
+      "S": {
+        "item": "minecraft:smooth_stone"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:gravel"
+      }
+    ],
+    "result": {
+      "item": "ilham:asphalt",
+      "count": 8
+    }
+  }
+}

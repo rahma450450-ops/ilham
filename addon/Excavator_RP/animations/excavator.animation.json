@@ -1,0 +1,256 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ilham.excavator.pose": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "v.shake",
+            0
+          ]
+        },
+        "chassis": {
+          "rotation": [
+            "-v.tilt",
+            "v.head-q.body_y_rotation",
+            0
+          ]
+        },
+        "upper": {
+          "rotation": [
+            0,
+            "v.cab-v.head",
+            0
+          ]
+        },
+        "boom": {
+          "rotation": [
+            "-v.b",
+            0,
+            0
+          ]
+        },
+        "stick": {
+          "rotation": [
+            "-v.s",
+            0,
+            0
+          ]
+        },
+        "bucket": {
+          "rotation": [
+            "-v.k",
+            0,
+            0
+          ]
+        },
+        "load": {
+          "scale": [
+            "v.load>0.02?1:0",
+            "v.load>0.02?0.35+0.65*v.load:0",
+            "v.load>0.02?0.5+0.5*v.load:0"
+          ]
+        },
+        "boomcyl_barrel": {
+          "rotation": [
+            "-v.a1",
+            0,
+            0
+          ]
+        },
+        "boomcyl_rod": {
+          "rotation": [
+            "v.b-v.a1",
+            0,
+            0
+          ]
+        },
+        "stickcyl_barrel": {
+          "rotation": [
+            "-v.a2",
+            0,
+            0
+          ]
+        },
+        "stickcyl_rod": {
+          "rotation": [
+            "v.s-v.a2",
+            0,
+            0
+          ]
+        },
+        "bucketcyl_barrel": {
+          "rotation": [
+            "-v.a3",
+            0,
+            0
+          ]
+        },
+        "bucketcyl_rod": {
+          "rotation": [
+            "v.k-v.a3",
+            0,
+            0
+          ]
+        },
+        "beacon": {
+          "rotation": [
+            0,
+            "q.property('ilham:engine')>0?q.life_time*300:0",
+            0
+          ]
+        },
+        "trL_bot": {
+          "position": [
+            0,
+            0,
+            "math.mod(v.tl,4)"
+          ]
+        },
+        "trL_top": {
+          "position": [
+            0,
+            0,
+            "-math.mod(v.tl,4)"
+          ]
+        },
+        "trL_front": {
+          "rotation": [
+            "math.mod(v.tl,4)*7.5",
+            0,
+            0
+          ]
+        },
+        "trL_rear": {
+          "rotation": [
+            "math.mod(v.tl,4)*7.5",
+            0,
+            0
+          ]
+        },
+        "idlerL": {
+          "rotation": [
+            "v.tl*7.5",
+            0,
+            0
+          ]
+        },
+        "sprocketL": {
+          "rotation": [
+            "v.tl*7.5",
+            0,
+            0
+          ]
+        },
+        "trR_bot": {
+          "position": [
+            0,
+            0,
+            "math.mod(v.tr,4)"
+          ]
+        },
+        "trR_top": {
+          "position": [
+            0,
+            0,
+            "-math.mod(v.tr,4)"
+          ]
+        },
+        "trR_front": {
+          "rotation": [
+            "math.mod(v.tr,4)*7.5",
+            0,
+            0
+          ]
+        },
+        "trR_rear": {
+          "rotation": [
+            "math.mod(v.tr,4)*7.5",
+            0,
+            0
+          ]
+        },
+        "idlerR": {
+          "rotation": [
+            "v.tr*7.5",
+            0,
+            0
+          ]
+        },
+        "sprocketR": {
+          "rotation": [
+            "v.tr*7.5",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.ilham.excavator.snd_start": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 2.0,
+      "sound_effects": {
+        "0.0": {
+          "effect": "start"
+        }
+      }
+    },
+    "animation.ilham.excavator.snd_stop": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1.0,
+      "sound_effects": {
+        "0.0": {
+          "effect": "stop"
+        }
+      }
+    },
+    "animation.ilham.excavator.snd_idle": {
+      "loop": true,
+      "animation_length": 2.0,
+      "sound_effects": {
+        "0.0": {
+          "effect": "idle"
+        }
+      }
+    },
+    "animation.ilham.excavator.snd_work": {
+      "loop": true,
+      "animation_length": 2.0,
+      "sound_effects": {
+        "0.0": {
+          "effect": "work"
+        }
+      }
+    },
+    "animation.ilham.excavator.snd_hyd": {
+      "loop": true,
+      "animation_length": 1.0,
+      "sound_effects": {
+        "0.0": {
+          "effect": "hyd"
+        }
+      }
+    },
+    "animation.ilham.excavator.snd_track": {
+      "loop": true,
+      "animation_length": 1.0,
+      "sound_effects": {
+        "0.0": {
+          "effect": "track"
+        }
+      }
+    },
+    "animation.ilham.excavator.smoke": {
+      "loop": true,
+      "animation_length": 0.25,
+      "particle_effects": {
+        "0.0": {
+          "effect": "smoke",
+          "locator": "exhaust"
+        }
+      }
+    }
+  }
+}

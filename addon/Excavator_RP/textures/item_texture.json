@@ -1,0 +1,24 @@
+{
+  "resource_pack_name": "ilham_excavator",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "ilham_gali": {
+      "textures": "textures/items/ilham_gali"
+    },
+    "ilham_timbun": {
+      "textures": "textures/items/ilham_timbun"
+    },
+    "ilham_rata": {
+      "textures": "textures/items/ilham_rata"
+    },
+    "ilham_jalan": {
+      "textures": "textures/items/ilham_jalan"
+    },
+    "ilham_panel": {
+      "textures": "textures/items/ilham_panel"
+    },
+    "ilham_excavator": {
+      "textures": "textures/items/ilham_excavator"
+    }
+  }
+}
