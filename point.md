@@ -58,6 +58,12 @@
 - [x] Cek akhir: 360 shot tergambar tanpa error, urutan pertarungan dicek per frame.
 - [x] Halaman jadi, link privat: https://claude.ai/artifact/HPYZhgZY6h5JUKTJCErEwQ (slug 84b8088c-79f3-4ff5-96dc-341ff8469fbf).
 
+## MP4 (permintaan terbaru: "gua suruh lu mp4")
+- Hasil akhir harus berkas MP4, bukan cuma halaman web. 1280x720, 24 fps, subtitle menempel di gambar, suara AAC.
+- Rekam: `H=720 SH=1024 CRF=19 node tools/rekam.mjs <folder> x 4` (sekitar 1,5 jam tanpa kartu grafis, bisa dilanjutkan bila terputus karena disimpan per shot).
+- Gabung: `python3 tools/gabung.py <folder> <batas.json> <keluar.mp4> <bab|semua> [kbps]`.
+- [x] Pembuka jadi MP4. [ ] Episode 1 sampai penutup. [ ] Satu berkas utuh 24 menit.
+
 ## Lanjutan kalau mau
 - Permintaan awal dan pesan "Jgan pake Gitu lu bikin karakter nya aja pake kode" terkirim dua kali dengan isi sama; sudah dikerjakan (semua tokoh dibentuk dari kode, bukan model jadi). Kalau maksudnya justru tokoh dari kode itu jelek, langkah berikutnya: ganti ke model jadi yang lisensinya bebas.
 - Belum dites di HP/kartu grafis sungguhan; kualitas gambar turun otomatis kalau berat.
