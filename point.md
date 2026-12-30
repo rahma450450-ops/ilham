@@ -62,6 +62,21 @@ Permintaan: bisa menonton jadi NPC dengan kamera bebas 360°, dan map servis sky
 - **Arena Skyball** (pilihan Lapangan di Main Cepat dan Nonton): suasana senja, tiang ukur 5-12 m di kiri kanan net, lingkaran di tinggi 5 dan 12 m. Semua servis di sini Skyball. Cara servis, tenaga, dan arah tangan TIDAK diubah; lapangan lain tetap 5 servis. Kode: `VENUES.langit` dan `buildSky()` di `js/world.js`, `cfg.sky` di `js/match.js`.
 - Tes: `SKY=1` dan `WATCH=1` di depan perintah `sim.mjs`.
 
+## APK dan Mabar hotspot (2026-12-30)
+Permintaan: "Buat jadi apk dan tambahkan mabar lokal dengan teman hotspot wifi offline".
+- **APK**: `skyball.apk`, sekitar 15 MB, Android 7 ke atas, semua berkas ada di dalam, jalan tanpa internet. Paket `id.skyball.game`, versi 1.0.
+- **Mabar**: sampai 6 orang lewat hotspot atau wifi yang sama. Bisa satu tim atau saling lawan, kursi kosong diisi komputer.
+  1. Satu HP menyalakan hotspot, yang lain masuk ke wifi itu.
+  2. Satu orang: Mabar > Buat ruang. Yang lain: Mabar > ketuk ruang yang muncul (atau ketik alamat manual).
+  3. Pilih pemain, tuan rumah menekan Mulai main.
+- **Aturan**: tuan rumah menjalankan pertandingan, HP lain menampilkan. Teman keluar = pemainnya diteruskan komputer. Tuan rumah keluar = ruang bubar. Hanya tuan rumah yang bisa menjeda. Tidak ada tayangan ulang di mabar. Libero dan middle satu tim tidak bisa dua-duanya dipegang orang, karena berbagi tempat di lapangan.
+- Versi browser/artifact tidak bisa mabar, karena browser tidak boleh membuka sambungan langsung antar HP.
+- **Kunci tanda tangan** (`skyball.jks` + sandi) dikirim ke pemilik sebagai `kunci-skyball.zip`, TIDAK ada di repo karena repo publik. Simpan baik-baik: APK pembaruan harus memakai kunci yang sama. Di sesi baru, unggah zip itu.
+- **Kode**: `js/sync.js` (siaran gerakan 32x per detik, tim B melihat lapangan diputar 180 derajat), `js/room.js` (ruang dan lobi), `android/` (aplikasi, `LanNet.java` untuk jaringan, `build.sh`), pengendali per orang `control()` di `js/match.js`. Port 47777.
+- **Sudah diuji**: 2 dan 3 pemain sampai skor akhir, satu tim dan lawan, teman keluar di tengah, jeda, tuan rumah keluar, jaringan tersendat (jeda 30-110 ms plus lonjakan 300 ms), kode jaringan Java asli tersambung ke game, kelas utama di simulasi Android 14 (Robolectric).
+- **Belum diuji**: HP asli dan hotspot asli. Yang perlu dicoba dulu: APK terpasang, ruang muncul otomatis, kelancaran di HP tuan rumah.
+- Tes aturan dengan 4 orang: `HUM=1` di depan perintah `sim.mjs`.
+
 ## Kamera (permintaan "Tambahin kamera orang ke 2")
 - Tiga kamera: ke-1 (mata pemain), ke-2 (dari sisi lawan, menghadap pemain kita, ada panah kuning), ke-3 (dari belakang). Ke-3 adalah tambahan karena "orang ke-2" bisa berarti dua hal.
 - Ganti: tombol C, tombol kamera kanan atas, atau Pengaturan > Kamera. Pilihan tersimpan.
@@ -81,7 +96,7 @@ Permintaan: bisa menonton jadi NPC dengan kamera bebas 360°, dan map servis sky
 - Kalau terlalu susah: Pengaturan > Bantuan "Penuh" dan Lawan "Santai".
 
 ## Ide lanjutan
-- Suara karakter (teriakan) khusus, main berdua online, turnamen liga, model pemain tambahan.
+- Suara karakter (teriakan) khusus, mabar lewat internet, turnamen liga, model pemain tambahan.
 
 ## Peta berkas
 - `js/match.js` otak reli dan AI, `js/ball.js` fisika bola, `js/anim.js` animasi, `js/avatar.js` karakter, `js/kit.js` jersey, `js/world.js` venue, `js/audio.js` suara, `js/fx.js` efek, `js/teams.js` data tim.
