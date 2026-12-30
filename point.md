@@ -26,7 +26,7 @@
 
 ## Keputusan
 - **Gaya: 3D cel-shaded (3D rasa anime)**, jalan langsung di browser (three.js). Alasannya: 24 tokoh harus konsisten, dan adegan tarung butuh kamera yang bisa berputar.
-- **Model tokoh**: VRoid/VRM yang lisensinya mengizinkan edit dan redistribusi (CC0 VRoid + model gratis VRoid Hub).
+- **Model tokoh**: DIBUAT SENDIRI PAKAI KODE (permintaan user 2026-12-30: jangan pakai model jadi/VRoid). Kepala, rambut, seragam, tangan, dan monster semuanya prosedural di JavaScript.
 - **Gerakan**: `open-vrma` di Hugging Face (Quaternius & KayKit CC0, CMU mocap) + pose kunci buatan sendiri.
 - **Suara**: Supertonic 3 (open source, mendukung bahasa Indonesia, jalan di CPU).
 - Branch kerja: `claude/inspiring-gates-19emzg`.
