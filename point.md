@@ -533,6 +533,37 @@
 
 ---
 
+## Sesi 38 — Musim 3 Episode 7 & 8 (mesin 2D baru, gerak mocap web)
+
+**Permintaan:** versi lebih cepat, gerakan diambil dari web dan tidak kaku, tetap 2D, objek tidak menembus pose/tubuh.
+
+**Hasil (1280x720, 30 fps, tanpa musik, tanpa narator, dialog teks Indonesia):**
+- `ElementalSkill_M3E07.mp4` — "Jebakan Salju Siberia" — 2:52, 51 adegan
+- `ElementalSkill_M3E08.mp4` — "Darah di Atas Salju" — 2:38, 46 adegan
+- Alur lengkap sesuai naskah; sebagian dialog panjang dipadatkan supaya tempo cepat.
+
+**Cara kerja mesin baru (`mesin_elemental_2d.zip`):**
+- Gerakan: rekaman gerak manusia asli CMU Mocap (226 klip) → kerangka 3D → digambar ulang sebagai anime 2D. Bukan pose buatan tangan.
+- Anti tembus: `cek.js` mengukur jarak antar-tubuh dan tubuh–serigala 15x per detik. Hasil akhir: tidak ada tembus antar-karakter; tersisa 2 kontak pukul/tendang 5 cm Renji–serigala (memang kena pukul).
+- Yang TIDAK dicek otomatis: kain/rambut/pedang/efek, properti (peti, lampu, batu), dan kawanan serigala latar. Itu hanya diperiksa lewat gambar contoh.
+
+**File penting:** `rig.js` (gerak, IK), `chars.js` (karakter & ekspresi), `wolf.js`, `env.js` (latar, efek), `film.js` (kamera, dialog, hit-stop), `lib.js`, `ep7.js` / `ep8.js` (daftar adegan), `audio.py`, `cek.js`, `still.js`.
+
+**Perintah:**
+- Pasang: `npm i` (butuh Node, ffmpeg, python3 + numpy)
+- Render penuh: `bash render.sh 8`
+- Revisi beberapa adegan saja: `bash render.sh 8 26 38` (nomor adegan mulai dari 0)
+- Lihat contoh gambar: `node still.js 8 hasil.jpg 38:1.5,38:2`
+- Cek tembus: `node cek.js 8`
+
+**Kredit:** gerakan dari mocap.cs.cmu.edu (dana NSF EIA-0196217); efek suara CC0 dari paket npm `game-sound-effects`; font Bangers, Barlow Condensed, Russo One.
+
+**Batasan:** belum ada suara pengisi dialog; agen Rusia memakai 3 desain yang diulang.
+
+**Lanjutan Episode 9:** Tim A (Renji, Kaito; Dogenoid cedera tangan) lawan Ifghen Lv.80, Alpha Wolf Lv.100 di tebing. Tim B & D sudah lumpuh, Hayato cedera bahu. Makhluk Tanpa Jiwa mengintai di balik awan; Iblis Kecil mencium "bau dingin" penghancur planetnya.
+
+**Catatan repo:** `point.md` disimpan di repo `ilham`, cabang `claude/eloquent-maxwell-acs0ip`. Repo ini publik; jadikan privat di GitHub kalau tidak ingin catatannya terbaca orang lain.
+
 ## Lampiran: catatan lama dari repo `ilham`
 
 ### 2026-12-26: Instalasi plugin `claude-code-setup`
