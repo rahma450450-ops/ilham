@@ -1,0 +1,5 @@
+// Ekspor semua dialog ke JSON untuk pembuat suara: node tools/naskah.mjs keluar.json
+import fs from 'fs'; import * as a from '../data/story1.js'; import * as b from '../data/story2.js';
+export const FILM = [a.OP, a.EP1, a.EP2, a.KARTU, b.EP4, b.EP5, b.EP6, b.EP7, b.ED];
+const out = []; for (const e of FILM) { let n = 0; if (e.intro) out.push({ k: e.id + '_intro', who: 'narator', text: e.intro, ex: e.id === 'ep7' ? 'sedih' : 'netral', whisper: false }); for (const s of e.scenes) { const cur = {}; for (const [k, c] of Object.entries({ ...s.cast, ...s.mon })) cur[k] = c.ex; for (const t of s.beats) { const o = t[t.length - 1]; for (const [k, d] of Object.entries(o.do ?? {})) if (d.ex) cur[k] = d.ex; if (typeof t[0] === 'string') { if (o.ex) cur[t[0]] = o.ex; out.push({ k: `${e.id}_${n}`, who: t[0], text: t[1], ex: cur[t[0]] ?? 'netral', whisper: !!o.whisper }); n++; } } } }
+if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify(out, null, 0)); console.log(out.length, 'dialog');

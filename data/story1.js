@@ -17,7 +17,7 @@ export const OP = { id: 'op', title: 'Pembuka', scenes: [
     [3.6, { cam: { p: [.0, 1.6, -.2], l: [0, 1.4, 2.6], p2: [0, 1.5, .5], l2: [0, 1.35, 2.6], fov: 36 }, title: 'logo' }] ] }
 ] };
 
-export const EP1 = { id: 'ep1', no: 'Episode 1', title: 'Kemunculan Monster', scenes: [
+export const EP1 = { id: 'ep1', no: 'Episode 1', title: 'Kemunculan Monster', intro: 'Episode 1! Kemunculan Monster! Tenang, aku bikin pelan-pelan, ya. Tidak langsung ribut terus!', scenes: [
   { set: 'gerbang', mood: 'pagi', mus: 'tenang', amb: 'pagi', loc: 'Pagi · Gerbang Akademi Hero',
     cast: { ham: { p: [0, 0], r: .25, a: 'saku' }, hin: { p: [-.46, -.06], r: .35, a: 'tarik', ex: 'cemas' }, ronan: { p: [4.2, .5], r: -1.4, a: 'jalansaku', ex: 'sombong' }, sota: { p: [-2.6, -3.0], r: 2.9, a: 'talk', x: 1 }, nana: { p: [-3.3, -3.4], r: 1.6, a: 'talk2', x: 1, ex: 'senyum' }, sakura: { p: [2.4, -3.6], r: 3.4, a: 'idle', x: 1 }, takeshi: { p: [3.3, -2.9], r: -2.2, a: 'fold', x: 1 }, mei: { p: [-1.5, -5.4], r: 3.1, a: 'walk', to: [-1.0, -9.5], T: 16, x: 1 }, aiko: { p: [1.1, -5.0], r: 3.1, a: 'walk', to: [.7, -9.5], T: 17, x: 1 } }, beats: [
     [4.6, { cam: { p: [2.6, 4.6, 8.5], l: [0, 3.0, -7], p2: [1.2, 1.9, 5.2], l2: [0, 1.7, -3], fov: 36 }, title: 'ep', fx: [['petal', 0, {}]] }],
@@ -75,7 +75,7 @@ export const EP1 = { id: 'ep1', no: 'Episode 1', title: 'Kemunculan Monster', sc
     ['narator', 'Ehehe… sekian dulu Episode 1-nya yaa!', { cam: { p: [0, 2.5, -.5], l: [0, 4.4, -14], p2: [0, 2.5, -.5], l2: [0, 6.5, -14], fov: 26 }, trans: 'fade' }] ] }
 ] };
 
-export const EP2 = { id: 'ep2', no: 'Episode 2', title: 'Ham dan Hin vs Monster', scenes: [
+export const EP2 = { id: 'ep2', no: 'Episode 2', title: 'Ham dan Hin vs Monster', intro: 'Ehehe! Episode 2, yaa! Kali ini agak tegang dikit… tapi aku bacain pelan-pelan biar seru! Siap?', scenes: [
   { set: 'hutan', mood: 'pagi', mus: 'tenang', amb: 'hutan', loc: 'Hutan Latihan Akademi · Evaluasi Lapangan',
     cast: { kurogane: { p: [-.5, -1.8], r: 0, a: 'fold', ex: 'tegas' }, aoi: { p: [.6, -1.7], r: -.1, a: 'talk', ex: 'netral' }, ham: { p: [.1, .9], r: 3.14, a: 'saku', ex: 'datar' }, hin: { p: [-.55, 1.0], r: 3.0, a: 'tarik', ex: 'cemas' }, ronan: { p: [1.0, .8], r: 3.3, a: 'fold', ex: 'bangga' }, miyu: { p: [-1.7, .9], r: 2.6, a: 'idle', ex: 'datar' }, kaito: { p: [2.0, 1.1], r: 3.7, a: 'idle', ex: 'cemas' } }, beats: [
     [4.0, { cam: { p: [-3.8, 3.2, 6.2], l: [0, 1.4, -1], p2: [-2.4, 2.2, 5.2], l2: [0, 1.2, -1], fov: 38 }, title: 'ep' }],
@@ -163,7 +163,7 @@ export const EP2 = { id: 'ep2', no: 'Episode 2', title: 'Ham dan Hin vs Monster'
     ['narator', 'Uee, selesai Episode 2! Syaratnya, segel harus dilepas setelah lulus Kelas 1, yaa!', { cam: { p: [1.4, 1.5, 2.8], l: [0, 1.0, -.4], p2: [2.0, 1.8, 3.4], l2: [0, 1.1, -.4], fov: 36 }, trans: 'fade' }] ] }
 ] };
 
-export const KARTU = { id: 'kartu', no: 'Pelajaran Pak Runuzo', title: 'Sistem Kartu Monster', scenes: [
+export const KARTU = { id: 'kartu', no: 'Pelajaran Pak Runuzo', title: 'Sistem Kartu Monster', intro: 'Eeehh, mau dengar detail sistem kartu monsternya, ya? Okeoke! Pak Runuzo lagi ngajar di kelas!', scenes: [
   { set: 'kelas', mood: 'siang', mus: 'ceria', amb: 'kelas', loc: 'Kelas 1C · Pelajaran Monster', cast: { runuzo: { p: [-1.9, -2.75], r: .5, a: 'tulis', ex: 'netral' }, ham: { p: [-.9, 1.05], r: 3.14, a: 'dudukmeja', seat: 0 }, hin: { p: [-.9, 2.25], r: 3.14, a: 'dudukmeja' }, ronan: { p: [.9, 1.05], r: 3.14, a: 'dudukngantuk' }, kenji: { p: [.0, 1.05], r: 3.14, a: 'dudukmeja' }, kaito: { p: [.9, 2.25], r: 3.14, a: 'dudukmeja' }, miyu: { p: [0, 2.25], r: 3.14, a: 'dudukmeja' } }, beats: [
     ['runuzo', 'Setiap monster yang terdeteksi langsung mendapat kartu sesuai kekuatannya. Ada tiga tingkatan utama.', { cam: { p: [.6, 1.7, 3.6], l: [-.6, 1.6, -3.4], p2: [.2, 1.7, 2.6], l2: [-.9, 1.6, -3.4], fov: 36 }, a: 'talk', title: 'ep', tag: 'runuzo' }],
     ['runuzo', 'Tingkat Low, sepuluh kartu, dari J sampai A. Kartu B setara pahlawan Kelas 2C. Yang menyerang Ham dan Hin di hutan kemarin, Low Kartu D.', { cam: 'ms runuzo 15', a: 'tunjukatas', card: 'low' }],

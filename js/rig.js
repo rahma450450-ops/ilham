@@ -24,8 +24,8 @@ function sampleClip(name, t, out, { mir = false, rootXZ = 0 } = {}) {
 const wp = REST.map(() => V()), wq = REST.map(Q);
 function fk(fr, from = 0) { for (let i = from; i < N; i++) { const p = PAR[i]; if (p < 0) { wp[0].copy(fr.p); wq[0].copy(fr.q[0]); } else { wp[i].copy(OFF[i]).applyQuaternion(wq[p]).add(wp[p]); wq[i].copy(wq[p]).multiply(fr.q[i]); } } }
 const mA = new THREE.Matrix4(), mB = new THREE.Matrix4(), t1 = V(), t2 = V(), t3 = V(), t4 = V(), t5 = V(), t6 = V(), q1 = Q(), q2 = Q();
-function basisQ(ax, n0, u, n, out) { t5.crossVectors(ax, n0); mA.makeBasis(ax, n0, t5); t6.crossVectors(u, n); mB.makeBasis(u, n, t6); mB.multiply(mA.transpose()); return out.setFromRotationMatrix(mB); }
-const AX = { L: V(1, 0, 0), R: V(-1, 0, 0), K: V(0, -1, 0) }, N0 = { L: V(0, -1, 0), R: V(0, 1, 0), K: V(1, 0, 0) };
+export function basisQ(ax, n0, u, n, out) { t5.crossVectors(ax, n0); mA.makeBasis(ax, n0, t5); t6.crossVectors(u, n); mB.makeBasis(u, n, t6); mB.multiply(mA.transpose()); return out.setFromRotationMatrix(mB); }
+export const AX = { L: V(1, 0, 0), R: V(-1, 0, 0), K: V(0, -1, 0) }, N0 = { L: V(0, -1, 0), R: V(0, 1, 0), K: V(1, 0, 0) };
 function ik(fr, up, lo, end, target, pole, kind, w = 1) {
   const a = OFF[lo].length(), b = OFF[end].length(), s = wp[up]; t1.subVectors(target, s); let d = t1.length(); const m = (a + b) * .9985; d = clamp(d, Math.abs(a - b) + .02, m); t1.normalize();
   t2.copy(pole).addScaledVector(t1, -pole.dot(t1)); if (t2.lengthSq() < 1e-6) t2.set(0, 1, .01).addScaledVector(t1, -t1.y); t2.normalize();

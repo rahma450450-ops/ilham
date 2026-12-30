@@ -1,6 +1,6 @@
 // Naskah SS+ bagian 2: Episode 4 sampai 7 dan penutup.
 const DK = { sota: { p: [-1.8, 1.05], r: 3.14, a: 'dudukngantuk' }, nana: { p: [-1.8, 2.25], r: 3.14, a: 'dudukmeja' }, kenji: { p: [0, 1.05], r: 3.14, a: 'dudukmeja', ex: 'dingin' }, ham: { p: [-.9, 2.25], r: 3.14, a: 'dudukmeja' }, hin: { p: [0, 2.25], r: 3.14, a: 'dudukmeja' }, ronan: { p: [.9, 1.05], r: 3.14, a: 'dudukkakinaik', ex: 'datar' }, miyu: { p: [.9, 2.25], r: 3.14, a: 'dudukmeja', ex: 'datar' }, sakura: { p: [-.9, 1.05], r: 3.14, a: 'dudukmeja', ex: 'senyum' }, hina: { p: [1.8, 2.25], r: 3.14, a: 'dudukmeja', ex: 'cemas' }, takeshi: { p: [1.8, 1.05], r: 3.14, a: 'dudukmeja' }, kaito: { p: [-2.7, 1.05], r: 3.14, a: 'dudukmeja' }, mei: { p: [-2.7, 2.25], r: 3.14, a: 'dudukmeja' }, aiko: { p: [2.7, 1.05], r: 3.14, a: 'dudukmeja' }, yuki: { p: [2.7, 2.25], r: 3.14, a: 'dudukmeja' } };
-export const EP4 = { id: 'ep4', no: 'Episode 4', title: 'Seperti Sekolah Biasa', scenes: [
+export const EP4 = { id: 'ep4', no: 'Episode 4', title: 'Seperti Sekolah Biasa', intro: 'Ehehe! Episode 4, yaa! Kali ini suasananya kayak sekolah biasa banget, enggak ada latihan fisik sama sekali. Tapi… ya ampun, kelasnya jadi ribut!', scenes: [
   { set: 'kelas', mood: 'pagi', mus: 'ceria', amb: 'kelas', loc: 'Pagi · Kelas 1C', cast: { ...DK, runuzo: { p: [-1.2, -2.6], r: .1, a: 'idle', ex: 'netral' } }, beats: [
     [3.6, { cam: { p: [3.2, 2.5, 4.6], l: [-.4, 1.0, 0], p2: [2.2, 2.2, 4.4], l2: [-.4, 1.1, -1], fov: 42 }, title: 'ep', sfx: [['bel', .2]] }],
     ['runuzo', 'Selamat pagi. Hari ini tidak ada evaluasi lapangan. Kita belajar seperti biasa.', { cam: 'ms runuzo 15', a: 'talk' }],
@@ -70,7 +70,7 @@ export const EP4 = { id: 'ep4', no: 'Episode 4', title: 'Seperti Sekolah Biasa',
     ['narator', 'Fuuuh… selesai juga Episode 4! Baunya horor banget, ya!', { cam: { p: [0, 2.0, 4.8], l: [0, 2.0, -4], p2: [0, 2.6, 5.0], l2: [0, 3.6, -6], fov: 40 }, trans: 'fade' }] ] }
 ] };
 
-export const EP5 = { id: 'ep5', no: 'Episode 5', title: 'Ronan vs Kenji', scenes: [
+export const EP5 = { id: 'ep5', no: 'Episode 5', title: 'Ronan vs Kenji', intro: 'Uee! Episode 5, yaa! Kali ini fokus ke Ronan sama Kenji yang akhirnya benar-benar berantem… dan Kepala Sekolah marahnya lebih parah dari kemarin. Siap?', scenes: [
   { set: 'koridor', mood: 'pagi', mus: 'konyol', amb: 'kelas', loc: 'Pagi berikutnya · Koridor Kelas 1C',
     cast: { nana: { p: [-1.05, .6], r: 1.1, a: 'talk', ex: 'cemas' }, sakura: { p: [-.35, .75], r: -1.0, a: 'idle', ex: 'cemas' }, kaito: { p: [-1.1, -1.6], r: 1.0, a: 'tutuphidung', ex: 'jijik' }, hina: { p: [-1.15, -2.7], r: 1.0, a: 'cemas', ex: 'cemas' }, ham: { p: [1.1, -.6], r: -1.2, a: 'saku' }, hin: { p: [1.15, -1.35], r: -1.2, a: 'cemas', ex: 'cemas' }, miyu: { p: [1.15, .5], r: -1.3, a: 'fold', ex: 'datar' }, mei: { p: [-1.15, -3.6], r: 1.2, a: 'idle', ex: 'cemas' }, aiko: { p: [1.15, -2.9], r: -1.3, a: 'idle', ex: 'cemas' }, ronan: { p: [.1, 3.2], r: 3.14, a: 'jalansaku', ex: 'kesal' }, kenji: { p: [-.05, -7.0], r: 0, a: 'jalansaku', ex: 'dingin' } }, beats: [
     [3.6, { cam: { p: [.9, 2.0, 4.6], l: [0, 1.2, -3], p2: [.6, 1.7, 3.8], l2: [0, 1.2, -3], fov: 42 }, title: 'ep', do: { ronan: { hide: 1 }, kenji: { hide: 1 } } }],
@@ -136,7 +136,7 @@ export const EP5 = { id: 'ep5', no: 'Episode 5', title: 'Ronan vs Kenji', scenes
     ['narator', 'Dua-duanya sama-sama keras kepala sampai akhir, hehe!', { cam: { p: [0, 1.8, 6], l: [0, 2.6, -4], p2: [0, 2.2, 7], l2: [0, 4.5, -4], fov: 42 }, sfx: [['pintututup', .2]], trans: 'fade' }] ] }
 ] };
 
-export const EP6 = { id: 'ep6', no: 'Episode 6', title: 'Kemunculan Monster Medium Kartu C', scenes: [
+export const EP6 = { id: 'ep6', no: 'Episode 6', title: 'Kemunculan Monster Medium Kartu C', intro: 'Uee! Episode 6, yaa! Kali ini jam subuh, alarm berbunyi, dan muncul kesempatan besar… Monster Medium Kartu C! Siap?', scenes: [
   { set: 'kamar', mood: 'alarm', mus: null, amb: 'jangkrik', loc: '04.17 Subuh · Asrama Kelas 1C', alarm: 1,
     cast: { kaito: { p: [-.55, -.62], r: .1, a: 'idle', ex: 'kaget' }, ronan: { p: [1.05, .35], r: -.4, a: 'idle', ex: 'berapi', hide: 1 }, kenji: { p: [-1.4, .7], r: .6, a: 'pakaijaket', ex: 'tegas', hide: 1 }, sota: { p: [1.8, -.4], r: -.5, a: 'idle', ex: 'kaget', hide: 1 }, ham: { p: [.35, .9], r: -.6, a: 'idle', ex: 'tegas', hide: 1 }, hin: { p: [-.35, 1.0], r: .5, a: 'ngantuk', ex: 'pusing', hide: 1 }, miyu: { p: [-1.7, 1.5], r: .9, a: 'fold', ex: 'datar', hide: 1 }, nana: { p: [1.8, 1.2], r: -.9, a: 'idle', ex: 'kaget', hide: 1 } }, beats: [
     ['alarm', 'Peringatan. Terdeteksi monster Tingkat Medium Kartu C di area hutan utara. Semua siswa yang ingin berpartisipasi, segera kumpul di lapangan utama. Ini adalah misi sukarela berpoin.', { cam: { p: [2.0, 1.6, 3.2], l: [0, 1.1, -.6], p2: [1.4, 1.5, 2.6], l2: [-.2, 1.1, -.7], fov: 40 }, title: 'ep', sfx: [['alarm', 0]], do: { kaito: { a: 'lie', ex: 'tidur', y: .52, p: [-.6, -.95], r: 1.57 } } }],
@@ -189,7 +189,7 @@ export const EP6 = { id: 'ep6', no: 'Episode 6', title: 'Kemunculan Monster Medi
 ] };
 
 const F7 = { hayato: { p: [2.2, .2], r: 3.3, a: 'siaga', ex: 'tegas', prop: 'pedang' }, airi: { p: [3.1, .5], r: 3.5, a: 'siaga', ex: 'senyum', prop: 'belati' }, toma: { p: [3.7, 1.0], r: 3.6, a: 'siaga', ex: 'dingin', prop: 'shuriken' }, ryo: { p: [-2.5, .2], r: 2.9, a: 'siaga', ex: 'tegas' }, shizuka: { p: [-3.3, .6], r: 2.7, a: 'siaga', ex: 'dingin', prop: 'katana' }, ronan: { p: [.7, .7], r: 3.2, a: 'siaga', ex: 'berapi' }, kenji: { p: [-.2, 1.2], r: 3.14, a: 'siaga', ex: 'tegas' }, ham: { p: [-1.1, 2.0], r: 3.0, a: 'siaga', ex: 'tegas' }, hin: { p: [-1.7, 2.3], r: 3.0, a: 'cemas', ex: 'takut' }, kaito: { p: [1.7, 2.2], r: 3.3, a: 'gemetar', ex: 'takut' }, nana: { p: [2.6, 2.6], r: 3.4, a: 'cemas', ex: 'takut' }, miyu: { p: [-2.6, 2.4], r: 2.8, a: 'idle', ex: 'dingin' } };
-export const EP7 = { id: 'ep7', no: 'Episode 7', title: 'Pertempuran Tragis', scenes: [
+export const EP7 = { id: 'ep7', no: 'Episode 7', title: 'Pertempuran Tragis', intro: '…Episode 7, yaa. Kali ini aku ceritain pelan-pelan. Karena… pertempurannya benar-benar tragis. Siap?', scenes: [
   { set: 'arena', mood: 'fajar', mus: 'bos', amb: 'hutan', loc: 'Hutan Utara · Fajar Masih Gelap', mon: { med: { p: [0, -5], r: 0, a: 'diam' } }, cast: F7, beats: [
     [4.4, { cam: { p: [4.8, .7, 3.4], l: [0, 2.0, -4], p2: [3.2, .6, 3.6], l2: [0, 2.2, -4], fov: 44 }, title: 'ep', sfx: [['napasmonster', .5]], fx: [['daun', .6, {}]] }],
     ['hayato', 'Formasi longgar. Jangan mengerumuni. Satu pukulannya cukup untuk menghancurkan area 10 meter.', { cam: 'mcu hayato 180', ex: 'tegas', a: 'siaga' }],
