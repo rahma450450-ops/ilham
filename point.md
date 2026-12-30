@@ -55,6 +55,7 @@
 ## Status
 - [x] Cerita, tokoh, latar, monster, efek, kamera, suara, musik, campuran audio, halaman pemutar.
 - [x] Tes: lompat waktu, sambungan antarbab, jeda, layar penuh HP, dialog terdengar jelas di campuran.
-- [ ] Cek akhir gerakan pertarungan, terbitkan halaman.
+- [x] Cek akhir: 360 shot tergambar tanpa error, urutan pertarungan dicek per frame.
+- [ ] Terbitkan halaman (artifact privat di claude.ai).
 
 Branch kerja: `claude/inspiring-gates-19emzg`.

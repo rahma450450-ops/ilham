@@ -57,7 +57,7 @@ function ukur(dt, potong) { // turun cepat bila tersendat, naik pelan-pelan saat
   if (tot > 5) { if (m < .0185 && lv < TK.length - 1 && lv + 1 < atas && potong) { lv++; ft = []; ukuran(); } else if (tot > 8) ft = ft.slice(n >> 1); }
 }
 // ---- putaran utama ----
-let lama = 0, shotL = null;
+let lama = 0, shotL = null, putaran = false;
 function maju(now) {
   if (!main || !siap || tahan) { jamT = t; jamP = now; return; } let x = jamT + (now - jamP) / 1000; if (!rusak) { const w = bab.t0 + au.currentTime, e = w - x; if (au.paused || au.seeking || au.readyState < 3) x = w; else x += Math.abs(e) > .18 ? e : e * .10; if (au.ended) x = bab.t1; } x = Math.max(x, Math.abs(x - t) < .25 ? t : 0); jamT = x; jamP = now;
   if (x >= bab.t1 - .008) { const i = F.eps.indexOf(bab); if (i === F.eps.length - 1) { t = F.total - .02; jeda(); $('mulai').hidden = false; $('tekan').textContent = 'Putar lagi'; $('lanjut').hidden = true; return; } const N = F.eps[i + 1]; t = N.t0; pasang(N, 0); return; } t = x;
@@ -71,7 +71,7 @@ function gambar(now) {
   requestAnimationFrame(gambar); if (!show || !F || hilang) return; const dt = (now - lama) / 1000; lama = now; maju(now); if (!main && !kotor && !tahan && !kerja.E) return;
   try {
     const E = find(F.eps, t), pembuka = E.intro && t < E.intro.t1 - .6; const ok = siapkan(E, pembuka ? 9 : 60); if (!ok && !pembuka) { if (!tahan) { tahan = 'siap'; au.pause(); } status('Menyiapkan adegan…'); return; } if (ok && tahan) { tahan = ''; status(''); jamT = t; jamP = performance.now(); if (main) bunyi(); } const N = F.eps[F.eps.indexOf(E) + 1]; if (ok && main && N && !N.intro && t > E.t1 - 5) siapkan(N, 5);
-    const r = show.frame(t); kotor = false; subtitle(r); garis(); const cut = r.sh !== shotL; shotL = r.sh; if (main && !kerja.E) ukur(dt, cut); sibuk = 0; if (main && now - simpan > 5000) { simpan = now; ingat.set('t', t.toFixed(1)); }
+    const sm = show.st.r.shadowMap; sm.autoUpdate = false; sm.needsUpdate = !main || lv > 2 || mode === 'tinggi' || (putaran = !putaran) || find(F.shots, t) !== shotL; const r = show.frame(t); kotor = false; subtitle(r); garis(); const cut = r.sh !== shotL; shotL = r.sh; if (main && !kerja.E) ukur(dt, cut); sibuk = 0; if (main && now - simpan > 5000) { simpan = now; ingat.set('t', t.toFixed(1)); }
   } catch (e) { console.error(e); if (++sibuk > 3) { jeda(); kotor = false; tahan = ''; status(''); pesan('Ada adegan yang gagal digambar. Coba lompat sedikit ke depan.'); } }
 }
 let simpan = 0, hilang = false, gT = ''; function garis() { const k = jam(t); if (!seret) $('geser').value = t; $('isi').style.width = t / F.total * 100 + '%'; if (k !== gT) { gT = k; $('waktu').textContent = `${k} / ${jam(F.total)}`; $('geser').setAttribute('aria-valuetext', k); const E = find(F.eps, t); for (const b of document.querySelectorAll('[data-bab]')) b.classList.toggle('kini', b.dataset.bab === E.id); $('judulbab').textContent = E.no ? `${E.no}: ${E.title}` : E.title; } }

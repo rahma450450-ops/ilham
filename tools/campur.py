@@ -10,7 +10,7 @@ def rd(p):
     w = wave.open(p); n = w.getnchannels(); x = np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(np.float32) / 32768; assert w.getframerate() == SR, p; return x.reshape(-1, n)
 def rms(x): # hanya bagian yang berbunyi
     f = x[:len(x) // 1024 * 1024].reshape(-1, 1024); e = np.sqrt((f ** 2).mean(1)); e = e[e > e.max() * .08]; return float(np.sqrt((e ** 2).mean())) if len(e) else 1e-6
-ROOM = dict(aula=(1.7, .17), koridor=(1.2, .13), koridorasrama=(.8, .10), kelas=(.7, .08), lab=(1.0, .11), penjara=(1.8, .20), penjarabawah=(2.4, .26), mimpi=(3.4, .36), hutan=(.9, .05), arena=(1.4, .07), lapangan=(1.1, .06), kamar=(.4, .05), judul=(.3, .03))
+ROOM = dict(aula=(1.7, .17), koridor=(1.2, .13), koridorasrama=(.8, .10), kelas=(.7, .08), lab=(1.0, .11), penjara=(1.8, .20), penjarabawah=(2.0, .19), mimpi=(2.2, .12), hutan=(.9, .05), arena=(1.4, .07), lapangan=(1.1, .06), kamar=(.4, .05), judul=(.3, .03))
 IR = {}
 def ir(s):
     if s not in IR:
