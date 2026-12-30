@@ -85,8 +85,8 @@ function eye(ctx, F, E, s, open, st, line, hairD) {
 function mouth(ctx, F, E, st, line) {
   const y = .180, W = (F.mw ?? .062); let m = E.m; const v = st.vis, J = st.jaw ?? 0; ctx.lineWidth = .0075; ctx.strokeStyle = line;
   const hole = (w, hT, hB, teeth = 0, tongue = 1, ang = 0) => {
-    ctx.beginPath(); ctx.moveTo(-w, y + hT * .55 + ang); ctx.quadraticCurveTo(-w * .5, y + hT, 0, y + hT * .94); ctx.quadraticCurveTo(w * .5, y + hT, w, y + hT * .55 + ang); ctx.bezierCurveTo(w * 1.02, y - hB * .8, w * .45, y - hB, 0, y - hB); ctx.bezierCurveTo(-w * .45, y - hB, -w * 1.02, y - hB * .8, -w, y + hT * .55 + ang); ctx.closePath();
-    ctx.fillStyle = '#5a1620'; ctx.fill(); ctx.save(); ctx.clip(); if (tongue) { ctx.fillStyle = '#d8626a'; ctx.beginPath(); ctx.ellipse(0, y - hB, w * .62, hB * .62, 0, 0, TAU); ctx.fill(); } if (teeth) { ctx.fillStyle = '#fffdf8'; ctx.fillRect(-w, y + hT - teeth, w * 2, teeth * 1.4); if (teeth > .014) ctx.fillRect(-w, y - hB, w * 2, teeth * .7); } ctx.restore(); ctx.stroke();
+    const mP = new Path2D(); mP.moveTo(-w, y + hT * .55 + ang); mP.quadraticCurveTo(-w * .5, y + hT, 0, y + hT * .94); mP.quadraticCurveTo(w * .5, y + hT, w, y + hT * .55 + ang); mP.bezierCurveTo(w * 1.02, y - hB * .8, w * .45, y - hB, 0, y - hB); mP.bezierCurveTo(-w * .45, y - hB, -w * 1.02, y - hB * .8, -w, y + hT * .55 + ang); mP.closePath();
+    ctx.fillStyle = '#5a1620'; ctx.fill(mP); ctx.save(); ctx.clip(mP); if (tongue) { ctx.fillStyle = '#d8626a'; ctx.beginPath(); ctx.ellipse(0, y - hB, w * .62, hB * .62, 0, 0, TAU); ctx.fill(); } if (teeth) { ctx.fillStyle = '#fffdf8'; ctx.fillRect(-w, y + hT - teeth, w * 2, teeth * 1.4); if (teeth > .014) ctx.fillRect(-w, y - hB, w * 2, teeth * .7); } ctx.restore(); ctx.stroke(mP);
   };
   if (v && v !== '-') {
     const b = E.m === 'shout' || E.m === 'teeth' ? 1.45 : E.m === 'wavy' || E.m === 'frown' ? .85 : 1, a = (.55 + J * .75) * b, an = E.m === 'smirk' || E.m === 'smile' || E.m === 'grin' ? .012 : E.m === 'frown' || E.m === 'wavy' ? -.008 : 0;

@@ -1,4 +1,4 @@
-"""Kemas klip VRMA (CC0 Quaternius/KayKit, CMU mocap) menjadi anim/clips.bin + clips.json.
+"""Kemas klip VRMA (CC0 Quaternius/KayKit, CMU mocap) menjadi anim/gerak.json (Int16 dalam base64) + clips.json.
 Pakai: python3 -I tools/build_anim.py <folder_vrma> <folder_keluaran>"""
 import sys, json, struct, numpy as np
 from pathlib import Path
@@ -68,5 +68,5 @@ for name,(f,t0,t1,loop) in C.items():
     meta[name]={'o':len(buf)//2,'n':n,'d':round(float(t1-t0),4),'loop':loop}
     x=np.concatenate([np.round(q.reshape(n,-1)*32767),np.round(np.clip(p,-7.9,7.9)*4096)],1).astype('<i2'); buf+=x.tobytes()
     print(f"{name:10s} {n:4d} d={t1-t0:.2f} hip y {p[:,1].min():.2f}-{p[:,1].max():.2f} dxz {np.ptp(p[:,0]):.2f} {np.ptp(p[:,2]):.2f}")
-(out/'clips.bin').write_bytes(buf); (out/'clips.json').write_text(json.dumps({'bones':BONES,'fps':FPS,'clips':meta},separators=(',',':')))
+import base64; (out/'gerak.json').write_text('[\n'+',\n'.join(json.dumps(base64.b64encode(bytes(buf[i:i+6000])).decode()) for i in range(0,len(buf),6000))+'\n]\n'); (out/'clips.json').write_text(json.dumps({'bones':BONES,'fps':FPS,'clips':meta},separators=(',',':')))
 print(len(buf)/1e6,'MB')

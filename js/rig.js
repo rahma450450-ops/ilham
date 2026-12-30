@@ -7,7 +7,7 @@ import { ACTS } from './acts.js';
 const Q = () => new THREE.Quaternion(), V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), D2R = Math.PI / 180;
 const PAR = [-1, 0, 1, 2, 3, 4, 3, 6, 7, 8, 3, 10, 11, 12, 0, 14, 15, 0, 17, 18], N = BONES.length;
 const OFF = REST.map((r, i) => PAR[i] < 0 ? V(...r) : V(...r).sub(V(...REST[PAR[i]])));
-export const Clips = { data: null, meta: null, fps: 20, async load(url) { const [m, b] = await Promise.all([fetch(url + 'clips.json').then(r => r.json()), fetch(url + 'clips.bin').then(r => r.arrayBuffer())]); this.meta = m.clips; this.fps = m.fps; this.data = new Int16Array(b); } };
+export const Clips = { data: null, meta: null, fps: 20, async load(url) { const [m, b] = await Promise.all([fetch(url + 'clips.json').then(r => r.json()), fetch(url + 'gerak.json').then(r => r.json())]); const U = b.map(x => atob(x)), D = new Uint8Array(U.reduce((n, x) => n + x.length, 0)); let i = 0; for (const x of U) for (let k = 0; k < x.length; k++) D[i++] = x.charCodeAt(k); this.meta = m.clips; this.fps = m.fps; this.data = new Int16Array(D.buffer); } };
 export const hash = (a, b = 0) => { let h = Math.imul((a | 0) ^ 0x9E3779B9, 0x85EBCA6B) ^ Math.imul((b | 0) + 0x7F4A7C15, 0xC2B2AE35); h ^= h >>> 15; h = Math.imul(h, 0x2545F491); h ^= h >>> 13; return (h >>> 0) / 4294967296; };
 const strh = s => { let h = 0; for (const c of s) h = Math.imul(h, 31) + c.charCodeAt(0) | 0; return h; };
 

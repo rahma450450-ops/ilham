@@ -56,6 +56,11 @@
 - [x] Cerita, tokoh, latar, monster, efek, kamera, suara, musik, campuran audio, halaman pemutar.
 - [x] Tes: lompat waktu, sambungan antarbab, jeda, layar penuh HP, dialog terdengar jelas di campuran.
 - [x] Cek akhir: 360 shot tergambar tanpa error, urutan pertarungan dicek per frame.
-- [ ] Terbitkan halaman (artifact privat di claude.ai).
+- [x] Halaman jadi, link privat: https://claude.ai/artifact/HPYZhgZY6h5JUKTJCErEwQ (slug 84b8088c-79f3-4ff5-96dc-341ff8469fbf).
+
+## Lanjutan kalau mau
+- Kirim naskah Epi 3 asli untuk mengisi celah antara Epi 2 dan 4.
+- Naskah Epi 8 (Episode 7 berhenti menggantung).
+- Ganti desain Hin atau suara tokoh bila tidak cocok.
 
 Branch kerja: `claude/inspiring-gates-19emzg`.
