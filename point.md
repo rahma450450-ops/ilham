@@ -25,7 +25,18 @@
 
 **Isi yang direncanakan:** physgun, gravity gun, toolgun, senjata, nuklir, zombie/monster dengan ragdoll, mobil, 3 peta (Padang Konstruk, Kota, Rumah Sakit horor), menu spawn.
 
-**Progres (catatan kerja):**
-- Aset (model, tekstur, suara, animasi mocap) sudah dikompres di `assets/`.
-- Modul `src/`: core, assets, gfx, audio, fx, physics, npc sudah ditulis (belum dites saat catatan ini dibuat).
-- Berikutnya: player, weapons, nuke, car, maps, ui, main, lalu tes dan publish.
+**Status: game selesai versi pertama.** Cara main dan tombol ada di `README.md`, lisensi aset di `LISENSI.md`.
+
+**Yang sudah jadi:**
+- 3 peta: Padang Konstruk, Kota (gedung bisa runtuh), Rumah Sakit (cari 3 sekring, nyalakan genset, kabur dari Si Pucat).
+- Physgun, gravity gun, toolgun (8 alat), pistol, AK-12, shotgun, RPG, remote nuklir.
+- 8 karakter/monster dengan gerakan mocap dan ragdoll, mobil, 35 benda, Serbuan Zombie, siang/senja/malam.
+- Menu, HUD, pengaturan, kontrol sentuh untuk HP.
+
+**Yang sudah dites (browser otomatis, render software):** ketiga peta, pindah peta, semua senjata dan alat utama, nuklir, mobil, ragdoll, serangan semua monster, misi rumah sakit sampai menang, menu di ukuran PC dan HP.
+
+**Yang belum dites:** kelancaran (FPS) di HP/PC asli, suara didengar langsung, dan keseimbangan tingkat kesulitan.
+
+**Struktur kode (`src/`):** `main` (alur), `player`, `weapons`, `npc`, `physics`, `nuke`, `car`, `gfx`, `fx`, `audio`, `ui`, `build`, dan `map_*` (satu file per peta).
+
+**Ide lanjutan:** peta baru, senjata baru, simpan/muat bangunan, main bareng (perlu server).

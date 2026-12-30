@@ -13,7 +13,7 @@ export class Ent {
   get pos() { return this.p1; }
   vel() { const v = this.body.linvel(); return V(v.x, v.y, v.z); }
   mass() { return this.body.mass(); }
-  impulse(j, at) { if (!this.body.isDynamic()) return; at ? this.body.applyImpulseAtPoint(j, at, true) : this.body.applyImpulse(j, true); }
+  impulse(j, at) { if (!this.body.isDynamic()) return; const m = this.body.mass(); if (this.v1 && m > 0) this.v1.addScaledVector(j, 1 / m); at ? this.body.applyImpulseAtPoint(j, at, true) : this.body.applyImpulse(j, true); }
   damage(n, o = {}) { if (this.dead || this.hp === Infinity) return; this.hp -= n; if (this.hp <= 0) this.die?.(o); }
   remove() { if (this.dead) return; this.dead = true; this.onRemove?.(); for (const c of [...G.constraints]) if (c.a === this || c.b === this) c.remove(); G.byBody.delete(this.body.handle); G.ents.delete(this); if (this.obj) { this.obj.removeFromParent(); } G.world.removeRigidBody(this.body); }
 }
