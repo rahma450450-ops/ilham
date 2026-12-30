@@ -39,3 +39,26 @@
 **Langkah berikutnya**
 1. Pasang di game, cek tampilan, suara, dan kontrol; laporkan yang kurang pas.
 2. Ide lanjutan: dump truck untuk angkut tanah, bahan bakar solar, lampu kerja yang benar-benar menerangi.
+
+## 2026-12-30: Addon Senso (gergaji mesin) Sulawesi Selatan
+
+**Permintaan:** addon gergaji mesin Sulawesi Selatan, bisa potong kayu, kayunya bisa tumbang, realistis.
+
+**Status:** versi 1.0.0 jadi. File siap pasang: `dist/Senso_Sulsel_1.26.mcaddon` (terpisah dari ekskavator). Branch: `claude/friendly-faraday-ax9f9w`.
+
+**Keputusan**
+- Nama "Senso" (sebutan pasaran chainsaw). Ciri Sulsel: bar panjang bertulis "Sulawesi Selatan", aksara Lontara, motif sulapa eppa.
+- Dua item: `ilham:senso` (mati) dan `ilham:senso_on` (hidup). Bensin = bar durabilitas, diisi dengan `ilham:jerigen`.
+- Pohon rebah = entitas `ilham:pohon` (potongan 6x6x6 sel) yang berputar di engsel tunggul, lalu diganti blok kayu asli di tanah.
+- Hanya pohon bertajuk alami yang tumbang. Tiang rumah kayu cuma terpotong 1 blok.
+- Semua suara CC0 dari Freesound. Tekstur pohon memakai tekstur bawaan game.
+
+**Kode:** `addon/Senso_BP/scripts/pohon.js` (pindai, rebah, tabrakan), `main.js` (kontrol, bensin, suara), generator di `tools/senso/`. `pose.py` menghitung posisi senso di tangan, dikalibrasi dengan trisula dan perisai vanilla.
+
+**Sudah diuji** di server Bedrock resmi 1.26.71 dengan pemain simulasi: 15 jenis/bentuk pohon, 4 arah rebah, tetangga tidak ikut tumbang, bangunan dan peti aman, jatuh ke air dan jurang, papan, bensin, mode kreatif dan petualang. Jumlah kayu selalu utuh. 1.26.3 dan 1.26.13 diuji sebagian dan lolos (1.26.13 memunculkan peringatan versi blok, tapi tunggul tetap terpasang).
+
+**Belum diuji** (butuh game asli): tampilan dan animasi di tangan, suara, partikel, tombol sentuh, resep, getaran kamera.
+
+**Langkah berikutnya**
+1. Coba di game; laporkan posisi senso di tangan, volume suara, dan kelancaran saat pohon besar tumbang.
+2. Ide lanjutan: helm dan sarung tangan, truk kayu, ekskavator mengangkut kayu.

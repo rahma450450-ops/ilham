@@ -1,0 +1,212 @@
+{
+ "format_version": "1.21.80",
+ "minecraft:block": {
+  "description": {
+   "identifier": "ilham:tunggul",
+   "menu_category": {
+    "category": "none"
+   },
+   "states": {
+    "ilham:jenis": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  },
+  "components": {
+   "minecraft:geometry": "geometry.ilham.tunggul",
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "ilham_kulit_oak",
+     "render_method": "opaque"
+    },
+    "up": {
+     "texture": "ilham_penampang_oak",
+     "render_method": "opaque"
+    }
+   },
+   "minecraft:collision_box": {
+    "origin": [
+     -8,
+     0,
+     -8
+    ],
+    "size": [
+     16,
+     6,
+     16
+    ]
+   },
+   "minecraft:selection_box": {
+    "origin": [
+     -8,
+     0,
+     -8
+    ],
+    "size": [
+     16,
+     6,
+     16
+    ]
+   },
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 1.4
+   },
+   "minecraft:destructible_by_explosion": {
+    "explosion_resistance": 2
+   },
+   "minecraft:flammable": {
+    "catch_chance_modifier": 5,
+    "destroy_chance_modifier": 5
+   },
+   "minecraft:map_color": "#8f7748",
+   "minecraft:light_dampening": 0,
+   "minecraft:loot": "loot_tables/ilham/tunggul.json"
+  },
+  "permutations": [
+   {
+    "condition": "q.block_state('ilham:jenis')==1",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "ilham_kulit_spruce",
+       "render_method": "opaque"
+      },
+      "up": {
+       "texture": "ilham_penampang_spruce",
+       "render_method": "opaque"
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('ilham:jenis')==2",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "ilham_kulit_birch",
+       "render_method": "opaque"
+      },
+      "up": {
+       "texture": "ilham_penampang_birch",
+       "render_method": "opaque"
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('ilham:jenis')==3",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "ilham_kulit_jungle",
+       "render_method": "opaque"
+      },
+      "up": {
+       "texture": "ilham_penampang_jungle",
+       "render_method": "opaque"
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('ilham:jenis')==4",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "ilham_kulit_acacia",
+       "render_method": "opaque"
+      },
+      "up": {
+       "texture": "ilham_penampang_acacia",
+       "render_method": "opaque"
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('ilham:jenis')==5",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "ilham_kulit_dark_oak",
+       "render_method": "opaque"
+      },
+      "up": {
+       "texture": "ilham_penampang_dark_oak",
+       "render_method": "opaque"
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('ilham:jenis')==6",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "ilham_kulit_mangrove",
+       "render_method": "opaque"
+      },
+      "up": {
+       "texture": "ilham_penampang_mangrove",
+       "render_method": "opaque"
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('ilham:jenis')==7",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "ilham_kulit_cherry",
+       "render_method": "opaque"
+      },
+      "up": {
+       "texture": "ilham_penampang_cherry",
+       "render_method": "opaque"
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('ilham:jenis')==8",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "ilham_kulit_pale_oak",
+       "render_method": "opaque"
+      },
+      "up": {
+       "texture": "ilham_penampang_pale_oak",
+       "render_method": "opaque"
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('ilham:jenis')==9",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "ilham_kulit_poplar",
+       "render_method": "opaque"
+      },
+      "up": {
+       "texture": "ilham_penampang_poplar",
+       "render_method": "opaque"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,4 @@
+// dibuat oleh tools/senso/build_packs.py
+export const LOGS = ["oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "poplar"];
+export const LEAVES = {"oak_leaves": [10, 0.28, 0.5, 0.12], "spruce_leaves": [11, 0.22, 0.36, 0.22], "birch_leaves": [12, 0.36, 0.5, 0.24], "jungle_leaves": [13, 0.22, 0.54, 0.08], "acacia_leaves": [14, 0.3, 0.52, 0.12], "dark_oak_leaves": [15, 0.22, 0.46, 0.1], "mangrove_leaves": [16, 0.36, 0.5, 0.16], "cherry_leaves": [17, 0.96, 0.66, 0.8], "pale_oak_leaves": [18, 0.55, 0.58, 0.55], "azalea_leaves": [19, 0.42, 0.54, 0.18], "azalea_leaves_flowered": [20, 0.55, 0.48, 0.42], "red_poplar_leaves": [21, 0.68, 0.17, 0.14], "orange_poplar_leaves": [22, 0.82, 0.42, 0.12], "yellow_poplar_leaves": [23, 0.88, 0.66, 0.2]};
+export const BBM = 1200;

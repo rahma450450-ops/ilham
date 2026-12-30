@@ -1,0 +1,135 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.ilham.pohon.pose": {
+   "loop": true,
+   "bones": {
+    "badan": {
+     "rotation": [
+      0,
+      "-q.body_y_rotation",
+      0
+     ]
+    },
+    "engsel": {
+     "position": [
+      0,
+      "-v.t*16",
+      0
+     ],
+     "rotation": [
+      "v.kx*v.a",
+      0,
+      "v.kz*v.a"
+     ]
+    },
+    "geser": {
+     "position": [
+      "q.property('ilham:ox')*16",
+      "(q.property('ilham:oy')+q.property('ilham:pangkal')*0.375)*16-6",
+      "-q.property('ilham:oz')*16"
+     ],
+     "scale": [
+      1,
+      "q.property('ilham:pangkal')?0.625:1",
+      1
+     ]
+    }
+   }
+  },
+  "animation.ilham.takik.pose": {
+   "loop": true,
+   "bones": {
+    "takik": {
+     "rotation": [
+      "q.property('ilham:tegak')?90:0",
+      "q.property('ilham:yaw')-q.body_y_rotation",
+      0
+     ],
+     "scale": [
+      "q.property('ilham:lebar')*1.02",
+      "1",
+      "math.max(0.01,v.m*q.property('ilham:panjang')*1.02)"
+     ]
+    }
+   }
+  },
+  "animation.ilham.senso.fp": {
+   "loop": true,
+   "bones": {
+    "senso": {
+     "position": [
+      -3.392,
+      8.105,
+      -1.364
+     ],
+     "rotation": [
+      41.876,
+      51.678,
+      -89.842
+     ]
+    },
+    "aksi": {
+     "position": [
+      "v.g*(-1.2*v.datar)+v.n1*(0.02+0.05*v.g)",
+      "v.g*(1.2+0.8*v.datar)+v.n2*(0.03+0.05*v.g)-(1-v.siap)*2",
+      "-v.g*(2.2+0.5*math.sin(q.life_time*210))"
+     ],
+     "rotation": [
+      "v.n2*(0.12+0.3*v.g)-(1-v.datar)*v.g*4",
+      "v.g*v.datar*4*math.sin(q.life_time*150)",
+      "-84*v.g*v.datar+v.n1*(0.15+0.3*v.g)"
+     ]
+    }
+   }
+  },
+  "animation.ilham.senso.tp": {
+   "loop": true,
+   "bones": {
+    "senso": {
+     "position": [
+      1.01,
+      -3.092,
+      -0.999
+     ],
+     "rotation": [
+      30.528,
+      -6.588,
+      -3.718
+     ]
+    },
+    "aksi": {
+     "position": [
+      "v.n1*0.05*v.g",
+      "v.n2*(0.03+0.05*v.g)",
+      "-v.g*(0.8+0.5*math.sin(q.life_time*210))"
+     ],
+     "rotation": [
+      "v.n2*(0.2+0.4*v.g)",
+      "v.g*v.datar*5*math.sin(q.life_time*150)",
+      "-62*v.g*v.datar"
+     ]
+    }
+   }
+  },
+  "animation.ilham.senso.pegang": {
+   "loop": true,
+   "bones": {
+    "rightarm": {
+     "rotation": [
+      "v.is_first_person?0:(-29.31+math.clamp(q.target_x_rotation,-45,45)*0.35-this)",
+      "v.is_first_person?0:(-21.25-this)",
+      "v.is_first_person?0:(0-this)"
+     ]
+    },
+    "leftarm": {
+     "rotation": [
+      "v.is_first_person?0:(-62.2+math.clamp(q.target_x_rotation,-45,45)*0.35-this)",
+      "v.is_first_person?0:(28.5-this)",
+      "v.is_first_person?0:(0-this)"
+     ]
+    }
+   }
+  }
+ }
+}

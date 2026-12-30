@@ -1,0 +1,53 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:attachable": {
+  "description": {
+   "identifier": "ilham:senso_on",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/entity/senso/senso",
+    "r0": "textures/entity/senso/rantai0",
+    "r1": "textures/entity/senso/rantai1",
+    "r2": "textures/entity/senso/rantai2",
+    "r3": "textures/entity/senso/rantai3",
+    "r4": "textures/entity/senso/rantai4"
+   },
+   "geometry": {
+    "default": "geometry.ilham.senso",
+    "rantai": "geometry.ilham.senso.rantai"
+   },
+   "animations": {
+    "fp": "animation.ilham.senso.fp",
+    "tp": "animation.ilham.senso.tp"
+   },
+   "scripts": {
+    "initialize": [
+     "v.g=0;",
+     "v.datar=1;",
+     "v.siap=0;"
+    ],
+    "pre_animation": [
+     "v.dt=math.min(q.delta_time,0.1);",
+     "v.g=v.g+(((q.main_hand_item_use_duration>0.0||c.owning_entity->v.attack_time>0.0)?1:0)-v.g)*(1-math.exp(-9*v.dt));",
+     "v.datar=v.datar+((q.target_x_rotation<42?1:0)-v.datar)*(1-math.exp(-7*v.dt));",
+     "v.siap=v.siap+(1-v.siap)*(1-math.exp(-6*v.dt));",
+     "v.n1=math.sin(q.life_time*2900);v.n2=math.sin(q.life_time*3700+40);"
+    ],
+    "animate": [
+     {
+      "fp": "c.is_first_person"
+     },
+     {
+      "tp": "!c.is_first_person"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.ilham.senso",
+    "controller.render.ilham.senso.rantai"
+   ]
+  }
+ }
+}

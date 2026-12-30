@@ -1,0 +1,42 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "ilham:senso"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "  F",
+   "RPI",
+   "ICI"
+  ],
+  "key": {
+   "F": {
+    "item": "minecraft:flint_and_steel"
+   },
+   "R": {
+    "item": "minecraft:redstone"
+   },
+   "P": {
+    "item": "minecraft:piston"
+   },
+   "I": {
+    "item": "minecraft:iron_ingot"
+   },
+   "C": {
+    "item": "minecraft:coal"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "result": {
+   "item": "ilham:senso",
+   "count": 1
+  }
+ }
+}

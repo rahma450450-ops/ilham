@@ -1,0 +1,9 @@
+item.ilham:senso=Senso (Gergaji Mesin)
+item.ilham:senso_on=Senso (Mesin Hidup)
+item.ilham:jerigen=Jerigen Bensin Campur
+tile.ilham:tunggul.name=Tunggul Kayu
+entity.ilham:pohon.name=Pohon Tumbang
+entity.ilham:takik.name=Takik
+button.ilham.hidup=Tarik Mesin
+button.ilham.gas=Gas
+button.ilham.isi=Isi Bensin

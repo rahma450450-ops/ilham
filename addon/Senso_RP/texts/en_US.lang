@@ -1,0 +1,9 @@
+item.ilham:senso=Senso Chainsaw
+item.ilham:senso_on=Senso Chainsaw (Running)
+item.ilham:jerigen=Fuel Can
+tile.ilham:tunggul.name=Tree Stump
+entity.ilham:pohon.name=Falling Tree
+entity.ilham:takik.name=Saw Cut
+button.ilham.hidup=Start
+button.ilham.gas=Throttle
+button.ilham.isi=Refuel

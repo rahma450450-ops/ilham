@@ -1,0 +1,12 @@
+{
+ "resource_pack_name": "senso",
+ "texture_name": "atlas.items",
+ "texture_data": {
+  "ilham_senso": {
+   "textures": "textures/items/ilham_senso"
+  },
+  "ilham_jerigen": {
+   "textures": "textures/items/ilham_jerigen"
+  }
+ }
+}

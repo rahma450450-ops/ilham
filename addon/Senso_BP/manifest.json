@@ -1,0 +1,54 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "Senso Sulawesi Selatan [BP]",
+  "description": "Senso (gergaji mesin) khas Sulawesi Selatan: potong kayu, pohon benar-benar tumbang. Bedrock 1.26+",
+  "uuid": "3e8a5b1c-d6f2-47a9-b3c4-0f7e2d918303",
+  "version": [
+   1,
+   0,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   26,
+   0
+  ]
+ },
+ "modules": [
+  {
+   "type": "data",
+   "uuid": "94c0d7e6-2b5a-4f13-a8d9-c1e6b35f7404",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "script",
+   "language": "javascript",
+   "entry": "scripts/main.js",
+   "uuid": "f60b3a9d-85e7-4c21-9d4f-28a7c5e01505",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  }
+ ],
+ "dependencies": [
+  {
+   "uuid": "7d1f6a30-4c1e-4b8e-9a51-51c0a7e2d101",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "module_name": "@minecraft/server",
+   "version": "2.5.0"
+  }
+ ]
+}

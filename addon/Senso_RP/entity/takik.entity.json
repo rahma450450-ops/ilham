@@ -1,0 +1,35 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "ilham:takik",
+   "materials": {
+    "default": "entity"
+   },
+   "textures": {
+    "default": "textures/entity/senso/takik"
+   },
+   "geometry": {
+    "default": "geometry.ilham.takik"
+   },
+   "scripts": {
+    "should_update_bones_and_effects_offscreen": true,
+    "initialize": [
+     "v.m=0;"
+    ],
+    "pre_animation": [
+     "v.m=v.m+(q.property('ilham:maju')-v.m)*(1-math.exp(-14*math.min(q.delta_time,0.1)));"
+    ],
+    "animate": [
+     "pose"
+    ]
+   },
+   "animations": {
+    "pose": "animation.ilham.takik.pose"
+   },
+   "render_controllers": [
+    "controller.render.ilham.takik"
+   ]
+  }
+ }
+}

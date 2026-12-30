@@ -1,0 +1,32 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "ilham:jerigen_arang"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "I ",
+   "CC"
+  ],
+  "key": {
+   "I": {
+    "item": "minecraft:iron_ingot"
+   },
+   "C": {
+    "item": "minecraft:charcoal"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "result": {
+   "item": "ilham:jerigen",
+   "count": 2
+  }
+ }
+}

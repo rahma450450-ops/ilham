@@ -1,0 +1,88 @@
+{
+ "format_version": "1.21.80",
+ "minecraft:entity": {
+  "description": {
+   "identifier": "ilham:takik",
+   "is_spawnable": false,
+   "is_summonable": true,
+   "properties": {
+    "ilham:yaw": {
+     "type": "int",
+     "range": [
+      -180,
+      270
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "ilham:tegak": {
+     "type": "bool",
+     "default": false,
+     "client_sync": true
+    },
+    "ilham:lebar": {
+     "type": "int",
+     "range": [
+      1,
+      4
+     ],
+     "default": 1,
+     "client_sync": true
+    },
+    "ilham:panjang": {
+     "type": "int",
+     "range": [
+      1,
+      4
+     ],
+     "default": 1,
+     "client_sync": true
+    },
+    "ilham:maju": {
+     "type": "float",
+     "range": [
+      0.0,
+      1.0
+     ],
+     "default": 0.0,
+     "client_sync": true
+    }
+   }
+  },
+  "components": {
+   "minecraft:type_family": {
+    "family": [
+     "ilham_senso",
+     "inanimate"
+    ]
+   },
+   "minecraft:collision_box": {
+    "width": 0.0,
+    "height": 0.0
+   },
+   "minecraft:physics": {
+    "has_gravity": false,
+    "has_collision": false
+   },
+   "minecraft:health": {
+    "value": 1,
+    "max": 1
+   },
+   "minecraft:damage_sensor": {
+    "triggers": [
+     {
+      "cause": "all",
+      "deals_damage": "no"
+     }
+    ]
+   },
+   "minecraft:pushable": {
+    "is_pushable": false,
+    "is_pushable_by_piston": false
+   },
+   "minecraft:knockback_resistance": {
+    "value": 1.0
+   }
+  }
+ }
+}

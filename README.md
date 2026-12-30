@@ -37,3 +37,26 @@ python3 tools/build_sounds.py <folder mp3 Freesound, nama file = nomor id>
 python3 tools/pack.py           # .mcaddon
 ```
 Sumber suara dan tekstur: [`addon/CREDITS.md`](addon/CREDITS.md).
+
+---
+
+# Addon Senso (Gergaji Mesin) Sulawesi Selatan
+
+File siap pasang: `dist/Senso_Sulsel_1.26.mcaddon` (Minecraft Bedrock 1.26+, tanpa fitur eksperimental). Terpisah dari addon ekskavator.
+
+![Senso](docs/senso.jpg)
+![Pohon tumbang](docs/senso_tumbang.jpg)
+
+| Aksi | Cara |
+|---|---|
+| Hidupkan mesin | Pegang Senso, tekan **pakai** (tombol "Tarik Mesin" di HP) |
+| Gas / potong | Tahan **pakai**, atau tahan tombol hancurkan |
+| Tebang pohon | Arahkan ke batang; pohon rebah ke arah pandanganmu |
+| Potong kayu rebah | Tahan gas pada batang: 1 blok kayu per potongan |
+| Belah papan | **Jongkok** + gas pada kayu rebah: 5 papan |
+| Matikan | Jongkok + pakai ke arah kosong, atau ganti item |
+| Isi bensin | Pegang Jerigen Bensin, tekan pakai |
+
+Resep Senso (`F` pemantik, `R` redstone, `P` piston, `I` besi, `C` batu bara): `__F` / `RPI` / `ICI`. Jerigen (2 buah): 1 besi di atas 2 batu bara atau arang.
+
+Bangun ulang: `python3 tools/senso/build_model.py`, `build_packs.py`, `build_sounds.py <folder mp3>`, lalu `pack.py`. Ikon item dan ikon pack dibuat dari render model dan tidak ikut dibangun ulang.

@@ -1,0 +1,32 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "Senso Sulawesi Selatan [RP]",
+  "description": "Senso (gergaji mesin) khas Sulawesi Selatan: potong kayu, pohon benar-benar tumbang. Bedrock 1.26+",
+  "uuid": "7d1f6a30-4c1e-4b8e-9a51-51c0a7e2d101",
+  "version": [
+   1,
+   0,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   26,
+   0
+  ]
+ },
+ "modules": [
+  {
+   "type": "resources",
+   "uuid": "b2c9e7f4-18a3-4d6c-8f0e-6a3d9c47e202",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  }
+ ],
+ "capabilities": [
+  "pbr"
+ ]
+}

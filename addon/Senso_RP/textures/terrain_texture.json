@@ -1,0 +1,68 @@
+{
+ "resource_pack_name": "senso",
+ "texture_name": "atlas.terrain",
+ "padding": 8,
+ "num_mip_levels": 4,
+ "texture_data": {
+  "ilham_kulit_oak": {
+   "textures": "textures/blocks/log_oak"
+  },
+  "ilham_kulit_spruce": {
+   "textures": "textures/blocks/log_spruce"
+  },
+  "ilham_kulit_birch": {
+   "textures": "textures/blocks/log_birch"
+  },
+  "ilham_kulit_jungle": {
+   "textures": "textures/blocks/log_jungle"
+  },
+  "ilham_kulit_acacia": {
+   "textures": "textures/blocks/log_acacia"
+  },
+  "ilham_kulit_dark_oak": {
+   "textures": "textures/blocks/log_big_oak"
+  },
+  "ilham_kulit_mangrove": {
+   "textures": "textures/blocks/mangrove_log_side"
+  },
+  "ilham_kulit_cherry": {
+   "textures": "textures/blocks/cherry_log_side"
+  },
+  "ilham_kulit_pale_oak": {
+   "textures": "textures/blocks/pale_oak_log_side"
+  },
+  "ilham_kulit_poplar": {
+   "textures": "textures/blocks/poplar_log_side"
+  },
+  "ilham_penampang_oak": {
+   "textures": "textures/blocks/log_oak_top"
+  },
+  "ilham_penampang_spruce": {
+   "textures": "textures/blocks/log_spruce_top"
+  },
+  "ilham_penampang_birch": {
+   "textures": "textures/blocks/log_birch_top"
+  },
+  "ilham_penampang_jungle": {
+   "textures": "textures/blocks/log_jungle_top"
+  },
+  "ilham_penampang_acacia": {
+   "textures": "textures/blocks/log_acacia_top"
+  },
+  "ilham_penampang_dark_oak": {
+   "textures": "textures/blocks/log_big_oak_top"
+  },
+  "ilham_penampang_mangrove": {
+   "textures": "textures/blocks/mangrove_log_top"
+  },
+  "ilham_penampang_cherry": {
+   "textures": "textures/blocks/cherry_log_top"
+  },
+  "ilham_penampang_pale_oak": {
+   "textures": "textures/blocks/pale_oak_log_top"
+  },
+  "ilham_penampang_poplar": {
+   "textures": "textures/blocks/poplar_log_top"
+  }
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.ilham.takik": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ]
+  },
+  "controller.render.ilham.senso": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ]
+  },
+  "controller.render.ilham.senso.rantai": {
+   "arrays": {
+    "textures": {
+     "Array.r": [
+      "Texture.r0",
+      "Texture.r1",
+      "Texture.r2",
+      "Texture.r3",
+      "Texture.r4"
+     ]
+    }
+   },
+   "geometry": "Geometry.rantai",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Array.r[v.g>0.12?1+math.mod(math.floor(q.life_time*26),4):0]"
+   ]
+  }
+ }
+}

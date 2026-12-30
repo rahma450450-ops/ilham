@@ -1,0 +1,223 @@
+{
+ "format_version": "1.21.80",
+ "minecraft:entity": {
+  "description": {
+   "identifier": "ilham:pohon",
+   "is_spawnable": false,
+   "is_summonable": true,
+   "properties": {
+    "ilham:b0": {
+     "type": "int",
+     "range": [
+      0,
+      262143
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "ilham:b1": {
+     "type": "int",
+     "range": [
+      0,
+      262143
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "ilham:b2": {
+     "type": "int",
+     "range": [
+      0,
+      262143
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "ilham:b3": {
+     "type": "int",
+     "range": [
+      0,
+      262143
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "ilham:b4": {
+     "type": "int",
+     "range": [
+      0,
+      262143
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "ilham:b5": {
+     "type": "int",
+     "range": [
+      0,
+      262143
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "ilham:b6": {
+     "type": "int",
+     "range": [
+      0,
+      262143
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "ilham:b7": {
+     "type": "int",
+     "range": [
+      0,
+      262143
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "ilham:b8": {
+     "type": "int",
+     "range": [
+      0,
+      262143
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "ilham:b9": {
+     "type": "int",
+     "range": [
+      0,
+      262143
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "ilham:b10": {
+     "type": "int",
+     "range": [
+      0,
+      262143
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "ilham:b11": {
+     "type": "int",
+     "range": [
+      0,
+      262143
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "ilham:ox": {
+     "type": "int",
+     "range": [
+      -64,
+      64
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "ilham:oy": {
+     "type": "int",
+     "range": [
+      -64,
+      64
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "ilham:oz": {
+     "type": "int",
+     "range": [
+      -64,
+      64
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "ilham:jenis": {
+     "type": "int",
+     "range": [
+      0,
+      24
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "ilham:arah": {
+     "type": "int",
+     "range": [
+      0,
+      3
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "ilham:pangkal": {
+     "type": "bool",
+     "default": false,
+     "client_sync": true
+    },
+    "ilham:sudut": {
+     "type": "float",
+     "range": [
+      0.0,
+      130.0
+     ],
+     "default": 0.0,
+     "client_sync": true
+    },
+    "ilham:turun": {
+     "type": "float",
+     "range": [
+      0.0,
+      64.0
+     ],
+     "default": 0.0,
+     "client_sync": true
+    }
+   }
+  },
+  "components": {
+   "minecraft:type_family": {
+    "family": [
+     "ilham_senso",
+     "inanimate"
+    ]
+   },
+   "minecraft:collision_box": {
+    "width": 0.0,
+    "height": 0.0
+   },
+   "minecraft:physics": {
+    "has_gravity": false,
+    "has_collision": false
+   },
+   "minecraft:health": {
+    "value": 1,
+    "max": 1
+   },
+   "minecraft:damage_sensor": {
+    "triggers": [
+     {
+      "cause": "all",
+      "deals_damage": "no"
+     }
+    ]
+   },
+   "minecraft:pushable": {
+    "is_pushable": false,
+    "is_pushable_by_piston": false
+   },
+   "minecraft:knockback_resistance": {
+    "value": 1.0
+   }
+  }
+ }
+}

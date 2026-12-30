@@ -1,0 +1,95 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "ilham:pohon",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "l0": "textures/blocks/log_oak",
+    "l1": "textures/blocks/log_spruce",
+    "l2": "textures/blocks/log_birch",
+    "l3": "textures/blocks/log_jungle",
+    "l4": "textures/blocks/log_acacia",
+    "l5": "textures/blocks/log_big_oak",
+    "l6": "textures/blocks/mangrove_log_side",
+    "l7": "textures/blocks/cherry_log_side",
+    "l8": "textures/blocks/pale_oak_log_side",
+    "l9": "textures/blocks/poplar_log_side",
+    "t0": "textures/blocks/log_oak_top",
+    "t1": "textures/blocks/log_spruce_top",
+    "t2": "textures/blocks/log_birch_top",
+    "t3": "textures/blocks/log_jungle_top",
+    "t4": "textures/blocks/log_acacia_top",
+    "t5": "textures/blocks/log_big_oak_top",
+    "t6": "textures/blocks/mangrove_log_top",
+    "t7": "textures/blocks/cherry_log_top",
+    "t8": "textures/blocks/pale_oak_log_top",
+    "t9": "textures/blocks/poplar_log_top",
+    "d0": "textures/blocks/leaves_oak_carried",
+    "d1": "textures/blocks/leaves_spruce_carried",
+    "d2": "textures/blocks/leaves_birch_carried",
+    "d3": "textures/blocks/leaves_jungle_carried",
+    "d4": "textures/blocks/leaves_acacia_carried",
+    "d5": "textures/blocks/leaves_big_oak_carried",
+    "d6": "textures/blocks/mangrove_leaves_carried",
+    "d7": "textures/blocks/cherry_leaves",
+    "d8": "textures/blocks/pale_oak_leaves",
+    "d9": "textures/blocks/azalea_leaves",
+    "d10": "textures/blocks/azalea_leaves_flowers",
+    "d11": "textures/blocks/red_poplar_leaves",
+    "d12": "textures/blocks/orange_poplar_leaves",
+    "d13": "textures/blocks/yellow_poplar_leaves"
+   },
+   "geometry": {
+    "sisi": "geometry.ilham.pohon.sisi",
+    "ujung": "geometry.ilham.pohon.ujung",
+    "daun": "geometry.ilham.pohon.daun"
+   },
+   "scripts": {
+    "should_update_bones_and_effects_offscreen": true,
+    "initialize": [
+     "v.a=q.property('ilham:sudut');",
+     "v.t=q.property('ilham:turun');"
+    ],
+    "pre_animation": [
+     "v.f=1-math.exp(-16*math.min(q.delta_time,0.1));",
+     "v.a=v.a+(q.property('ilham:sudut')-v.a)*v.f;",
+     "v.t=v.t+(q.property('ilham:turun')-v.t)*v.f;",
+     "v.kx=q.property('ilham:arah')==2?1:(q.property('ilham:arah')==3?-1:0);",
+     "v.kz=q.property('ilham:arah')==0?1:(q.property('ilham:arah')==1?-1:0);",
+     "v.b0=q.property('ilham:b0');",
+     "v.b1=q.property('ilham:b1');",
+     "v.b2=q.property('ilham:b2');",
+     "v.b3=q.property('ilham:b3');",
+     "v.b4=q.property('ilham:b4');",
+     "v.b5=q.property('ilham:b5');",
+     "v.b6=q.property('ilham:b6');",
+     "v.b7=q.property('ilham:b7');",
+     "v.b8=q.property('ilham:b8');",
+     "v.b9=q.property('ilham:b9');",
+     "v.b10=q.property('ilham:b10');",
+     "v.b11=q.property('ilham:b11');"
+    ],
+    "animate": [
+     "pose"
+    ]
+   },
+   "animations": {
+    "pose": "animation.ilham.pohon.pose"
+   },
+   "render_controllers": [
+    {
+     "controller.render.ilham.pohon.sisi": "q.property('ilham:jenis')<10"
+    },
+    {
+     "controller.render.ilham.pohon.ujung": "q.property('ilham:jenis')<10"
+    },
+    {
+     "controller.render.ilham.pohon.daun": "q.property('ilham:jenis')>=10"
+    }
+   ]
+  }
+ }
+}
