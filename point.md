@@ -59,6 +59,8 @@
 - [x] Halaman jadi, link privat: https://claude.ai/artifact/HPYZhgZY6h5JUKTJCErEwQ (slug 84b8088c-79f3-4ff5-96dc-341ff8469fbf).
 
 ## Lanjutan kalau mau
+- Permintaan awal dan pesan "Jgan pake Gitu lu bikin karakter nya aja pake kode" terkirim dua kali dengan isi sama; sudah dikerjakan (semua tokoh dibentuk dari kode, bukan model jadi). Kalau maksudnya justru tokoh dari kode itu jelek, langkah berikutnya: ganti ke model jadi yang lisensinya bebas.
+- Belum dites di HP/kartu grafis sungguhan; kualitas gambar turun otomatis kalau berat.
 - Kirim naskah Epi 3 asli untuk mengisi celah antara Epi 2 dan 4.
 - Naskah Epi 8 (Episode 7 berhenti menggantung).
 - Ganti desain Hin atau suara tokoh bila tidak cocok.
