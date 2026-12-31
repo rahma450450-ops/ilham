@@ -619,3 +619,24 @@
 - Yang diminta: fokus ke **visual kekuatan** (jurus, aura, petir, api, es, gravitasi) yang digambar/disimulasikan sendiri lewat kode.
 - **Durasi per episode 5 menit** (Ep 9, 10, 11 diulang).
 - Tetap berlaku: gerakan mocap mulus, yang jatuh diam, monster tidak hilang, SFX rekaman asli tidak berulang, tanpa musik, tanpa narator, 2D.
+
+### Sesi 41 – Ep 9, 10, 11 versi "visual kekuatan" (31 Des 2026)
+**Status**
+- **Ep 9**: selesai, 4:55, sudah dikirim (`ElementalSkill_M3E09_v2.mp4`).
+- **Ep 10**: selesai dirender, 4:50, 84 adegan, SFX tidak ada yang berulang dalam 20 detik.
+- **Ep 11**: naskah adegan selesai (`ep11.js`, 72 adegan, 4:52). Tahap: simulasi efek → render → kirim.
+
+**Keputusan gaya**
+- Tanpa AI gambar/video. Semua gambar dan efek dari kode: simulasi fluida (api, es, listrik, gravitasi, energi gelap), petir, naga energi, retakan menyala, kristal es, meriam hitam.
+- Alpha Wolf digambar ulang: bulu berlapis, surai, taring, cakar. Saat dibajak Ordo warnanya menghitam dan muncul segitiga merah di dahi.
+- Tiga sosok Ordo: jubah putih, tudung, mata merah, lambang segitiga merah.
+- Dialog masih teks di layar (belum ada pengisi suara), tanpa musik.
+- Adegan tambahan di luar naskah untuk mengisi 5 menit. Ep 11: Benteng Kristal Kaito, api Rito lawan napas beku, Ifghen menghindari cakar, Tinju Naga Obsidian Renji, Tekanan Segitiga Merah.
+
+**Mesin (folder `anime/`, dikirim sebagai ZIP)**
+- `ep9.js`, `ep10.js`, `ep11.js` = daftar adegan. `laga.js` dan `alat.js` = alat bantu adegan. `kuat.js` = gambar jurus. `flu.js` + `py/simd.py` = simulasi efek. `chars.js` = karakter. `alpha.js` + `wolf.js` = serigala. `audio2.py` = pemilih SFX.
+- Urutan kerja: `bash flu.sh 11` → `bash sheet.sh 11 0 20 cek.jpg` → `node cek.js 11` → `bash render.sh 11`.
+- Kalau waktu, kamera, atau nomor adegan berubah, `flu.sh` untuk adegan itu harus diulang.
+- Render ulang sebagian: `bash render.sh 11 5 6 7`.
+
+**Lanjutan**: Ep 12 = perang lawan pasukan inti Ordo Utama (tiga jubah putih, Alpha Wolf bajakan).
