@@ -613,3 +613,9 @@
 - Urutan per episode: `mkN.py` → `art.py jN.json` → `bust.py` → `fg2.py` (lihat koordinat) → isi `mouth.json` → `lips.py`; `pose.js N` → `repaint.py N` → `warp.py N`; lalu `bash render.sh N`.
 - Berikutnya: Episode 10, lalu Episode 11.
 - **Episode 10 SELESAI & terkirim** (117,7 dtk, 3531 frame, -16,5 LUFS). Tokoh tidak lagi muncul mendadak di awal close-up (Ep 9 & 10 dirender ulang bagian itu). Prompt serigala diperbaiki (tag `wolf, animal focus`) sehingga Alpha Wolf bagus.
+
+### Sesi 40 – arahan baru dari kamu (mengganti arahan gambar di Sesi 39)
+- "kok pake ai genarator image/vidio, gua mau visual kekuatan, bukan kek gini" → **JANGAN pakai AI generator gambar/video lagi.** Semua gambar AI (potret, ilustrasi, latar, lembar pose, tekstur efek) tidak dipakai lagi.
+- Yang diminta: fokus ke **visual kekuatan** (jurus, aura, petir, api, es, gravitasi) yang digambar/disimulasikan sendiri lewat kode.
+- **Durasi per episode 5 menit** (Ep 9, 10, 11 diulang).
+- Tetap berlaku: gerakan mocap mulus, yang jatuh diam, monster tidak hilang, SFX rekaman asli tidak berulang, tanpa musik, tanpa narator, 2D.
