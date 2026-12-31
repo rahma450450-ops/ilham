@@ -612,3 +612,4 @@
 - Efek (`vxprep.py`): petir/tebasan/es dua warna biru-putih, debu salju putih. Benda batu/es dipotong `prop.py`.
 - Urutan per episode: `mkN.py` → `art.py jN.json` → `bust.py` → `fg2.py` (lihat koordinat) → isi `mouth.json` → `lips.py`; `pose.js N` → `repaint.py N` → `warp.py N`; lalu `bash render.sh N`.
 - Berikutnya: Episode 10, lalu Episode 11.
+- **Episode 10 SELESAI & terkirim** (117,7 dtk, 3531 frame, -16,5 LUFS). Tokoh tidak lagi muncul mendadak di awal close-up (Ep 9 & 10 dirender ulang bagian itu). Prompt serigala diperbaiki (tag `wolf, animal focus`) sehingga Alpha Wolf bagus.
