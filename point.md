@@ -600,3 +600,10 @@
 1. Klik instal di kartu tersebut.
 2. Mulai sesi baru kalau plugin belum muncul di sesi ini.
 3. Repo `ilham` masih kosong (hanya `README.md`), jadi rekomendasi plugin baru berguna setelah ada kode.
+
+### Sesi 39 – catatan proses (jam 02:15 UTC)
+- Ep 9: semua potret, ilustrasi penuh, latar, dan 49 lembar pose laga sudah dilukis; pedang sekarang digambar terpisah supaya lurus dan menempel di tangan (kalau ikut dilukis, pedangnya meliuk/dobel).
+- Bug panel "PERINGATAN DARURAT" yang bocor ke adegan berikutnya sudah dibetulkan (`E.panel(...)()`).
+- Potret Yuna dan Kaito yang sempat dipakai dua kali diganti gambar baru supaya tidak berulang.
+- Kamera laga Ep 9/10/11 didekatkan (`zm` di film.js); Rito dan Katsu yang rebah di Ep 11 dipisah supaya tidak tembus badan.
+- Sisa: tekstur efek → lukis ulang Kaito/Katsu tanpa pedang → mulut & kedip → render Ep 9 → art + render Ep 10 → Ep 11.
