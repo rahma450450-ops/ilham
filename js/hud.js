@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { SERVES, tuned } from './match.js';
+import { POWERS } from './powers.js';
+import { SERVES, powerOf, tuned } from './match.js';
 export const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
 const V = new THREE.Vector3();
 export class Hud {
@@ -43,7 +44,7 @@ export class Hud {
   serveUI(on, g) {
     this.svE?.remove(); this.svE = null; this.r.classList.toggle('sving', !!on); if (!on) return; this.act.textContent = 'TAHAN'; this.act.classList.remove('hot'); this.aok = undefined; this.one('svE', 'sv play', e => { const t = el('div', 't'); t.append(el('span', '', 'Tahan lalu lepas di zona hijau'), el('b')); const m = el('div', 'm'); m.append(el('i'), el('u')); const o = el('div', 'o'); SERVES.forEach((s, i) => { const b = el('button', '', s.name.replace('Servis ', '')); b.append(el('small', '', s.tag)); b.onclick = ev => { ev.stopPropagation(); g.pickServe(i); b.blur(); }; o.append(b); }); const r = el('button', '', 'Acak'); r.append(el('small', '', 'Kejutan')); r.onclick = () => { g.pickServe(Math.floor(Math.random() * SERVES.length)); r.blur(); }; o.append(r); if (g.M?.cfg.sky) o.replaceChildren(...[...o.children].filter((b, i) => i === 4 || i === 5)); e.append(t, m, o); for (const n of ['pointerdown', 'mousedown']) e.addEventListener(n, v => v.stopPropagation()); }); this.svB = this.svE.querySelector('.t b'); this.svT = this.svE.querySelector('.t span'); this.svU = this.svE.querySelector('.m u'); this.svI = this.svE.querySelector('.m i'); this.servePick(g.servePick, g);
   }
-  servePick(i, g) { const lv = this.lv || 1; if (!this.svE) return; { const B = [...this.svE.querySelectorAll('.o button')]; B.forEach((b, k) => b.classList.toggle('on', k === (g?.M?.cfg.sky ? i - 4 : i))); } const s = tuned(SERVES[i], lv), w = s.tol * .55; const l = s.jump ? .04 : s.ideal - w; this.svI.style.left = l * 100 + '%'; this.svI.style.width = (Math.min(1, s.ideal + w) - l) * 100 + '%'; this.svT.textContent = s.rule; }
+  servePick(i, g) { const lv = this.lv || 1; if (!this.svE) return; { const B = [...this.svE.querySelectorAll('.o button')]; B.forEach((b, k) => b.classList.toggle('on', k === (g?.M?.cfg.sky ? i - 4 : i))); } SERVES.forEach((v, j) => { const e = this.svE?.querySelectorAll('.o button')[j]?.querySelector('small'), k = powerOf(v); if (e) e.textContent = k && g.save.set[POWERS[k].key] ? POWERS[k].tag : v.tag; }); const s = tuned(SERVES[i], lv), w = s.tol * .55; const l = s.jump ? .04 : s.ideal - w; this.svI.style.left = l * 100 + '%'; this.svI.style.width = (Math.min(1, s.ideal + w) - l) * 100 + '%'; this.svT.textContent = s.rule; }
   meter(p, s, d, ch) { if (!this.svE) return; this.svU.style.width = p * 100 + '%'; this.svB.textContent = s.jump ? `${Math.round((s.v0 + s.v1 * p) * 3.6)} km/j` : `${Math.round(p * 100)}%`; }
   /** seconds left to serve */
   clock(n, s) { if (this.svE) this.svT.textContent = n > 4 ? s.rule : `Servis dalam ${n} detik`; }

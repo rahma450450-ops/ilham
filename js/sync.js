@@ -70,7 +70,7 @@ export class HostSync {
     else if (m.k === 'p') { const c = M.contact; if (m.tip && c && c.p === p && c.kind === 'spike') c.style = C.tip; M.press(p, num(m.t, 0, 1e7, M.now)); }
     else if (m.k === 'r') M.release(p); else if (m.k === 'sh') M.shove(p); else if (m.k === 'st') k.setPick = g.players[num(m.i, 0, 13, 0) | 0] || null;
     else if (m.k === 'ft' && M.server === p) M.tooLate();
-    else if (m.k === 'sv' && M.state === 'aim' && M.server === p) { const s = Math.sign(M.sgn(p.team)); M.serve({ type: SERVES[num(m.y, M.cfg.sky ? 4 : 0, 5, 4) | 0], lv: num(m.l, 1, 10, 1) | 0, power: num(m.w, .03, 1, .5), dir: num(m.d, -1, 1), aim: V(num(m.ax, -4.25, 4.25), 0, -s * clamp(-s * num(m.az, -9, 9), 1.2, 8.75)) }); }
+    else if (m.k === 'sv' && M.state === 'aim' && M.server === p) { const s = Math.sign(M.sgn(p.team)); M.serve({ type: SERVES[num(m.y, M.cfg.sky ? 4 : 0, 5, 4) | 0], lv: num(m.l, 1, 10, 1) | 0, skin: m.q === 1, power: num(m.w, .03, 1, .5), dir: num(m.d, -1, 1), aim: V(num(m.ax, -4.25, 4.25), 0, -s * clamp(-s * num(m.az, -9, 9), 1.2, 8.75)) }); }
   }
 }
 // ---------- guest ----------
@@ -82,7 +82,7 @@ export class Remote extends Match {
   release() { if (this.user.ctl.holdT === null) return; this.user.ctl.holdT = null; this.net.send({ k: 'r' }); }
   shove() { const u = this.user; if (this.state !== 'rally' || u.jump || !this.court[0].some(p => p !== u && Math.hypot(p.x - u.x, p.z - u.z) < 1.5)) return false; this.net.send({ k: 'sh' }); return true; }
   tooLate() { this.waiting = true; this.net.send({ k: 'ft' }); }
-  serve({ type, power, dir, aim, lv }) { const s = this.net.d.s; this.waiting = true; this.net.send({ k: 'sv', l: lv, y: SERVES.indexOf(type), w: r4(power), d: r4(dir), ax: r4(aim.x * s), az: r4(aim.z * s) }); }
+  serve({ type, power, dir, aim, lv, skin }) { const s = this.net.d.s; this.waiting = true; this.net.send({ k: 'sv', l: lv, q: skin ? 1 : 0, y: SERVES.indexOf(type), w: r4(power), d: r4(dir), ax: r4(aim.x * s), az: r4(aim.z * s) }); }
   get setPick() { return this.user.ctl.setPick; } set setPick(p) { this.user.ctl.setPick = p; if (p) this.net.send({ k: 'st', i: this.net.d.i(this.players.indexOf(p)) }); }
 }
 export class GuestSync {

@@ -84,6 +84,14 @@ Permintaan: "Tambahin Skybal super 30m-70m, sfx petir".
 - Petir dan kilat di tiga saat: bola dipukul, dekat puncak, dan saat turun. Suara `thunder-crack`, `thunder-roll`, `thunder-clap` dari earshot (MIT). Kode: `storm()` di `js/game.js`, `bolt()` di `js/fx.js`, `SUP_MIN/SUP_MAX` di `js/match.js`.
 - APK versi 1.1. Untuk mabar semua HP harus memakai versi yang sama (`VER = 2` di `js/room.js`).
 
+## Skin kekuatan servis, versi 1.3 (2026-12-31)
+Permintaan: jump serve dengan naga yang melesat, Skyball basic dengan aura dan palu besar 100 m yang menghantam lapangan sampai layar bergetar, float serve dengan tangan raksasa seperti pukulan Saitama ke Genos.
+- **Jump Serve**: naga merah melilit pemain lalu melesat membawa bola. **Jump Float**: naga biru.
+- **Skyball**: palu 100 m jatuh, layar bergetar, lapangan retak (retaknya hilang sendiri). **Super Skyball** tetap petir.
+- **Float Serve**: tinju raksasa berhenti di net dengan ledakan angin, rambut pemain ikut tertiup.
+- Semua server dengan skin punya aura api. Menu baru **Skin Kekuatan** untuk menyalakan/mematikan tiap skin. Hanya tampilan, arah dan kencang bola tidak berubah. Lawan komputer kadang ikut memakai (22%).
+- Kode: `js/powers.js` (model dan gerak), `powerOf()` di `js/match.js`, kamera `dragonShots/fistShot/hammerShot` di `js/game.js`, pengaturan `pDragon/pHammer/pFist` di `js/teams.js`. Mabar: semua HP harus versi 1.3 (`VER = 4`).
+
 ## Jadi game Volleyball biasa, versi 1.2 (2026-12-31)
 Permintaan: game volleyball normal, tidak ada ukuran tinggi skyball, kata "skyball" hanya di servis, jump serve yang kencangnya bisa diatur dengan lompat dan pukul manual, pemain Lv1 bisa belok keluar, tiap servis punya aturan, smash bisa lompat tinggi, teks + suara KEREN / BAGUS / IMMORTAL BOS.
 - **Nama**: Volleyball. Kata Skyball hanya ada di dua servis: SKYBALL dan SUPER SKYBALL. Angka tinggi, tiang ukur, dan tantangan tinggi dihapus. Arena Skyball jadi **Arena Senja**, semua servis bisa dipakai. Komputer lebih jarang memakai skyball.
