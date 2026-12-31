@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="app">SKYBALL</string>
+  <string name="app">Volleyball</string>
   <color name="bg">#0d1b2a</color>
   <style name="App" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
     <item name="android:windowBackground">@color/bg</item>

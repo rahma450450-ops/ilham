@@ -4,7 +4,7 @@ import { VENUES } from './world.js';
 import { save, persist, myTeam, OPP, MY, CHARS, POSN, clone } from './teams.js';
 import { HostSync, GuestSync } from './sync.js';
 import { sfx } from './audio.js';
-export const VER = 2, MAX = 6;
+export const VER = 3, MAX = 6;
 const L = () => window.SkyLan, str = (s, n, d) => (typeof s === 'string' && s.replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e]/g, '').trim().slice(0, n)) || d, hex = (s, d) => /^#[0-9a-f]{6}$/i.test(s) ? s : d, num = (v, a, b, d) => typeof v === 'number' && isFinite(v) ? Math.min(b, Math.max(a, v)) : d;
 /** a team that came in over the network, reduced to known and harmless values */
 export function cleanTeam(t) {
@@ -76,7 +76,7 @@ export class Room {
     const U = this.app.ui, l = this.lob, H = this.role === 'host', rs = this.rosters(), me = l.mem.find(m => m.id === (H ? 0 : this.id)); if (!me) return; const y = this.sc?.isConnected ? this.sc.scrollTop : 0;
     const col = t => { const c = el('div', 'tm'), n = l.mem.filter(m => m.t === t).length; c.style.setProperty('--k', rs[t].c1); c.append(el('h3', '', rs[t].name), el('small', '', n ? n + ' orang, sisanya komputer' : 'Semua komputer')); rs[t].roster.forEach((p, s) => { const m = l.mem.find(m => m.t === t && m.s === s), b = U.btn('', () => H ? this.seat(0, 0, s) : this.tx({ k: 'seat', t, s }), m === me ? 'on' : m ? 'tk' : ''); b.append(el('span', '', m ? m.nick : p.name), el('small', '', POSN[p.pos])); b.disabled = !!m || H && t === 1; c.append(b); }); return c; };
     const g = el('div', 'tms'); g.append(col(0), col(1)); const body = [g];
-    if (H) { let ip = ''; try { ip = L().ips(); } catch { } const V = { kampung: 'Kampung', taman: 'Taman', kota: 'Kota', stadion: 'Stadion', langit: 'Arena Skyball' }; body.unshift(el('p', 'er ok', l.mem.length > 1 ? `${l.mem.length} dari ${MAX} pemain di ruang.` : 'Menunggu teman. Mereka buka Mabar di HP masing-masing.' + (ip ? ' Alamat manual: ' + ip : '')));
+    if (H) { let ip = ''; try { ip = L().ips(); } catch { } const V = { kampung: 'Kampung', taman: 'Taman', kota: 'Kota', stadion: 'Stadion', langit: 'Arena Senja' }; body.unshift(el('p', 'er ok', l.mem.length > 1 ? `${l.mem.length} dari ${MAX} pemain di ruang.` : 'Menunggu teman. Mereka buka Mabar di HP masing-masing.' + (ip ? ' Alamat manual: ' + ip : '')));
       body.push(U.row('Lapangan', '', U.seg(Object.entries(V), l.venue, v => { l.venue = v; this.push(); })), U.row('Sampai poin', '', U.seg([[5, '5'], [11, '11'], [15, '15'], [25, '25']], l.to, v => { l.to = v; this.push(); }))); if (!l.mem.some(m => m.t === 1)) body.push(U.row('Lawan komputer', '', U.seg(Object.entries(OPP).map(([k, o]) => [k, o.name]), l.opp, v => { l.opp = v; this.push(); }))); }
     else body.unshift(el('p', 'er ok', 'Ketuk pemain yang mau kamu mainkan. Pindah ke tim sebelah untuk melawan temanmu. Tuan rumah yang memulai.'), ...[]);
     if (!H) body.push(el('p', '', `${VENUES[l.venue]?.name || ''}, sampai ${l.to | 0} poin.`)); U.panel('Ruang ' + l.mem[0].nick, ['Keluar', () => { this.leave(); this.app.toMenu(); }], body, H ? [U.btn(l.mem.length > 1 ? 'Mulai main' : 'Mulai sendiri', () => this.start(), 'go')] : null, 'lob'); this.sc = U.r.querySelector('.bd'); this.sc.scrollTop = y;

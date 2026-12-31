@@ -1,4 +1,4 @@
-# SKYBALL: Langit Lapangan
+# Volleyball: Langit Lapangan
 
 Game voli 3D sudut pandang orang pertama, karakter anime, di lapangan terbuka. Berjalan di browser tanpa instalasi, atau sebagai aplikasi Android yang jalan tanpa internet dan bisa main bareng lewat hotspot.
 
@@ -16,7 +16,8 @@ Buka `http://localhost:8000`. Membuka `index.html` langsung dari folder tidak bi
 | --- | --- | --- |
 | Gerak | WASD / panah | jempol kiri |
 | Terima, umpan, lompat, smash, blok | Spasi / klik | tombol merah |
-| Servis | tahan, lepas di zona hijau, tekan lagi saat tangan lurus | sama, tombol merah |
+| Jump serve | tahan lalu lepas (kencang), tekan untuk lompat, tekan lagi untuk pukul | sama, tombol merah |
+| Servis lain | tahan, lepas di zona hijau, tekan lagi saat tangan lurus | sama, tombol merah |
 | Terima Skyball | tahan Spasi / klik sampai bola kena tangan | tahan tombol merah |
 | Bola tipuan | F / klik kanan | TIP |
 | Dorong teman yang pusing | F / klik kanan | DORONG |

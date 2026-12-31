@@ -17,7 +17,7 @@
 
 ---
 
-# Game voli "SKYBALL: Langit Lapangan"
+# Game voli "Volleyball: Langit Lapangan" (dulu bernama SKYBALL)
 
 ## Permintaan awal (2026-12-26)
 Game voli realistis, 5 servis (1 skyball 7–21 m), kamera FPP 3D, pemain banyak + libero, ekspresi marah/kaget/komedi, buat tim sendiri, ada story, SFX dari earshot, gaya smash & servis random, karakter anime dengan baju realistis, cinematic saat servis, lapangan di luar.
@@ -83,6 +83,15 @@ Permintaan: "Tambahin Skybal super 30m-70m, sfx petir".
 - Zona hijau dan arah lurus lebih sempit, dan lebih gampang terpental saat diterima. Bola di udara sekitar 5-7,5 detik. Cara terima sama: tahan tombol 0,4-1,7 detik sebelum bola tiba.
 - Petir dan kilat di tiga saat: bola dipukul, dekat puncak, dan saat turun. Suara `thunder-crack`, `thunder-roll`, `thunder-clap` dari earshot (MIT). Kode: `storm()` di `js/game.js`, `bolt()` di `js/fx.js`, `SUP_MIN/SUP_MAX` di `js/match.js`.
 - APK versi 1.1. Untuk mabar semua HP harus memakai versi yang sama (`VER = 2` di `js/room.js`).
+
+## Jadi game Volleyball biasa, versi 1.2 (2026-12-31)
+Permintaan: game volleyball normal, tidak ada ukuran tinggi skyball, kata "skyball" hanya di servis, jump serve yang kencangnya bisa diatur dengan lompat dan pukul manual, pemain Lv1 bisa belok keluar, tiap servis punya aturan, smash bisa lompat tinggi, teks + suara KEREN / BAGUS / IMMORTAL BOS.
+- **Nama**: Volleyball. Kata Skyball hanya ada di dua servis: SKYBALL dan SUPER SKYBALL. Angka tinggi, tiang ukur, dan tantangan tinggi dihapus. Arena Skyball jadi **Arena Senja**, semua servis bisa dipakai. Komputer lebih jarang memakai skyball.
+- **Jump Serve dan Jump Float**: tahan lalu lepas untuk mengatur kencang (km/j, 61-112). Bola dilempar, tekan untuk LOMPAT (tahan = lebih tinggi dan lebih kencang), tekan lagi untuk PUKUL. Terlalu cepat/lambat = belok; tidak kena = poin lawan. Kode: `jumpServe()` di `js/match.js`.
+- **Aturan servis**: tertulis di layar per servis (`rule` di `SERVES`). Lewat 8 detik = poin lawan (`tooLate()`, `fault()`).
+- **Level 1-10**: dari XP (ace 25, poin 15, blok 10, receive 5, main 20, menang +60). Lv1 zona sempit dan bola gampang belok; Lv5 normal; Lv10 paling lurus. Kode: `tuned()` di `js/match.js`, `level()` di `js/teams.js`.
+- **Smash**: tahan tombol saat lompat = lebih tinggi dan lebih kencang. BAGUS (pas-pasan), KEREN (sempurna), IMMORTAL BOS (sempurna + lompat tinggi, smash spesial, atau 2 smash masuk beruntun lalu smash lagi). Kode: `praise()` di `js/game.js`.
+- Nama paket Android tetap `id.skyball.game` supaya bisa menimpa versi lama. Mabar: semua HP harus versi 1.2 (`VER = 3`).
 
 ## Kamera (permintaan "Tambahin kamera orang ke 2")
 - Tiga kamera: ke-1 (mata pemain), ke-2 (dari sisi lawan, menghadap pemain kita, ada panah kuning), ke-3 (dari belakang). Ke-3 adalah tambahan karena "orang ke-2" bisa berarti dua hal.

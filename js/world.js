@@ -7,7 +7,7 @@ export const VENUES = {
   taman: { file: 'rooitou_park', name: 'Taman Rooi, sore hari', sun: 3.4, sunC: '#ffe0b0', sunEl: .52, bg: 1.35, env: .95, amb: ['#b9cce6', .30], turn: -.12, court: ['#c9643c', '#2c7a5a', '#b3522e'], grass: ['#5f8a1e', '#9cb83a'], wind: 'forest-morning', h: 5 },
   kota: { file: 'green_point_park', name: 'Taman Kota Green Point', sun: 3.0, sunC: '#fff1dc', sunEl: .8, bg: 1.35, env: 1, amb: ['#c4d2e8', .32], turn: .2, court: ['#d8a13a', '#35557d', '#c98d28'], grass: ['#4d7a22', '#7da238'], wind: 'wind-open', h: 5 },
   stadion: { file: 'stadium_01', name: 'Stadion Langit Terbuka', sun: 2.9, sunC: '#fff4e2', sunEl: .85, bg: 1.15, env: 1, amb: ['#c9d6ea', .34], turn: 0, court: ['#d9582b', '#1d5f8a', '#c64a20'], grass: ['#2f9e22', '#55bd35'], wind: 'wind-trees', h: 7 },
-  langit: { file: 'green_point_park', name: 'Arena Skyball, senja', sky: true, tint: ['#e08a72', '#ffb08a'], sun: 2.5, sunC: '#ffb070', sunEl: .42, bg: 1.15, env: .9, amb: ['#a99ad0', .36], turn: .62, court: ['#3d3f8f', '#1b2350', '#7a4fb0'], grass: ['#4a5a2a', '#7a6a3a'], wind: 'wind-open', h: 5 }
+  langit: { file: 'green_point_park', name: 'Arena Senja', tint: ['#e08a72', '#ffb08a'], sun: 2.5, sunC: '#ffb070', sunEl: .42, bg: 1.15, env: .9, amb: ['#a99ad0', .36], turn: .62, court: ['#3d3f8f', '#1b2350', '#7a4fb0'], grass: ['#4a5a2a', '#7a6a3a'], wind: 'wind-open', h: 5 }
 };
 const box = (w, h, d, m, x, y, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; return o; };
 const cyl = (r, h, m, x, y, z, r2 = r) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r2, h, 14), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; return o; };
@@ -38,7 +38,7 @@ export class World {
     if (this.bg && this.bg !== bg) this.bg.dispose(); this.bg = bg; bg.wrapS = THREE.RepeatWrapping; bg.offset.x = V.turn; bg.needsUpdate = true;
     const sky = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: bg, color: V.tint ? new THREE.Color(V.tint[0]).multiplyScalar(V.bg * 1.6) : new THREE.Color(V.bg, V.bg, V.bg), depthWrite: false, fog: false })); sky.position.y = hh - .03; sky.renderOrder = -10; sky.frustumCulled = false; this.group.add(sky);
     const sg = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: .42 })); sg.rotation.x = -Math.PI / 2; sg.position.y = -.005; sg.receiveShadow = true; this.group.add(sg);
-    this.buildCourt(V, wear, rn); this.buildNet(); this.buildProps(V, rd, wn, teams); if (V.grass) this.buildGrass(V); if (V.sky) this.buildSky();
+    this.buildCourt(V, wear, rn); this.buildNet(); this.buildProps(V, rd, wn, teams); if (V.grass) this.buildGrass(V);
   }
   clear() { this.group.traverse(o => { if (o.geometry) o.geometry.dispose(); }); this.group.clear(); }
   buildCourt(V, wear, rn) {
@@ -84,27 +84,13 @@ export class World {
     // benches + ball cart
     for (const z of [6, -6]) { g.add(box(.42, .05, 4, wd, -7.6, .45, z)); for (const d of [-1.7, 0, 1.7]) g.add(box(.36, .44, .06, met, -7.6, .22, z + d)); }
     // ad boards
-    const bc = document.createElement('canvas'); bc.width = 2048; bc.height = 128; const b = bc.getContext('2d'); const txt = ['PIALA LANGIT TERBUKA', 'SKYBALL', teams ? teams[0].name.toUpperCase() : 'GARUDA', 'SKYBALL 12 METER', teams ? teams[1].name.toUpperCase() : 'RIVAL'], cl = ['#0f3d5c', '#e8452c', '#f4f1e8', '#f0b429', '#0f3d5c'];
+    const bc = document.createElement('canvas'); bc.width = 2048; bc.height = 128; const b = bc.getContext('2d'); const txt = ['PIALA LANGIT TERBUKA', 'VOLLEYBALL', teams ? teams[0].name.toUpperCase() : 'GARUDA', 'MAIN SPORTIF', teams ? teams[1].name.toUpperCase() : 'RIVAL'], cl = ['#0f3d5c', '#e8452c', '#f4f1e8', '#f0b429', '#0f3d5c'];
     b.font = '800 italic 78px "Barlow Condensed",sans-serif'; b.textAlign = 'center'; b.textBaseline = 'middle'; txt.forEach((s, i) => { b.fillStyle = cl[i]; b.fillRect(i * 410, 0, 410, 128); b.fillStyle = i === 2 || i === 3 ? '#13212e' : '#fff'; b.fillText(s, i * 410 + 205, 68, 380); });
     const bt = new THREE.CanvasTexture(bc); bt.colorSpace = THREE.SRGBColorSpace; bt.anisotropy = 8; const bm = new THREE.MeshStandardMaterial({ map: bt, roughness: .55 }); for (const s of [1, -1]) { const o = new THREE.Mesh(new THREE.BoxGeometry(15.6, .75, .06), [dark, dark, dark, dark, bm, bm]); o.position.set(0, .42, s * 13.4); o.castShadow = true; g.add(o); }
     // scoreboard
     const sc = this.sc = document.createElement('canvas'); sc.width = 512; sc.height = 256; this.scTex = new THREE.CanvasTexture(sc); this.scTex.colorSpace = THREE.SRGBColorSpace; const sb = new THREE.Mesh(new THREE.BoxGeometry(3, 1.5, .12), [dark, dark, dark, dark, new THREE.MeshBasicMaterial({ map: this.scTex, toneMapped: true }), dark]); sb.position.set(9.0, 2.6, -11.5); sb.rotation.y = -.75; sb.castShadow = true; g.add(sb, cyl(.05, 2, met, 8.2, 1, -12.2), cyl(.05, 2, met, 9.8, 1, -10.8));
     // light masts
     for (const [x, z] of [[10, 13], [-10, 13], [10, -13], [-10, -13]]) { g.add(cyl(.09, 9, met, x, 4.5, z, .14)); const h = box(1.5, .7, .18, dark, x, 9, z); h.lookAt(0, 0, 0); g.add(h); const lamp = new THREE.Mesh(new THREE.PlaneGeometry(1.35, .56), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 2.1, 1.8) })); lamp.position.copy(h.position); lamp.lookAt(0, 0, 0); lamp.translateZ(.1); g.add(lamp); }
-  }
-  /** height towers for the skyball arena: a mark every metre from 5 to 12, hoops at both ends of the range */
-  buildSky() {
-    const g = this.group, met = new THREE.MeshStandardMaterial({ color: '#d5d9e2', roughness: .35, metalness: .85 }), col = y => new THREE.Color().setHSL(.52 - (y - 5) / 7 * .50, .95, .58), lit = y => new THREE.MeshBasicMaterial({ color: col(y).multiplyScalar(1.5) });
-    for (const s of [1, -1]) {
-      g.add(cyl(.09, 12.4, met, s * 7.4, 6.2, 0, .13), cyl(.42, .12, met, s * 7.4, .06, 0));
-      for (let y = 5; y <= 12; y++) {
-        const big = y === 5 || y === 12, b = new THREE.Mesh(new THREE.CylinderGeometry(.15, .15, .14, 16), lit(y)); b.position.set(s * 7.4, y, 0); g.add(b);
-        const c = document.createElement('canvas'); c.width = 256; c.height = 96; const x = c.getContext('2d'); x.fillStyle = '#0d1b2a'; x.fillRect(0, 0, 256, 96); x.fillStyle = '#' + col(y).getHexString(); x.fillRect(0, 0, 14, 96); x.font = '800 italic 84px "Barlow Condensed",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(y + ' m', 138, 52);
-        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const w = big ? 1.5 : 1.05, m = new THREE.MeshBasicMaterial({ map: t });
-        for (const f of [0, Math.PI]) { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, w * .375), m); o.position.set(s * (7.4 + .2 + w / 2), y, f ? -.01 : .01); o.rotation.y = f; g.add(o); }
-      }
-    }
-    for (const y of [5, 12]) { const r = new THREE.Mesh(new THREE.TorusGeometry(7.25, .035, 8, 96), lit(y)); r.rotation.x = Math.PI / 2; r.position.y = y; g.add(r); }
   }
   score(a, b, na, nb, ca, cb) {
     if (!this.sc) return; const g = this.sc.getContext('2d'); g.fillStyle = '#0a0d12'; g.fillRect(0, 0, 512, 256); g.textAlign = 'center'; g.font = '700 38px "Barlow Condensed",sans-serif'; g.fillStyle = '#dfe6ee'; g.fillText(na.toUpperCase(), 130, 52, 230); g.fillText(nb.toUpperCase(), 382, 52, 230); g.font = '800 160px "Barlow Condensed",sans-serif'; g.fillStyle = '#ffb52e'; g.fillText(a, 130, 208); g.fillText(b, 382, 208); g.fillStyle = '#41505f'; g.fillRect(252, 90, 8, 110); this.scTex.needsUpdate = true;

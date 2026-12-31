@@ -69,7 +69,8 @@ export class HostSync {
     if (m.k === 'i') { const x = num(m.x, -1, 1), z = num(m.z, -1, 1), l = Math.max(1, Math.hypot(x, z)); k.inp = { mx: x / l, mz: z / l }; k.assist = num(m.a, 0, 2, 1) | 0; const late = M.now - num(m.t, 0, 1e7, M.now); if (late >= 0 && late < 1) k.lag += (Math.min(.36, late + .05) - k.lag) * (late + .05 > k.lag ? .3 : .02); k.spirit = num(m.s, 0, 1); if (typeof m.ax === 'number') k.aim.set(num(m.ax, -4.25, 4.25), 0, num(m.az, -8.75, 8.75)); if (M.state === 'aim' && M.server === p) { p.an.wind = num(m.w, 0, 1); p.an.point = typeof m.d === 'number' ? num(m.d, -1, 1) : null; } }
     else if (m.k === 'p') { const c = M.contact; if (m.tip && c && c.p === p && c.kind === 'spike') c.style = C.tip; M.press(p, num(m.t, 0, 1e7, M.now)); }
     else if (m.k === 'r') M.release(p); else if (m.k === 'sh') M.shove(p); else if (m.k === 'st') k.setPick = g.players[num(m.i, 0, 13, 0) | 0] || null;
-    else if (m.k === 'sv' && M.state === 'aim' && M.server === p) { const s = Math.sign(M.sgn(p.team)); M.serve({ type: SERVES[num(m.y, M.cfg.sky ? 4 : 0, 5, 4) | 0], power: num(m.w, .03, 1, .5), dir: num(m.d, -1, 1), aim: V(num(m.ax, -4.25, 4.25), 0, -s * clamp(-s * num(m.az, -9, 9), 1.2, 8.75)) }); }
+    else if (m.k === 'ft' && M.server === p) M.tooLate();
+    else if (m.k === 'sv' && M.state === 'aim' && M.server === p) { const s = Math.sign(M.sgn(p.team)); M.serve({ type: SERVES[num(m.y, M.cfg.sky ? 4 : 0, 5, 4) | 0], lv: num(m.l, 1, 10, 1) | 0, power: num(m.w, .03, 1, .5), dir: num(m.d, -1, 1), aim: V(num(m.ax, -4.25, 4.25), 0, -s * clamp(-s * num(m.az, -9, 9), 1.2, 8.75)) }); }
   }
 }
 // ---------- guest ----------
@@ -80,7 +81,8 @@ export class Remote extends Match {
   press() { if (this.state === 'rally' || this.state === 'toss') this.user.ctl.holdT = this.now; const c = this.contact, own = c && c.p === this.user; if (own) c.armed = true; this.net.send({ k: 'p', t: r4(this.now), tip: own && c.style === C.tip ? 1 : 0 }); }
   release() { if (this.user.ctl.holdT === null) return; this.user.ctl.holdT = null; this.net.send({ k: 'r' }); }
   shove() { const u = this.user; if (this.state !== 'rally' || u.jump || !this.court[0].some(p => p !== u && Math.hypot(p.x - u.x, p.z - u.z) < 1.5)) return false; this.net.send({ k: 'sh' }); return true; }
-  serve({ type, power, dir, aim }) { const s = this.net.d.s; this.waiting = true; this.net.send({ k: 'sv', y: SERVES.indexOf(type), w: r4(power), d: r4(dir), ax: r4(aim.x * s), az: r4(aim.z * s) }); }
+  tooLate() { this.waiting = true; this.net.send({ k: 'ft' }); }
+  serve({ type, power, dir, aim, lv }) { const s = this.net.d.s; this.waiting = true; this.net.send({ k: 'sv', l: lv, y: SERVES.indexOf(type), w: r4(power), d: r4(dir), ax: r4(aim.x * s), az: r4(aim.z * s) }); }
   get setPick() { return this.user.ctl.setPick; } set setPick(p) { this.user.ctl.setPick = p; if (p) this.net.send({ k: 'st', i: this.net.d.i(this.players.indexOf(p)) }); }
 }
 export class GuestSync {
@@ -114,7 +116,7 @@ export class GuestSync {
       for (const [i, ub, j] of m.h) { const p = D.p(i); p.ctl ||= { aim: V(), holdT: null }; p.ctl.uBlock = ub ? { T: ub[0], t0: ub[1] } : null; p.jump = j ? { t0: j[0], d: j[1], H: j[2] } : null; } return;
     }
     if (o.k === 'x') { const p = D.p(o.p); if (p && ['feel', 'say', 'sym'].includes(o.f)) g.shown(o.f, p, o.a); return; } if (o.k === 'r') { g.focus = D.p(o.f); g.hero = D.p(o.h); g.goat = D.p(o.g); if (!g.mute) g.reacted(); return; } if (o.k === 'end') { this.stat(o.st); return g.guestEnd(D.team(o.o)); }
-    if (o.k !== 'e') return; const e = o.e; let d = D.dec(o.d); if (o.st) this.stat(o.st); if (e === 'pre') { if (g.phase === 'intro') { g.phase = 'play'; g.phaseT = 0; g.hud.versus(null); g.shots = []; g.shot = null; g.placeEye(1); g.snap(); } M.lastX = null; d.server.tx = d.to.x; d.server.tz = d.to.z; d.user = d.server === g.user; for (const p of g.players) { p.av.baseExpr = M.mood(p); p.av.setExpr(p.av.baseExpr); p.lookAt = null; } } else if (e === 'aim') { d.user = d.server === g.user; M.waiting = false; g.shots = []; if (g.shot) { g.shot = null; g.snap(); } } else if (e === 'point') { d.team = D.team(d.team); d.over = D.team(d.over); } else if (e === 'serveStart') d.p.face = Math.atan2(d.aim.x - d.p.x, d.aim.z - d.p.z); else if (e === 'cross') M.lastX = d; else if (e === 'net' || e === 'tape') d.x *= D.s; else if (e === 'yours' && d.aim && d.p === g.user) M.aim.copy(d.aim); else if (e === 'spike' && d.special && d.p === g.user) M.spirit = 0;
+    if (o.k !== 'e') return; const e = o.e; let d = D.dec(o.d); if (o.st) this.stat(o.st); if (e === 'pre') { if (g.phase === 'intro') { g.phase = 'play'; g.phaseT = 0; g.hud.versus(null); g.shots = []; g.shot = null; g.placeEye(1); g.snap(); } M.lastX = null; d.server.tx = d.to.x; d.server.tz = d.to.z; d.user = d.server === g.user; for (const p of g.players) { p.av.baseExpr = M.mood(p); p.av.setExpr(p.av.baseExpr); p.lookAt = null; } } else if (e === 'aim') { d.user = d.server === g.user; M.waiting = false; g.shots = []; if (g.shot) { g.shot = null; g.snap(); } } else if (e === 'point') { d.team = D.team(d.team); d.over = D.team(d.over); } else if (e === 'serveStart') M.srv = d, d.p.face = Math.atan2(d.aim.x - d.p.x, d.aim.z - d.p.z); else if (e === 'cross') M.lastX = d; else if (e === 'net' || e === 'tape') d.x *= D.s; else if (e === 'yours' && d.aim && d.p === g.user) M.aim.copy(d.aim); else if (e === 'spike' && d.special && d.p === g.user) M.spirit = 0;
     if (e === 'yours') d = M.contact || d; if (g.mute && !['pre', 'aim', 'point', 'serveStart', 'serveHit'].includes(e)) return; g.on(e, d);
   }
   stat(st) { st.forEach((a, i) => { const s = this.d.p(i).st;[s.pts, s.ace, s.blk, s.dig, s.err] = a; }); }
