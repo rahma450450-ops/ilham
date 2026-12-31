@@ -1,0 +1,6 @@
+.godot/
+*.apk
+!*Malam*.apk
+*.keystore
+android/
+*.tmp
