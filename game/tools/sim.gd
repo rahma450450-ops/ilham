@@ -12,7 +12,7 @@ func _init():
 				var s=load("res://scripts/host.gd").new(); s.quiet=true
 				var np=int(G.args.get("p","10")); var sl=[]
 				for i in np: sl.append({"name":G.CHARS[i][1],"chr":i,"peer":0})
-				s.setup(w,sl,{"map":0,"mode":mode,"level":lv,"ghosts":0,"talk":60,"cd":25,"tasks":5,"bots":np}); s.start()
+				s.setup(w,sl,{"map":0,"mode":mode,"level":lv,"ghosts":int(G.args.get("g","0")),"talk":60,"cd":25,"tasks":5,"bots":np}); s.start()
 				while s.winner=="" and s.t<1500:
 					s.step(.05); steps+=1
 					for p in s.P: if p.alive and not w.clear_at(p.pos,.2): bad+=1

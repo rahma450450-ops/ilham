@@ -31,7 +31,7 @@ func _ready():
 		B[q[0]] = {"t": q[1], "r": q[2], "c": q[3], "vis": false, "en": true, "cd": 0.0, "cdt": "", "p": Vector2.ZERO}
 	tasks_l = RichTextLabel.new(); tasks_l.bbcode_enabled = true; tasks_l.fit_content = true; tasks_l.scroll_active = false; tasks_l.mouse_filter = Control.MOUSE_FILTER_IGNORE; tasks_l.add_theme_font_size_override("normal_font_size", 18); tasks_l.add_theme_constant_override("outline_size", 5); tasks_l.add_theme_color_override("font_outline_color", Color(0, 0, 0, .8))
 	add_child(UI.at(tasks_l, 0, 0, 0, 0, 34, 74, 400, 400))
-	toast_l = UI.lab("", 26, UI.BONE, "special-elite", 1); toast_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; toast_l.add_theme_constant_override("outline_size", 8); toast_l.add_theme_color_override("font_outline_color", Color.BLACK); add_child(UI.at(toast_l, .2, 0, .8, 0, 0, 92, 0, 190))
+	toast_l = UI.lab("", 26, UI.BONE, "special-elite", 1); toast_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; toast_l.add_theme_constant_override("outline_size", 8); toast_l.add_theme_color_override("font_outline_color", Color.BLACK); add_child(UI.at(toast_l, .31, 0, .69, 0, 0, 92, 0, 220))
 	hint_l = UI.lab("", 20, Color(1, .9, .7, .95), "", 1); hint_l.add_theme_constant_override("outline_size", 6); hint_l.add_theme_color_override("font_outline_color", Color.BLACK); add_child(UI.at(hint_l, .25, 1, .75, 1, 0, -72, 0, -40))
 
 func toast(t: String, c := UI.BONE, d := 3.0): toast_l.text = t; toast_l.add_theme_color_override("font_color", c); toast_l.modulate.a = 1; _toast_t = d

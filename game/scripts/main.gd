@@ -46,10 +46,26 @@ func _req(i: int, ev: String, _a: Array):
 	if ev == "ready" or ev == "left": ready_n[i] = true
 
 func _process(dt):
+	_keyboard(dt)
 	if waiting and m:
 		wait_t -= dt; var ok := true
 		for i in Net.slots.size(): if Net.slots[i].peer != 0 and not ready_n.has(i): ok = false
 		if ok or wait_t <= 0: waiting = false; m.host_start()
+
+# Naikkan layar saat keyboard HP muncul supaya kolom ketik tetap terlihat.
+var _kl: CanvasLayer
+func _keyboard(dt):
+	var e := get_viewport().gui_get_focus_owner(); var up := 0.0; var vh := get_viewport().get_visible_rect().size.y
+	var kh := 0.0
+	if e is LineEdit and DisplayServer.has_feature(DisplayServer.FEATURE_VIRTUAL_KEYBOARD): kh = float(DisplayServer.virtual_keyboard_get_height()) / maxf(1, DisplayServer.window_get_size().y) * vh
+	if G.args.has("kb"): kh = float(G.args.kb)
+	if e is LineEdit and kh > 0:
+		var n: Node = e
+		while n and not n is CanvasLayer: n = n.get_parent()
+		if n: _kl = n; up = maxf(0, e.get_global_rect().end.y + 14 - (vh - kh))
+	if is_instance_valid(_kl):
+		_kl.offset.y = lerpf(_kl.offset.y, -up, 1 - exp(-dt * 14))
+		if up == 0 and absf(_kl.offset.y) < .5: _kl.offset.y = 0; _kl = null
 
 func _notification(what):
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:

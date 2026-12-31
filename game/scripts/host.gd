@@ -36,9 +36,9 @@ func setup(world: World, slots: Array, r: Dictionary):
 	w = world; rules = r.duplicate(); hunt = rules.mode >= G.BURU
 	var n := slots.size()
 	var g: int = rules.ghosts
-	if g <= 0: g = 1 if n <= 6 else (2 if n <= 10 else 3)
+	if g <= 0: g = 1 if n <= 6 else 2
 	if rules.mode == G.WABAH: g = 1
-	elif rules.mode == G.BURU: g = 1 if rules.ghosts <= 0 and n <= 10 else mini(g, 2)
+	elif rules.mode == G.BURU: g = (1 if n <= 10 else 2) if rules.ghosts <= 0 else mini(g, 2)
 	g = mini(g, maxi(1, (n - 1) / 3))
 	var ord := range(n); ord.shuffle()
 	for i in n:
@@ -53,7 +53,7 @@ func setup(world: World, slots: Array, r: Dictionary):
 		if p.role != G.HANTU or not hunt: _deal(p)
 		if p.role == G.HANTU: p.cd = 12.0
 		if p.peer == 0: p.bot = Bot.new(self, p.i)
-	need = (5 if rules.mode == G.BURU else 2) * P.filter(func(p): return p.role != G.HANTU).size()
+	need = ((5 if P.filter(func(p): return p.role == G.HANTU).size() < 2 else 3.2) if rules.mode == G.BURU else 2.5) * P.filter(func(p): return p.role != G.HANTU).size()
 	_count(); round_t = (220.0 if rules.mode == G.BURU else 180.0) if hunt else 0.0
 
 func _deal(p: Dictionary):
@@ -122,6 +122,9 @@ func check() -> bool:
 func near(i: int, q: Vector2, d: float) -> bool: return P[i].pos.distance_to(q) <= d
 func can(i: int) -> bool: return phase == "play" and P[i].alive and winner == ""
 
+## Jeda antar bunuh; dipakai host dan tampilan supaya tombol tidak bohong.
+static func kill_cd(r: Dictionary, n: int) -> float: return 4.0 if r.mode == G.BURU else ((24.0 if n < 11 else 27.0) if r.mode == G.WABAH else float(r.cd))
+
 func kill(i: int, v: int) -> bool:
 	if not can(i) or v < 0 or v >= P.size() or not P[v].alive: return false
 	var a = P[i]; var b = P[v]
@@ -130,7 +133,7 @@ func kill(i: int, v: int) -> bool:
 	if b.prot > t:
 		a.cd = 10.0; a.stun = 1.0; b.prot = 0; emit("prot", [i, v])
 		_witness(i, v, true); return false
-	a.cd = (4.0 if rules.mode == G.BURU else 21.0) if hunt else float(rules.cd); a.stun = (1.8 if rules.mode == G.BURU else 3.0) if hunt else 1.0; b.alive = false; stats.kills += 1
+	a.cd = kill_cd(rules, P.size()); a.stun = (1.8 if rules.mode == G.BURU else 3.0) if hunt else 1.0; b.alive = false; stats.kills += 1
 	var dir: Vector2 = (a.pos - b.pos).normalized() if a.pos.distance_to(b.pos) > .1 else Vector2.DOWN
 	a.pos = w.move(b.pos, dir * .85); a.yaw = atan2(-dir.x, -dir.y); a.vel = Vector2.ZERO; b.vel = Vector2.ZERO
 	emit("kill", [i, v, a.pos.x, a.pos.y, b.pos.x, b.pos.y])

@@ -22,7 +22,10 @@ func open(k: String):
 		"genset": S = {"n": 0, "z": randf_range(.35, .75), "w": .16, "sp": 1.0, "bad": 0.0}
 		"radio": S = {"f": .1, "g": randf_range(.35, .9), "h": 0.0}; snd_p = Snd.ui("radio", -8)
 		"darah": var a := []; for q in 7: a.append([Vector2(randf_range(.14, .86), randf_range(.26, .86)), 1.0, randf() * 6, ["darah_genang", "darah_ciprat", "darah_tangan"][q % 3]]); S = {"a": a, "s": 0.0}
-		"padam": var a := []; for q in 6: a.append(randf() < .3); a[2] = false; a[4] = false; S = {"a": a}
+		"padam":
+			var a := []
+			for q in 6: a.append(randf() < .3 and q != 2 and q != 4)
+			S = {"a": a}
 		"kutukan": S = {"a": [0.0, 0.0, 0.0]}
 	queue_redraw()
 

@@ -3,6 +3,8 @@ config_version=5
 [application]
 
 config/name="Malam Kartel '86"
+config/icon="res://assets/ui/icon.png"
+config/version="1.0"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 run/main_scene="res://main.tscn"
 

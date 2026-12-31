@@ -1,1 +1,55 @@
-Kredit sementara
+KARAKTER
+Microsoft Rocketbox Avatar Library, (c) Microsoft Corporation, lisensi MIT.
+Wajah hantu dan bagian luka dibuat ulang dari model tersebut.
+
+GERAKAN (MOTION CAPTURE)
+100STYLE Dataset oleh Ian Mason, Sebastian Starke, Taku Komura. Lisensi CC BY 4.0 (creativecommons.org/licenses/by/4.0). Data disesuaikan ke kerangka karakter game ini.
+CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), dibuat dengan dana NSF EIA-0196217.
+
+BENDA DAN TEKSTUR
+Quaternius (CC0) dan Poly Haven (CC0).
+
+MUSIK DAN SUARA (OpenGameArt.org, semuanya CC0)
+bart: Heartbeat sounds
+BMacZero: Electricity Sound Effects
+CleytonKauffman: SFX - Circuit breaker
+congusbongus: String and piano horror stings, Ancient caverns (horror ambient loop), A lurking evil (horror ambience), Abandoned passages (horror ambience loop)
+Cough-E: Machine shutting down
+CYBERDEViL: Machete vs. Spatula
+Eldritch Grim: Ripping Into Meat
+Emma_MA: Haunting piano
+EmoPreben: Oldschool Horror Theme
+Fupi: Scary High-pitched Ghost, Slampe - Synthwave House
+Independent.nu: 4 Atmospheric ghostly loops, 2 wooden squish splatter sequences, 8 wet squish, slurp impacts
+isaiah658: Dark Rooms and Scary Things
+Kresiek The Furry: AMB Rain Loop 1, Radio Noise 1
+mikeask: Breathing Tired
+Musheran: Low Rumbling
+nene: Night of the Streets [Horror/Suspense]
+Nocturnal_Vanguard: Female Scream 1, Ghostly Cackle Laugh 1, Ghostly Humming
+Ogrebane: Ghost
+pauliuw: High pitch scream sounds(2)
+primbal: horror breathing, weird chanting sound
+Pro Sensory: Cinematic Horror Ganglands
+qubodup: Ghost breath, 15 vocal male strain/hurt/pain/jump sounds, 12 wet towel hitting/falling/punching floor sounds
+remaxim: excited horror sound
+Robin Lamb: UI Sound Effects (Button Clicks, User Feedback, Notifications)
+rubberduck: 100 CC0 SFX, 100 CC0 metal and wood SFX, 100 CC0 SFX #2
+themightyglider: Electric Buzz, Iron Door
+TinyWorlds: Horror SFX
+trazzz123: CC0 Deep Monster Roar
+Vinrax: "I see you" Voice, Horror scream1
+w.forster.1: Creaky Door Hinge Spooky
+wipics: Suspense
+WuxiaScrub: Rain + Long Thunder, Female high-pitched scream SFX
+xhunterko: Static
+YCbCr: Generator (loop)
+Zane Little Music: Fleshy Bone Break/Snap SFX
+
+HURUF
+Oswald, Creepster, Nosifer, VT323 (SIL Open Font License), Special Elite (Apache License 2.0).
+
+MESIN
+Godot Engine, (c) Juan Linietsky, Ariel Manzur dan kontributor, lisensi MIT.
+
+Cerita, tempat, dan tokoh di game ini fiktif.

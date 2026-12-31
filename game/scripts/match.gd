@@ -125,7 +125,8 @@ func _ev(ev: String, a: Array):
 			if a[1] == me: hud.toast("JIMAT PENJAGA MENYELAMATKANMU! %s adalah HANTU!" % nm(a[0]), Color("58c8ff"), 6); red = .6; shake = .6
 			Snd.at("glass", p); Snd.at("scream_ghost", p, -4); A[a[0]].form(true, 1.4)
 		"turn":
-			var i: int = a[0]; A[i].alive = true; A[i].form(true); A[i].rig.stop(); A[i].place(A[i].p2, A[i].yaw); Snd.at("ghost_moan", A[i].global_position); mates.append(i) if role == G.HANTU or i == me else null
+			var i: int = a[0]; A[i].alive = true; A[i].form(true); A[i].rig.stop(); A[i].place(A[i].p2, A[i].yaw); Snd.at("ghost_moan", A[i].global_position)
+			if role == G.HANTU and i != me: mates.append(i)
 			if i == me:
 				role = G.HANTU; mates = []
 				for j in A.size(): if A[j].alive and A[j].rig.ghost: mates.append(j)
@@ -233,7 +234,7 @@ func _exec(x: int, g: bool, left: int):
 	ExecPose.setup(stage, V.human); var al := stage.need_algojo(); al.stop(); V.human.mod.bow = 1.0; V.human.play("kneel", 1, true); V.human.fear = .55
 	var liv := []; for i in A.size(): if A[i].alive and i != x: liv.append(i)
 	for k in liv.size():
-		var an := PI * .62 + (TAU - PI * 1.24) * (k + .5) / liv.size(); var q: Actor = A[liv[k]]; q.rig.stop(); q.place(Stage.EXEC + Vector2(sin(an), cos(an)) * 3.7, an + PI); q.yaw = an + PI; q.look_target = E + Vector3(0, .8, 0); q.human.play("idle_nervous", 1, true) if k % 2 else null
+		var an := PI * .62 + (TAU - PI * 1.24) * (k + .5) / liv.size(); var q: Actor = A[liv[k]]; q.rig.stop(); q.place(Stage.EXEC + Vector2(sin(an), cos(an)) * 3.7, an + PI); q.yaw = an + PI; q.look_target = E + Vector3(0, .8, 0); if k % 2: q.human.play("idle_nervous", 1, true)
 	A[x].alive = false
 	cine = {"m": "path", "a": E + Vector3(3.6, 3.1, 3.4), "b": E + Vector3(2.3, 1.9, 3.0), "l": E + Vector3(0, .8, 0), "d": 4.0, "t": 0.0, "fov": 55}
 	var cap := UI.lab("%s DIJATUHI HUKUMAN PENGGAL" % nm(x).to_upper(), 40, UI.BONE, "special-elite", 1); cap.add_theme_constant_override("outline_size", 10); cap.add_theme_color_override("font_outline_color", Color.BLACK); ov.add_child(UI.at(cap, 0, 1, 1, 1, 0, -120, 0, -50))
@@ -306,7 +307,7 @@ func _kill(a: Array):
 	V.rig.stop(); V.rig.play("die", 1.15, true); V.human.fear = 1; bodies[v] = vp
 	if v == me: tui.close() if tui.kind != "" else null
 	K.form(true, 0.0 if hunt else 1.5); K.rig.play("stab", 1.5, false, 1.2); K.rig.fear = 1; K.buf.clear(); K.p2 = kp; K.yaw = V.yaw + PI
-	if k == me: pos = kp; yaw = K.yaw; stun = 1.0; cd = (4.0 if rules.mode == G.BURU else 21.0) if hunt else float(rules.cd); cdm = cd; shake = .5; red = .5; G.vibrate(90)
+	if k == me: pos = kp; yaw = K.yaw; stun = 1.0; cd = HostSim.kill_cd(rules, A.size()); cdm = cd; shake = .5; red = .5; G.vibrate(90)
 	var p3 := Vector3(vp.x, 1.35, vp.y); Fx.spray(self, p3, Vector3(sin(V.yaw), .5, cos(V.yaw)), 60, 4.0); Fx.splat_wall(w, vp); w.blood(vp + (vp - kp) * .8, "darah_ciprat", 1.9); Fx.pool(w, vp + (vp - kp) * .55)
 	Snd.at("stab%d" % [1, 3, 5].pick_random(), p3, 3); Snd.at("gore_rip", p3, 0); Snd.at("scream_f2" if G.CHARS[V.chr][2] else "hurt%d" % [1, 4, 13].pick_random(), p3, 5, 1.0, 34)
 	get_tree().create_timer(1.3).timeout.connect(func(): if is_instance_valid(K): K.human.fear = 0; if K.ghost: K.ghost.fear = .3)
@@ -349,7 +350,7 @@ func _ambient_scare():
 	var k := randi() % 10
 	if k < 2: scare_face(.38); shake = .5; G.vibrate(150)
 	elif k < 6:
-		var f := Vector2(sin(yaw), cos(yaw)).rotated(randf_range(-.35, .35)); var d := 8.0 * w.cast(pos, pos + f * 8.0, .4, false)
+		var f := Vector2(sin(yaw), cos(yaw)).rotated(randf_range(-.3, .3)); var d := 8.0 * w.cast(pos, pos + f * 8.0, .4, false)
 		if d < 3.2: Snd.ui(["whisper1", "laugh", "iseeyou"].pick_random(), -3); return
 		_end_apparition(); _app = Rig.new(); add_child(_app); _app.setup("hantu", true); var p := pos + f * minf(d, 7) ; _app.position = Vector3(p.x, 0, p.y); _app.rotation.y = atan2(-f.x, -f.y); _app.set_meta("t", 0.0); Snd.ui(["sting1", "sting3", "sting4"].pick_random(), -1); glitch = .6; G.vibrate(80)
 	else: Snd.ui(["whisper1", "whisper2", "laugh", "humming", "iseeyou", "breath_horror", "door_creak"].pick_random(), -5); glitch = .25
@@ -551,7 +552,7 @@ func _end(a: Array):
 	if not is_inside_tree(): return
 	_clear_ov(); var c := Control.new(); c.theme = UI.theme(); ov.add_child(UI.full(c)); end_panel = c; var bg := ColorRect.new(); bg.color = Color(.05, .0, .0, .9) if gw else Color(.03, .035, .03, .9); c.add_child(UI.full(bg))
 	c.add_child(UI.at(UI.lab("HANTU MENANG" if gw else "WARGA MENANG", 74, UI.RED if gw else UI.BONE, "nosifer" if gw else "special-elite", 1), 0, 0, 1, 0, 0, 34, 0, 140)); c.add_child(UI.at(UI.lab(a[1] + ("  Kamu menang." if iwon else "  Kamu kalah."), 24, UI.DIM, "", 1), 0, 0, 1, 0, 0, 148, 0, 184))
-	var g := GridContainer.new(); g.columns = 6; g.add_theme_constant_override("h_separation", 12); g.add_theme_constant_override("v_separation", 10); c.add_child(g); g.set_anchors_and_offsets_preset(Control.PRESET_CENTER); g.grow_horizontal = Control.GROW_DIRECTION_BOTH; g.offset_top += 20
+	var g := GridContainer.new(); g.columns = 6; g.add_theme_constant_override("h_separation", 12); g.add_theme_constant_override("v_separation", 10); c.add_child(g); g.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP); g.grow_horizontal = Control.GROW_DIRECTION_BOTH; g.offset_top = 206; g.offset_bottom = 206
 	for i in A.size():
 		var v := UI.vb(2); v.custom_minimum_size.x = 150; var tr := TextureRect.new(); tr.texture = UI.face(slots[i].chr); tr.custom_minimum_size = Vector2(100, 100); tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED; v.add_child(tr); var ro: int = a[2][i][0]
 		if not a[2][i][1]: tr.modulate = Color(.5, .2, .2)

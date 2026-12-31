@@ -17,14 +17,36 @@ func _initialize():
 		if k<shots.size() and T>=shots[k] and warm>5:
 			root.get_texture().get_image().save_jpg(out+"%d.jpg"%k,.9); k+=1; warm=0; RenderingServer.render_loop_enabled=false
 			print("shot ",k-1," t=",snappedf(T,.1)," ",_info())
+		if G.args.has('tamat'):
+			var m=current_scene.get('m')
+			if m and m.phase!=lp: lp=m.phase; log.append('%.0f:%s'%[T,lp])
+			if m and m.phase=='end': te+=1
+			if te==100: RenderingServer.render_loop_enabled=true
+			if te>110: root.get_texture().get_image().save_jpg(out+'e.jpg',.9); print('TAMAT t=%.0f '%T,log); for i in 30: await process_frame
+			if te>110:
+				_btn(current_scene); await process_frame; for i in 90: await process_frame
+				print('sesudah: m=',current_scene.m,' menu=',current_scene.menu.page if current_scene.menu else '-'); break
 		if T>endt: break
 	print("AKHIR ",_info()); quit()
 func _info():
 	var m=current_scene.get("m") if current_scene else null
 	if m==null: return "menu"
 	return "fase=%s peran=%s pt=%.1f hidup=%s tugas=%s"%[m.phase,m.role,m.pt,m.A.filter(func(a): return a.alive).size(),m.hud.bar]
+var lp=''; var log=[]; var te=0
+func _btn(n):
+	for c in n.get_children():
+		if c is Button and c.is_visible_in_tree(): print('tombol: ',c.text); if 'LAGI' in c.text.to_upper() or 'LOBI' in c.text.to_upper(): c.pressed.emit(); return true
+		if _btn(c): return true
+	return false
+# --kb=tinggi : keyboard tiruan, kolom ketik difokuskan
+func _foc(n):
+	for c in n.get_children():
+		if c is LineEdit: c.grab_focus(); return true
+		if _foc(c): return true
+	return false
 var done={}
 func _drive():
+	if G.args.has('kb') and T>float(G.args.get('kt','1')): _foc(current_scene)
 	var m=current_scene.get("m") if current_scene else null
 	if m==null or m.sim==null: return
 	if G.args.has("role") and not done.has("role"):
@@ -45,7 +67,10 @@ func _drive():
 				m.sim.meet={"out":x,"log":[],"by":0,"v":-1}; m.sim.phase="tally"; m.sim.pt=0
 			"task": m.tui.open(G.args.t)
 			"scare": m.scare_face(float(G.args.get("d","1.6")))
-			"app": seed(int(G.args.get("sd","1"))); m._ambient_scare()
+			"app":
+				for z in 60:
+					m.role=0; m._ambient_scare()
+					if is_instance_valid(m._app): print("penampakan ",m._app.position," aku ",m.pos); break
 			"padam": m.sim.sab_cd=0; for p in m.sim.P: if p.role==1: m.sim.sabotage(p.i,"padam")
 			"map": m.hud.big_map=true
 			"pause": m._pause()

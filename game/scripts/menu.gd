@@ -24,7 +24,9 @@ func _ready():
 
 func open(p: String):
 	if ui: ui.queue_free()
-	Net.scan(p == "join"); page = p; ui = Control.new(); ui.theme = UI.theme(); layer.add_child(UI.full(ui)); show_char = 1.0 if p == "char" else 0.0
+	Net.scan(p == "join"); page = p; ui = Control.new(); ui.theme = UI.theme(); layer.add_child(UI.full(ui))
+	if p in ["lobby", "join", "set", "help", "credit"]: var sh := ColorRect.new(); sh.color = Color(.02, .005, .005, .62); sh.mouse_filter = Control.MOUSE_FILTER_IGNORE; ui.add_child(UI.full(sh))
+	show_char = 1.0 if p == "char" else 0.0
 	call("_p_" + p)
 
 func _process(dt):
@@ -77,7 +79,7 @@ func _p_lobby():
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED; tr.mouse_filter = Control.MOUSE_FILTER_IGNORE; b.add_child(UI.at(tr, 0, 0, 1, 1, 4, 4, -4, -40)); var nl := UI.lab(MapData.MAPS[i].name, 16, UI.BONE, "", 1); b.add_child(UI.at(nl, 0, 1, 1, 1, 0, -36, 0, -6)); mh.add_child(b); lob.maps.append(b)
 	var oh := UI.hb(8); rv.add_child(oh); lob.modes = []
 	for i in 4: var b := UI.btn(G.MODES[i][0], func(): Net.set_rule("mode", i), 18, Vector2(0, 52)); b.size_flags_horizontal = Control.SIZE_EXPAND_FILL; oh.add_child(b); lob.modes.append(b)
-	lob.desc = UI.lab("", 17, UI.DIM); lob.desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; lob.desc.custom_minimum_size.y = 48; rv.add_child(lob.desc)
+	lob.desc = UI.lab("", 18, Color(.82, .76, .68)); lob.desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; lob.desc.custom_minimum_size.y = 48; rv.add_child(lob.desc)
 	var g := GridContainer.new(); g.columns = 2; g.add_theme_constant_override("h_separation", 14); g.add_theme_constant_override("v_separation", 7); rv.add_child(g); lob.r = {}
 	for q in [["bots", "Komputer", 0, 11, 1], ["level", "Kecerdasan", 0, 2, 1], ["ghosts", "Jumlah hantu", 0, 3, 1], ["cd", "Jeda bunuh", 10, 45, 5], ["talk", "Waktu sidang", 30, 120, 15], ["tasks", "Tugas per orang", 2, 8, 1]]:
 		var h := UI.hb(4); h.size_flags_horizontal = Control.SIZE_EXPAND_FILL; var n := UI.lab(q[1], 18); n.size_flags_horizontal = Control.SIZE_EXPAND_FILL; h.add_child(n); var vl := UI.lab("", 19, Color(1, .8, .45), "", 1); vl.custom_minimum_size.x = 86
