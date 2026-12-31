@@ -564,6 +564,26 @@
 
 **Catatan repo:** `point.md` disimpan di repo `ilham`, cabang `claude/eloquent-maxwell-acs0ip`. Repo ini publik; jadikan privat di GitHub kalau tidak ingin catatannya terbaca orang lain.
 
+## Sesi 39: Musim 3 Episode 9 (mesin anime baru)
+
+**Masukan setelah Ep 7 & 8:** gerakan sudah mulus (dipertahankan). Yang harus diperbaiki mulai Ep 9: tubuh jatuh mengulang gerakan dan tidak diam, serigala hilang-hilang, grafik dan rambut jelek (maunya benar-benar anime), efek suara diulang-ulang, VFX kurang. Ep 7 & 8 tidak perlu dikerjakan ulang.
+
+**Penyebab dan perbaikan:**
+- Tubuh jatuh: klip rebahan/berlutut diputar maju-mundur. Sekarang dibekukan (`hold` di `rig.js`).
+- Serigala hilang: `flood()` menghapus serigala yang terlalu dekat. Sekarang berhenti dan mengitari tokoh.
+- Grafik: gambar dari model anime. Close-up = ilustrasi yang berkedip, bicara, dan rambutnya berkibar. Laga = pose mocap dilukis ulang jadi anime, lalu digerakkan lagi mengikuti tulang mocap 30 fps.
+- Suara: 1.946 rekaman CC0; pengolah suara menghindari rekaman yang sama dalam 20 detik.
+
+**Tokoh baru:** Rito Bizeru (kekar, rambut merah pendek, gauntlet besi, Shockwave Tremor Lv.45), Katsu Renawa (mata sipit tajam, dua belati petir, Twin Volt Slash Lv.42).
+
+**Alat:**
+- Model gambar: Animagine XL 4.0 + SDXL-Lightning (CreativeML Open RAIL++-M), lewat `diffusers` di CPU. Setelan yang bagus: LoRA 0.6, 10 langkah, CFG 2.6, sekitar 80 detik per gambar.
+- Potong latar: `skytnt/anime-seg` (Apache-2.0). Suara: `Jacob121294/bank-sfx` di HuggingFace (CC0).
+- Unduh dari HuggingFace perlu `HF_HUB_DISABLE_XET=1` karena jaringan sesi ini menolak server Xet.
+- Urutan kerja: `mk9.py` → `art.py j9.json` → `node pose.js 9` → `repaint.py 9` → `warp.py 9` → `bust.py` → `var.py` → `vxprep.py` → `bash render.sh 9`.
+
+**Status:** Episode 9 sedang dibuat. Episode 10 dan 11 menyusul dengan mesin yang sama.
+
 ## Lampiran: catatan lama dari repo `ilham`
 
 ### 2026-12-26: Instalasi plugin `claude-code-setup`
