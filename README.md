@@ -20,7 +20,7 @@ Buka `http://localhost:8000`. Membuka `index.html` langsung dari folder tidak bi
 | Terima Skyball | tahan Spasi / klik sampai bola kena tangan | tahan tombol merah |
 | Bola tipuan | F / klik kanan | TIP |
 | Dorong teman yang pusing | F / klik kanan | DORONG |
-| Pilih servis atau penyerang | 1-5 | ketuk namanya |
+| Pilih servis atau penyerang | 1-6 | ketuk namanya |
 | Ganti kamera (orang ke-1, ke-2, ke-3) | C | tombol kamera |
 | Jeda | Esc | tombol jeda |
 

@@ -5,13 +5,14 @@ import { NET, BALL_R } from './world.js';
 import { C, P } from './anim.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)], clamp = THREE.MathUtils.clamp, gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / .75;
 // ideal/tol: green zone of the power meter. sway: seconds per swing of the arm, zone: how straight it must be, veer: how hard a crooked arm sends the ball sideways
-export const SKY_MIN = 5, SKY_MAX = 12, skyH = p => SKY_MIN + (SKY_MAX - SKY_MIN) * p;
+export const SKY_MIN = 5, SKY_MAX = 12, SUP_MIN = 30, SUP_MAX = 70, skyH = (p, t) => t && t.sup ? SUP_MIN + (SUP_MAX - SUP_MIN) * p : SKY_MIN + (SKY_MAX - SKY_MIN) * p;
 export const SERVES = [
   { id: 'under', name: 'Servis Bawah', tag: 'Aman', desc: 'Lambung pelan, paling mudah masuk.', ideal: .55, tol: .24, sway: 2.7, zone: .32, veer: .34 },
   { id: 'float', name: 'Float Serve', tag: 'Goyang', desc: 'Tanpa putaran. Bola melayang dan goyang di udara.', ideal: .62, tol: .17, sway: 2.4, zone: .26, veer: .42 },
   { id: 'jumpFloat', name: 'Jump Float', tag: 'Licik', desc: 'Lompat pendek, bola goyang lebih cepat.', ideal: .66, tol: .15, sway: 2.2, zone: .23, veer: .48 },
   { id: 'jumpTop', name: 'Jump Topspin', tag: 'Keras', desc: 'Lari, lompat, hajar. Cepat dan menukik.', ideal: .74, tol: .12, sway: 2.0, zone: .20, veer: .54 },
-  { id: 'sky', name: 'SKYBALL', tag: '5–12 m', desc: 'Makin lama ditahan makin tinggi, 5 sampai 12 meter.', ideal: .80, tol: .16, sway: 2.0, zone: .17, veer: .72 }
+  { id: 'sky', name: 'SKYBALL', tag: '5–12 m', desc: 'Makin lama ditahan makin tinggi, 5 sampai 12 meter.', ideal: .80, tol: .16, sway: 2.0, zone: .17, veer: .72 },
+  { id: 'sky', sup: true, name: 'SUPER SKYBALL', tag: '30–70 m', desc: 'Menembus awan, 30 sampai 70 meter. Paling susah lurus.', ideal: .80, tol: .13, sway: 1.7, zone: .14, veer: .80 }
 ];
 /** sideways angle of the ball for an arm that points `dir` (-1..1) away from straight ahead */
 export const veerOf = (type, dir) => Math.sign(dir) * Math.max(0, Math.abs(dir) - type.zone) * type.veer;
@@ -61,7 +62,7 @@ export class Match {
   begin() { this.state = 'pre'; for (const p of this.players) if (p.ctl) p.ctl.holdT = null; this.stateT = 0; this.touches = 0; this.contact = null; this.rally = 0; this.lastX = null; this.armed = null; this.setCourt(false); const srv = this.server = this.court[this.serving][0], t = this.serving, s = this.sgn(t); this.go(srv, 1.6 * s, 10.1 * s, this.netYaw(t)); this.formation(1 - t, 'recv'); for (const p of this.players) { p.dizzy = 0; p.woo = p.an.woo = p.an.brace = p.an.wind = 0; p.an.point = null; p.gaze = 0; p.push = null; p.an.stop(.25); p.an.setIdle(P.stand, .3); p.ex = {}; p.av.baseExpr = this.mood(p); p.av.setExpr(p.av.baseExpr); p.av.setPale(0); } this.on('pre', { server: srv, user: srv === this.user }); }
   mood(p) { const d = this.score[p.team] - this.score[1 - p.team], k = this.streak[1 - p.team]; return d <= -4 ? { angry: .55 } : k >= 3 ? { browAngry: .7 } : d >= 4 ? { fun: .7 } : {}; }
   readyServe() { this.state = 'aim'; this.stateT = 0; const t = this.serving; for (const p of this.court[1 - t]) p.an.setIdle(P.ready); for (const p of this.court[t]) if (p !== this.server) p.an.setIdle(this.isFront(p) ? P.net : P.ready); this.server.an.setIdle(P.serveWait); this.on('aim', { server: this.server, user: this.server === this.user }); }
-  aiServeChoice() { const k = this.cfg.skill[this.serving]; const w = [Math.max(.05, .5 - k * .5), .3, .1 + k * .28, .05 + k * .36, .08 + k * .2]; const fav = this.server.info.serve; if (fav !== undefined) w[fav] += .5; let r = rnd(w.reduce((a, b) => a + b)), i = 0; while ((r -= w[i]) > 0) i++; if (this.cfg.sky) i = 4; const S = SERVES[i], t = 1 - this.serving, aim = this.W(t, rnd(-3.6, 3.6), rnd(5.2, 8.2)); return { type: S, power: clamp(S.ideal + gauss() * S.tol * (1.75 - k * .7), .05, 1), dir: gauss() * (S.zone + .26 - k * .12), aim }; }
+  aiServeChoice() { const k = this.cfg.skill[this.serving]; const w = [Math.max(.05, .5 - k * .5), .3, .1 + k * .28, .05 + k * .36, .08 + k * .2, .04 + k * .08]; const fav = this.server.info.serve; if (fav !== undefined) w[fav] += .5; let r = rnd(w.reduce((a, b) => a + b)), i = 0; while ((r -= w[i]) > 0) i++; if (this.cfg.sky) i = rnd() < .25 ? 5 : 4; const S = SERVES[i], t = 1 - this.serving, aim = this.W(t, rnd(-3.6, 3.6), rnd(5.2, 8.2)); return { type: S, power: clamp(S.ideal + gauss() * S.tol * (1.75 - k * .7), .05, 1), dir: gauss() * (S.zone + .26 - k * .12), aim }; }
   serve({ type, power, aim, special, dir = 0 }) {
     const p = this.server, c = C.serve[type.id], t = p.team, s = this.sgn(t); this.state = 'toss'; this.srv = { type, power, aim, dir, c, t0: this.now, special, p }; p.an.point = null; p.an.wind = 0; p.face = Math.atan2(aim.x - p.x, aim.z - p.z); p.clip(c, { fade: .15 }); p.busy = this.now + c.dur; this.srvRun = c.run || 0; if (c.jump) p.jump = { t0: this.now + c.jump, H: type.id === 'jumpTop' ? .72 : .42, d: type.id === 'jumpTop' ? .68 : .52 }; this.on('serveStart', this.srv);
   }
@@ -77,11 +78,11 @@ export class Match {
     const { type, power, aim, dir, p, special } = this.srv, t = p.team, s = this.sgn(t), id = type.id, p0 = this.ball.p.clone(); const err = clamp((power - type.ideal) / type.tol, -3, 3), side = -s; let tgt = V(aim.x, BALL_R, aim.z), f, off = Math.max(0, Math.abs(err) - .55) * Math.sign(err);
     tgt.z += side * off * 2.5; tgt.x += gauss() * .25 * (1 + Math.abs(err)); const pow = special ? 1.18 : 1;
     const veer = veerOf(type, dir), dx = tgt.x - p0.x, dz = tgt.z - p0.z, D = Math.hypot(dx, dz), fx = dx / D, fz = dz / D, lat = Math.tan(veer) * D; this.srv.veer = veer; // right of the server is (-fz, fx)
-    const H = this.srv.H = id === 'sky' ? skyH(power) : 0; if (H > 10) { tgt.z += gauss() * (H - 10) * .35; tgt.x += gauss() * (H - 10) * .2; }
+    const H = this.srv.H = id === 'sky' ? skyH(power, type) : 0; if (type.sup) { tgt.z += gauss() * .9; tgt.x += gauss() * .6; } else if (H > 10) { tgt.z += gauss() * (H - 10) * .35; tgt.x += gauss() * (H - 10) * .2; }
     // a crooked arm: the ball leaves nearly straight and then bends away
     const bend = T => { tgt.x -= fz * lat; tgt.z += fx * lat; return -lat * 1.5 / (T * T); };
     if (id === 'under') f = Flight.apex(p0, tgt, off < -1 ? 2.4 : 5 + power * 1.2, this.now, { spin: 5, side: bend(1.95) });
-    else if (id === 'sky') { const T = Math.sqrt(2 * (H - p0.y) / 9.81) + Math.sqrt(2 * H / 9.81); f = Flight.apex(p0, tgt, H, this.now, { spin: 9, side: bend(T), wob: .05 + H * .012, ws: 1.5 }); }
+    else if (id === 'sky') { const T = Math.sqrt(2 * (H - p0.y) / 9.81) + Math.sqrt(2 * H / 9.81); f = Flight.apex(p0, tgt, H, this.now, { spin: 9, side: bend(T), wob: Math.min(.3, .05 + H * .012), ws: 1.5 }); }
     else if (id === 'float') { const v = (12.5 + power * 4) * pow; f = drive(p0, tgt, v, this.now, { wob: .30, ws: 6.5, spin: .6, g: 9.8, side: bend(D / v) }, NET + .22, off < -.6); }
     else if (id === 'jumpFloat') { const v = (14.5 + power * 5) * pow; f = drive(p0, tgt, v, this.now, { wob: .38, ws: 8, spin: .5, g: 9.8, side: bend(D / v) }, NET + .2, off < -.6); }
     else { const v = (19 + power * 7) * pow; f = drive(p0, tgt, v, this.now, { g: 15.5, spin: 34, axis: V(-s, 0, 0), side: bend(D / v) }, NET + .16, off < -.5); }
@@ -128,7 +129,7 @@ export class Match {
     const t = p.team, s = this.sgn(t); this.touches = first ? 1 : this.touches + 1; this.side = t; this.lastTeam = t; const e = 1 - q; const tgt = this.W(t, .7 + gauss() * e * 3.0, clamp(1.25 + Math.abs(gauss()) * e * 4.2, .8, 8), 2.02); const f = Flight.apex(this.ball.p, tgt, 3.9 + rnd(.7) + e * 1.1, this.now, { spin: 4 }); this.launch(f, p, 'pass');
   }
   /** A ball dropping from 5-12 m hits hard: arms that do not hold firm send it anywhere */
-  popChance(p, c, q) { const H = clamp((this.f.apex - 5) / 7, 0, 1); if (p.ctl) return c.hold === undefined ? .75 : clamp(1.02 - c.hold, .04, .9) * (.7 + .3 * H); return clamp(.40 + .22 * H - this.cfg.skill[p.team] * .22 - (p.info.pos === 'L' ? .10 : 0) - (q - .6) * .3, .05, .6); }
+  popChance(p, c, q) { const H = clamp((this.f.apex - 5) / 7, 0, 1); if (p.ctl) return c.hold === undefined ? .75 : clamp(1.02 - c.hold, .04, .9) * (.7 + .3 * H); return clamp(.40 + .22 * H - this.cfg.skill[p.team] * .22 - (p.info.pos === 'L' ? .10 : 0) - (q - .6) * .3 + (this.f.apex > 20 ? .12 : 0), .05, .7); }
   ricochet(p, k) { const t = p.team, s = this.sgn(t), a = rnd(6.283), r = rnd(1.6, 3.2 + (1 - clamp(k, 0, 1)) * 3.4); this.touches = 1; this.side = t; this.lastTeam = t; const tgt = V(clamp(p.x + Math.cos(a) * r, -7, 7), BALL_R, s * clamp(p.z * s + Math.sin(a) * r, -3, 12)); const f = Flight.apex(this.ball.p, tgt, 3.2 + rnd(2.6), this.now, { spin: 22 }); f.pop = 1; p.push = { x: -Math.cos(a) * 1.3, z: -Math.sin(a) * 1.3, until: this.now + .16 }; this.on('pop', { p, f }); this.launch(f, p, 'pass'); }
   shank(p) { const t = p.team, s = this.sgn(t); this.touches = Math.min(3, this.touches + 1); this.side = t; this.lastTeam = t; const a = rnd(6.28), r = rnd(3, 6.5); const tgt = V(p.x + Math.cos(a) * r, BALL_R, p.z + Math.abs(Math.sin(a)) * r * s); this.launch(Flight.apex(this.ball.p, tgt, 3 + rnd(2.4), this.now, { spin: 15 }), p, 'pass'); }
   free(p, q) { const t = p.team; this.touches = 3; this.side = t; this.lastTeam = t; const tgt = this.W(1 - t, rnd(-3, 3), rnd(5, 8)); this.launch(Flight.apex(this.ball.p, tgt, 4.6 + rnd(1), this.now, { spin: 4 }), p, 'free'); }

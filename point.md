@@ -77,6 +77,13 @@ Permintaan: "Buat jadi apk dan tambahkan mabar lokal dengan teman hotspot wifi o
 - **Belum diuji**: HP asli dan hotspot asli. Yang perlu dicoba dulu: APK terpasang, ruang muncul otomatis, kelancaran di HP tuan rumah.
 - Tes aturan dengan 4 orang: `HUM=1` di depan perintah `sim.mjs`.
 
+## Super Skyball 30-70 m dan petir (2026-12-31)
+Permintaan: "Tambahin Skybal super 30m-70m, sfx petir".
+- Servis ke-6 **SUPER SKYBALL**, puncak 30-70 m. Skyball biasa (5-12 m) tidak diubah. Tombol 6 atau ketuk namanya; di Arena Skyball bisa pilih keduanya. Komputer juga kadang memakainya.
+- Zona hijau dan arah lurus lebih sempit, dan lebih gampang terpental saat diterima. Bola di udara sekitar 5-7,5 detik. Cara terima sama: tahan tombol 0,4-1,7 detik sebelum bola tiba.
+- Petir dan kilat di tiga saat: bola dipukul, dekat puncak, dan saat turun. Suara `thunder-crack`, `thunder-roll`, `thunder-clap` dari earshot (MIT). Kode: `storm()` di `js/game.js`, `bolt()` di `js/fx.js`, `SUP_MIN/SUP_MAX` di `js/match.js`.
+- APK versi 1.1. Untuk mabar semua HP harus memakai versi yang sama (`VER = 2` di `js/room.js`).
+
 ## Kamera (permintaan "Tambahin kamera orang ke 2")
 - Tiga kamera: ke-1 (mata pemain), ke-2 (dari sisi lawan, menghadap pemain kita, ada panah kuning), ke-3 (dari belakang). Ke-3 adalah tambahan karena "orang ke-2" bisa berarti dua hal.
 - Ganti: tombol C, tombol kamera kanan atas, atau Pengaturan > Kamera. Pilihan tersimpan.

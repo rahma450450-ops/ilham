@@ -4,7 +4,7 @@ import { VENUES } from './world.js';
 import { save, persist, myTeam, OPP, MY, CHARS, POSN, clone } from './teams.js';
 import { HostSync, GuestSync } from './sync.js';
 import { sfx } from './audio.js';
-export const VER = 1, MAX = 6;
+export const VER = 2, MAX = 6;
 const L = () => window.SkyLan, str = (s, n, d) => (typeof s === 'string' && s.replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e]/g, '').trim().slice(0, n)) || d, hex = (s, d) => /^#[0-9a-f]{6}$/i.test(s) ? s : d, num = (v, a, b, d) => typeof v === 'number' && isFinite(v) ? Math.min(b, Math.max(a, v)) : d;
 /** a team that came in over the network, reduced to known and harmless values */
 export function cleanTeam(t) {

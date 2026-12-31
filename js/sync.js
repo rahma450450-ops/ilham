@@ -69,7 +69,7 @@ export class HostSync {
     if (m.k === 'i') { const x = num(m.x, -1, 1), z = num(m.z, -1, 1), l = Math.max(1, Math.hypot(x, z)); k.inp = { mx: x / l, mz: z / l }; k.assist = num(m.a, 0, 2, 1) | 0; const late = M.now - num(m.t, 0, 1e7, M.now); if (late >= 0 && late < 1) k.lag += (Math.min(.36, late + .05) - k.lag) * (late + .05 > k.lag ? .3 : .02); k.spirit = num(m.s, 0, 1); if (typeof m.ax === 'number') k.aim.set(num(m.ax, -4.25, 4.25), 0, num(m.az, -8.75, 8.75)); if (M.state === 'aim' && M.server === p) { p.an.wind = num(m.w, 0, 1); p.an.point = typeof m.d === 'number' ? num(m.d, -1, 1) : null; } }
     else if (m.k === 'p') { const c = M.contact; if (m.tip && c && c.p === p && c.kind === 'spike') c.style = C.tip; M.press(p, num(m.t, 0, 1e7, M.now)); }
     else if (m.k === 'r') M.release(p); else if (m.k === 'sh') M.shove(p); else if (m.k === 'st') k.setPick = g.players[num(m.i, 0, 13, 0) | 0] || null;
-    else if (m.k === 'sv' && M.state === 'aim' && M.server === p) { const s = Math.sign(M.sgn(p.team)); M.serve({ type: SERVES[M.cfg.sky ? 4 : num(m.y, 0, 4, 0) | 0], power: num(m.w, .03, 1, .5), dir: num(m.d, -1, 1), aim: V(num(m.ax, -4.25, 4.25), 0, -s * clamp(-s * num(m.az, -9, 9), 1.2, 8.75)) }); }
+    else if (m.k === 'sv' && M.state === 'aim' && M.server === p) { const s = Math.sign(M.sgn(p.team)); M.serve({ type: SERVES[num(m.y, M.cfg.sky ? 4 : 0, 5, 4) | 0], power: num(m.w, .03, 1, .5), dir: num(m.d, -1, 1), aim: V(num(m.ax, -4.25, 4.25), 0, -s * clamp(-s * num(m.az, -9, 9), 1.2, 8.75)) }); }
   }
 }
 // ---------- guest ----------
