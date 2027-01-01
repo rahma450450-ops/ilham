@@ -596,3 +596,15 @@
 - Upload `point.md` ini, sebutkan repo `rahma450450-ops/ilham` branch `claude/clever-davinci-uywdym` (folder `game/`), lalu tulis apa yang mau diubah.
 - Link artifact di atas milik akun ini; di akun lain, minta dibuatkan artifact baru dari folder `game/`.
 - Catatan selera: tanpa musik sintetis, SFX rekaman asli, rambut di belakang leher, gerakan tidak kaku.
+
+## Sesi 38 (1 Jan 2027) — Ganti jadi 2D gaya Stick War
+
+### Permintaan
+> "Bukan kek gini gua mau kek stikcwar 2d aja. Gerakan no kaku"
+
+### Rencana
+- Versi 3D (`game/`) tidak dipakai; bikin versi baru 2D di folder `game2d/`
+- Gaya Stick War (tetap orisinal, karakter UPAE sendiri): jalan samping, penambang kristal, Serang/Bertahan/Mundur, kendalikan 1 unit manual, hancurkan Gerbang Ordo / bertahan dari semua gelombang
+- Gerakan luwes: rig tulang + IK kaki, transisi halus antar gerakan, ragdoll saat mati, rambut/dasi berkibar
+- Tetap: 16 kartu C/B/A/S, jurus + cut-in, 20 level, SFX rekaman
+- Link artifact lama akan di-update jadi versi 2D
