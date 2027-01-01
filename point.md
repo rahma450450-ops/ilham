@@ -608,3 +608,8 @@
 - Gerakan luwes: rig tulang + IK kaki, transisi halus antar gerakan, ragdoll saat mati, rambut/dasi berkibar
 - Tetap: 16 kartu C/B/A/S, jurus + cut-in, 20 level, SFX rekaman
 - Link artifact lama akan di-update jadi versi 2D
+
+### Progres Sesi 38 (belum selesai)
+- Sudah ditulis di `game2d/js/`: data, audio, portraits, units, battle (aturan + penambang + perintah + 17 jurus), anim (tulang/IK, lari, ancang-ancang, ragdoll), draw (karakter anime + monster, rambut & jubah berkibar), fx (efek jurus), bg (latar parallax + cuaca).
+- Belum: game.js (kamera/kontrol), ui.js, main.js, index.html, style.css, uji di browser, perbarui artifact.
+- Uji bot: 20 level bisa dimenangkan; tanpa jurus beberapa level boss kalah (jurus memang penting).
