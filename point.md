@@ -555,8 +555,10 @@
 - **Kamera 3D**, SFX, efek kekuatan harus bagus
 
 ### Status
-- [ ] Rancang game dan data karakter/level
-- [ ] Mesin 3D + efek + SFX
+- [x] Rancang game dan data karakter/level: 16 kartu (S: Renji, Qabu; A: Kaito, Yuna, Genda; B: Takeru, Rukno, Riku, Sora, Kuro, Jiro, Iblis Kecil; C: Prajurit, Sato, Haruto, Shiori), 20 level (S1 = Lv 1-10, S2 = Lv 11-20)
+- [x] Logika pertempuran (`game/js/battle.js`), keseimbangan dicek simulasi bot
+- [x] SFX rekaman CC0 dari paket npm `game-sound-effects` di `game/sfx/` (tanpa musik sintetis)
+- [ ] Mesin 3D (Three.js) + efek kekuatan + menu
 - [ ] Uji main
 - [ ] Publikasi (link bisa dimainkan di HP) + simpan ke repo
 
