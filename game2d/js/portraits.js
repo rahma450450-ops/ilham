@@ -15,6 +15,7 @@ const EXTRA = {
   hayato: { color: 0x8a5adc, look: { hair: 'spiky', hairColor: 0x2c1712, eye: 0xd04040, coat: 0x281a36, accent: 0x8a6acc, scarJaw: true, smirk: true } },
   ryoji: { color: 0xb890ff, look: { hair: 'long', hairColor: 0xc9cfe2, eye: 0xb890ff, coat: 0x2a2040, accent: 0xb890ff } },
   kuroda: { color: 0x8890a0, look: { hair: 'slick', hairColor: 0x8a8a92, eye: 0x505868, coat: 0x2a2e38, accent: 0x8a2030, glasses: true } },
+  staf: { color: 0x3ab8e8, look: { hair: 'shaggy', hairColor: 0x2c2018, eye: 0x503820, coat: 0x2a78b8, accent: 0xffd23a, smile: true } },
   warga: { color: 0xffc070, look: { hair: 'bob', hairColor: 0x5a3a24, eye: 0x7a4a2a, coat: 0xd87850, accent: 0xfff0d0, female: true, smile: true } },
   exec: { color: 0x70708c, look: { hair: 'slick', hairColor: 0x121218, eye: 0xff4050, coat: 0x14141a, accent: 0xb0b4c0, ordoMask: true } },
 };

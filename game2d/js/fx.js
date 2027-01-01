@@ -87,10 +87,15 @@ export class FX {
       add(g); g.globalAlpha = 1 - k; path(g, v, pts, null, color, w * 2.4); path(g, v, pts, null, '#ffffff', w * 0.7); g.globalAlpha = 1; normal(g);
     });
   }
-  text(x, y, str, color = '#ffffff', size = 0.34, big = false) {
+  text(x, y, str, color = '#ffffff', size = 0.34, big = false, key = null) {
     if (!this.numbers && !big) return;
+    // angka beruntun pada sasaran yang sama digabung supaya tidak menumpuk
+    if (key !== null) {
+      const o = this.texts.find(t => t.key === key && t.t < 0.3);
+      if (o) { o.sum += +str; o.str = String(Math.round(o.sum)); o.size = Math.max(o.size, size, o.sum > 150 ? 0.46 : 0); if (color !== '#ffffff') o.color = color; o.t = Math.min(o.t, 0.08); return; }
+    }
     if (this.texts.length > 60) this.texts.shift();
-    this.texts.push({ x: x + rnd(-0.25, 0.25), y, str, color, size, big, t: 0, dur: big ? 1.2 : 0.75 });
+    this.texts.push({ x: x + rnd(-0.2, 0.2), y, str, color, size, big, key, sum: +str || 0, t: 0, dur: big ? 1.2 : 0.75 });
   }
   flash(color = '#ffffff', a = 0.5) { if (a > this.flashA) { this.flashA = a; this.flashC = color; } }
   quake(s) { this.shake = Math.min(1.2, Math.max(this.shake, s)); }

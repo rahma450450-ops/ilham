@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>UPAE vs Ordo Kurotsuki</title>
+<meta name="claude:search" content="Game perang pasukan 2D berbahasa Indonesia: UPAE melawan Ordo Kurotsuki. Tambang kristal, turunkan anggota berkartu C, B, A, S, perintahkan bertahan atau menyerang, kendalikan unit sendiri, dan pakai jurus di 20 level.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Rajdhani:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="cv"></canvas>
+  <div id="flash"></div>
+
+  <div id="hud" hidden>
+    <div id="topbar">
+      <button class="icon" id="btnPause" aria-label="Jeda">❚❚</button>
+      <div id="baseBox">
+        <div class="row"><span>MARKAS UPAE</span><b id="baseHp">1000</b></div>
+        <div class="bar"><i id="baseBar"></i></div>
+        <div class="row small"><span id="waveTxt">Gelombang 0/3</span><span id="lvlTxt"></span></div>
+      </div>
+      <div id="resBox"><div>💎 <b id="crystals">0</b></div><small>👥 <b id="pop">1/12</b></small></div>
+    </div>
+    <canvas id="mini" width="480" height="36" aria-label="Peta medan"></canvas>
+    <div id="bossBar" hidden><b></b><div class="bar"><i></i></div></div>
+    <div id="banner"><b></b><span></span></div>
+    <div id="tools">
+      <button id="btnSpeed" aria-label="Kecepatan">1×</button>
+      <button id="btnFollow" aria-label="Kamera ikuti pertempuran">🎯</button>
+      <button id="btnAuto" aria-label="Jurus otomatis">AUTO</button>
+      <button id="btnRotate" aria-label="Putar layar">⟳</button>
+    </div>
+    <div id="ults"></div>
+    <div id="hint"></div>
+    <button id="btnWave">▶ Gelombang berikutnya</button>
+    <div id="unitPanel" hidden></div>
+    <div id="ctrl" hidden>
+      <div class="pad left"><button id="cLeft" aria-label="Kiri">◀</button><button id="cRight" aria-label="Kanan">▶</button></div>
+      <div id="ctrlName"></div>
+      <div class="pad right"><button id="cExit" aria-label="Lepas kendali">✕</button><button id="cUlt" aria-label="Jurus">✦</button><button id="cAtk" aria-label="Serang">⚔</button></div>
+    </div>
+    <div id="bottom">
+      <div id="cmds">
+        <button data-cmd="retreat"><span>🏠</span>Mundur</button>
+        <button data-cmd="defend"><span>🛡</span>Bertahan</button>
+        <button data-cmd="attack"><span>⚔</span>Serang</button>
+      </div>
+      <div id="deck"></div>
+    </div>
+  </div>
+
+  <div id="cutin"><div class="band"></div><img alt=""><div class="txt"><small></small><b></b></div></div>
+  <div id="screen"></div>
+</div>
+<div id="loading">Memuat pasukan UPAE...<br><small id="loadErr"></small></div>
+<script>
+addEventListener('error', e => { const el = document.getElementById('loadErr'); if (el && document.getElementById('loading').offsetParent !== null) el.textContent = 'Gagal memuat: ' + (e.message || 'periksa koneksi internet lalu muat ulang.'); }, true);
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

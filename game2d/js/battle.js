@@ -38,7 +38,7 @@ export class Battle {
     const hp = side > 0 ? st.hp * star : def.hp * this.k * (def.boss ? 1.5 : 1.7);
     return {
       uid: this.uid++, side, id, st, card, def, x, z: this.rand() * 1.2 - 0.6, y: 0, vx: 0, vy: 0,
-      hp, max: hp, shield: 0, dmgMul: side > 0 ? star : Math.sqrt(this.k) * 1.25, facing: side, size: def?.size || (def?.boss ? 1.35 : 1),
+      hp, max: hp, shield: 0, dmgMul: side > 0 ? star : Math.sqrt(this.k) * 1.25, facing: side, size: id === 'hayato50' ? 1.6 : def?.size || (def?.boss ? 1.35 : 1),
       cd: 0.3, atk: -1, atkDur: 0.5, hitDone: false, target: null,
       freeze: 0, stun: 0, slow: 0, slowF: 0, root: 0, burn: 0, burnDps: 0, mark: 0, haste: 0, hit: 0, cast: 0,
       moveV: 0, alive: true, ult: card ? card.cd * 0.4 : 0, inBase: false, mine: { s: 'go', t: 0 },

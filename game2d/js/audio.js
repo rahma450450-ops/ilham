@@ -37,6 +37,8 @@ const FX = {
   bossAbility_burnout: [['fire', .7, 1.3]], bossAbility_dash: [['shadow', .7, 1]], bossAbility_heal: [['heal', .3, .6]],
   bossAbility_shield: [['deploy', .6, .6]], bossAbility_summon: [['shadow', .6, .6]], bossAbility_enrage: [['roar', 1, .6], ['roar2', .8, .7, .3]],
 
+  pick: [['mine', .16, 1.6]], deposit: [['coin', .22, 1.4]], stomp: [['rock', .35, 1.15], ['sub', .35, 1.4]], swing: [['whoosh', .2, 1.5]], muzzle: [['gun', .18, 1.2]], gate: [['clang', .25, .7]], bolt: [['zap', .18, 1.5]], thunderbolt: [['thunder', .35, 1.4], ['zap', .4, 1]],
+
   tap: [['tap', .6, 1]], select: [['select', .6, 1]], error: [['error', .5, 1]], ok: [['ok', .6, 1]],
   place: [['card_place', .8, 1], ['deploy', .55, 1.1, .05]], upgrade: [['upgrade', .8, 1]], sell: [['coin', .8, 1]],
   ready: [['ready', .35, 1.2]], cutin: [['cutin', .7, 1.1]], wave: [['drum', .8, 1], ['drum', .7, .85, .18]],
@@ -46,7 +48,7 @@ const FX = {
 };
 
 // jarak minimum antar pemutaran efek yang sama (detik), agar tidak bising
-const GAP = { hit: .09, die: .07, wolfDie: .08, bullet: .09, kunai: .09, bluefire: .14, fireball: .08, fireball_hit: .08, lance: .08, lance_hit: .08, bossAbility_heal: 2 };
+const GAP = { hit: .09, die: .07, wolfDie: .08, bullet: .09, kunai: .09, bluefire: .14, fireball: .08, fireball_hit: .08, lance: .08, lance_hit: .08, bossAbility_heal: 2, pick: .18, deposit: .2, stomp: .2, swing: .1, muzzle: .09, gate: .25, bolt: .15, thunderbolt: .3, breach: .7, slash: .12, place: .15 };
 
 export class Audio {
   constructor() { this.buf = {}; this.last = {}; this.muted = false; this.ctx = null; this.amb = null; this.ambName = null; this.loading = null; }

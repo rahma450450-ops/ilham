@@ -128,7 +128,9 @@ function head(g, L, o, back) {
   if (L.wolfHead) { wolfHead(g, o, tint); return; }
   const skin = col(L.ordoMask ? 0xcfd2de : (L.skin ?? 0xffd7b8), 1, tint);
   circle(g, 0, 0, R, skin, 0.06);
-  ellipse(g, -R * 0.28, -R * 0.12, R * 0.14, R * 0.2, col(L.ordoMask ? 0xa8acbc : 0xeab391, 1, tint), 0.025);
+  // telinga: cukup lengkung tipis supaya tidak terlihat seperti mata
+  g.lineCap = 'round'; g.lineWidth = 0.026; g.strokeStyle = col(L.ordoMask ? 0x8a8ea0 : 0xc98a6c, 1, tint);
+  g.beginPath(); g.ellipse(-R * 0.3, -R * 0.14, R * 0.12, R * 0.18, 0, 0.9, 5.4); g.stroke();
   if (L.ordoMask) {
     line(g, R * 0.46, R * 0.75, R * 0.5, -R * 0.82, 0.035, col(0x24222e, 1, tint), 0);
     const eye = col(L.eye, 1, tint);
@@ -140,7 +142,7 @@ function head(g, L, o, back) {
     poly(g, [-R * 1.22, R * 0.1, -R * 0.92, R * 0.95, -R * 0.1, R * 1.3, R * 0.78, R * 1.05, R * 1.18, R * 0.42, R * 1.35, R * 0.3], col(0x55663a, 1, tint), 0.055);
     line(g, -R * 1.24, R * 0.16, R * 1.34, R * 0.34, 0.05, col(0x333f22, 1, tint), 0);
   } else if (L.hair !== 'none') frontHair(g, L, o, c, cd);
-  if (L.ninja) { line(g, -R * 0.95, R * 0.42, R * 0.95, R * 0.4, 0.09, col(L.accent, 1, tint), 0.03); poly(g, [R * 0.15, R * 0.55, R * 0.75, R * 0.55, R * 0.75, R * 0.27, R * 0.15, R * 0.27], col(0xc0c8d4, 1, tint), 0.03); }
+  if (L.ninja) { line(g, -R * 0.95, R * 0.42, R * 0.95, R * 0.4, 0.09, col(L.accent, 1, tint), 0.03); for (const d of [0.12, -0.28]) strand(g, -R * 0.9, R * 0.4, Math.PI + d, 0.3, k => Math.sin(o.t * 10 - k * 4 + d * 9) * (0.08 + o.wind * 0.08), 0.06, 0.02, col(L.accent, 0.75, tint), 4); }
   if (L.glasses) { g.lineWidth = 0.028; g.strokeStyle = OUT; g.strokeRect(R * 0.02, -R * 0.3, R * 0.42, R * 0.46); g.strokeRect(R * 0.54, -R * 0.3, R * 0.36, R * 0.46); line(g, R * 0.44, -R * 0.06, R * 0.54, -R * 0.06, 0.025, OUT, 0); line(g, R * 0.02, -R * 0.06, -R * 0.3, -R * 0.08, 0.025, OUT, 0); }
   if (L.lolli) { line(g, R * 0.6, -R * 0.55, R * 1.45, -R * 0.35, 0.025, '#f4f0e8', 0); circle(g, R * 1.52, -R * 0.33, R * 0.18, '#ff5a7a', 0.03); }
 }
@@ -352,7 +354,7 @@ export const ENEMY_LOOKS = {
   ryoji: { hair: 'long', hairColor: 0xdcdcf4, eye: 0xb890ff, coat: 0x2a2246, pants: 0x181428, accent: 0xb890ff, coatTail: 0.8, cape: 0x3a2a66, bulk: 1.1 },
   kapten: { hair: 'slick', hairColor: 0xffffff, eye: 0x20d8ff, coat: 0xf0f2fa, pants: 0xc8cede, accent: 0xe0b838, skin: 0xf4e4dc, plate: 0xe0b838, cape: 0xe8ecf8, bulk: 1.15, coatTail: 0.7 },
   xriku: exec(0x3f7bff, 'spiky'), xsora: exec(0xa050e0, 'shaggy'), xkuro: exec(0x9090b0, 'slick'), xjiro: exec(0xe0c040, 'spiky'),
-  mutan: { wolfHead: true, hair: 'none', coat: 0x1e1624, pants: 0x16101c, accent: 0xb040ff, eye: 0xff3a6a, skin: 0x2a2030, bulk: 1.65, claws: true, fist: 1.5, plate: 0x2c1c40, headK: 1.25 },
+  mutan: { wolfHead: true, glow: 0xb040ff, hair: 'none', coat: 0x46325c, pants: 0x332644, accent: 0xd06aff, eye: 0xff3a6a, skin: 0x58406c, bulk: 1.65, claws: true, fist: 1.5, plate: 0x2c1c40, headK: 1.25 },
 };
 export const ENEMY_BEASTS = { serigala: 'wolf', raksasa: 'raksasa', abyssal: 'abyssal', juggernaut: 'bear', alpha: 'bear', mantis: 'mantis', larva: 'larva', tanpajiwa: 'soulless', jiwa: 'soulless' };
 export const ENEMY_WEAPON = { elit: 'katana', pemburu: 'crossbow', kapten: 'crossbow', xkuro: 'blades' };
