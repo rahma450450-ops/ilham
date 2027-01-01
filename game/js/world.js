@@ -11,9 +11,9 @@ import { P } from './models.js';
 const THEMES = {
   siang: { top: 0x3f86d8, low: 0xcfe6ff, sun: 0xfff2dc, si: 2.1, hs: 0xcfe2ff, hg: 0x6a6258, hi: 1.25, fog: 0xbcd6f2, ground: 0x6d7280, lit: 0.08, win: 0.15, amb: 'amb_city' },
   senja: { top: 0x2b2764, low: 0xff8a52, sun: 0xffae6a, si: 2.0, hs: 0xffc2a0, hg: 0x3a2a4a, hi: 1.0, fog: 0x8a4a62, ground: 0x4a4250, lit: 0.35, win: 0.8, amb: 'amb_city' },
-  malam: { top: 0x04081c, low: 0x1d2e62, sun: 0x9ab6ff, si: 1.35, hs: 0x7a90d8, hg: 0x1c1c30, hi: 1.05, fog: 0x101a3a, ground: 0x2a2e44, lit: 0.42, win: 1.25, stars: true, amb: 'amb_city' },
-  merah: { top: 0x12030a, low: 0x9c2428, sun: 0xffc0a8, si: 1.6, hs: 0xd0b8d8, hg: 0x201428, hi: 1.15, fog: 0x36101e, ground: 0x2a2a3a, lit: 0.3, win: 1.0, stars: true, embers: true, amb: 'amb_wind' },
-  badai: { top: 0x08070f, low: 0x42306a, sun: 0xa898ff, si: 1.35, hs: 0x9080d0, hg: 0x141220, hi: 1.0, fog: 0x1c1634, ground: 0x2c2a3c, lit: 0.38, win: 1.0, rain: true, bolt: true, amb: 'amb_rain' },
+  malam: { top: 0x04081c, low: 0x1d2e62, sun: 0x9ab6ff, si: 1.35, hs: 0x7a90d8, hg: 0x1c1c30, hi: 1.45, fog: 0x101a3a, ground: 0x2a2e44, lit: 0.42, win: 1.25, stars: true, amb: 'amb_city' },
+  merah: { top: 0x12030a, low: 0x9c2428, sun: 0xffc0a8, si: 1.6, hs: 0xd0b8d8, hg: 0x201428, hi: 1.4, fog: 0x36101e, ground: 0x2a2a3a, lit: 0.3, win: 1.0, stars: true, embers: true, amb: 'amb_wind' },
+  badai: { top: 0x08070f, low: 0x42306a, sun: 0xa898ff, si: 1.35, hs: 0x9080d0, hg: 0x141220, hi: 1.4, fog: 0x1c1634, ground: 0x2c2a3c, lit: 0.38, win: 1.0, rain: true, bolt: true, amb: 'amb_rain' },
 };
 
 let seed = 7;
@@ -134,12 +134,12 @@ export class World {
     const base = portrait ? -Math.PI / 2 : 0;
     this.cam.az += base - (this.baseAz || 0);
     this.baseAz = base;
-    const halfW = portrait ? b.hz + 0.5 : b.hx + 0.6, halfH = portrait ? b.hx + 2.6 : b.hz + 1.4;
+    const halfW = portrait ? b.hz + 1 : b.hx + 1.8, halfH = portrait ? b.hx + 2.6 : b.hz + 3.2;
     const tv = Math.tan((this.camera.fov * Math.PI) / 360);
-    this.cam.dist = Math.max(halfW / (tv * this.camera.aspect), halfH / (tv * (portrait ? 1.22 : 1.12))) + 1;
+    this.cam.dist = Math.max(halfW / (tv * this.camera.aspect), halfH / (tv * (portrait ? 1.22 : 1.12))) + (portrait ? 1 : 4);
     this.cam.pol = portrait ? 0.62 : 0.72;
     // geser sedikit supaya peta tidak tertutup tombol di bawah layar
-    this.center = portrait ? { x: b.cx - 1, z: b.cz } : { x: b.cx, z: b.cz + 0.8 };
+    this.center = portrait ? { x: b.cx - 2.6, z: b.cz + 0.7 } : { x: b.cx, z: b.cz + 0.4 };
   }
 
   disposeLevel() {

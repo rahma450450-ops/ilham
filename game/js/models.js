@@ -7,7 +7,7 @@ const grad = new THREE.DataTexture(new Uint8Array([95, 95, 95, 255, 165, 165, 16
 grad.minFilter = grad.magFilter = THREE.NearestFilter;
 grad.needsUpdate = true;
 
-export const toonMat = new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: grad });
+export const toonMat = new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: grad, emissive: 0x1e1a24 });
 export const glowMat = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false });
 const flashMat = new THREE.MeshToonMaterial({ color: 0xffd8c8, gradientMap: grad, emissive: 0x6a3428 });
 const iceMat = new THREE.MeshToonMaterial({ color: 0x9fdcff, gradientMap: grad, emissive: 0x1a5a8a });
@@ -139,6 +139,8 @@ function hairGeos(L) {
     case 'buzz': capTop(0.47, 1.035); break;
     default: capTop();
   }
+  // tutup belakang kepala sampai tengkuk (wajah tetap terbuka)
+  out.push(P(new THREE.SphereGeometry(R * 0.995, 16, 10, Math.PI * 1.1, Math.PI * 0.8, Math.PI * 0.3, Math.PI * 0.42), L.hair === 'buzz' ? c : d, [0, 0, -0.012]));
   return out;
 }
 
