@@ -156,7 +156,7 @@ export class Battle {
     if (e.mark > 0) amt *= 1.25;
     if (e.shield > 0) { const a = Math.min(e.shield, amt); e.shield -= a; amt -= a; }
     e.hp -= amt;
-    e.flash = 0.12;
+    if (!opts.dot) e.flash = 0.12; // serangan beruntun (bakar/zona) tidak berkedip
     if (!opts.dot) this.emit('hit', { e, amt, type, tag, crit: opts.crit });
     if (e.hp <= 0) this.kill(e);
     return amt;
@@ -258,8 +258,8 @@ export class Battle {
           const c = this.cluster(this.enemies, 4) || lead;
           const path = this.paths[c.path];
           R.kind = 'dragon';
-          this.zones.push({ kind: 'dragon', path: c.path, d: path.len, speed: 15, r: 1.8, dmg: 300 * P, hit: new Set(), t: path.len / 15 + 0.3, burn: 28 * P, uid: this.uid++, h });
-          R.zone = this.zones[this.zones.length - 1];
+          const z = { kind: 'dragon', path: c.path, d: path.len, speed: 15, r: 1.8, dmg: 300 * P, hit: new Set(), t: path.len / 15 + 0.3, burn: 28 * P, uid: this.uid++, h };
+          path.at(z.d, z); this.zones.push(z); R.zone = z;
         }
         break;
       case 'qabu':
