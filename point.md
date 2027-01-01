@@ -554,13 +554,45 @@
 - Mode **mempertahankan kota** dari Ordo, **Level 1–20**
 - **Kamera 3D**, SFX, efek kekuatan harus bagus
 
-### Status
-- [x] Rancang game dan data karakter/level: 16 kartu (S: Renji, Qabu; A: Kaito, Yuna, Genda; B: Takeru, Rukno, Riku, Sora, Kuro, Jiro, Iblis Kecil; C: Prajurit, Sato, Haruto, Shiori), 20 level (S1 = Lv 1-10, S2 = Lv 11-20)
-- [x] Logika pertempuran (`game/js/battle.js`), keseimbangan dicek simulasi bot
-- [x] SFX rekaman CC0 dari paket npm `game-sound-effects` di `game/sfx/` (tanpa musik sintetis)
-- [x] Mesin 3D (Three.js) + efek kekuatan + menu (semua 17 jurus sudah diuji tampil di browser)
-- [ ] Uji main
-- [ ] Publikasi (link bisa dimainkan di HP) + simpan ke repo
+### Status: SUDAH JADI (versi 1)
+- **Link main (di HP):** https://claude.ai/artifact/BxveWmrVdzQgrPjPQaobNR (masih privat; kalau mau dibagikan, atur lewat tombol Share di halamannya)
+- Kode: repo `rahma450450-ops/ilham`, branch `claude/clever-davinci-uywdym`, folder `game/`
+
+### Isi game
+- Tower defense 3D: taruh kartu di lingkaran biru, tahan Ordo sebelum sampai ke Markas UPAE (HP kota 20)
+- Naik level anggota (maks 5), jual, jurus dengan cut-in anime, Auto Jurus, kecepatan 1/2/3x
+- Kamera: Taktis, Atas, Sinematik, Aksi; geser = putar, cubit = zoom
+- Paket kartu (gacha 3 kartu, koin dari menang), kartu kembar = tambah bintang
+- Kesulitan Santai/Normal/Sulit, grafik Tinggi/Hemat, progres tersimpan di browser
+- Kombo Thermal Shock (bekukan Kaito lalu bakar = damage x3); Limit Breaker Renji saat HP kota <= 35%
+
+### 16 kartu (jurus)
+- **S:** Renji Kurosawa (True Dragon Fang), Qabu Tenci (Satu Tebasan)
+- **A:** Kaito Hoshino (Glacial Prison), Yuna Mizuki (Sky Tornado), Kapten Genda (Gaia's Rampart)
+- **B:** Takeru (Kendali Logam), Rukno (Hujan Kunai), Riku (Azure Flame Net), Sora (Kabut Racun), Kuro (Langkah Bayangan), Jiro (Sonic Wave), Iblis Kecil (Lahap Beast Core)
+- **C:** Prajurit UPAE (Granat), Inspektur Sato (Tembakan Suar), Haruto (Semangat!), Shiori (P3K Darurat)
+
+### 20 level
+- **Musim 1:** 1 Malam Jatuhnya Bintang Merah, 2 Serangan Kedua, 3 Tiga Bayangan Raksasa, 4 Reaksi Termal, 5 Kekuatan Over Power, 6 Siswi Pindahan dari Bayangan, 7 Tekanan Gravitasi, 8 Di Bawah Langit yang Menghitam, 9 Benteng Tanah dan Pedang, 10 Akhir dari Langit Hitam
+- **Musim 2:** 11 Telur Bertanduk Iblis, 12 Monster Pelabuhan, 13 Obsidian Juggernaut, 14 Cokelat dan Dendam Gravitasi, 15 Api Tanpa Batas di Okutama, 16 Teror Makhluk Tanpa Jiwa, 17 Pemburu dari Balik Awan, 18 Langit yang Terbalik, 19 Bisikan Iblis di Langit Tokyo, 20 FINAL: Lima Ratus Persen
+
+### Yang sudah diuji (di browser komputer server, ukuran layar HP)
+- Semua 17 jurus tampil, menu, paket kartu, jeda, menang/kalah, boss, layar tegak dan mendatar: tanpa error
+- 56 file suara termuat
+- Keseimbangan lewat simulasi bot (tanpa bintang kartu): dengan jurus menang semua 20 level; tanpa jurus kalah di sebagian besar Lv 7 ke atas
+
+### Yang BELUM diuji
+- Belum dicoba di HP asli (kelancaran, sentuhan, cubit zoom)
+- Suara belum didengar telinga (hanya dipastikan termuat)
+- Keseimbangan belum dicoba pemain sungguhan; bisa jadi terlalu mudah/sulit
+
+### File penting
+- `game/js/data.js` = kartu, musuh, peta, level, gelombang (ubah angka di sini)
+- `game/js/battle.js` = aturan pertempuran; `fx.js` = efek kekuatan; `models.js` = karakter 3D
+- `game/js/world.js` = kota dan kamera; `ui.js` = menu; `audio.js` = suara; `game/sfx/` = SFX rekaman CC0 (Kenney + OpenGameArt, paket npm `game-sound-effects`)
+- Jalankan lokal: `cd game && python3 -m http.server 8000`, buka `http://localhost:8000` (butuh internet untuk Three.js)
 
 ### Cara lanjut di akun lain
-- Upload `point.md` ini, sebutkan repo `rahma450450-ops/ilham` branch `claude/clever-davinci-uywdym` (folder `game/`).
+- Upload `point.md` ini, sebutkan repo `rahma450450-ops/ilham` branch `claude/clever-davinci-uywdym` (folder `game/`), lalu tulis apa yang mau diubah.
+- Link artifact di atas milik akun ini; di akun lain, minta dibuatkan artifact baru dari folder `game/`.
+- Catatan selera: tanpa musik sintetis, SFX rekaman asli, rambut di belakang leher, gerakan tidak kaku.
