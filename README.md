@@ -2,8 +2,10 @@
 
 ## UPAE vs Ordo Kurotsuki
 
-Game web tower defense 3D (folder `game/`). Main: https://claude.ai/artifact/BxveWmrVdzQgrPjPQaobNR
+Game perang pasukan 2D gaya Stick War (folder `game2d/`). Main: https://claude.ai/artifact/BxveWmrVdzQgrPjPQaobNR
 
-Jalankan lokal: `cd game && python3 -m http.server 8000`.
+Jalankan lokal: `cd game2d && python3 -m http.server 8000`.
+
+Versi 3D lama (tower defense) masih ada di folder `game/`.
 
 Catatan diskusi: [point.md](point.md).

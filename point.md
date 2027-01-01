@@ -609,7 +609,49 @@
 - Tetap: 16 kartu C/B/A/S, jurus + cut-in, 20 level, SFX rekaman
 - Link artifact lama akan di-update jadi versi 2D
 
-### Progres Sesi 38 (belum selesai)
-- Sudah ditulis di `game2d/js/`: data, audio, portraits, units, battle (aturan + penambang + perintah + 17 jurus), anim (tulang/IK, lari, ancang-ancang, ragdoll), draw (karakter anime + monster, rambut & jubah berkibar), fx (efek jurus), bg (latar parallax + cuaca).
-- Belum: game.js (kamera/kontrol), ui.js, main.js, index.html, style.css, uji di browser, perbarui artifact.
-- Uji bot: 20 level bisa dimenangkan; tanpa jurus beberapa level boss kalah (jurus memang penting).
+### Status: SUDAH JADI (2D versi 1)
+- Main: https://claude.ai/artifact/BxveWmrVdzQgrPjPQaobNR (link sama, isinya sudah diganti 2D; privat, milik akun ini)
+- Kode: folder `game2d/` di repo `rahma450450-ops/ilham`, branch `claude/clever-davinci-uywdym` (sudah di-commit dan di-push, belum ada PR)
+- Versi 3D lama masih tersimpan di `game/`
+- Permintaan 2D dikirim user dua kali; yang kedua dijawab: sudah diganti, tutup lalu buka lagi link kalau masih tampil 3D
+
+### Cara main
+- Staf menambang kristal (maksimal 4); kristal dipakai menurunkan anggota lewat kartu di bawah
+- Perintah pasukan: Mundur / Bertahan / Serang
+- Ketuk anggota lalu "Kendalikan": gerak ◀ ▶, serang ⚔, jurus ✦
+- Jurus: ketuk wajah di kanan layar saat lingkarannya penuh (ada tombol AUTO)
+- Menang: tahan semua gelombang; Gerbang Ordo bisa dihancurkan setelah gelombang terakhir keluar
+- Tombol ⟳ memutar tampilan jadi mendatar walau HP dipegang tegak
+
+### Isi
+- 20 level, 16 kartu C/B/A/S, 17 jurus (termasuk Limit Breaker Renji saat markas di bawah 35%), boss, paket kartu, koleksi, bintang
+- Tingkat kesulitan di Pengaturan: Santai / Normal / Sulit
+- Gerakan: rig tulang + IK kaki, ancang-ancang sebelum memukul, ragdoll saat mati, rambut dan jubah berkibar
+- Gaya karakter: anime kepala besar dengan aturan main ala Stick War (BUKAN stickman hitam polos); karakter, latar, level orisinal
+- Progres simpanan dari versi 3D tetap terpakai
+
+### Yang sudah diuji (browser server, ukuran layar HP)
+- Level 1–20 dimainkan bot sampai menang, tanpa error; Normal dengan jurus otomatis: markas tetap utuh
+- Semua 17 jurus, menu, jeda, menang/kalah, boss, layar tegak, mendatar, dan putar layar
+- 56 file suara termuat
+- Simulasi: tanpa jurus banyak level kalah; musuh 1,4x (Sulit) bot mulai kalah di Lv 17–20
+
+### Yang BELUM diuji
+- HP asli (kelancaran dan sentuhan)
+- Suara belum didengar telinga
+- Keseimbangan oleh pemain sungguhan; Normal mungkin terasa terlalu mudah
+
+### File penting (`game2d/js/`)
+- `data.js` kartu/musuh/level/gelombang; `units.js` angka tiap unit; `battle.js` aturan + `LEVEL_POWER` (kekuatan musuh per level)
+- `anim.js` gerakan; `draw.js` bentuk karakter & monster; `fx.js` efek jurus; `bg.js` latar
+- `game.js` kamera; `ui.js` menu; `audio.js` suara; SFX di `game2d/sfx/`
+- Jalankan lokal: `cd game2d && python3 -m http.server 8000`, buka `http://localhost:8000`
+
+### Cara lanjut di akun lain
+- Upload `point.md` ini, sebutkan repo `rahma450450-ops/ilham` branch `claude/clever-davinci-uywdym`, folder `game2d/`, lalu tulis apa yang mau diubah
+- Link artifact milik akun ini; di akun lain minta dibuatkan artifact baru dari folder `game2d/`
+- Catatan selera: 2D gaya Stick War, gerakan tidak kaku, tanpa musik sintetis, SFX rekaman asli, rambut di belakang leher, main di HP
+
+### Menunggu pendapat user
+- Gaya karakter: tetap anime seperti sekarang atau stickman polos?
+- Kesulitan dan kecepatan permainan setelah dicoba di HP
