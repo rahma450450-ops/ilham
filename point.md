@@ -83,3 +83,23 @@
 **Belum diuji:** tampilan di game asli. Gambar di `docs/tanoa.jpg` adalah simulasi.
 
 **Langkah berikutnya:** coba di HP, lalu laporkan terlalu terang/gelap, warna terlalu pekat, atau lag. Ubah `grade()` untuk warna, `light()` untuk cahaya, `water()` untuk ombak.
+
+## 2027-01-01: Shader Tanoa Non-Vibrant
+
+**Permintaan:** "Saya tidak mau Vibrant, gua mau shader no vibrant" (tetap ada bayangan, tanpa MBLoader).
+
+**Status:** versi 1.0.0 jadi: `dist/Tanoa_NonVibrant_1.26.mcaddon`. Branch: `claude/friendly-faraday-ax9f9w`. Ini menggantikan Tanoa Vibrant.
+
+**Keputusan**
+- Shader `.material.bin` tidak terbaca di Minecraft Android asli tanpa MBLoader atau APK tambalan. Karena itu bayangan dihitung skrip Behavior Pack (garis dari tanah ke matahari) lalu digambar sebagai partikel rebah.
+- Bayangan: pohon, rumah, blok, pemain, dan mob. Ikut arah matahari dan bulan, hilang saat hujan, kaca tembus cahaya, gua dilewati.
+- Berkas entitas pemain tidak ditimpa karena isinya berbeda antarversi. Berkas `blocks.json` juga tidak disertakan.
+- Empat tingkat lewat `/tanoa:bayangan`: mati, ringan, sedang, tinggi.
+
+**Kode:** `addon/TanoaNV_BP/scripts/main.js` (mesin bayangan), `tools/tanoa_nv/build.py` (langit, air, kabut, partikel).
+
+**Sudah diuji** di server Bedrock 1.26.71 dan 1.26.3: letak bayangan pagi, siang, sore cocok 880 dari 880 titik dengan perhitungan pembanding; malam cocok di luar ruangan; hujan, gua, Nether, dan pindah tempat aman. Beban mode sedang sekitar 1,2 milidetik per tick di server uji.
+
+**Belum diuji:** tampilan dan kelancaran di HP. Gambar di `docs/tanoa_nonvibrant.jpg` adalah simulasi dari data server.
+
+**Langkah berikutnya:** coba di HP, laporkan bayangan berkedip, terlalu gelap, salah arah, atau lag. Kepekatan ada di fungsi `langit()` (0.44 siang, 0.16 malam).

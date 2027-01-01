@@ -25,3 +25,6 @@ Lihat `Senso_RP/CREDITS.md`.
 
 ## Tanoa Vibrant
 Matahari, bulan, awan, dan langit End dibuat sendiri (prosedural). Setelan cahaya, langit, air, dan kabut ditulis khusus untuk pack ini. Berkas `biomes/` dan jarak kabut berangkat dari contoh resmi Mojang (bedrock-samples) supaya suara dan musik tiap bioma tetap sama. Bukan shader resmi dan tidak terkait dengan shader lain bernama mirip.
+
+## Tanoa Non-Vibrant
+Matahari, air, warna daun, dan siluet bayangan dibuat sendiri (prosedural). Berkas `biomes/` dan jarak kabut berangkat dari contoh resmi Mojang (bedrock-samples).

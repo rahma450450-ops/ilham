@@ -74,3 +74,19 @@ File siap pasang: `dist/Tanoa_Vibrant_1.26.mcpack` (Minecraft Bedrock 1.26+, tan
 3. Pilih kualitas lewat ikon gerigi pack: Ultra, Ringan, Bayangan Kotak, atau Seimbang.
 
 Bangun ulang: `python3 tools/tanoa/build.py <resource_pack bedrock-samples>`, lalu periksa dengan `check.py`.
+
+---
+
+# Shader Tanoa Non-Vibrant
+
+File siap pasang: `dist/Tanoa_NonVibrant_1.26.mcaddon` (Minecraft Bedrock 1.26+). Jalan di mode grafis biasa: **tanpa Vibrant Visuals, tanpa MBLoader**, tanpa fitur eksperimental. Jangan dipakai bersamaan dengan Tanoa Vibrant.
+
+![Simulasi](docs/tanoa_nonvibrant.jpg)
+
+1. Buka file `.mcaddon`.
+2. Di pengaturan dunia, aktifkan Behavior Pack **dan** Resource Pack "Tanoa Non-Vibrant".
+3. Atur beban lewat chat: `/tanoa:bayangan mati`, `ringan`, `sedang` (bawaan), atau `tinggi`.
+
+Bayangan dihitung skrip, jadi hanya muncul di dunia yang memasang Behavior Pack-nya. Di server orang lain hanya langit, air, dan kabut yang berubah.
+
+Bangun ulang: `python3 tools/tanoa_nv/build.py <resource_pack bedrock-samples>`.

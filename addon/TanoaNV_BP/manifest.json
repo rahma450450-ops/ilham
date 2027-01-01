@@ -1,0 +1,54 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "Tanoa Non-Vibrant [BP]",
+  "description": "Mesin bayangan matahari. Atur: /tanoa:bayangan mati|ringan|sedang|tinggi",
+  "uuid": "b94d2e70-6f1a-4c35-a7e9-18c05bd3f403",
+  "version": [
+   1,
+   0,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   26,
+   0
+  ]
+ },
+ "modules": [
+  {
+   "type": "data",
+   "uuid": "2f60b8a5-c3e7-4d19-95b2-e47a1d8c6004",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "script",
+   "language": "javascript",
+   "entry": "scripts/main.js",
+   "uuid": "e1785c3b-9a42-4f06-b8d4-5c2e70f91a05",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  }
+ ],
+ "dependencies": [
+  {
+   "module_name": "@minecraft/server",
+   "version": "2.5.0"
+  },
+  {
+   "uuid": "0c5f7d1e-2b94-4e6a-9f38-61d7a4c2e801",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  }
+ ]
+}
