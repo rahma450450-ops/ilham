@@ -61,6 +61,8 @@
 - Cara main, kendali, dan isi folder: `README.md`. Asal suara dan gambar: `SUMBER.md`.
 - `traktor-bugis.html` adalah versi satu berkas. Buat ulang dengan `python3 satukan.py` setelah mengubah kode.
 - Branch: `claude/peaceful-curie-eu8s88`.
+- Halaman main di Claude (pribadi, hanya akun pembuat sampai dibagikan): https://claude.ai/artifact/FVKeKST8PdtfuTBgNExNdG
+- Untuk lanjut di akun lain: unduh `point.md` dan `traktor-bugis.html`, atau buka repo GitHub-nya, lalu minta Claude membaca `point.md` dulu.
 
 ### Ide lanjutan
 
