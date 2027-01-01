@@ -1,0 +1,45 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:color_grading_settings": {
+  "description": {
+   "identifier": "tanoa:gurun_color_grading"
+  },
+  "color_grading": {
+   "midtones": {
+    "contrast": [
+     1.19,
+     1.19,
+     1.19
+    ],
+    "gain": [
+     1.05,
+     1.0,
+     0.93
+    ],
+    "gamma": [
+     2.2,
+     2.2,
+     2.2
+    ],
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "saturation": [
+     1.13,
+     1.13,
+     1.13
+    ]
+   },
+   "temperature": {
+    "enabled": true,
+    "temperature": 6500,
+    "type": "color_temperature"
+   }
+  },
+  "tone_mapping": {
+   "operator": "generic"
+  }
+ }
+}

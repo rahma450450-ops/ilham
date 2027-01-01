@@ -1,0 +1,38 @@
+{
+ "format_version": "1.26.70",
+ "minecraft:client_biome": {
+  "description": {
+   "identifier": "minecraft:ice_caves"
+  },
+  "components": {
+   "minecraft:fog_appearance": {
+    "fog_identifier": "tanoa:fog_ice_caves"
+   },
+   "minecraft:water_appearance": {
+    "surface_color": "#0459B5"
+   },
+   "minecraft:atmosphere_identifier": {
+    "atmosphere_identifier": "tanoa:dingin_atmospherics"
+   },
+   "minecraft:color_grading_identifier": {
+    "color_grading_identifier": "tanoa:dingin_color_grading"
+   },
+   "minecraft:lighting_identifier": {
+    "lighting_identifier": "tanoa:dingin_lighting"
+   },
+   "minecraft:water_identifier": {
+    "water_identifier": "tanoa:dingin_water"
+   },
+   "minecraft:ambient_sounds": {
+    "underwater_addition": {
+     "asset": "ambient.underwater.additions",
+     "chance": 0.01
+    },
+    "underwater_loop": "ambient.underwater.loop"
+   },
+   "minecraft:biome_music": {
+    "music_definition": "sulfur_caves"
+   }
+  }
+ }
+}

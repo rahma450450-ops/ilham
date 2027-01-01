@@ -62,3 +62,24 @@
 **Langkah berikutnya**
 1. Coba di game; laporkan posisi senso di tangan, volume suara, dan kelancaran saat pohon besar tumbang.
 2. Ide lanjutan: helm dan sarung tangan, truk kayu, ekskavator mengangkut kayu.
+
+## 2027-01-01: Shader Tanoa Vibrant
+
+**Permintaan:** shader MCPE "Tanoa vibrant", ada shadow/RTX, tanpa MBLoader.
+
+**Status:** versi 1.0.0 jadi: `dist/Tanoa_Vibrant_1.26.mcpack`. Branch: `claude/friendly-faraday-ax9f9w`.
+
+**Keputusan**
+- Shader bernama "Tanoa" tidak ditemukan di web, jadi ini buatan sendiri bergaya pulau tropis, bukan salinan.
+- Tanpa MBLoader berarti memakai Vibrant Visuals resmi (kemampuan `pbr`). HP harus mendukung Vibrant Visuals.
+- Ray tracing asli hanya ada di Windows dengan kartu RTX. Di HP efeknya mirip: bayangan real-time, pantulan, berkas cahaya.
+- Setelan dipasang per bioma (88 berkas `biomes/`), karena sejak 1.21.90 setelan global kalah dari setelan bioma bawaan.
+- Empat pilihan: Ultra, Ringan, Bayangan Kotak, Seimbang (bawaan).
+
+**Kode:** `tools/tanoa/build.py` (semua angka warna, cahaya, air, kabut ada di sini) dan `check.py` (pemeriksa batas nilai resmi).
+
+**Sudah diperiksa:** 401 berkas JSON sesuai batas dokumentasi; validator Mojang Creator Tools 0 peringatan. Satu-satunya keluhan: `local_lighting.json` belum dikenal validator, padahal ada di dokumentasi Microsoft.
+
+**Belum diuji:** tampilan di game asli. Gambar di `docs/tanoa.jpg` adalah simulasi.
+
+**Langkah berikutnya:** coba di HP, lalu laporkan terlalu terang/gelap, warna terlalu pekat, atau lag. Ubah `grade()` untuk warna, `light()` untuk cahaya, `water()` untuk ombak.

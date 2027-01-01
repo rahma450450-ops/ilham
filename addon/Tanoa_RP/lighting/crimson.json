@@ -1,0 +1,71 @@
+{
+ "format_version": "1.21.80",
+ "minecraft:lighting_settings": {
+  "description": {
+   "identifier": "tanoa:crimson_lighting"
+  },
+  "directional_lights": {
+   "orbital": {
+    "sun": {
+     "illuminance": {
+      "0.0": 100.0,
+      "1.0": 100.0
+     },
+     "color": {
+      "0.0": [
+       255,
+       142,
+       120
+      ],
+      "1.0": [
+       255,
+       142,
+       120
+      ]
+     }
+    },
+    "moon": {
+     "illuminance": {
+      "0.0": 100.0,
+      "1.0": 100.0
+     },
+     "color": {
+      "0.0": [
+       255,
+       142,
+       120
+      ],
+      "1.0": [
+       255,
+       142,
+       120
+      ]
+     }
+    },
+    "orbital_offset_degrees": 22.0
+   },
+   "flash": {
+    "illuminance": 12.0,
+    "color": [
+     214,
+     110,
+     255
+    ]
+   }
+  },
+  "emissive": {
+   "desaturation": 0.0
+  },
+  "ambient": {
+   "color": [
+    255,
+    170,
+    150
+   ],
+   "illuminance": 0.5
+  },
+  "sky": {
+   "intensity": 1.0
+  }
+ }
+}

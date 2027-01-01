@@ -1,0 +1,40 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:client_biome": {
+  "description": {
+   "identifier": "minecraft:dappled_forest"
+  },
+  "components": {
+   "minecraft:grass_appearance": {
+    "color": "#df6827"
+   },
+   "minecraft:dry_foliage_color": {
+    "color": "#8c3a04"
+   },
+   "minecraft:foliage_appearance": {
+    "color": "#e68e30"
+   },
+   "minecraft:sky_color": {
+    "sky_color": "#7ca3ff"
+   },
+   "minecraft:water_appearance": {
+    "surface_color": "#3F6267"
+   },
+   "minecraft:fog_appearance": {
+    "fog_identifier": "tanoa:fog_dappled_forest"
+   },
+   "minecraft:atmosphere_identifier": {
+    "atmosphere_identifier": "tanoa:default_atmospherics"
+   },
+   "minecraft:lighting_identifier": {
+    "lighting_identifier": "tanoa:default_lighting"
+   },
+   "minecraft:color_grading_identifier": {
+    "color_grading_identifier": "tanoa:default_color_grading"
+   },
+   "minecraft:water_identifier": {
+    "water_identifier": "tanoa:default_water"
+   }
+  }
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "Tanoa Vibrant v1.0",
+  "description": "Shader vibrant: bayangan asli, air berombak, berkas cahaya, lampu berwarna. Nyalakan: Pengaturan > Video > Mode Grafis > Vibrant Visuals",
+  "uuid": "5b0f3a52-9c1e-4d7a-8a64-2f7e51c0d931",
+  "version": [
+   1,
+   0,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   26,
+   0
+  ]
+ },
+ "modules": [
+  {
+   "type": "resources",
+   "uuid": "d2a9c7e4-31b6-4f0d-b5c8-7e1a94f6023b",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  }
+ ],
+ "capabilities": [
+  "pbr"
+ ],
+ "subpacks": [
+  {
+   "folder_name": "ultra",
+   "name": "Ultra (HP gahar / PC)",
+   "memory_tier": 0
+  },
+  {
+   "folder_name": "ringan",
+   "name": "Ringan (anti lag)",
+   "memory_tier": 0
+  },
+  {
+   "folder_name": "kotak",
+   "name": "Bayangan Kotak",
+   "memory_tier": 0
+  },
+  {
+   "folder_name": "seimbang",
+   "name": "Seimbang (disarankan)",
+   "memory_tier": 0
+  }
+ ]
+}

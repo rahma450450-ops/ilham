@@ -1,0 +1,71 @@
+{
+ "format_version": "1.21.80",
+ "minecraft:lighting_settings": {
+  "description": {
+   "identifier": "tanoa:soulsand_lighting"
+  },
+  "directional_lights": {
+   "orbital": {
+    "sun": {
+     "illuminance": {
+      "0.0": 100.0,
+      "1.0": 100.0
+     },
+     "color": {
+      "0.0": [
+       160,
+       214,
+       255
+      ],
+      "1.0": [
+       160,
+       214,
+       255
+      ]
+     }
+    },
+    "moon": {
+     "illuminance": {
+      "0.0": 100.0,
+      "1.0": 100.0
+     },
+     "color": {
+      "0.0": [
+       160,
+       214,
+       255
+      ],
+      "1.0": [
+       160,
+       214,
+       255
+      ]
+     }
+    },
+    "orbital_offset_degrees": 22.0
+   },
+   "flash": {
+    "illuminance": 12.0,
+    "color": [
+     214,
+     110,
+     255
+    ]
+   }
+  },
+  "emissive": {
+   "desaturation": 0.0
+  },
+  "ambient": {
+   "color": [
+    176,
+    216,
+    255
+   ],
+   "illuminance": 0.5
+  },
+  "sky": {
+   "intensity": 1.0
+  }
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "format_version": "1.21.120",
+ "minecraft:local_light_settings": {
+  "minecraft:torch": {
+   "light_color": "#FFB45A",
+   "light_type": "point_light"
+  },
+  "minecraft:lantern": {
+   "light_color": "#FFB45A",
+   "light_type": "point_light"
+  },
+  "minecraft:candle": {
+   "light_color": "#FFB45A",
+   "light_type": "point_light"
+  },
+  "minecraft:redstone_torch": {
+   "light_color": "#FF3A24",
+   "light_type": "point_light"
+  },
+  "minecraft:soul_torch": {
+   "light_color": "#4FE3FF",
+   "light_type": "point_light"
+  },
+  "minecraft:soul_lantern": {
+   "light_color": "#4FE3FF",
+   "light_type": "point_light"
+  },
+  "minecraft:copper_torch": {
+   "light_color": "#8CF0A0",
+   "light_type": "point_light"
+  },
+  "minecraft:copper_lantern": {
+   "light_color": "#8CF0A0",
+   "light_type": "point_light"
+  },
+  "minecraft:end_rod": {
+   "light_color": "#FFF0FF",
+   "light_type": "point_light"
+  },
+  "minecraft:lava": {
+   "light_color": "#FF7A2A",
+   "light_type": "static_light"
+  },
+  "minecraft:flowing_lava": {
+   "light_color": "#FF7A2A",
+   "light_type": "static_light"
+  },
+  "minecraft:campfire": {
+   "light_color": "#FF7A2A",
+   "light_type": "static_light"
+  },
+  "minecraft:magma": {
+   "light_color": "#FF7A2A",
+   "light_type": "static_light"
+  },
+  "minecraft:fire": {
+   "light_color": "#FF7A2A",
+   "light_type": "static_light"
+  },
+  "minecraft:lit_furnace": {
+   "light_color": "#FF7A2A",
+   "light_type": "static_light"
+  },
+  "minecraft:lit_blast_furnace": {
+   "light_color": "#FF7A2A",
+   "light_type": "static_light"
+  },
+  "minecraft:lit_smoker": {
+   "light_color": "#FF7A2A",
+   "light_type": "static_light"
+  },
+  "minecraft:shroomlight": {
+   "light_color": "#FF7A2A",
+   "light_type": "static_light"
+  },
+  "minecraft:glowstone": {
+   "light_color": "#FFC066",
+   "light_type": "static_light"
+  },
+  "minecraft:lit_redstone_lamp": {
+   "light_color": "#FFC066",
+   "light_type": "static_light"
+  },
+  "minecraft:lit_pumpkin": {
+   "light_color": "#FFC066",
+   "light_type": "static_light"
+  },
+  "minecraft:ochre_froglight": {
+   "light_color": "#FFC066",
+   "light_type": "static_light"
+  },
+  "minecraft:sea_lantern": {
+   "light_color": "#4FE3FF",
+   "light_type": "static_light"
+  },
+  "minecraft:soul_campfire": {
+   "light_color": "#4FE3FF",
+   "light_type": "static_light"
+  },
+  "minecraft:soul_fire": {
+   "light_color": "#4FE3FF",
+   "light_type": "static_light"
+  },
+  "minecraft:beacon": {
+   "light_color": "#4FE3FF",
+   "light_type": "static_light"
+  },
+  "minecraft:conduit": {
+   "light_color": "#4FE3FF",
+   "light_type": "static_light"
+  },
+  "minecraft:portal": {
+   "light_color": "#A35CFF",
+   "light_type": "static_light"
+  },
+  "minecraft:crying_obsidian": {
+   "light_color": "#A35CFF",
+   "light_type": "static_light"
+  },
+  "minecraft:respawn_anchor": {
+   "light_color": "#A35CFF",
+   "light_type": "static_light"
+  },
+  "minecraft:pearlescent_froglight": {
+   "light_color": "#A35CFF",
+   "light_type": "static_light"
+  },
+  "minecraft:amethyst_cluster": {
+   "light_color": "#A35CFF",
+   "light_type": "static_light"
+  },
+  "minecraft:verdant_froglight": {
+   "light_color": "#7CFF9A",
+   "light_type": "static_light"
+  },
+  "minecraft:glow_lichen": {
+   "light_color": "#7CFF9A",
+   "light_type": "static_light"
+  },
+  "minecraft:cave_vines_body_with_berries": {
+   "light_color": "#FFAE48",
+   "light_type": "static_light"
+  },
+  "minecraft:cave_vines_head_with_berries": {
+   "light_color": "#FFAE48",
+   "light_type": "static_light"
+  }
+ }
+}

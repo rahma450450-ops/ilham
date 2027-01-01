@@ -19,3 +19,9 @@ Lisensi CC BY mewajibkan nama pembuat tetap dicantumkan bila addon dibagikan ula
 ## Tekstur (foto/material CC0, lewat dataset [MatSynth](https://huggingface.co/datasets/gvecchio/MatSynth))
 - ambientCG: Asphalt 015, Diamond Plate 001, Metal 005, Metal 036, Plastic 011, Rust 004
 - ShareTextures: Black Leather 024
+
+## Senso Sulawesi Selatan
+Lihat `Senso_RP/CREDITS.md`.
+
+## Tanoa Vibrant
+Matahari, bulan, awan, dan langit End dibuat sendiri (prosedural). Setelan cahaya, langit, air, dan kabut ditulis khusus untuk pack ini. Berkas `biomes/` dan jarak kabut berangkat dari contoh resmi Mojang (bedrock-samples) supaya suara dan musik tiap bioma tetap sama. Bukan shader resmi dan tidak terkait dengan shader lain bernama mirip.

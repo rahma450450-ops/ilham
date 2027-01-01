@@ -60,3 +60,17 @@ File siap pasang: `dist/Senso_Sulsel_1.26.mcaddon` (Minecraft Bedrock 1.26+, tan
 Resep Senso (`F` pemantik, `R` redstone, `P` piston, `I` besi, `C` batu bara): `__F` / `RPI` / `ICI`. Jerigen (2 buah): 1 besi di atas 2 batu bara atau arang.
 
 Bangun ulang: `python3 tools/senso/build_model.py`, `build_packs.py`, `build_sounds.py <folder mp3>`, lalu `pack.py`. Ikon item dan ikon pack dibuat dari render model dan tidak ikut dibangun ulang.
+
+---
+
+# Shader Tanoa Vibrant
+
+File siap pasang: `dist/Tanoa_Vibrant_1.26.mcpack` (Minecraft Bedrock 1.26+, tanpa MBLoader). Berjalan di atas **Vibrant Visuals**, mesin grafis bawaan Minecraft.
+
+![Simulasi](docs/tanoa.jpg)
+
+1. Buka file `.mcpack`, lalu aktifkan di **Pengaturan > Sumber Daya Global**.
+2. **Pengaturan > Video > Mode Grafis > Vibrant Visuals**. Tanpa ini bayangan tidak muncul.
+3. Pilih kualitas lewat ikon gerigi pack: Ultra, Ringan, Bayangan Kotak, atau Seimbang.
+
+Bangun ulang: `python3 tools/tanoa/build.py <resource_pack bedrock-samples>`, lalu periksa dengan `check.py`.
