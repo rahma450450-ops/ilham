@@ -73,7 +73,7 @@
 - Shader bernama "Tanoa" tidak ditemukan di web, jadi ini buatan sendiri bergaya pulau tropis, bukan salinan.
 - Tanpa MBLoader berarti memakai Vibrant Visuals resmi (kemampuan `pbr`). HP harus mendukung Vibrant Visuals.
 - Ray tracing asli hanya ada di Windows dengan kartu RTX. Di HP efeknya mirip: bayangan real-time, pantulan, berkas cahaya.
-- Setelan dipasang per bioma (88 berkas `biomes/`), karena sejak 1.21.90 setelan global kalah dari setelan bioma bawaan.
+- Setelan dipasang per bioma (90 berkas `biomes/`), karena sejak 1.21.90 setelan global kalah dari setelan bioma bawaan.
 - Empat pilihan: Ultra, Ringan, Bayangan Kotak, Seimbang (bawaan).
 
 **Kode:** `tools/tanoa/build.py` (semua angka warna, cahaya, air, kabut ada di sini) dan `check.py` (pemeriksa batas nilai resmi).
