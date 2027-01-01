@@ -19,6 +19,8 @@
 
 ## 2027-01-01: Game Traktor Bugis
 
+> Sebagian keputusan di bagian ini sudah diganti. Lihat "Revisi 2" di bawah.
+
 ### Permintaan
 
 - Simulasi traktor tangan khas Bugis, 3D, kamera orang pertama ("pff" dibaca sebagai FPP), serealistis mungkin.
@@ -69,3 +71,38 @@
 - Kerbau, hujan, dan waktu sore.
 - Tanam padi dan panen setelah tanah siap.
 - Koreksi dialek Bugis.
+
+---
+
+## 2027-01-01: Revisi 2 Traktor Bugis
+
+### Koreksi dari pemilik
+
+- Bentuk rakkala harus seperti foto: satu singkal, batang besi hitam melengkung, pelat dua baut, engkol penyetel di belakang.
+- Traktor tangan tidak punya gigi.
+- Belok terlalu susah. Setang dan tuas harus persis foto Quick G1000.
+- Yang dimaksud adalah dua joystick yang digerakkan. Dua-duanya ditarik ke belakang berarti mundur.
+- Sawah harus banyak: ada di bukit, ada yang sempit, ada yang luas.
+- "Pasang no 1–6" adalah lubang pasang rakkala (hanya rakkala): 1 paling kiri, 3 di tengah, 6 paling kanan. Jadi bukan gigi.
+- Hasil bajakan harus bagus kelihatan, dan bebas membajak di mana saja.
+
+### Yang diubah
+
+- Gigi dihapus. Kecepatan hanya dari gas. Tuas jalan (kopling utama, kenop hitam) membuat traktor jalan sendiri.
+- Joystick kiri dan kanan mengatur roda masing-masing. Tarik penuh: belok sekitar 50 derajat per detik. Saat rakkala di tanah, belok lebih lambat.
+- Rakkala dibuat ulang dari ukuran di foto. Setang bercabang, palang pelindung, kait tuas di bawah pegangan, dan roda sangkar hitam mengikuti foto traktor.
+- Palang bernomor 1–6 di belakang roda, jarak antarlubang 12 cm. Nomor hanya bisa diganti saat rakkala terangkat.
+- 18 petak: 10 di lembah, 8 di bukit, dari 106 m² sampai 757 m². Tidak ada urutan wajib. Menyalaga dulu membuat rakkala lebih ringan.
+- Alur bajak digambar di tekstur 6 cm: parit, gulungan tanah ke kanan, bongkahan, dan jerami yang tertimbun. Kamera menunduk saat rakkala turun.
+- Petak dianggap selesai pada 70% bagian yang terbajak (di layar ditulis 100%). Upah per petak menurut luasnya. Hari ditutup dari menu jeda.
+- Simpanan permainan versi lama tidak dipakai lagi.
+
+### Diuji (browser komputer)
+
+- Dua jari di dua joystick, belok, mundur, putar di tempat, nomor 1, 3, dan 6 menggeser jalur, kena batu (rakkala 100% jadi 77%).
+- Jalan dari dekat rumah ke sawah bukit (sekitar 3 menit) lalu ke sawah lembah (hampir 5 menit total), tanpa mesin mati.
+- Ana' memasang dan mengganti alat, Indo' menggali di sawah bukit, simpan dan lanjutkan.
+
+### Belum diuji
+
+- Kelancaran di HP sungguhan. Gambarnya lebih berat dari versi pertama (sekitar 460 ribu segitiga di sawah bukit).

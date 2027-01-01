@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Traktor Bugis</title>
-<meta name="claude:search" content="Game simulasi traktor tangan 3D dengan latar kampung dan sawah Bugis. Pemain mengengkol mesin, memakai kopling utama, kopling belok kiri dan kanan, gigi 1 sampai 8, lalu menggarap tiga petak sawah memakai salaga (garu) dan rakkala (bajak) dibantu anak dan ibu. Kamera orang pertama, bisa dimainkan di HP dan komputer. Farming simulator, hand tractor simulator.">
+<meta name="claude:search" content="Game simulasi traktor tangan 3D dengan latar kampung dan sawah Bugis. Pemain mengengkol mesin, mengemudi dengan dua joystick, memasang rakkala (bajak) di lubang 1 sampai 6, lalu bebas membajak 18 petak sawah di lembah dan bukit, dibantu anak dan ibu. Kamera orang pertama, bisa dimainkan di HP dan komputer. Farming simulator, hand tractor simulator.">
 <style>
 @font-face{font-family:Judul;src:url(font/judul.woff2)}
 @font-face{font-family:Lontara;src:url(font/lontara.woff2)}
@@ -42,27 +42,31 @@ button:focus-visible,.pilih button:focus-visible{outline:3px solid var(--emas);o
 #keluarga canvas{width:38px;height:38px;border-radius:50%;background:#7f9a54}
 #pesan{position:absolute;left:50%;top:24%;transform:translateX(-50%);max-width:min(440px,86vw);padding:9px 16px;text-align:center;font-weight:700;font-size:17px;opacity:0;transition:opacity .25s;text-wrap:balance}
 #pesan.ada{opacity:1}#pesan.awas{background:rgba(160,24,14,.86)}
-#aksi{position:absolute;left:50%;transform:translateX(-50%);bottom:176px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:min(520px,60vw)}
+#aksi{position:absolute;left:50%;transform:translateX(-50%);bottom:96px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:min(520px,60vw)}
 #aksi button{background:var(--emas);color:#241704;font-weight:700;font-size:17px;padding:0 18px;min-height:48px;border-radius:12px;box-shadow:0 3px 0 #9a6c08;position:relative;overflow:hidden}
 #aksi button:active{transform:translateY(2px);box-shadow:0 1px 0 #9a6c08}
 #aksi button u{position:absolute;left:0;bottom:0;height:6px;background:var(--merah);width:0}
-#setir{position:absolute;left:8px;right:8px;bottom:8px;display:grid;grid-template-columns:86px 76px minmax(0,1fr) 88px 52px 86px;grid-template-areas:"kiri utama gigi alat gas kanan";gap:8px;align-items:end;max-width:1100px;margin:auto}
-.tuas,.gas{height:136px;position:relative;overflow:hidden;display:block;width:100%}
-.tuas>span,.gas>span{position:absolute;left:0;right:0;bottom:7px;text-align:center;font-size:13px;line-height:1.1;font-weight:700;padding:0 4px}
-.tuas::before,.gas::before{content:"";position:absolute;left:50%;top:12px;bottom:54px;width:10px;margin-left:-5px;border-radius:5px;background:#0c0805;box-shadow:inset 0 1px 3px #000,0 1px 0 rgba(255,255,255,.12)}
-.tuas>i{position:absolute;left:50%;top:9px;width:54px;height:28px;margin-left:-27px;border-radius:10px;background:linear-gradient(#ee5342,var(--merah) 45%,#8f140b);box-shadow:0 3px 5px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.4);transform:translateY(calc(var(--t,0)*34px))}
-.tuas>i::after{content:"";position:absolute;inset:9px 11px;background:repeating-linear-gradient(rgba(0,0,0,.35) 0 2px,transparent 2px 6px)}
+#setir{position:absolute;left:12px;right:12px;bottom:10px;display:grid;grid-template-columns:138px 76px minmax(0,1fr) 92px 56px 138px;grid-template-areas:"kiri utama nomor alat gas kanan";gap:10px;align-items:end;max-width:1180px;margin:auto}
+#kiri{grid-area:kiri}#kanan{grid-area:kanan}
+/* dua joystick belok */
+.joy{position:relative;width:138px;height:138px;border-radius:50%;background:radial-gradient(circle,rgba(12,8,5,.82) 0 30%,rgba(29,20,12,.6) 31% 100%);border:2px solid var(--garis)!important}
+.joy::before,.joy::after{content:"";position:absolute;left:50%;width:13px;height:13px;margin-left:-7px;border:solid var(--krem);border-width:3px 0 0 3px;opacity:.75}
+.joy::before{top:13px;transform:rotate(45deg)}.joy::after{bottom:13px;transform:rotate(225deg)}
+.joy>i{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px;border-radius:50%;background:radial-gradient(circle at 36% 28%,#5a5f65,#24272b 46%,#0c0d0f);box-shadow:0 5px 10px rgba(0,0,0,.6),inset 0 0 0 3px rgba(207,36,24,.9);transform:translateY(calc(var(--j,0)*-40px));display:grid;place-items:center;font-style:normal;font-weight:700;font-size:15px}
+.joy.tarik{border-color:var(--emas)!important}
+.tuas,.gas{height:112px;position:relative;overflow:hidden;display:block;width:100%}
+.tuas>span,.gas>span{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:13px;line-height:1.1;font-weight:700;padding:0 3px}
+.tuas::before,.gas::before{content:"";position:absolute;left:50%;top:11px;bottom:40px;width:9px;margin-left:-4.5px;border-radius:5px;background:#0c0805;box-shadow:inset 0 1px 3px #000,0 1px 0 rgba(255,255,255,.12)}
+.tuas>i{position:absolute;left:50%;top:7px;width:36px;height:36px;margin-left:-18px;border-radius:50%;background:radial-gradient(circle at 36% 28%,#6a6f75,#1d2023 50%,#08090a);box-shadow:0 3px 6px rgba(0,0,0,.6);transform:translateY(calc(var(--t,0)*26px))}
 .tuas.tarik{border-color:var(--emas)}
-#kiri{grid-area:kiri}#kanan{grid-area:kanan}#utama{grid-area:utama}.gas{grid-area:gas;touch-action:none}
-#utama>i{background:linear-gradient(#4f5358,#22252a 45%,#0d0f11)}
-#utama>b{position:absolute;left:0;right:0;top:-1px;font-size:12px}
-.gas>i{position:absolute;left:5px;right:5px;height:22px;border-radius:7px;background:linear-gradient(#fbd05c,var(--emas) 45%,#a87406);box-shadow:0 3px 5px rgba(0,0,0,.5);bottom:calc(36px + var(--g,0)*66px)}
-#gigi{grid-area:gigi;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:7px;max-width:330px;justify-self:center;width:100%;background:rgba(29,20,12,.44)}
-#gigi button{height:46px;border-radius:8px;background:rgba(246,240,225,.1);font-weight:700;font-size:19px}
-#gigi button.on{background:var(--krem);color:#201509}
-#gigi p{grid-column:1/-1;margin:0;font-size:13px;text-align:center;font-weight:700}
-#alat{grid-area:alat;height:136px;width:100%;display:grid;align-content:center;justify-items:center;gap:3px;font-weight:700;font-size:16px;text-align:center;line-height:1.1}
-#alat small{font-size:13px;font-weight:500;opacity:.9}#alat svg{width:40px;height:40px;fill:none;stroke:var(--emas);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+#utama{grid-area:utama}.gas{grid-area:gas;touch-action:none}#uS{font-style:normal;color:var(--emas);font-size:15px}
+.gas>i{position:absolute;left:6px;right:6px;height:22px;border-radius:7px;background:linear-gradient(#fbd05c,var(--emas) 45%,#a87406);box-shadow:0 3px 5px rgba(0,0,0,.5);bottom:calc(24px + var(--g,0)*60px)}
+#nomor{grid-area:nomor;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:5px;background:rgba(29,20,12,.55);width:min(100%,300px);justify-self:center}
+#nomor p{grid-column:1/-1;margin:0;font-size:13px;text-align:center;font-weight:700}
+#nomor button{height:40px;border-radius:8px;background:rgba(246,240,225,.13);font-weight:700;font-size:19px}
+#nomor button.on{background:var(--emas);color:#241704}
+#alat{grid-area:alat;height:112px;width:100%;display:grid;align-content:center;justify-items:center;gap:3px;font-weight:700;font-size:16px;text-align:center;line-height:1.1}
+#alat small{font-size:13px;font-weight:500;opacity:.9}#alat svg{width:34px;height:34px;fill:none;stroke:var(--emas);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
 #alat.turun svg{transform:rotate(180deg)}#alat:disabled{opacity:.45}
 #stik{position:absolute;left:22px;bottom:22px;width:132px;height:132px;border-radius:50%;background:var(--kaca);border:1px solid var(--garis);touch-action:none}
 #stik i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:var(--krem);box-shadow:0 3px 8px rgba(0,0,0,.5)}
@@ -97,11 +101,10 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 14px;margin:10p
 #selesai dl{font-size:17px}#selesai dd{text-align:right;font-variant-numeric:tabular-nums}#selesai .upah{font:400 44px/1 Judul,Hud,sans-serif;color:var(--emas);margin:8px 0 2px}
 #tirai{position:fixed;inset:0;background:#120b05;opacity:0;pointer-events:none;transition:opacity .45s}#tirai.ada{opacity:1}
 @media (orientation:portrait){
- #setir{grid-template-columns:minmax(0,1fr) minmax(0,.92fr) minmax(0,1fr) 50px minmax(0,1fr);grid-template-areas:"gigi gigi gigi gigi gigi" "kiri utama alat gas kanan";gap:7px}
- #gigi{max-width:none;padding:6px}#gigi button{height:42px}.tuas,.gas,#alat{height:126px}
- #aksi{bottom:262px;width:94vw}#pesan{top:31%}.kaki #aksi{bottom:176px}
+ #setir{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"nomor nomor nomor nomor" "utama alat alat gas" "kiri kiri kanan kanan";gap:8px}#nomor{width:100%}#kanan{justify-self:end}#utama{max-width:92px}#gas{justify-self:end;max-width:70px}#alat{justify-self:center;max-width:130px}
+ .tuas,.gas,#alat{height:104px}#aksi{bottom:344px;width:94vw}#pesan{top:31%}.kaki #aksi{bottom:176px}
 }
-@media (max-height:480px){#meter{top:88px}#peta{height:92px;width:70px;top:60px}#keluarga{top:60px;right:88px;gap:6px}.tuas,.gas,#alat{height:122px}#gigi button{height:40px}#aksi{bottom:146px}.kaki #aksi{bottom:20px}#pesan{top:20%}#judul h1{font-size:54px}#judul p{margin-bottom:8px;font-size:15px}#judul{padding-bottom:12px}}
+@media (max-height:480px){#meter{top:88px}#peta{height:92px;width:70px;top:60px}#keluarga{top:60px;right:88px;gap:6px}.tuas,.gas,#alat{height:100px}#nomor button{height:36px}#aksi{bottom:92px}.joy{width:130px;height:130px}#setir{grid-template-columns:130px 72px minmax(0,1fr) 88px 54px 130px;bottom:6px}.kaki #aksi{bottom:20px}#pesan{top:20%}#judul h1{font-size:54px}#judul p{margin-bottom:8px;font-size:15px}#judul{padding-bottom:12px}}
 @media (max-height:480px) and (min-width:620px){#menu>div{width:min(720px,100%)}#menu .baris{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:760px) and (max-height:480px){#judul .isi{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);column-gap:28px;align-items:end}#judul .kepala{grid-column:1}#judul .mulai{grid-column:2}}
 .kaki #setir,.kaki #meter .laju{display:none}body:not(.kaki) #stik{display:none}
@@ -124,21 +127,21 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 14px;margin:10p
   <div id="aksi"></div>
   <div id="stik"><i></i></div>
   <div id="setir">
-    <button id="kiri" class="tuas kotak"><i></i><span>Kopling kiri</span></button>
-    <button id="utama" class="tuas kotak"><i></i><span>Kopling utama<br><em id="uS" style="font-style:normal;color:var(--emas)">Tahan</em></span></button>
-    <div id="gigi" class="kotak"></div>
+    <button id="kiri" class="joy" aria-label="Joystick kiri"><i>Kiri</i></button>
+    <div id="nomor" class="kotak" hidden></div>
+    <button id="utama" class="tuas kotak"><i></i><span>Tuas jalan<br><em id="uS">Berhenti</em></span></button>
     <button id="alat" class="kotak"><svg viewBox="0 0 40 40"><path d="M20 33V8M9 18L20 7l11 11"/></svg><span id="aT">Angkat</span><small id="aN"></small></button>
     <div id="gas" class="gas kotak" role="slider" aria-label="Gas" aria-valuemin="0" aria-valuemax="100" tabindex="0"><i></i><span>Gas</span></div>
-    <button id="kanan" class="tuas kotak"><i></i><span>Kopling kanan</span></button>
+    <button id="kanan" class="joy" aria-label="Joystick kanan"><i>Kanan</i></button>
   </div>
 </div>
 <section id="menu" class="lapis" hidden><div class="kotak"><h2 id="mJ"></h2><p id="mP"></p><div class="baris" id="mB"></div></div></section>
 <section id="jeda" class="lapis" hidden><div class="kotak"><h2>Istirahat dulu</h2>
   <dl id="cara"></dl>
-  <div class="dua"><button class="tbl utama" id="jLanjut">Lanjut kerja</button><button class="tbl" id="jJalan">Kembalikan ke jalan</button><button class="tbl" id="jSuara">Suara: nyala</button><button class="tbl" id="jMutu">Gambar: otomatis</button><button class="tbl" id="jLayar">Layar penuh</button><button class="tbl" id="jUlang">Mulai dari rumah</button></div></div></section>
+  <div class="dua"><button class="tbl utama" id="jLanjut">Lanjut kerja</button><button class="tbl" id="jJalan">Kembalikan ke jalan</button><button class="tbl" id="jSuara">Suara: nyala</button><button class="tbl" id="jMutu">Gambar: otomatis</button><button class="tbl" id="jLayar">Layar penuh</button><button class="tbl" id="jPulang">Selesai hari ini, hitung upah</button><button class="tbl" id="jUlang">Mulai dari rumah</button></div></div></section>
 <section id="selesai" class="lapis" hidden><div class="kotak"><h2>Purani! Sawah siap ditanam</h2><p id="sP" style="margin:0"></p><div class="upah" id="sU"></div><dl id="sD"></dl><div class="dua"><button class="tbl utama" id="sLagi">Musim berikutnya</button><button class="tbl" id="sRumah">Mulai dari rumah</button></div></div></section>
 <section id="judul" class="lapis"><div class="isi">
-  <div class="kepala"><div class="stiker"></div><h1>Traktor Bugis</h1><div class="lontara" lang="bug">ᨔᨒᨁ ᨑᨀᨒ</div><p>Engkol mesin di kolong rumah, lewati tanjakan, lalu garap tiga petak sawah dengan salaga dan rakkala.</p></div>
+  <div class="kepala"><div class="stiker"></div><h1>Traktor Bugis</h1><div class="lontara" lang="bug">ᨔᨒᨁ ᨑᨀᨒ</div><p>Engkol mesin di kolong rumah, lewati tanjakan, lalu bebas membajak 18 petak sawah di lembah dan di bukit.</p></div>
   <div class="mulai"><div id="muat"><u></u></div>
   <div class="pilih" id="pIndo" hidden><p>Indo' hari ini</p><button data-v="ikut" class="on">Ikut ke sawah, bawa bekal</button><button data-v="rumah">Tinggal di rumah</button></div>
   <div class="dua" id="jTombol" hidden><button class="tbl utama" id="bMulai">Berangkat</button><button class="tbl" id="bLanjut" hidden>Lanjutkan kerja kemarin</button></div></div>

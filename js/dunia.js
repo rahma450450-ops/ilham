@@ -1,10 +1,13 @@
 'use strict';
 // Dunia: medan, jalan desa dengan tanjakan, rumah panggung, teras sawah, pepohonan.
 const BX = -150, BZ = -520, BW = 480, BD = 600;            // batas medan (meter)
-const FR = { x0: 95, x1: 125, z0: -341, z1: -301 };         // petak halus untuk sawah kerja
+// dua hamparan sawah kerja; 'bidang' = kemiringan tanah di sekitarnya
+const BLOK = [{ x0: 94, x1: 178, z0: -341, z1: -271, bidang: (x, z) => 16.45 - (z + 331) * .047 }, { x0: -30, x1: 32, z0: -288, z1: -226, bidang: x => 26 - (x + 23) * .109 }];
+const jarakBlok = (b, x, z) => Math.hypot(Math.max(b.x0 - x, 0, x - b.x1), Math.max(b.z0 - z, 0, z - b.z1)), diBlok = (x, z, m = 0) => BLOK.some(b => jarakBlok(b, x, z) <= m);
 const RUMAH = { x: 0, z: -6 };
-const PONDOK = { x: 121.4, z: -331.5, y: 16.4, r: -1.35 };
+const PONDOK = { x: 122, z: -331.5, y: 16.4, r: -1.35 }, PONDOK2 = { x: -19.5, z: -228.2, y: 25, r: Math.PI };
 const MASUK = [[96.4, -349.5, 17.35], [99, -343.5, 17], [103.9, -334.6, 16.42]];   // jalan tanah dari jalan raya ke petak 1
+const MASUK2 = [[-43.4, -259, 27.2], [-36, -258, 26.7], [-26.5, -256, 26.05]];   // jalan masuk sawah bukit
 const TITIK = [[-60, 18, .2], [0, 18, 0], [58, 13, .4], [110, -13, 1.6], [143, -65, 3.2], [130, -123, 6.5], [78, -156, 13], [26, -176, 21.5],
   [-26, -208, 26.6], [-45, -260, 27.3], [-13, -312, 24], [52, -331, 19.5], [110, -351, 17], [169, -377, 17.5], [240, -420, 21]];
 const TERAS = .75;
@@ -69,14 +72,16 @@ function bikinTinggi() {
       const ht = (Math.floor(k) + smooth(.84, 1, f)) * TERAS + .17 * smooth(.14, .05, f) * smooth(0, .02, f);
       h = lerp(h, ht, tw); grid.f[o] = tw > .9 ? f : -1;
     }
+    for (const b of BLOK) { const q = smooth(26, 3, jarakBlok(b, x, z)) * smooth(3, 11, d); if (q > 0) { h = lerp(h, b.bidang(x, z) + (fbm(x * .07, z * .07, 2) - .5) * 1.2, q); if (q > .15) grid.f[o] = q > .97 || b === BLOK[1] ? -1 : grid.f[o]; } }
     const rs = Math.abs((x - SUNGAI.x) * SUNGAI.tx + (z - SUNGAI.z) * SUNGAI.tz), rl = Math.abs(-(x - SUNGAI.x) * SUNGAI.tz + (z - SUNGAI.z) * SUNGAI.tx);
     if (rs < 16 && rl < 130) h = Math.min(h, lerp(SUNGAI.y - .35, h, smooth(1.8, 6 + rl * .04, rs)));
-    const mk = jalurMasuk(x, z); if (mk.d < 3.4) h = lerp(mk.y, h, smooth(1.5, 3.4, mk.d)); if (mk.d < 2.5) grid.f[o] = -1;
+    const mk = masukDi(x, z); if (mk.d < 3.4) h = lerp(mk.y, h, smooth(1.5, 3.4, mk.d)); if (mk.d < 2.5) grid.f[o] = -1;
     const r0 = Math.hypot(x - RUMAH.x, (z + 2) * 1.05);
     h = lerp(0, h, smooth(15, 25, r0)) + (r0 < 20 && d > 3 ? (noise(x * .7, z * .7) - .5) * .05 : 0);
     grid.h[o] = h; grid.d[o] = d; grid.w[o] = tw;
   }
 }
+function masukDi(x, z) { const a = jalurMasuk(x, z), b = jalurMasuk(x, z, MASUK2); return a.d < b.d ? a : b; }
 function jalurMasuk(x, z, Q = MASUK) {
   let b = { d: 1e9, y: 0 };
   for (let i = 0; i < Q.length - 1; i++) { const A = Q[i], B = Q[i + 1], dx = B[0] - A[0], dz = B[1] - A[1], t = clamp(((x - A[0]) * dx + (z - A[1]) * dz) / (dx * dx + dz * dz)), d = Math.hypot(x - A[0] - dx * t, z - A[1] - dz * t); if (d < b.d) b = { d, y: lerp(A[2], B[2], t) }; }
@@ -87,7 +92,7 @@ function gridH(x, z, g = grid.h) {
   return lerp(lerp(g[o], g[o + 1], f), lerp(g[o + grid.W], g[o + grid.W + 1], f), t);
 }
 function tinggi(x, z) {
-  if (x > FR.x0 && x < FR.x1 && z > FR.z0 && z < FR.z1 && sawah.siap) return sawah.tinggi(x, z);
+  if (sawah.siap && diBlok(x, z)) return sawah.tinggi(x, z);
   const h = gridH(x, z);
   if (gridH(x, z, grid.d) < 4) { const r = dekatJalan(x, z); if (r.d < 2.3) return lerp(r.y, h, smooth(1.9, 2.3, r.d)); }
   return h;
@@ -315,7 +320,7 @@ function bikinMedan(scene, T) {
   const c1 = C('#a3ab66', 1), c2 = C('#82964f', 1), c3 = C('#c2b679', 1), hut = C('#5d6f3c', 1), tn = C('#fff', 1), pd = C('#9cba4e', 1.25), ku = C('#dcb648', 1.45), ai = C('#8796a0', .7), cc = new THREE.Color();
   dunia.padi = [];
   for (let cj = 0; cj < BD / S; cj++) for (let ci = 0; ci < BW / S; ci++) {
-    let near = false; for (let j = 0; j <= S && !near; j += 5) for (let i = 0; i <= S; i += 5) { const o = (cj * S + j) * W + ci * S + i; if (DG[o] < 24 || WG[o] > 0) { near = true; break; } }
+    let near = false; for (let j = 0; j <= S && !near; j += 5) for (let i = 0; i <= S; i += 5) { const o = (cj * S + j) * W + ci * S + i; if (DG[o] < 24 || WG[o] > 0 || diBlok(BX + ci * S + i, BZ + cj * S + j)) { near = true; break; } }
     const bentuk = st => {
     const n = S / st, V = n + 3, pos = new Float32Array(V * V * 3), nor = new Float32Array(V * V * 3), col = new Float32Array(V * V * 3), as = new Float32Array(V * V), idx = [];
     for (let b = 0; b < V; b++) for (let a = 0; a < V; a++) {
@@ -325,7 +330,7 @@ function bikinMedan(scene, T) {
       nor.set([(L - Rr) / nl, ny, (U - Dn) / nl], k * 3);
       const d = DG[o], v = fbm(x * .05, z * .05, 2); let s = smooth(3.6, 2.4, d) * .8 + smooth(.86, .7, ny) * .55;
       cc.copy(c1).lerp(c2, smooth(.35, .65, v)).lerp(c3, smooth(.6, .8, fbm(x * .09 + 40, z * .09, 2)) * .5).lerp(hut, smooth(40, 110, d) * .9);
-      const r0 = Math.hypot(x - RUMAH.x, z + 1); s += smooth(17, 11, r0 + v * 5) * .9 + smooth(2, 1.1, jalurMasuk(x, z).d) * .9;
+      const r0 = Math.hypot(x - RUMAH.x, z + 1); s += smooth(17, 11, r0 + v * 5) * .9 + smooth(2, 1.1, masukDi(x, z).d) * .9;
       const rs = Math.abs((x - SUNGAI.x) * SUNGAI.tx + (z - SUNGAI.z) * SUNGAI.tz); if (d < 130 && Math.hypot(x - SUNGAI.x, z - SUNGAI.z) < 120) s += smooth(5, 2.5, rs) * .9;
       const f = FG[o];
       if (f >= 0) {
@@ -333,12 +338,12 @@ function bikinMedan(scene, T) {
         if (f > .13 && f < .82) { cc.copy(jn === 2 ? ai : jn === 1 ? ku : pd).multiplyScalar(.8 + v * .4); s = jn === 2 ? 1 : 0; } else { s = .35; }
       }
       cc.lerp(tn, clamp(s) * .75); col.set([cc.r, cc.g, cc.b], k * 3); as[k] = clamp(s);
-      if (a < V - 1 && b < V - 1) { const xx = BX + (ci * S + (a - 1) * st), zz = BZ + (cj * S + (b - 1) * st); if (!(xx >= FR.x0 && xx < FR.x1 && zz >= FR.z0 && zz < FR.z1 && a > 0 && b > 0 && a < V - 2 && b < V - 2)) idx.push(k, k + V, k + 1, k + 1, k + V, k + V + 1); }
+      if (a < V - 1 && b < V - 1) { const xx = BX + (ci * S + (a - 1) * st), zz = BZ + (cj * S + (b - 1) * st); if (!(BLOK.some(q => xx >= q.x0 && xx < q.x1 && zz >= q.z0 && zz < q.z1) && a > 0 && b > 0 && a < V - 2 && b < V - 2)) idx.push(k, k + V, k + 1, k + 1, k + V, k + V + 1); }
     }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setAttribute('aS', new THREE.BufferAttribute(as, 1)); g.setIndex(idx); g.computeBoundingSphere(); return g; };
     const g = bentuk(near ? 1 : 4), m = new THREE.Mesh(g, mat), x0 = BX + ci * S, z0 = BZ + cj * S; m.receiveShadow = true; m.matrixAutoUpdate = false; scene.add(m);
     // petak medan jauh memakai jaring renggang (kecuali yang berlubang untuk sawah kerja)
-    if (near && !(x0 < FR.x1 && x0 + S > FR.x0 && z0 < FR.z1 && z0 + S > FR.z0)) { m.boundingSphere = g.boundingSphere; m.userData.geo = [g, bentuk(3)]; m.userData.batas = 42; dunia.lodGeo.push(m); }
+    if (near && !BLOK.some(q => x0 < q.x1 && x0 + S > q.x0 && z0 < q.z1 && z0 + S > q.z0)) { m.boundingSphere = g.boundingSphere; m.userData.geo = [g, bentuk(3)]; m.userData.batas = 42; dunia.lodGeo.push(m); }
   }
   dunia.matTanah = mat;
 }
@@ -364,7 +369,7 @@ function bikinDunia(scene, T) {
     kayu: std({ map: T.papan2 }), papan: std({ map: T.papan, normalMap: T.papan_n }), papan2: std({ map: T.papan2 }), cat: std({ roughness: .6 }), gelap: std({ roughness: 1 }), batu: std({ map: T.batu, normalMap: T.batu_n }),
     seng: std({ map: T.seng, normalMap: T.seng_n, metalness: .35, roughness: .5 }), sengKarat: std({ map: T.seng_karat, normalMap: T.seng_n, metalness: .2, roughness: .75 }), bambu: std({ map: T.bambu }), kain: std({ side: THREE.DoubleSide, roughness: .95 })
   };
-  bikinMedan(scene, T); bikinJalan(scene, T); sawah.bikin(scene, T); PONDOK.y = tinggi(PONDOK.x, PONDOK.z);
+  bikinMedan(scene, T); bikinJalan(scene, T); sawah.bikin(scene, T); for (const p of [PONDOK, PONDOK2]) p.y = tinggi(p.x, p.z);
   const taruh = (g, x, z, r, y = tinggi(x, z)) => { g.position.set(x, y, z); g.rotation.y = r; g.traverse(o => { o.updateMatrix(); }); scene.add(g); return g; };
   // rumah sendiri dan tetangga
   taruh(rumahPanggung(M), RUMAH.x, RUMAH.z, 0, 0);
@@ -377,7 +382,7 @@ function bikinDunia(scene, T) {
 }
 dunia.bangunan = [[0, -4, 12], [121, -333, 4]]; dunia.padat = [];
 for (const x of [-3.3, -1.1, 1.1, 3.3]) for (const z of [-4.3, -2.15, 0, 2.15, 4.3]) dunia.padat.push([x + RUMAH.x, z + RUMAH.z, .16]);
-for (const [x, z, r] of [[-2.7, 1.2, .8], [-3.9, -2.4, .35], [121.4, -331.5, 1.3]]) dunia.padat.push([x, z, r]);
+for (const [x, z, r] of [[-2.7, 1.2, .8], [-3.9, -2.4, .35], [PONDOK.x, PONDOK.z, 1.3], [PONDOK2.x, PONDOK2.z, 1.3]]) dunia.padat.push([x, z, r]);
 const P0 = s => jalan.p[clamp(Math.round(s / 2), 0, jalan.p.length - 1)];
 function teksLipa(w1 = '#6d1838', w2 = '#1f4a3a', w3 = '#d9b45a') {
   const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = w1; g.fillRect(0, 0, 128, 128);
@@ -416,7 +421,7 @@ function bikinPondok(scene, M, taruh) {
   b.kotak('sengKarat', 3.7, .035, 3, [0, 2.38, .05], [.19, 0, 0], '#c9b8a8', 1.3);
   for (const z of [-1, .95]) b.kotak('kayu', 3.3, .08, .07, [0, z < 0 ? 2.46 : 2.1, z], undefined, k);
   b.kotak('bambu', 2.7, .62, .03, [0, 1.38, -1], undefined, '#d8c49a');
-  dunia.pondok = taruh(b.jadi(M), PONDOK.x, PONDOK.z, PONDOK.r, PONDOK.y);
+  const g = dunia.pondok = b.jadi(M); for (const p of [PONDOK, PONDOK2]) taruh(p === PONDOK ? g : g.clone(), p.x, p.z, p.r, p.y);
 }
 function tiangListrik(scene, M) {
   const b = new Bld(), K = []; 
@@ -426,7 +431,7 @@ function tiangListrik(scene, M) {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); scene.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: '#23262a' })));
 }
 function bebas(x, z, r = 2) {
-  if (x > FR.x0 - 3 && x < FR.x1 + 3 && z > FR.z0 - 3 && z < FR.z1 + 3) return false;
+  if (diBlok(x, z, r > 1 ? 3 : 1)) return false;
   const rs = Math.abs((x - SUNGAI.x) * SUNGAI.tx + (z - SUNGAI.z) * SUNGAI.tz); if (rs < 4 && Math.hypot(x - SUNGAI.x, z - SUNGAI.z) < 110) return false;
   return dunia.bangunan.every(b => Math.hypot(b[0] - x, b[1] - z) > b[2] + r);
 }
@@ -442,18 +447,18 @@ function tanamPohon(scene) {
     if (d < 46) { if (q < .1) L[q < .05 ? 'pohon' : 'pohon2'].push(p); else if (q < .2) L[q < .15 ? 'kelapa' : 'kelapa2'].push(p); else if (q < .28 && d < 30) L.pisang.push(p); else if (q < .305) L.bambu.push(p); else if (q < .55 && d < 30) L.semak.push({ ...p, s: .6 + R() * .7 }); }
     else if (q < .72) { p.s = 1 + R() * .8; if (R() < .1) L[R() < .5 ? 'kelapa' : 'kelapa2'].push(p); else L.jauh.push(p); }
   }
-  for (const [x, z, k] of [[9.5, -9, 'pisang'], [11, -6, 'pisang'], [-9, -10, 'pohon'], [8, -14, 'kelapa'], [-13, 4, 'kelapa2'], [13.5, 5, 'pohon2'], [-6, -15, 'pisang'], [-16, -6, 'kelapa'], [128, -331, 'kelapa'], [130, -338, 'pisang'], [93, -322, 'kelapa2'], [91, -306, 'pohon'], [127.5, -318, 'pisang']]) L[k].push({ x, y: gridH(x, z) - .1, z, r: R() * 6, s: 1, c: wr(.8, .15) });
+  for (const [x, z, k] of [[9.5, -9, 'pisang'], [11, -6, 'pisang'], [-9, -10, 'pohon'], [8, -14, 'kelapa'], [-13, 4, 'kelapa2'], [13.5, 5, 'pohon2'], [-6, -15, 'pisang'], [-16, -6, 'kelapa'], [90, -322, 'kelapa2'], [88, -306, 'pohon'], [90, -290, 'kelapa'], [182, -320, 'kelapa2'], [184, -300, 'pohon2'], [-20, -221, 'kelapa'], [14, -292, 'kelapa2'], [37, -250, 'pisang'], [38, -270, 'kelapa']]) L[k].push({ x, y: gridH(x, z) - .1, z, r: R() * 6, s: 1, c: wr(.8, .15) });
   for (const k of ['pohon', 'pohon2', 'kelapa', 'kelapa2', 'pisang', 'bambu']) for (const p of L[k]) dunia.padat.push([p.x, p.z, k === 'bambu' ? .7 : k === 'pisang' ? .45 : .3]);
   for (const [k, f, b] of [['pohon', geoPohon, 1], ['pohon2', geoPohon, 9], ['kelapa', geoKelapa, 2], ['kelapa2', geoKelapa, 6]]) sebar(scene, f(b), mat, L[k], 50, { bayang: 1, ringan: f(b, 1) });
   sebar(scene, geoPisang(3), mat, L.pisang, 90, { bayang: 1, jauh: 130 }); sebar(scene, geoBambu(4), mat, L.bambu, 60, { bayang: 1, jauh: 220 }); sebar(scene, geoSilang('pohon', 7, 7.5, 3, .7, 1.05), mat, L.jauh, 120); sebar(scene, geoSilang('daun', 1.9, 1.5, 3), mat, L.semak, 90, { jauh: 120 });
   // rumput tepi jalan dan halaman, padi di teras
-  for (let i = 0; i < jalan.p.length; i++) for (let k = 0; k < 13; k++) { const p = jalan.p[i], s = R() < .5 ? -1 : 1, l = 2.5 + R() * R() * 7, x = p.x - p.tz * l * s + R() * 2, z = p.z + p.tx * l * s + R() * 2; if (gridH(x, z, grid.d) < 2.3 || gridH(x, z, grid.w) > .6 || Math.hypot(x, z) < 13 || (x > FR.x0 && x < FR.x1 && z > FR.z0)) continue; L.rumput.push({ x, y: gridH(x, z) - .04, z, r: R() * 3, s: .6 + R() * .8, c: wr(.74, .3) }); }
+  for (let i = 0; i < jalan.p.length; i++) for (let k = 0; k < 13; k++) { const p = jalan.p[i], s = R() < .5 ? -1 : 1, l = 2.5 + R() * R() * 7, x = p.x - p.tz * l * s + R() * 2, z = p.z + p.tx * l * s + R() * 2; if (gridH(x, z, grid.d) < 2.3 || gridH(x, z, grid.w) > .6 || Math.hypot(x, z) < 13 || diBlok(x, z, 1) || masukDi(x, z).d < 2.2) continue; L.rumput.push({ x, y: gridH(x, z) - .04, z, r: R() * 3, s: .6 + R() * .8, c: wr(.74, .3) }); }
   for (let j = 0; j < grid.H - 1; j++) for (let i = 0; i < grid.W - 1; i++) {
-    const f = grid.f[j * grid.W + i]; if (f < .14 || f > .8) continue; const x0 = BX + i, z0 = BZ + j; if (x0 > FR.x0 - 2 && x0 < FR.x1 + 1 && z0 > FR.z0 - 2 && z0 < FR.z1 + 1) continue; if (Math.hypot(x0 - 112, z0 + 330) > 78) continue;
+    const f = grid.f[j * grid.W + i]; if (f < .14 || f > .8) continue; const x0 = BX + i, z0 = BZ + j; if (diBlok(x0, z0, 2)) continue; if (Math.hypot(x0 - 112, z0 + 330) > 78) continue;
     const y = gridH(x0 + .5, z0 + .5), jn = jenisPadi(x0, z0, Math.round(y / TERAS)); if (jn === 2) continue;
     for (let k = 0; k < 2; k++) L[jn ? 'kuning' : 'padi'].push({ x: x0 + R(), y: y - .05, z: z0 + R(), r: R() * 3, s: .85 + R() * .35, c: wr(.8, .2) });
   }
-  sawah.jm.material = matP; sebar(scene, geoSilang('rumput', .62, .36, 2), matP, sawah.rp, 10, { jauh: 50, terima: 1 });
+  sawah.jerami(scene, matP, geoSilang('jerami', .36, .2, 2, .55, 1.15)); for (const b of sawah.blok) { sebar(scene, geoSilang('rumput', .62, .36, 2), matP, b.rp, 13, { jauh: 34, terima: 1 }); b.rp = null; }
   sebar(scene, geoSilang('rumput', .75, .42, 2), matP, L.rumput, 30, { jauh: 55, terima: 1 }); sebar(scene, geoSilang('padi', .95, .66, 2), matP, L.padi, 24, { jauh: 75, terima: 1 }); sebar(scene, geoSilang('padiKuning', .95, .7, 2), matP, L.kuning, 24, { jauh: 75, terima: 1 });
   dunia.jumlah = Object.fromEntries(Object.entries(L).map(([k, v]) => [k, v.length]));
 }
