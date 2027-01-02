@@ -29,7 +29,7 @@ export const CAM={yaw:0,pitch:.08,dist:4.6,focus:V(),tr:0,rum:0,kx:0,ky:0,kz:0,f
     }else return;
     this.zoom=lerp(this.zoom,1,Math.min(1,rdt*4));this.tr=Math.max(0,this.tr-rdt*1.55);const r=this.rum;this.rum=Math.max(0,this.rum-rdt*3);const s=this.tr*this.tr+r*r*.5,t=E.uT.value*1+performance.now()*.001,n=a=>Math.sin(t*a*1.1+a)+Math.sin(t*a*1.73+a*2.1)*.6;const m=this.shakeK??1;
     c.x+=n(31)*s*.26*m;c.y+=n(37)*s*.3*m;c.z+=n(29)*s*.26*m;c.x+=this.kx;c.y+=this.ky;c.z+=this.kz;const dk=Math.exp(-rdt*11);this.kx*=dk;this.ky*=dk;this.kz*=dk;
-    cam.position.copy(c);cam.up.set(0,1,0);cam.lookAt(l);cam.rotateZ(n(23)*s*.018*m);this.fovP*=Math.exp(-rdt*7);const ff=(innerWidth<innerHeight?fv+14:fv)+this.fovP;if(Math.abs(cam.fov-ff)>.01){cam.fov=ff;cam.updateProjectionMatrix()}
+    cam.position.copy(c);E.uEye.value.set(this.focus.x,this.focus.y-.3,this.focus.z,!this.cut&&this.mode==='play'&&me?1.7:0);if(me?.exec){E.uEye.value.set(me.p.x,me.p.y+1,me.p.z,2.8)}cam.up.set(0,1,0);cam.lookAt(l);cam.rotateZ(n(23)*s*.018*m);this.fovP*=Math.exp(-rdt*7);const ff=(innerWidth<innerHeight?fv+14:fv)+this.fovP;if(Math.abs(cam.fov-ff)>.01){cam.fov=ff;cam.updateProjectionMatrix()}
   }};
 // ---------- bahaya: dinilai di perangkat masing-masing terhadap pemain sendiri
 const air=m=>m.p.y-H(m.p.x,m.p.z);

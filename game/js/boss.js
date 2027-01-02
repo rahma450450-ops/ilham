@@ -36,7 +36,7 @@ const DEF=[
 {id:'specula',s:1.35,glow:'#ff9bea',mat:{sc:.2,irid:.95,rough:.25,crack:0},hp:34000,dmg:165,near:14,far:26,turn:3,spd:17,cam:{dist:7.4,up:.42,fov:9,pitch:.16},look:[0,0,0],tall:'12 m',
  hits:[['head',0,0,.8,2.4,1.5],['s1',0,0,0,2.2,1],['s3',0,0,0,2.4,1],['s5',0,0,0,2.4,1],['s7',0,0,0,2.2,1],['s9',0,0,0,2,1],['s11',0,0,0,1.8,1],['s13',0,0,0,1.6,1],['s15',0,0,0,1.5,1]],core:['head',0,.2,1],fly:1,
  neutral:()=>({jaw:.12,fl:1}),stun:(B,t,d)=>({jaw:.6,fl:.2})},
-{id:'nihil',s:1,glow:'#a06bff',mat:{sc:.035,crack:1.2,stars:1,rough:.7},hp:52000,dmg:175,near:28,far:40,turn:.5,spd:0,cam:{dist:9,up:.72,fov:13,pitch:.02},look:[0,40,8],tall:'80 m',
+{id:'nihil',s:1,glow:'#a06bff',mat:{sc:.035,crack:1.2,stars:1,rough:.7},hp:44000,dmg:175,near:28,far:40,turn:.5,spd:0,cam:{dist:9,up:.72,fov:13,pitch:.02},look:[0,40,8],tall:'80 m',
  hits:[['hand0_l',0,-3,1,6,1],['hand0_r',0,-3,1,6,1],['hand1_l',0,-3,1,5,1],['hand1_r',0,-3,1,5,1],['fore1_l',5,-7,4,4,1],['fore1_r',-5,-7,4,4,1],['base',0,7,0,11,.7],['chest',0,4,7,5,2]],core:['chest',0,4,8],
  neutral:(B,t)=>({y:Math.sin(t*.55)*1.4-2,z:0,lean:.16+.03*Math.sin(t*.5),tw:.06*Math.sin(t*.35),hx:0,cr:0,LH0:[33,24+Math.sin(t*.7)*1.8,22,-.35,-.2,.15,.35],RH0:[-33,24+Math.sin(t*.7+1)*1.8,22,-.35,.2,-.15,.35],LH1:[33,4.6,15,-1.35,-.3,0,.3],RH1:[-33,4.6,15,-1.35,.3,0,.3]}),
  pose(B,P,dt){const t=B.t;B.off('base',0,P.y,P.z);B.rot('base',P.lean*.1,P.tw*.2);B.rot('spine',P.lean*.42,P.tw*.4,.02*Math.sin(t*.5));B.rot('chest',P.lean*.48,P.tw*.4+B.trem()*.01,.02*Math.sin(t*.5+1));B.rot('neck',-P.lean*.35+P.hx*.5,B.lookYaw(.25));B.rot('head',-P.lean*.35+P.hx*.5,B.lookYaw(.35),.06*Math.sin(t*.37));B.off('crown',0,P.cr+Math.sin(t*.8)*.5,0);B.b.crown.rotation.y=t*.08;
@@ -87,7 +87,7 @@ gravor:{
   if(ev(5)){const p=B.pos;SND.play('axe_hit',{v:1.2});SND.play('quake',{v:1});slam(V(p.x,0,p.z),25,{c:'#ff9a3c',deb:34});FX.ball(c,'#ffb06a',15,.6,{c2:'#ff5a1a',i:1.3});POST.hit(.3,'#ffd0a0',1);CAM.kick(1.1);CAM.punch(9);HZ.circle(p.x,p.z,25,B.d.dmg*1.9,{kb:22,up:9});fire(c,40,5,'#ffb347','#ff3a12',{v:[10,30],r:4})}}},
  beban:{n:'BEBAN DUNIA',sub:'Langkahmu kini memikul gunung.',ab:1,d:8.2,w:2,f(B,P,t,ev,a){
   const u=ss(.2,1,t)*(1-ss(7.2,8.2,t));P.LH=lerpA(P.LH,[17,26+Math.sin(t*5)*1.5,20,1.2,0,0],u);P.RH=lerpA(P.RH,[-17,24,16,-.3,.3,1.5],u);P.lean+=.25*u;ENV.dark=Math.max(ENV.dark,u*.55);if(t<7.2)G.noJump=.2;B.tr=u*.4;
-  if(ev(.2)){SND.play('grav_up',{v:1,r:.7});SND.play('roar_g',{v:.9,pos:B.pos,r:.85})}for(let i=0;i<7;i++)if(ev(1+i*.85))for(const g of G.pl){const x=g.p.x,z=g.p.z,y=H(x,z),r=5.2;FX.tele(0,V(x,0,z),0,[r],1);FX.add('cyl','tornado',{c:'#ffb070',c2:'#5a2a1a',i:1.1,q:[-.6,0,0,0]},1.3,(m,k)=>{m.position.set(x,y+22-k*9,z);m.scale.set(r*.9,44,r*.9)});HZ.at(1,()=>{const p=V(x,y,z);FX.pillar(p,'#ffcf9a',r,40,.5,{c2:'#ff7a2a',i:2.4});slam(p,r*1.1,{c:'#ff8a3a',deb:7});shakeBy(p,.5);SND.play('quake',{pos:p,v:.8,r:1.1});HZ.circle(x,z,r,B.d.dmg,{kb:3,up:0,stun:.5})})}}}
+  if(ev(.2)){SND.play('grav_up',{v:1,r:.7});SND.play('roar_g',{v:.9,pos:B.pos,r:.85})}for(let i=0;i<7;i++)if(ev(1+i*.85))for(const g of G.pl){const x=g.p.x,z=g.p.z,y=H(x,z),r=5.2;FX.tele(0,V(x,0,z),0,[r],1);FX.add('cyl','tornado',{c:'#ffb070',c2:'#5a2a1a',i:.5,q:[-.6,0,0,0]},1.3,(m,k)=>{m.position.set(x,y+22-k*9,z);m.scale.set(r*.9,44,r*.9)});HZ.at(1,()=>{const p=V(x,y,z);FX.pillar(p,'#ffb070',r*.8,40,.4,{c2:'#ff5a1a',i:1.1});slam(p,r*1.1,{c:'#ff8a3a',deb:7});shakeBy(p,.5);SND.play('quake',{pos:p,v:.8,r:1.1});HZ.circle(x,z,r,B.d.dmg,{kb:3,up:0,stun:.5})})}}}
 },
 // ---------------- SILENTIA
 silentia:{

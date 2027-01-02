@@ -103,7 +103,7 @@ void main(){vec3 col=c;float al=0.,add=1.;
 #elif K==4
  float f=abs(dot(normalize(n),normalize(v)));float no=N(vec2(u.x*1.+sd,u.y*q.x-uT*3.));al=pow(f,1.6)*(.5+.9*no)*(1.-k*k);col=mix(c,vec3(1.),pow(f,5.)*.9);
 #elif K==5
- float f=1.-abs(dot(normalize(n),normalize(v)));float no=N(o.xy*.4+o.zx*.3+sd+uT*.25);al=(q.x>.5?pow(f,2.2)*1.1:pow(1.-f,1.4))*smoothstep(k-.25,k+.2,no+.25)*(1.-k*.6);col=mix(c2,c,no);
+ float f=1.-abs(dot(normalize(n),normalize(v)));float no=N(o.xy*.4+o.zx*.3+sd+uT*.25);al=(q.x>.5?pow(f,2.2)*1.1:pow(1.-f,1.4))*smoothstep(k-.25,k+.2,no+.25)*(1.-k*.6)*(.3+.95*smoothstep(.3,.72,no));col=mix(c2,c,smoothstep(.25,.8,no));
 #elif K==6
  float no=N(vec2(u.x*q.x+sd,u.y*.5-uT*.9));float y=u.y;al=(1.-y)*(1.-y)*smoothstep(y*.8,y*.8+.35,no+.2)*1.2;al+=smoothstep(.09,.0,y)*.8;al*=1.-k*k;col=mix(c,c2,y);
 #elif K==7
@@ -115,13 +115,17 @@ void main(){vec3 col=c;float al=0.,add=1.;
 #elif K==10
  float f=1.-abs(dot(normalize(n),normalize(v)));vec2 h=vec2(atan(o.x,o.z)*3.,o.y*5.);float g=G(h*.14);al=(pow(f,2.)*.8+smoothstep(.12,.02,g)*.5+.06)*(1.-k);col=mix(c,vec3(1.),pow(f,4.)*.6);
 #elif K==11
- float no=N(vec2(u.x*2.+sd,u.y*q.x-uT*2.));float f=abs(dot(normalize(n),normalize(v)));al=(1.-u.y)*(.35+.9*no)*pow(f,.8)*(1.-k*k);al+=smoothstep(.1,0.,u.y)*.5*(1.-k);col=mix(c,c2,u.y);
+ float no=N(vec2(u.x*2.+sd,u.y*q.x-uT*2.));float f=abs(dot(normalize(n),normalize(v)));al=(1.-u.y)*(.35+.9*no)*pow(f,2.2)*(1.-k*k);al+=smoothstep(.1,0.,u.y)*.5*(1.-k);col=mix(c,c2,u.y);
 #elif K==12
  float d=length(o.xz);float an=atan(o.x,o.z)+uT*q.x;float r1=smoothstep(.02,.008,abs(d-.97))+smoothstep(.02,.008,abs(d-.82))+smoothstep(.014,.006,abs(d-.5));float tk=step(.82,d)*step(d,.97)*smoothstep(.12,.06,abs(fract(an*q.y/6.2832)-.5));float sp=smoothstep(.02,.008,abs(fract(an*6./6.2832)-.5)*d)*step(.5,d)*step(d,.82);al=clamp(r1+tk+sp,0.,1.)*a*smoothstep(0.,.1,k)*smoothstep(1.,.85,k)+.07*step(d,.97)*a;
 #else
  float d=length(o.xz);float f=fract(d*q.x-uT*q.y);al=smoothstep(.35,.0,abs(f-.5))*smoothstep(1.,.4,d)*.5*a*smoothstep(0.,.1,k)*smoothstep(1.,.8,k);
 #endif
- al*=a;if(al<.003)discard;float d9=distance(w,cameraPosition);float fg=exp(-pow(d9*uFogD,1.35));col*=i;gl_FragColor=vec4(col*min(al,1.)*fg,min(al,1.)*(1.-add)*fg);}`});
+ float d9=distance(w,cameraPosition);
+#ifndef GD
+ al*=smoothstep(.3,6.,d9)*.85+.15;
+#endif
+ al*=a;if(al<.003)discard;float fg=exp(-pow(d9*uFogD,1.35));col*=i;gl_FragColor=vec4(col*min(al,1.)*fg,min(al,1.)*(1.-add)*fg);}`});
   if(alpha)m.userData.alpha=1;return m}
 export const FX={
   list:[],
@@ -137,7 +141,7 @@ export const FX={
   ball(p,c,r=2,life=.45,{c2,i=2.2,rim=0,grow=1.5}={}){return this.add('sph','ball',{c,c2:c2||c,i,q:[rim,0,0,0]},life,(m,k)=>{m.position.copy(p);m.scale.setScalar(r*(1+(grow-1)*(1-(1-k)**3)))})},
   dome(p,c,r=3,life=1,i=1.4){return this.add('sph','dome',{c,i,hold:life===Infinity},life,m=>{m.position.copy(p);m.scale.setScalar(r)})},
   beam(a,b,c,r=.4,life=.35,i=2.6){const d=b.clone().sub(a),l=d.length(),q=new T.Quaternion().setFromUnitVectors(V(0,1,0),d.clone().normalize());return this.add('tube','beam',{c,i,q:[l*.08,0,0,0]},life,(m,k)=>{m.position.copy(a).addScaledVector(d,.5);m.quaternion.copy(q);const s=r*(1-k)**.5*(1+.1*Math.sin(E.uT.value*60));m.scale.set(s,l,s)})},
-  pillar(p,c,r=2,h=14,life=.8,{c2,i=2}={}){return this.add('cyl','pillar',{c,c2:c2||c,i,q:[h*.06,0,0,0]},life,(m,k)=>{m.position.set(p.x,p.y+h/2,p.z);m.scale.set(r*(1-k*.3),h,r*(1-k*.3))})},
+  pillar(p,c,r=2,h=14,life=.8,{c2,i=2}={}){return this.add('cyl','pillar',{c,c2:c2||c,i:i*Math.min(1,.3+2/r),q:[h*.06,0,0,0]},life,(m,k)=>{m.position.set(p.x,p.y+h/2,p.z);m.scale.set(r*(1-k*.3),h,r*(1-k*.3))})},
   wall(p,c,r=8,h=3,life=.7,{c2,i=1.8,r0=.5}={}){return this.add('cyl','wall',{c,c2:c2||c,i,q:[Math.max(3,r*.6),0,0,0]},life,(m,k)=>{const s=lerp(r0,r,1-(1-k)**1.8),y=H(p.x,p.z);m.position.set(p.x,y+h*(1-k*.5)/2-.1,p.z);m.scale.set(s,h*(1-k*.5),s)})},
   tornado(p,c,r=3,h=9,life=2,{c2,w=2}={}){return this.add('cone','tornado',{c,c2:c2||c,i:1.5,q:[w,0,0,0]},life,(m,k)=>{m.position.set(p.x,p.y+h/2,p.z);const s=Math.min(1,k*6);m.scale.set(r*s,h*s,r*s);m.rotation.y-=.15})},
   disc(p,c,r=4,life=2,{c2,hole=.25,w=1.4,i=2.4,face}={}){return this.add('quad','disc',{c,c2:c2||c,i,q:[w,hole,0,0],hold:1},life,(m,k,u)=>{m.position.copy(p);if(face)m.quaternion.copy(cam.quaternion);else m.rotation.x=-1.35;m.scale.setScalar(r*Math.min(1,k*5));u.a.value=Math.min(1,(1-k)*5)})},
@@ -170,7 +174,7 @@ export const DEB={
 };
 // ================= gabungan: ledakan, hantaman tanah
 export function boom(p,c='#ff8a3a',r=4,{c2='#ff3a12',smokeC='#4a3c38',deb=6,ground=1}={}){
-  const q=V(p.x,Math.max(p.y,H(p.x,p.z)+.5),p.z);flashAt(q,c,3.2,r*4,.45);glow(q,c,r*1.5,.16,2.4);FX.ball(q,c,r*.55,.4,{c2,i:2.4,grow:1.9});FX.ring(q,c,r*1.7,.55,{w:.5});if(ground)FX.crack(q,c,r*1.2,3.5,{c2});
+  const q=V(p.x,Math.max(p.y,H(p.x,p.z)+.5),p.z);flashAt(q,c,3.2,r*4,.45);glow(q,c,r*1.5,.16,2.4);FX.ball(q,c,r*.5,.38,{c2,i:1.9,grow:1.8});FX.ring(q,c,r*1.7,.55,{w:.5});if(ground)FX.crack(q,c,r*1.2,3.5,{c2});
   fire(q,10+r*5,r*.42,c,c2,{v:[r*.5,r*2],up:.5,r:r*.25});smoke(q,smokeC,6+r*2.5,r*.42,{v:[r*.4,r*1.5],up:.7});sparks(q,c,14+r*6,r*4.5);if(deb)DEB.burst(q,deb,r*1.7,r*.09);POST.shock(q,.35+r*.05,.45,.03+r*.004)}
 export function slam(p,r=6,{c='#ffb06a',deb=10,dustC,crack=1,power=1}={}){
   const g=V(p.x,H(p.x,p.z),p.z);if(crack)FX.crack(g,c,r*1.15,6,{n:8+r*.4,sc:clamp(.9/r,.04,.2)});FX.ring(g,dustC||DUST.c,r*1.9,.8,{w:.7,i:.9});

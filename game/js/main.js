@@ -1,5 +1,5 @@
 // Layar, HUD, kontrol sentuh, peta, percakapan, dan ruang mabar.
-import {T,V,R,scene,cam,clamp,lerp,rnd,angd,dist,ss,Q,quality,adapt,scr as proj,POST,stat,TAU} from './gfx.js';
+import {T,V,R,scene,cam,clamp,lerp,rnd,angd,dist,ss,Q,quality,adapt,scr as proj,POST,stat,TAU,render} from './gfx.js';
 import {groundTex,WATER,grassN,ENV,env,REG as RG} from './terrain.js';
 import {HEROES,ORDER,RANKC,BOSSES,RELICS,STATS,STORY,TIPS,ELN} from './data.js';
 import {G,S,NET,SND,CAM,CAMPS,H,IN,PT,WP,CH,ON,tick,boot,enter,save,fresh,swap,mkParty,heroStat,need,spend,near,interact,canExec,exec,warpTo,quest,setPause,addPeer,dropPeer,hello,worldState,leaveNet,bossReset,respawn} from './game.js';
@@ -34,7 +34,7 @@ let cq=[],cT=0;const chat=l=>{cq=[...l];cT=0};
 function chatTick(dt){if((cT-=dt)>0)return;const e=$('#chat'),n=!G.boss&&!D&&!screen&&cq.shift();if(!n){e.hidden=true;return}const[w,t]=n,o=HEROES[w]||BOSSES.find(b=>b.id===w);e.hidden=false;e.querySelector('img').hidden=!w;if(w)e.querySelector('img').src=pic(w);e.style.setProperty('--sc',HEROES[w]?HC(w):o?.color||'#fff');e.querySelector('p').innerHTML=(o?`<b>${esc(o.name)}</b> `:'')+esc(t);cT=1.8+t.length*.05}
 // ---------- kaitan dari permainan
 const km='100.000 km';
-G.ui={note,dialog,party:partyUi,chat,
+G.ui={noSt:()=>$('.stM').animate([{scale:1},{scale:'1.05 2.6'},{scale:1}],260),note,dialog,party:partyUi,chat,
   card:(B)=>{root.setProperty('--bc',B.color);const c=$('#card');c.hidden=true;c.offsetWidth;c.innerHTML=`<small>Penguasa Hukum ${B.law}</small><b>${B.name}</b><p>Tinggi ${B.tall} meter. ${B.abs}</p>`;c.hidden=false;hud.hidden=true;setTimeout(()=>{c.hidden=true;if(!D&&!screen)hud.hidden=false},5100)},
   law:(l,n,s,c)=>{const e=$('#law');root.setProperty('--bc',BOSSES[G.boss?.i??0].color);e.innerHTML=`<small>Hukum ${esc(l)}</small>${esc(n)}${s?`<span>${esc(s)}</span>`:''}`;re(e,'on')},
   boss:b=>{const e=$('#boss');e.hidden=!b;if(b){const B=BOSSES[b.i];root.setProperty('--bc',B.color);e.querySelector('b').textContent=B.name;e.querySelector('em').textContent=`Hukum ${B.law}, ${B.tall} m`;for(const k in C)if(k[0]==='b')delete C[k]}},
@@ -48,7 +48,7 @@ function teamUi(){$('#team').innerHTML=G.pl.filter(p=>p!==G.me).map(p=>`<div>${e
 // ---------- HUD tiap bingkai
 const C={},set=(k,v,f)=>{if(C[k]!==v){C[k]=v;f(v)}},r2=n=>Math.round(clamp(n)*200)/200,sx=(q,v)=>{$(q).style.transform=`scaleX(${v})`};
 let nearO=null,nT=0,mT=0,reg=-1;
-function hudTick(dt){const m=G.me;if(hud.hidden||!m)return;
+function hudTick(dt){const m=G.me;hud.classList.toggle('cin',!!CAM.cut);if(hud.hidden||!m)return;
   set('hp',r2(m.hp/m.mhp),v=>{sx('.hpM i',v);sx('.hpM u',v);$('.hpM').classList.toggle('low',v<.3)});set('hpt',`${Math.ceil(Math.max(0,m.hp))} / ${m.mhp}`,v=>$('.hpM span').textContent=v);set('sh',r2((m.shield||0)/m.mhp),v=>sx('.hpM em',v));
   const sm=m.stM||100;set('st',r2(m.st/sm),v=>{sx('.stM i',v);$('.stM').style.opacity=v>=.995?0:1;$('.stM').classList.toggle('lo',v<.25)});
   const cd=m.cd[m.id]||0,cm=HEROES[m.id].s1.cd*(m.cdK||1);set('cd',r2(cd/cm),v=>$('#bE').style.setProperty('--cd',v));set('cdt',cd>0?(cd<1?cd.toFixed(1):Math.ceil(cd)):'',v=>$('#bE b').textContent=v);set('en',r2(m.en/100),v=>{$('#bQ').style.setProperty('--en',v);$('#bQ').classList.toggle('rdy',v>=1)});
@@ -141,6 +141,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){save();SND
 let last=performance.now(),ta=0;
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;if(globalThis.__g.hold)return;step(dt);if(!document.hidden)adapt(dt*1000)}
 function step(dt){if(!G.play){ta+=dt*.045;const a=ta+.3,x=Math.sin(a)*24,z=-Math.cos(a)*24;cam.position.set(x,H(0,0)+5,z);cam.up.set(0,1,0);cam.lookAt(x+Math.sin(a)*60,H(0,0)+21,z-Math.cos(a)*60);if(cam.fov!==60){cam.fov=60;cam.updateProjectionMatrix()}CAM.yaw=Math.atan2(-Math.sin(a),Math.cos(a))}input(dt);if(screen!=='map')tick(dt);hudTick(dt);chatTick(dt)}
-globalThis.G=G;globalThis.__g={get S(){return S},step,CAM,cam,NET,SND,ENV,play,title,map,menu,swap,warpTo,IN,WP,CAMPS,CH,Q,stat,PT,conn,exec,canExec,interact,near,press,T,get R(){return R},get D(){return D},dEnd};
+globalThis.G=G;globalThis.__g={POST,draw:()=>render(CAM.focus),get S(){return S},step,CAM,get cam(){return cam},NET,SND,ENV,play,title,map,menu,swap,warpTo,IN,WP,CAMPS,CH,Q,stat,PT,conn,exec,canExec,interact,near,press,T,get R(){return R},get D(){return D},dEnd};
 (async()=>{Object.assign(SND.vol,S.vol);CAM.shakeK=S.shake;addEventListener('pointerdown',()=>SND.unlock(),{capture:true});let tp=TIPS[Math.random()*TIPS.length|0];
   SND.fetch?.();await boot($('#c'),(k,t)=>{$('#ldB').style.transform=`scaleX(${k})`;$('#ldT').textContent=tp});title();requestAnimationFrame(t=>{last=t;frame(t)})})().catch(e=>{$('#ldT').textContent='Gagal memuat: '+e.message;console.error(e)});

@@ -78,7 +78,7 @@ float h1(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract(
 void main(){float id=float(gl_InstanceID);vec2 c=vec2(mod(id,uG),floor(id/uG));const float S=.66;vec2 b=floor(uC.xz/S);vec2 w=c+uG*ceil((b-uG*.5-c)/uG);float r1=h1(w+7.),r2=h1(w+31.3),r3=h1(w.yx+91.7);vec2 xz=(w+vec2(r1,r2))*S;
  float bi=position.z;float r4=fract(r3*17.+bi*.37),r5=fract(r1*23.+bi*.61);float an=r4*6.283;xz+=vec2(cos(bi*2.3+r2*6.),sin(bi*2.3+r2*6.))*.24;
  vec2 uv=(xz+uHS.y)/uHS.x;vec2 hd=texture2D(uHT,uv).rg;float di=distance(xz,uC.xz)/(uG*S*.5);if(hd.y<r2*.85+.06||di>1.){gl_Position=vec4(2.,2.,2.,1.);return;}
- float t=position.y,hh=(.42+.5*r5)*(.55+.6*hd.y)*smoothstep(1.,.72,di);vec4 g=texture2D(uCT,uv);vec2 wn=texture2D(uNz,xz*.014+uT*vec2(.035,.022)).rb-.45;
+ float t=position.y,hh=(.42+.5*r5)*(.55+.6*hd.y)*smoothstep(1.,.72,di);hh*=smoothstep(.7,2.8,distance(vec3(xz.x,hd.x+.3,xz.y),cameraPosition));vec4 g=texture2D(uCT,uv);vec2 wn=texture2D(uNz,xz*.014+uT*vec2(.035,.022)).rb-.45;
  vec2 dir=vec2(cos(an),sin(an));vec2 bend=dir*(.1+.22*r4)+wn*.95;vec3 p=vec3(xz.x,hd.x-.03,xz.y);
  for(int i=0;i<3;i++){vec2 d=xz-uPu[i].xz;float l=length(d)/uPu[i].w;bend+=d/max(length(d),.1)*max(0.,1.-l)*1.1;hh*=1.-.45*max(0.,1.-l);}
  p.xz+=vec2(-dir.y,dir.x)*position.x*(.036+.03*r5)*(1.-t*.55)*(1.+di*1.4)+bend*t*t*hh;p.y+=t*hh*(1.-.28*dot(bend,bend)*t);

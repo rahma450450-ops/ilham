@@ -14,7 +14,7 @@ export const load=u=>cache[u]??=L.loadAsync(u);
 export let R,scene,cam;
 const U=v=>({value:v});
 export const E={uT:U(0),uL:U(V(.45,.8,.4).normalize()),uSun:U(new T.Color()),uAmb:U(new T.Color()),uGnd:U(new T.Color()),uFog:U(new T.Color()),uFogD:U(.0016),uS0:U(new T.Color()),uS1:U(new T.Color()),uS2:U(new T.Color()),uNight:U(0),
-  uSM:U(new T.Matrix4()),uST:U(null),uSP:U(V(2048,.05,1)),uPL:U([0,1,2].map(()=>new T.Vector4(0,-999,0,1))),uPC:U([V(),V(),V()]),uNz:U(null),uAt:U(null),uHT:U(null),uCT:U(null),uHS:U(V(960,480,0)),uDim:U(1)};
+  uSM:U(new T.Matrix4()),uST:U(null),uSP:U(V(2048,.05,1)),uPL:U([0,1,2].map(()=>new T.Vector4(0,-999,0,1))),uPC:U([V(),V(),V()]),uNz:U(null),uAt:U(null),uHT:U(null),uCT:U(null),uHS:U(V(960,480,0)),uDim:U(1),uEye:U(new T.Vector4(0,0,0,0))};
 // ---- GLSL bersama
 export const SKYF=`uniform vec3 uS0,uS1,uS2,uSun,uL,uFog;uniform float uT,uNight;uniform sampler2D uNz;
 vec3 skyc(vec3 d){float y=d.y;vec3 o=mix(uS2,uS1,smoothstep(-.03,.22,y));o=mix(o,uS0,smoothstep(.14,.8,y));float s=max(dot(d,uL),0.);return o+uSun*(pow(s,10.)*.22+pow(s,90.)*.35)*(1.-uNight*.75);}`;
@@ -64,7 +64,7 @@ void main(){vec2 q=u;if(flip>0.)q.x=mix(q.x,1.-q.x,flip);
  vec3 c;if(blur.z>0.02){c=vec3(0.);vec2 d=(blur.xy-q)*blur.z*.16;for(int i=0;i<7;i++)c+=texture2D(t,q+d*(float(i)/6.)).rgb;c/=7.;}else c=texture2D(t,q).rgb;
  if(ca>0.02){vec2 d=(q-.5)*ca*.022;c.r=texture2D(t,q+d).r;c.b=texture2D(t,q-d).b;}
  vec3 g=texture2D(b,q).rgb;c+=g*bl;c=mix(c,vec3(0.),hole);c+=vec3(1.2,.8,1.7)*hr;
- float m=max(c.r,max(c.g,c.b));c*=m>.82?(.82+.3*(1.-exp(-(m-.82)*1.1)))/m:1.;c=mix(c,vec3(1.),smoothstep(1.2,4.,m)*.75);
+ float m=max(c.r,max(c.g,c.b));c*=m>.82?(.82+.3*(1.-exp(-(m-.82)*1.1)))/m:1.;c=mix(c,vec3(1.),smoothstep(2.2,11.,m)*.7);
  float y=dot(c,vec3(.3,.59,.11));c=mix(c,vec3(y)*vec3(.92,.96,1.06),des);c=mix(vec3(y),c,1.+.1*(1.-des));c*=tint;
  if(ink>0.){float k=step(.34,y);c=mix(c,mix(vec3(.97),vec3(.03,.0,.06),k),min(ink*1.6,1.));}
  c=mix(c,fc,min(fl,1.)*.9);vec2 d=u-.5;c*=1.-vig*smoothstep(.25,.95,dot(d,d)*2.);c*=1.-fade;gl_FragColor=vec4(c,1.);}`,
@@ -152,9 +152,12 @@ vO=position;vM=normal;
  vec4 wp=modelMatrix*vec4(transformed,1.);vN=normalize(mat3(modelMatrix)*objectNormal);
 #endif
 vW=wp.xyz;gl_Position=projectionMatrix*viewMatrix*wp;}`,
-  fragmentShader:`varying vec4 vC;varying vec3 vN,vW,vO,vM;uniform vec3 uGlow,uTint;uniform float uSc,uCr,uFlash,uFade,uPulse,uIr,uStar,uRo,uHurt;${SKYF}${LIT}
+  fragmentShader:`varying vec4 vC;varying vec3 vN,vW,vO,vM;uniform vec3 uGlow,uTint;uniform float uSc,uCr,uFlash,uFade,uPulse,uIr,uStar,uRo,uHurt;uniform vec4 uEye;${SKYF}${LIT}
 vec3 tri(vec3 p,vec3 n){vec3 w=abs(n);w/=w.x+w.y+w.z;return texture2D(uNz,p.zy).rgb*w.x+texture2D(uNz,p.xz).rgb*w.y+texture2D(uNz,p.xy).rgb*w.z;}
-void main(){vec3 n=normalize(vN),v=normalize(cameraPosition-vW);vec3 z=tri(vO*uSc,vM),z2=tri(vO*uSc*4.3,vM);float e=0.;
+void main(){
+ // benda di antara kamera dan tokoh dibuat tembus supaya pemain selalu terlihat
+ if(uEye.w>0.){vec3 a=vW-cameraPosition,h=uEye.xyz-cameraPosition;float L=length(h),q=dot(a,h)/L;if(q<L-.9){float r=length(a-h/L*q),R=uEye.w*(.25+.75*max(q,0.)/L),f=min(smoothstep(R*.75,R*1.2,r),smoothstep(.45,.85,length(a)/L));vec2 g=mod(floor(gl_FragCoord.xy),4.);float b=mod(g.x*2.+g.y*3.+mod(g.x*g.y,2.)*2.,8.)/8.+.06;if(f<b)discard;}}
+ vec3 n=normalize(vN),v=normalize(cameraPosition-vW);vec3 z=tri(vO*uSc,vM),z2=tri(vO*uSc*4.3,vM);float e=0.;
  if(uFade>0.){float q=z.r*.6+z2.b*.4;if(q<uFade)discard;e=smoothstep(uFade+.07,uFade,q);}
  vec3 b=vC.rgb*uTint*(1.+uRo*((z.r-.5)*.55+(z2.b-.5)*.45))*(1.-uRo*.3*smoothstep(.3,.05,z2.g));
  n=normalize(n+uRo*(vec3(z2.r,z2.b,z.b)-.5)*.55);float d=dot(n,uL),s=shd(vW,normalize(vN));float t=(smoothstep(-.1,.14,d)*.66+smoothstep(.35,.75,d)*.34)*s;
