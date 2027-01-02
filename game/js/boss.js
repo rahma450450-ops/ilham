@@ -235,7 +235,7 @@ export class Boss extends Giant{
   clone(){const B=this,gl=MODELS[3],g=new Giant(gl,{s:B.s,glow:'#b9a8ff',tint:'#c8c0ff',mat:{...B.d.mat}});g.sm.layers.disable(1);const o={g,h:V(),at(p,yw,t,k){o.h.copy(p);g.u.uFade.value=1-k;const s=B.s;for(let i=-1;i<18;i++){const d=1.9*s*(i+1)*.96,b=g.b[i<0?'head':'s'+i];b.position.set(p.x-Math.sin(yw)*d,Math.max(p.y+Math.sin(t*3-i*.5)*.3+(i>0?i*.12:0),H(p.x,p.z)+1),p.z-Math.cos(yw)*d).divideScalar(s);quat(0,yw,0,b.quaternion)}g.rot('jaw',.7);g.g.updateMatrixWorld(true)},kill(){scene.remove(g.g);g.m.dispose();o.dead=1}};B.keep(g.g);return o}
 }
 // ukuran wujud langit: meter dunia di jarak 3000 m (mewakili 100.000 km)
-const SKY=[{skyS:82,skyY:-850},{skyS:120,skyY:-60},{skyS:44,skyY:-550},{skyS:95,skyY:350},{skyS:32,skyY:-620}];
+const SKY=[{skyS:47,skyY:-430},{skyS:108,skyY:-130},{skyS:45,skyY:-620},{skyS:100,skyY:330},{skyS:29,skyY:-420}];
 const MODELS=[];
 export async function initBosses(prog){const ids=DEF.map(d=>d.id);PROP.$=(await load('assets/props.glb')).scene;PROP.rock=body({sc:.5,glow:'#ff8a3a',crack:1,tint:'#d0a890'});PROP.brass=body({sc:.5,irid:.3,glow:'#4ff5dc'});PROP.glass=body({sc:.4,irid:1,rough:.2});let n=0;const L=await Promise.all(ids.map(i=>load(`assets/g_${i}.glb`).then(g=>{prog?.(++n/5);return g})));L.forEach((g,i)=>{MODELS[i]=g;G.bosses.push(new Boss(i,g))})}
 export {DEF,ATK};

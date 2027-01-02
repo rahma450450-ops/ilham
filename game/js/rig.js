@@ -19,7 +19,7 @@ vec4 w=uX*modelMatrix*vec4(transformed,1.);vN=mat3(uX)*mat3(modelMatrix)*objectN
  fragmentShader:`varying vec4 vC;varying vec3 vN,vW,vO;uniform vec3 uGlow;uniform float uFade,uWake,uStar,uHide;${SKYF}${CLOUD}
 float h(vec2 v){return fract(sin(dot(v,vec2(127.1,311.7)))*43758.5);}
 void main(){vec3 d=normalize(vW-cameraPosition),n=normalize(vN);float z=texture2D(uNz,vO.xy*.03+vO.z*.01).r;if(uFade>0.&&z<uFade)discard;vec3 s=skyc(d);float y=d.y;
- float rim=pow(1.-abs(dot(n,-d)),2.2),li=max(dot(n,uL),0.);vec3 b=mix(s*.62,uS0*.55+vC.rgb*.16,.45);vec3 c=mix(b,s,.34)+uSun*li*.1+(uS2*.5+uGlow*.35)*rim*.55;
+ float rim=pow(1.-abs(dot(n,-d)),2.2),li=max(dot(n,uL),0.);vec3 b=mix(s*.5,uS0*.42+vC.rgb*.3,.5);vec3 c=mix(b,s,.2)+uSun*li*.17+(uS2*.5+uGlow*.35)*rim*.55;
  vec2 q=vec2(atan(d.x,d.z)*60.,y*90.),f=fract(q)-.5;float st=step(.94,h(floor(q)))*smoothstep(.3,.02,length(f))*(.6+.4*sin(uT*2.+q.x));c+=st*(.35+uNight*.9+uStar*.4)*(1.-rim);c+=uGlow*pow(z,4.)*(.25+uStar*.5);
  float ck=smoothstep(.16,.02,texture2D(uNz,vO.xy*.035+vO.z*.02).g)*smoothstep(.02,.3,vC.a);c+=uGlow*ck*(.35+uWake);
  float em=smoothstep(.52,.85,vC.a);c=mix(c,mix(vC.rgb,uGlow,.5)*(1.35+uWake*1.6),em);float cl=cld(d);c=mix(c,mix(s,uS2,.5),cl*.55*(1.-em));

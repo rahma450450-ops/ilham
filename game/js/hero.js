@@ -118,7 +118,7 @@ export class Hero{
   update(dt,IN){const A=this.an;if(!A)return;const me=!this.remote,p=this.p;this.in=IN;for(const k of['inv','ct','dodge','stag','buf','shT','stT','locked','cmT','fight','kd'])if(this[k]>0)this[k]-=dt;if(this.cmT<=0)this.cm=0;if(this.shT<=0)this.shield=0;for(const k in this.cd)if(this.cd[k]>0)this.cd[k]-=dt;
     const gy=H(p.x,p.z),deep=gy<WATER-1.15;
     if(me){
-      if(!(this.stT>0)&&this.air<=0)this.st=Math.min(100,this.st+dt*34);
+      if(!(this.stT>0)&&this.air<=0)this.st=Math.min(this.stM||100,this.st+dt*34);
       const m=this.dead?0:Math.min(1,Math.hypot(IN.x,IN.y)),y=CAM.yaw;if(m>.12)this.want=at2(IN.x*Math.cos(y)+IN.y*Math.sin(y),-IN.x*Math.sin(y)+IN.y*Math.cos(y));if(m<.6)this.sprint=0;
       let ts=0;const free=!this.act&&!(this.stag>0)&&!(this.locked>0)&&!(this.dodge>0)&&!(this.kd>0);if(free&&m>.12){const sp=this.hd.spd/6.2;ts=m<.5?2.1:this.sprint&&!(G.noJump>0)&&this.st>0?8.3*sp:5.2*sp;if(this.swim)ts=this.sprint?4.6:3.2;const da=angd(this.yaw,this.want);this.yaw+=da*Math.min(1,dt*(this.air>.1?5:this.spd>6?7:11));this.bank=lerp(this.bank,clamp(-da*this.spd*.07,-.24,.24),Math.min(1,dt*6));const s=Math.max(0,(H(p.x+Math.sin(this.yaw)*.8,p.z+Math.cos(this.yaw)*.8)-gy)/.8);if(this.air<=.05)ts*=clamp(1.12-s*.42,.3,1)}else this.bank=lerp(this.bank,0,Math.min(1,dt*8));
       if(G.noJump>0)ts*=.72;if(this.sprint&&ts>6&&this.air<=.05){this.st-=dt*9;this.stT=.4;if(this.st<=0)this.sprint=0}if(this.glide)ts=Math.max(ts,m>.12?7.5:4.5);

@@ -1,27 +1,33 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <title>Hukum Kelima</title>
-<meta name="claude:search" content="Game RPG aksi anime 3D untuk HP berbahasa Indonesia. Pilih satu dari enam hero, serbu lima markas, dan kalahkan lima bos dengan menghindar tepat waktu. Kontrol sentuh, naik level, jurus, dan ultimate. Mirip gim aksi boss rush bergaya cel-shading.">
+<meta name="claude:search" content="Game RPG aksi dunia terbuka 3D untuk HP berbahasa Indonesia. Jelajahi enam wilayah, ganti empat petarung, gabungkan unsur, dan jatuhkan lima Penguasa raksasa setinggi 12 sampai 80 meter yang terlihat di langit. Kontrol sentuh, mabar lokal lewat WiFi. Mirip gim petualangan anime dunia terbuka.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#0d0a14"><meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b0d14"><meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="style.css"></head>
 <body>
 <canvas id="c"></canvas>
-<div id="fx"><div id="lines"></div><div id="vig"></div><div id="flash"></div></div>
 <div id="pops"></div>
 <section id="hud" hidden>
-  <div id="meBox"><img id="mePic" alt=""><div><b id="meName"></b><div class="bar hp"><u id="meLag"></u><i id="meHp"></i><span id="meHpT"></span></div><div class="pips" id="dg"><i></i><i></i></div></div></div>
+  <div id="mark"><i></i><b></b></div><div id="sky"><b></b><span></span></div>
+  <button id="mini" aria-label="Buka peta"><canvas width="232" height="232"></canvas></button>
+  <div id="quest"><b></b><span></span></div>
   <div id="team"></div>
-  <div id="bossBox" hidden><div><b id="bName"></b><em id="bLaw"></em></div><div class="bar boss"><u id="bLag"></u><i id="bHp"></i></div><div class="bar poise"><i id="bPo"></i></div></div>
-  <button id="bPause" aria-label="Jeda"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
-  <div id="law"></div><div id="note"></div><div id="combo"></div><div id="perfect">HINDAR SEMPURNA</div>
+  <div id="boss" hidden><div class="bn"><b></b><em></em></div><div class="bar hpB"><u></u><i></i></div><div class="bar poB"><i></i></div></div>
+  <div id="raja" hidden><b></b><div class="bar"><i></i></div></div>
+  <div id="party"></div>
+  <button id="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg></button>
+  <div id="combo"></div>
+  <div id="me"><div class="bar hpM"><u></u><i></i><em></em><span></span></div><div class="bar stM"><i></i></div></div>
+  <button id="act" hidden><kbd></kbd><span></span></button>
+  <button id="exec" hidden>EKSEKUSI</button>
   <div id="stick"><i></i></div>
-  <div id="btns"><button id="bAtk"></button><button id="bDg"></button><button id="bS1"></button><button id="bS2"></button><button id="bU"></button></div>
-  <div id="rev" hidden><span>Dibangkitkan</span><div class="bar"><i></i></div></div>
+  <div id="btns"><button id="bA" aria-label="Serang"></button><button id="bD" aria-label="Hindar"></button><button id="bJ" aria-label="Lompat"></button><button id="bE" aria-label="Jurus"></button><button id="bQ" aria-label="Ultimate"></button></div>
 </section>
-<div id="cut" hidden><img alt=""><b></b></div>
-<div id="card" hidden><small></small><b></b><p></p></div>
-<section id="dlg" hidden><img id="dP" alt=""><div><b id="dN"></b><p id="dT"></p><small id="dH">Ketuk untuk lanjut</small></div><button id="dS">Lewati</button></section>
-<section id="scr" class="load"><div class="ld"><h1>Hukum Kelima</h1><div class="bar"><i id="ldB"></i></div><p id="ldT">Memuat petarung</p></div></section>
+<div id="law"></div><div id="note"></div><div id="toast"></div><div id="ult" hidden></div>
+<div id="card" hidden></div>
+<section id="dlg" hidden><img id="dP" alt=""><div><b id="dN"></b><p id="dT"></p></div><button id="dS">Lewati</button></section>
+<div id="chat" hidden><img alt=""><p></p></div>
+<section id="scr" class="load"><div class="ld"><h1>Hukum Kelima</h1><div class="bar"><i id="ldB"></i></div><p id="ldT">Membuka dunia</p></div></section>
 <script type="module" src="js/main.js"></script>
 </body></html>

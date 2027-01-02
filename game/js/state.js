@@ -7,7 +7,7 @@ export const rng=s=>()=>{s=Math.imul(s^s>>>15,1|s);s^=s+Math.imul(s^s>>>7,61|s);
 // perlambatan dunia dan henti sesaat saat hantaman
 export const hitstop=t=>{G.stop=Math.max(G.stop,t)},slowmo=(k,t)=>{G.slow=k;G.slowT=t};
 // ---------- kamera
-export const CAM={yaw:0,pitch:.14,dist:4.6,focus:V(),tr:0,rum:0,kx:0,ky:0,kz:0,fov:58,fovP:0,man:9,mode:'play',zoom:1,lock:null,cut:null,bossK:0,
+export const CAM={yaw:0,pitch:.08,dist:4.6,focus:V(),tr:0,rum:0,kx:0,ky:0,kz:0,fov:58,fovP:0,man:9,mode:'play',zoom:1,lock:null,cut:null,bossK:0,
   kick(a,d){this.tr=Math.min(1.25,this.tr+a);if(d){this.kx+=d.x*a*.9;this.ky+=(d.y||0)*a*.9;this.kz+=d.z*a*.9}},
   rumble(a){this.rum=Math.max(this.rum,a)},punch(f){this.fovP=Math.max(-16,Math.min(16,this.fovP+f))},
   // potongan adegan: f(k) -> {p,l,fov}
@@ -19,7 +19,7 @@ export const CAM={yaw:0,pitch:.14,dist:4.6,focus:V(),tr:0,rum:0,kx:0,ky:0,kz:0,f
     else if(me){
       this.man+=rdt;const b=this.lock,p=me.p;this.bossK=lerp(this.bossK,b?1:0,Math.min(1,rdt*2));const k=this.bossK;
       if(b){const t=b.look||b.p;this.lt=(this.lt||t.clone()).lerp(t,Math.min(1,rdt*3));if(this.man>1.1){const w=Math.atan2(p.x-t.x,p.z-t.z);this.yaw+=angd(this.yaw,w)*Math.min(1,rdt*2.6);this.pitch=lerp(this.pitch,b.pitch??.16,Math.min(1,rdt*1.6))}}
-      else if(this.man>2.2&&me.spd>2.5){this.yaw+=angd(this.yaw,me.yaw+Math.PI)*Math.min(1,rdt*.55);this.pitch=lerp(this.pitch,.13,Math.min(1,rdt*.5))}
+      else if(this.man>2.2&&me.spd>2.5){this.yaw+=angd(this.yaw,me.yaw+Math.PI)*Math.min(1,rdt*.55);this.pitch=lerp(this.pitch,.07,Math.min(1,rdt*.5))}
       const f=V(p.x,p.y+1.5+k*.25,p.z);this.focus.x=lerp(this.focus.x,f.x,Math.min(1,rdt*14));this.focus.z=lerp(this.focus.z,f.z,Math.min(1,rdt*14));this.focus.y=lerp(this.focus.y,f.y,Math.min(1,rdt*(me.air?6:10)));
       const fast=clamp((me.spd-5)/5),wd=(b?lerp(5.4,b.dist||7.4,k):4.3+fast*1.1)*this.zoom*(innerWidth<innerHeight?1.3:1);this.dist=lerp(this.dist,wd,Math.min(1,rdt*3.5));
       const cp=Math.cos(this.pitch),sy=Math.sin(this.yaw),cy=Math.cos(this.yaw),sh=.62*(1-k*.6);// bahu: tokoh sedikit di kiri layar
