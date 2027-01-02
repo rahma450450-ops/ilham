@@ -6,6 +6,8 @@ export const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=(v,a,b)=>v<a?a:v>b?b:v,
 export const angd=(a,b)=>{let d=(b-a)%(2*Math.PI);if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;return d};
 export const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 const L=new T.GLTFLoader(),cache={};
+// gambar dimuat lewat <img>, karena fetch ke blob: diblokir di halaman yang aturannya ketat
+L.register(p=>{p.textureLoader={load(u,ok,_,no){const i=new Image();i.onload=()=>{const t=new T.Texture(i);t.needsUpdate=true;ok(t)};i.onerror=no;i.src=u}};return{name:'img'}});
 export const load=u=>cache[u]??=L.loadAsync(u);
 export let R,scene,cam;const clips={};
 export const ARENA={r:16.6,cz:39,cr:10.1,bw:2.7};

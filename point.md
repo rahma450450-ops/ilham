@@ -69,5 +69,10 @@
 - Lulus uji otomatis: kelima stage ditamatkan bot, kontrol sentuh, simpanan, mabar 2 dan 4 pemain (termasuk teman keluar di tengah pertarungan).
 - **Belum dicek:** APK di HP Android asli, mabar lewat hotspot sungguhan, dan kualitas suara dengan telinga.
 
+### Cara memakai hasilnya
+- Coba cepat (sendirian): https://claude.ai/artifact/FECHqMgExRx71dMg9bS6a2 (hanya bisa dibuka pemilik akun).
+- Main penuh + mabar: pasang `HukumKelima.apk` (ada di branch `claude/optimistic-meitner-8fo0b7`).
+- Lanjut di akun lain: buka repo ini di branch tersebut, lalu minta Claude membaca `point.md`.
+
 ### Ide lanjutan (belum diminta)
 - Tingkat kesulitan, mode latihan, hero baru, kostum.
