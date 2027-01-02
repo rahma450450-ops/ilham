@@ -37,8 +37,37 @@
 - RPG: level 1-30, 4 stat per hero (kuat, tahan, fokus, gesit), 5 Inti dari bos.
 - Mabar: satu HP Android jadi tuan rumah (APK berisi server kecil), teman masuk lewat aplikasi atau browser di hotspot yang sama. Maksimal 4 pemain.
 
+### Hero
+| Hero | Rank | Kekuatan | Jurus 1 / Jurus 2 / Ultimate |
+|---|---|---|---|
+| The Agoun | C | Pembalik Luka | Hantaman Rantai / Tahan Sakit / TITIK BALIK |
+| BigBom | B | Ledakan | Bom Lempar / Lompat Roket / LEDAKAN INTI |
+| Paslacti | A | Plastis | Tinju Karet / Cetak Perisai / TANGAN RAKSASA |
+| Snc | S | Kecepatan Suara | Tebasan Sonik / Gelombang Suara / MACH SEPULUH |
+| Ghost Universal | SS | Hantu Kosmik | Sabit Nebula / Fase Hantu / SEMESTA RUNTUH |
+| One Hit | A | Serangan Tunggal | Tarik Pedang / Baca Arah / SATU TEBASAN |
+
+### Bos
+| Bos | Hukum | Markas | 3 serangan abstrak | 2 serangan dasar |
+|---|---|---|---|---|
+| Gravor | Berat | Benteng Jangkar | Hujan Beban,Tarikan Inti,Gelombang Berat | Ayunan Jangkar,Hantaman Tanah |
+| Silentia | Sunyi | Katedral Tanpa Suara | Hening Total,Segel Sunyi,Nada Terakhir | Tebasan Garpu Tala,Serpihan Es |
+| Chronex | Waktu | Pabrik Jam Abadi | Jarum Jam,Gema Masa Lalu,Detik Membeku | Dua Jarum,Terjangan Detik |
+| Specula | Cermin | Istana Seribu Pantulan | Seribu Aku,Cahaya Memantul,Arah Terbalik | Tusukan Kaca,Hujan Serpihan |
+| Nihil | Hampa | Singgasana yang Terhapus | Penghapusan,Lubang Tanpa Dasar,Semua Hukum | Pedang Kosong,Cakar Hampa |
+
 ### Teknis
-- `game/` = game (three.js, tanpa proses build). `tools/` = skrip pembuat aset.
-- Gerakan: data motion capture asli CMU (orang sungguhan), dipotong jadi 27 klip oleh `tools/build_anims.py`.
-- Model hero/bos dan markas dibuat di Blender lewat `tools/build_chars.py` dan `tools/build_arenas.py`.
+- `game/` = game (three.js, tanpa proses build). `tools/` = skrip pembuat aset. `android/` = aplikasi + server mabar. `test/` = uji otomatis.
+- Gerakan: motion capture asli CMU (orang sungguhan), dipotong jadi 29 klip oleh `tools/build_anims.py`.
+- Model hero/bos dan markas dibuat di Blender lewat `tools/build_chars.py` dan `tools/build_arenas.py`, potret lewat `tools/portraits.js`.
 - Suara: 42 berkas Freesound lisensi CC0, daftar di `CREDITS-SFX.md`.
+- Mengubah angka (nyawa, kerusakan, cerita, nama jurus): `game/js/data.js`. Pola serangan bos: bagian "POLA BOS" di `game/js/game.js`.
+- Membuat APK: `tools/build_apk.sh` (paket Ubuntu: aapt apksigner zipalign dalvik-exchange libandroid-23-java). Kunci `android/debug.keystore` jangan dihapus, supaya versi baru bisa dipasang di atas versi lama.
+
+### Status 2027-01-02
+- Selesai: 6 hero, 5 stage + bos, cerita, level/stat/Inti, kontrol sentuh, suara, mabar lokal, APK.
+- Lulus uji otomatis: kelima stage ditamatkan bot, kontrol sentuh, simpanan, mabar 2 dan 4 pemain (termasuk teman keluar di tengah pertarungan).
+- **Belum dicek:** APK di HP Android asli, mabar lewat hotspot sungguhan, dan kualitas suara dengan telinga.
+
+### Ide lanjutan (belum diminta)
+- Tingkat kesulitan, mode latihan, hero baru, kostum.

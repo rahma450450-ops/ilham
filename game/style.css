@@ -83,3 +83,4 @@ input[type=text]{width:100%;min-height:46px;font:500 18px Barlow;padding:8px 12p
 @media(prefers-reduced-motion:reduce){#law.on,#perfect.on,#bU.rdy{animation-duration:.01s}}
 
 #dP{-webkit-mask:linear-gradient(#000 82%,#0000);mask:linear-gradient(#000 82%,#0000)}
+.cr{font-size:14px;opacity:.75;margin-top:10px}

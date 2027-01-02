@@ -221,7 +221,7 @@ def nihil():
         for q in range(9):
             t+=a.rd.uniform(-.14,.14);n=Vector((cos(t)*(2.2+(q+1)*1.65),sin(t)*(2.2+(q+1)*1.65),0));d=n-p;a.box((p+n)/2+Vector((0,0,.003)),(d.length+.08,.10+.045*q,.03),V0,rz=math.atan2(d.y,d.x),bevel=0,grp='floorA');p=n
             if q in(3,6): e=Vector((cos(t+.35)*(p.length+1.6),sin(t+.35)*(p.length+1.6),0));d=e-p;a.box((p+e)/2+Vector((0,0,.003)),(d.length,.12,.03),V0,rz=math.atan2(d.y,d.x),bevel=0,grp='floorA')
-    a.cyl((0,0,-.02),2.3,.034,V0,n=30,grp='floorA');a.ring((0,0,0),2.3,2.5,-.02,.04,pu,grp='floorA');a.ring((0,0,0),11,11.1,-.02,.025,bk,grp='floorA');a.ring((0,CY,0),4,4.3,-.02,.03,bk,grp='floorB')
+    a.ring((0,0,0),2.3,2.45,-.02,.03,bk,grp='floorA');a.ring((0,0,0),.9,1.0,-.02,.03,bk,n=5,grp='floorA');a.ring((0,0,0),11,11.1,-.02,.025,bk,grp='floorA');a.ring((0,CY,0),4,4.3,-.02,.03,bk,grp='floorB')
     def sl(d,t,o,R):
         p=Vector((o[0],o[1],-.3))+d*(R+2);h=a.rd.uniform(3,8);a.box(p+Vector((0,0,h/2)),(1.4,1.1,h),bk,rot=Matrix.Rotation(t,4,'Z')@Matrix.Rotation(a.rd.uniform(-.14,.14),4,'X'),bevel=.08)
         if a.rd.random()<.6: a.rock(p+Vector((0,0,h+1.6)),.7,bk,name=f'bob_{a.rd.randrange(3)}')

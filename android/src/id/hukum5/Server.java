@@ -79,7 +79,7 @@ public class Server {
   // ---------- WebSocket
   void socket(Socket s, InputStream in, final OutputStream out, String key, String query) throws Exception {
     byte[] d = MessageDigest.getInstance("SHA-1").digest((key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11").getBytes());
-    out.write(("HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: " + Base64.getEncoder().encodeToString(d) + "\r\n\r\n").getBytes()); out.flush();
+    out.write(("HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: " + b64(d) + "\r\n\r\n").getBytes()); out.flush();
     boolean host = query.contains("host=1") && s.getInetAddress().isLoopbackAddress();
     final Client c;
     synchronized (room) {
@@ -96,6 +96,12 @@ public class Server {
       if (was && host) synchronized (room) { room.clear(); }
       c.out.offer(new byte[0]); c.close();
     }
+  }
+  static String b64(byte[] d) { // java.util.Base64 tidak ada di android.jar yang dipakai membangun
+    String t = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"; StringBuilder r = new StringBuilder();
+    for (int i = 0; i < d.length; i += 3) { int v = (d[i] & 255) << 16 | (i + 1 < d.length ? (d[i + 1] & 255) << 8 : 0) | (i + 2 < d.length ? d[i + 2] & 255 : 0);
+      r.append(t.charAt(v >> 18)).append(t.charAt(v >> 12 & 63)).append(i + 1 < d.length ? t.charAt(v >> 6 & 63) : '=').append(i + 2 < d.length ? t.charAt(v & 63) : '='); }
+    return r.toString();
   }
   void others(Client from, String m) { List<Client> l; synchronized (room) { l = new ArrayList<Client>(room.values()); } for (Client o : l) if (o != from) o.send(m); }
   void read(Client c, InputStream raw) throws IOException {

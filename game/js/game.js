@@ -214,7 +214,7 @@ export function spawn(h){NET.send({t:'hz',h});addHz(h)}
 const cA=V(),inv=['proj'];
 export function addHz(h){h.age=0;h.hit=false;h.t??=0;G.hz.push(h);const P=(k,p,c=RED)=>{h.m=tele(k,p,c);h.m.position.x=h.x;h.m.position.z=h.z;if(h.a)h.m.rotation.y=h.a;if(h.f)h.m.material.uniforms.a.value=h.f};
   if(h.k==='circ')P(0,[h.r]);else if(h.k==='cone')P(1,[h.r,h.ang]);else if(h.k==='line')P(2,[h.w,h.len]);else if(h.k==='ring')P(3,[h.r,h.w]);else if(h.k==='zone'){P(4,[h.r,h.e==='pull'?-9:4],h.e==='pull'?'#8a5cff':h.e==='silence'?'#9fe3ff':'#ffcf5a')}
-  else if(h.k==='safe'){h.ms=h.l.map(([x,z])=>{const m=tele(5,[h.r],'#5dffa0');m.position.x=x;m.position.z=z;return m});ui('dark',2,h.t)}
+  else if(h.k==='safe'){h.ms=h.l.map(([x,z])=>{const m=tele(5,[h.r],'#5dffa0');m.position.x=x;m.position.z=z;return m});ui('dark',2,h.t);ui('note','Masuk ke lingkaran hijau!',h.t)}
   else if(h.k==='spin'){h.ms=[];for(let i=0;i<h.n;i++){const m=tele(2,[h.w,h.r]);m.position.x=h.x;m.position.z=h.z;h.ms.push(m)}}
   else if(h.k==='proj'){const c=h.c||RED,g=new T.Group(),a=new T.Mesh(new T.IcosahedronGeometry(h.r*.62,1),new T.MeshBasicMaterial({color:'#ffffff'})),b=new T.Mesh(new T.IcosahedronGeometry(h.r*1.35,2),glowM(c));g.add(a,b);g.position.set(h.x,1,h.z);scene.add(g);h.m=g;if(h.t>0)a.scale.setScalar(.4)}
 }
