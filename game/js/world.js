@@ -156,8 +156,8 @@ export const CAM={yaw:Math.PI,pitch:.34,dist:7,focus:V(),shake:0,man:0,zoom:1,mo
   kick(s){this.shake=Math.min(1.1,Math.max(this.shake,s))},
   update(dt,p,tgt,boss){
     if(this.mode==='free')return;
-    this.man=Math.max(0,this.man-dt);let want=this.yaw,d=6.6,h=2.5;
-    if(tgt&&this.man<=0){want=Math.atan2(p.x-tgt.x,p.z-tgt.z);const s=dist(p,tgt);if(s>1.6)this.yaw+=angd(this.yaw,want)*Math.min(1,dt*(boss?3.4:1.7));d=(boss?7.4:6.6)+Math.min(s,14)*.20;h=(boss?2.9:2.4)+Math.min(s,14)*.10}
+    this.man=Math.max(0,this.man-dt);let want=this.yaw,d=5.4,h=1.9;
+    if(tgt&&this.man<=0){want=Math.atan2(p.x-tgt.x,p.z-tgt.z);const s=dist(p,tgt);if(s>1.6)this.yaw+=angd(this.yaw,want)*Math.min(1,dt*(boss?3.4:1.7));d=(boss?6.3:5.4)+Math.min(s,14)*.2;h=(boss?2.3:1.9)+Math.min(s,14)*.11}
     if(innerWidth<innerHeight){d*=1.25}
     d*=this.zoom;const f=V(p.x,1.25+p.y*.5,p.z);if(tgt){const s=dist(p,tgt);f.lerp(V(tgt.x,boss?2.1:1.3,tgt.z),clamp(.34-.006*s,.18,.34))}
     this.focus.lerp(f,Math.min(1,dt*9));this.dist=lerp(this.dist,d,Math.min(1,dt*4));this.h=lerp(this.h??h,h,Math.min(1,dt*4));

@@ -8,10 +8,10 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc
 const S0={lv:1,xp:0,hero:'agoun',pts:{},rel:{},own:[],clear:0,best:{},name:'',vol:{sfx:.9,mus:.55}};
 let S;try{S={...S0,...JSON.parse(localStorage.hukum5||'{}')}}catch{S={...S0}}
 const save=()=>{try{localStorage.hukum5=JSON.stringify(S)}catch{}};
-const pts=h=>({kuat:0,tahan:0,fokus:0,gesit:0,...S.pts[h]}),left=h=>S.lv-1-Object.values(pts(h)).reduce((a,b)=>a+b,0),need=l=>100+45*l;
+const pts=h=>({kuat:0,tahan:0,fokus:0,gesit:0,...S.pts[h]}),left=h=>S.lv-1-Object.values(pts(h)).reduce((a,b)=>a+b,0),need=l=>60+30*l;
 const mine=()=>({hero:S.hero,lv:S.lv,pts:pts(S.hero),relic:S.rel[S.hero]||'',name:S.name||HEROES[S.hero].name});
 // ---------- ikon
-const IC={atk:'M5 19 17 7M14 4l6 6M8 13l3 3M4 20l3-1',dg:'M4 12h9M10 7l5 5-5 5M16 6l5 6-5 6',fist:'M7 11V7a2 2 0 0 1 4 0v3M11 9V6a2 2 0 0 1 4 0v4M15 9V7a2 2 0 0 1 4 0v6a7 7 0 0 1-14 0v-2a2 2 0 0 1 4 0v2',shield:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z',bomb:'M10 21a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM14 9l3-3M17 6c1-3 4-2 4 0',jump:'M12 21V8M6 13l6-6 6 6M5 3h14',wave:'M5 8a6 6 0 0 1 0 8M10 5a11 11 0 0 1 0 14M15 2a17 17 0 0 1 0 20',dash:'M3 8h8M3 16h8M6 12h15M16 7l5 5-5 5',moon:'M20 14A9 9 0 1 1 10 4a7 7 0 0 0 10 10z',phase:'M12 3a7 7 0 0 1 7 7v11l-3-2-2 2-2-2-2 2-2-2-3 2V10a7 7 0 0 1 7-7zM9 11h.1M15 11h.1',blade:'M4 20 20 4M20 4l-1 6M20 4l-6 1M6 14l4 4',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',ult:'M12 2l2.6 6.8L22 9l-5.8 4.6L18 21l-6-4.2L6 21l1.8-7.4L2 9l7.4-.2z'};
+const IC={atk:'M20 4h-4L7.5 12.5l4 4L20 8zM5 12l7 7M8 16l-4 4',dg:'M4 12h9M10 7l5 5-5 5M16 6l5 6-5 6',fist:'M7 11V7a2 2 0 0 1 4 0v3M11 9V6a2 2 0 0 1 4 0v4M15 9V7a2 2 0 0 1 4 0v6a7 7 0 0 1-14 0v-2a2 2 0 0 1 4 0v2',shield:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z',bomb:'M10 21a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM14 9l3-3M17 6c1-3 4-2 4 0',jump:'M12 21V8M6 13l6-6 6 6M5 3h14',wave:'M5 8a6 6 0 0 1 0 8M10 5a11 11 0 0 1 0 14M15 2a17 17 0 0 1 0 20',dash:'M3 8h8M3 16h8M6 12h15M16 7l5 5-5 5',moon:'M20 14A9 9 0 1 1 10 4a7 7 0 0 0 10 10z',phase:'M12 3a7 7 0 0 1 7 7v11l-3-2-2 2-2-2-2 2-2-2-3 2V10a7 7 0 0 1 7-7zM9 11h.1M15 11h.1',blade:'M4 20 20 4M20 4l-1 6M20 4l-6 1M6 14l4 4',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',ult:'M12 2l2.6 6.8L22 9l-5.8 4.6L18 21l-6-4.2L6 21l1.8-7.4L2 9l7.4-.2z'};
 const SI={agoun:['fist','shield'],bigbom:['bomb','jump'],paslacti:['fist','shield'],snc:['dash','wave'],ghost:['moon','phase'],onehit:['blade','eye']};
 const svg=k=>`<svg viewBox="0 0 24 24"><path d="${IC[k]}"/></svg>`;
 // ---------- layar
@@ -30,7 +30,7 @@ async function diorama(mode,hero){
   gl.forEach((g,i)=>{const a=new Actor(g);const id=ids[i];if(mode==='line'){const o=[[-.2,0],[2.25,-1.2],[-1.9,-.6],[1.15,-.5],[-1.05,-1.5],[3.2,-.2]][i];a.g.position.set(o[0],0,o[1])}a.g.rotation.y=mode==='line'?-.1+a.g.position.x*-.1:.15;a.last.copy(a.g.position);a.play({snc:'idle',ghost:'idle',onehit:'idle'}[id]||'guard',{});a.mx.update(i*.37);stand.push(a)});
 }
 function clearStand(){for(const a of stand)a.dispose();stand=[];stageMode=''}
-function menuCam(t){const w=innerWidth,h=innerHeight,p=w<h;if(stageMode==='line'){const a=.1*Math.sin(t*.25),d=p?9.5:6.4;cam.position.set(Math.sin(a)*d-(p?0:.9),1.55+(p?.6:0),Math.cos(a)*d);cam.lookAt(p?.6:-.7,p?.2:1.25,0)}else{const d=p?6:4.5;cam.position.set(Math.sin(t*.0)*d,1.5,d);cam.lookAt(p?0:.18,p?-.15:.98,0);for(const a of stand)a.g.rotation.y=.15+Math.sin(t*.5)*.35}}
+function menuCam(t){const w=innerWidth,h=innerHeight,p=w<h;if(stageMode==='line'){const a=.1*Math.sin(t*.25),d=p?9.5:5;cam.position.set(Math.sin(a)*d+(p?0:.5),p?2.15:1.1,Math.cos(a)*d);cam.lookAt(p?.6:.6,p?.2:.86,0)}else{const d=p?6:4.5;cam.position.set(Math.sin(t*.0)*d,1.5,d);cam.lookAt(p?0:.18,p?-.15:.98,0);for(const a of stand)a.g.rotation.y=.15+Math.sin(t*.5)*.35}}
 function title(){G.on&&end();$('#hud').hidden=true;G.phase='';diorama('line');
   show('title',`<div><h1>Hukum<br>Kelima</h1><p>Enam petarung. Lima Penguasa. Rank terendah berdiri paling depan.</p></div><div class="men"><button class="btn hot" data-a="play">${S.clear?'Lanjutkan':'Mulai'}</button><button class="btn" data-a="squad">Hero</button><button class="btn" data-a="lan">Mabar lokal</button><button class="btn dim s" data-a="set">Pengaturan</button></div>`,{play:map,squad:()=>heroes(title),lan:lan,set:()=>settings(title)})}
 function settings(back){show('',`<div class="panel box"><h2>Pengaturan</h2><label>Musik<input id="vM" type="range" min="0" max="1" step=".05" value="${S.vol.mus}"></label><label>Efek suara<input id="vS" type="range" min="0" max="1" step=".05" value="${S.vol.sfx}"></label><label>Nama saat mabar<input id="nm" type="text" maxlength="14" value="${esc(S.name)}" placeholder="Nama pemain"></label><div class="row"><button class="btn" data-a="ok">Selesai</button></div></div>`,{ok:()=>{S.name=$('#nm').value.trim();save();back()}});
@@ -92,7 +92,7 @@ function dEnd(){const d=D;D=null;$('#dlg').hidden=true;if(G.on&&G.phase!=='cut')
 $('#dlg').addEventListener('click',e=>{if(!D||!G.host)return;SND.unlock();SND.play('ui');if(e.target.id==='dS')dEnd();else dNext()});
 // ---------- hasil
 function result(win){
-  $('#hud').hidden=true;const s=G.stage,st=G.stats,B=G.B,tm=(performance.now()-st.t0)/1000;let html='';
+  $('#hud').hidden=true;const s=G.stage,st=G.stats,B=G.B,tm=G.now-st.t0;let html='';
   if(win){
     const first=S.clear<=s,mx=G.me.max,sc=100-clamp((tm-200)/6,0,30)-clamp((st.taken||0)/mx*16,0,45)+Math.min(16,(st.perf||0)*1.6)-(st.down||0)*14,g=sc>=96?'SS':sc>=84?'S':sc>=66?'A':sc>=45?'B':'C',ord=['C','B','A','S','SS'];
     const xp=Math.round(350*(1+.45*s)*(first?1:.55)),l0=S.lv;S.xp+=xp;while(S.xp>=need(S.lv)&&S.lv<30){S.xp-=need(S.lv);S.lv++}
@@ -169,12 +169,14 @@ NET.h={
 let busy=false,queue=[];for(const k of['ph','hz','ev','ea','e','p','an','cast','di']){const f=NET.h[k];NET.h[k]=(o,i)=>{if(busy)queue.push([o,i]);else if(G.on||k==='di')f(o,i)}}
 // ================= PUTARAN UTAMA
 let last=performance.now(),acc=0;
-function frame(now){requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden)adapt(dt*1000);
-  if(G.on&&!paused){keyInput();step(dt);if(G.on){director();const p=G.me;if(G.phase==='cut'||(G.phase==='talk'&&G.step==='boss'))cutCam(dt);else{CAM.mode='play';let t=G.boss&&!G.boss.dying?G.boss:p.target(13);CAM.update(dt*(G.slow>0?.6:1),p.p,t&&t.p,t&&t.boss)}FX.update(G.dt,p.p);hud()}}
-  else if(stand.length){for(const a of stand)a.update(dt);menuCam(now/1000);FX.update(dt,V(0,0,0))}
+const GATE=V(0,0,0);
+function tick(dt){keyInput();step(dt);if(!G.on)return;director();const p=G.me;
+  if(G.phase==='cut'||(G.phase==='talk'&&G.step==='boss'))cutCam(dt);else{CAM.mode='play';const t=G.boss&&!G.boss.dying?G.boss:p.target(13);CAM.update(dt*(G.slow>0?.6:1),p.p,t?t.p:G.phase==='walk'&&GATE,t&&t.boss)}FX.update(G.dt,p.p);hud()}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;if(globalThis.__g.hold)return;if(!document.hidden)adapt(dt*1000);
+  if(G.on){if(!paused)tick(dt)}else if(stand.length){for(const a of stand)a.update(dt);menuCam(now/1000);FX.update(dt,V(0,0,0))}
   renderWorld(paused?0:G.on?G.dt:dt);
 }
-globalThis.G=G;globalThis.__g={S,save,start,phase,mine,CAM,cam,title,map,heroes,lan,NET,SND,cast,ev};
+globalThis.G=G;globalThis.__g={S,save,start,phase,mine,CAM,cam,title,map,heroes,lan,NET,SND,cast,ev,tick,hostGo,conn,draw:()=>renderWorld(0)};
 (async()=>{
   init($('#c'));Object.assign(SND.vol,S.vol);addEventListener('pointerdown',()=>SND.unlock(),{capture:true});
   let n=0;const list=['anims',...ORDER,'arena_'+BOSSES[Math.min(4,S.clear)].id],tick=()=>{$('#ldB').style.transform=`scaleX(${++n/list.length})`};$('#ldB').style.transform='scaleX(0)';$('#ldT').textContent=tip();

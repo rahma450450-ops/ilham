@@ -3,11 +3,11 @@ const a=(anim,dur,hit,range,arc,dmg,step,o={})=>({anim,dur,hit,range,arc,dmg,ste
 export const HEROES={
   agoun:{name:'The Agoun',rank:'C',title:'Yang Menolak Jatuh',color:'#ff3b30',power:'Pembalik Luka',
     desc:'Semakin sedikit nyawanya, semakin besar pukulannya. Rank terendah, batas tertinggi.',
-    hp:1080,atk:46,spd:6.1,passive:'Serangan naik sampai +130% saat nyawa hampir habis.',
+    hp:1080,atk:46,spd:6.1,passive:'Serangan naik sampai +100% saat nyawa hampir habis.',
     combo:[a('jab',.34,.13,2.3,1.5,.9,.7),a('cross',.36,.14,2.4,1.5,1,.7),a('kickR',.5,.24,2.7,1.7,1.35,.8),a('spinkick',.72,.36,3,2.6,2.2,1.6,{big:1})],
     s1:{name:'Hantaman Rantai',cd:5,desc:'Menerjang dan menghantam, lalu menarik musuh ke arahmu.'},
     s2:{name:'Tahan Sakit',cd:11,desc:'Bertahan 1,6 detik. Luka yang diterima dikembalikan sebagai ledakan.'},
-    ult:{name:'TITIK BALIK',desc:'Pulihkan 30% nyawa, lalu satu pukulan yang membawa semua luka.'}},
+    ult:{name:'TITIK BALIK',desc:'Pulihkan 20% nyawa, lalu satu pukulan yang membawa semua luka.'}},
   bigbom:{name:'BigBom',rank:'B',title:'Jantung Mesiu',color:'#ff8a1e',power:'Ledakan',
     desc:'Tubuh besar, langkah berat. Setiap pukulan penutup meledak.',
     hp:1350,atk:50,spd:5.2,passive:'Pukulan terakhir kombo meledak ke segala arah.',
@@ -47,19 +47,19 @@ export const HEROES={
 export const ORDER=['agoun','bigbom','paslacti','snc','ghost','onehit'];
 export const RANKC={C:'#9aa3b5',B:'#4fb477',A:'#4d8dff',S:'#ffb02e',SS:'#ff3b6b'};
 export const BOSSES=[
-  {id:'gravor',name:'Gravor',law:'Berat',base:'Benteng Jangkar',color:'#ff7a2a',scale:1.95,hp:8200,dmg:118,spd:2.6,idle:'hunch',
+  {id:'gravor',name:'Gravor',law:'Berat',base:'Benteng Jangkar',color:'#ff7a2a',scale:1.95,hp:9600,dmg:126,spd:2.6,idle:'hunch',
     abs:['Hujan Beban','Tarikan Inti','Gelombang Berat'],low:['Ayunan Jangkar','Hantaman Tanah'],
     sky:['#2a0f1c','#c2442c','#ffb469'],fog:'#a8452f',sun:'#ffe3c0',shade:'#6d4a68',rim:'#ffb070',tint:'#c98a6a',glow:'#ff7a2a',amb:'ember'},
-  {id:'silentia',name:'Silentia',law:'Sunyi',base:'Katedral Tanpa Suara',color:'#9fe3ff',scale:1.75,hp:10800,dmg:132,spd:3.1,idle:'float',
+  {id:'silentia',name:'Silentia',law:'Sunyi',base:'Katedral Tanpa Suara',color:'#9fe3ff',scale:1.75,hp:12600,dmg:162,spd:3.1,idle:'float',
     abs:['Hening Total','Segel Sunyi','Nada Terakhir'],low:['Tebasan Garpu Tala','Serpihan Es'],
     sky:['#0e1c3d','#3d6fb0','#cfeaff'],fog:'#6f9fd6',sun:'#f2f8ff',shade:'#5f72ac',rim:'#d6f4ff',tint:'#9fc0ec',glow:'#a8ecff',amb:'snow'},
-  {id:'chronex',name:'Chronex',law:'Waktu',base:'Pabrik Jam Abadi',color:'#ffcf5a',scale:1.8,hp:13800,dmg:146,spd:3.3,idle:'idle',
+  {id:'chronex',name:'Chronex',law:'Waktu',base:'Pabrik Jam Abadi',color:'#ffcf5a',scale:1.8,hp:16200,dmg:184,spd:3.3,idle:'idle',
     abs:['Jarum Jam','Gema Masa Lalu','Detik Membeku'],low:['Dua Jarum','Terjangan Detik'],
     sky:['#10262b','#2f6f6c','#ffd28a'],fog:'#5a7a5c',sun:'#fff0c8',shade:'#5c6678',rim:'#7ff0de',tint:'#d2a050',glow:'#3ff0d6',amb:'spark'},
-  {id:'specula',name:'Specula',law:'Cermin',base:'Istana Seribu Pantulan',color:'#ff8ae2',scale:1.7,hp:16500,dmg:158,spd:3.8,idle:'float',
+  {id:'specula',name:'Specula',law:'Cermin',base:'Istana Seribu Pantulan',color:'#ff8ae2',scale:1.7,hp:19800,dmg:204,spd:3.8,idle:'float',
     abs:['Seribu Aku','Cahaya Memantul','Arah Terbalik'],low:['Tusukan Kaca','Hujan Serpihan'],
     sky:['#1b0f45','#7a4bd0','#ffb8ee'],fog:'#8a62cf',sun:'#fff0ff',shade:'#6a5fb4',rim:'#a8f4ff',tint:'#c9a6ff',glow:'#ff8ae2',amb:'shard'},
-  {id:'nihil',name:'Nihil',law:'Hampa',base:'Singgasana yang Terhapus',color:'#8a5cff',scale:2.1,hp:25500,dmg:172,spd:3.6,idle:'hunch',
+  {id:'nihil',name:'Nihil',law:'Hampa',base:'Singgasana yang Terhapus',color:'#8a5cff',scale:2.1,hp:28500,dmg:200,spd:3.6,idle:'hunch',
     abs:['Penghapusan','Lubang Tanpa Dasar','Semua Hukum'],low:['Pedang Kosong','Cakar Hampa'],
     sky:['#f6f4fb','#d9d3ea','#ffffff'],fog:'#e9e5f2',sun:'#ffffff',shade:'#8d86a8',rim:'#8a5cff',tint:'#4a4658',glow:'#8a5cff',amb:'ash'},
 ];

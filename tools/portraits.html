@@ -1,0 +1,8 @@
+<!doctype html><body><script type=module>
+// Potret hero dan bos dari model 3D yang sama dengan di game.
+import * as T from '/game/vendor/three.js';import {toon} from '/game/js/toon.js';
+T.ColorManagement.enabled=false;const N=512,r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setSize(N,N);r.setClearColor(0,0);r.outputColorSpace=T.LinearSRGBColorSpace;
+const L=new T.GLTFLoader(),an=(await L.loadAsync('/game/assets/anims.glb')).animations;
+window.shot=async(id,clip,t,yaw,d)=>{const g=await L.loadAsync(`/game/assets/${id}.glb`),m=toon();let sm;g.scene.traverse(o=>{if(o.isSkinnedMesh)sm=o});sm.material=m.main;sm.frustumCulled=false;const ol=new T.SkinnedMesh(sm.geometry,m.line);ol.bind(sm.skeleton,sm.bindMatrix);ol.frustumCulled=false;sm.parent.add(ol);
+ const s=new T.Scene();s.add(g.scene);const mx=new T.AnimationMixer(g.scene),a=mx.clipAction(an.find(x=>x.name==clip));a.play();mx.setTime(t*a.getClip().duration);g.scene.updateMatrixWorld(true);
+ const h=new T.Vector3();(sm.skeleton.bones.find(b=>/head/i.test(b.name))).getWorldPosition(h);const q=new T.Vector3(0,0,1).applyAxisAngle(new T.Vector3(0,1,0),yaw),c=new T.PerspectiveCamera(24,1,.1,50);c.position.copy(h).addScaledVector(q,d);c.position.y+=.02;c.lookAt(h.x,h.y-.1,h.z);r.render(s,c);return r.domElement.toDataURL('image/webp',.86)};document.title='ok';</script>

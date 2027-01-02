@@ -32,7 +32,7 @@ vec4 wp=modelMatrix*vec4(transformed,1.); wp.xyz=doSway(wp.xyz); vW=wp.xyz; gl_P
 varying vec4 vC; varying vec3 vN,vW; uniform vec3 uL,uSun,uSh,uRim,uFlashC,uTint,uGlow; uniform float uFlash,uAlpha,uGlowK,uFade;
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){ vec3 n=normalize(vN),v=normalize(cameraPosition-vW); if(uFade>0.&&h(floor(gl_FragCoord.xy*.5))<uFade) discard;
- vec3 b=vC.rgb*uTint; float d=dot(n,uL); float t=smoothstep(-.06,.02,d)*.72+smoothstep(.5,.58,d)*.28;
+ vec3 b=(vC.rgb*.95+.05)*uTint; float d=dot(n,uL); float t=smoothstep(-.06,.02,d)*.72+smoothstep(.5,.58,d)*.28;
  vec3 c=b*mix(uSh,uSun,t); float r=pow(1.-max(dot(n,v),0.),3.); c+=uRim*smoothstep(.34,.44,r)*(.25+.45*smoothstep(-.2,.5,d))*.8;
  float s=max(dot(n,normalize(uL+v)),0.); c+=uSun*smoothstep(.955,.97,s)*.22;
  c=mix(c,vC.rgb*uGlow*(1.05+.25*uGlowK),vC.a); c=mix(c,uFlashC,uFlash); gl_FragColor=vec4(c,uAlpha);
