@@ -5,8 +5,8 @@ def load(f):
     b=open(f,'rb').read();n=struct.unpack('<I',b[12:16])[0];return json.loads(b[20:20+n]),b[28+n:]
 def acc(j,d,i):
     a=j['accessors'][i];v=j['bufferViews'][a['bufferView']];t=CT[a['componentType']];c=NC[a['type']]
-    o=v.get('byteOffset',0)+a.get('byteOffset',0);s=v.get('byteStride') or c*t().itemsize
-    r=np.ndarray((a['count'],c),t,d,o,(s,t().itemsize)).copy()
+    o=v.get('byteOffset',0)+a.get('byteOffset',0);z=np.dtype(t).itemsize;s=v.get('byteStride') or c*z
+    r=np.lib.stride_tricks.as_strided(np.frombuffer(d,t,offset=o,count=(s*(a['count']-1)+c*z)//z),(a['count'],c),(s,z)).copy()
     if a.get('normalized') and t!=np.float32: r=np.maximum(r.astype(np.float32)/np.iinfo(t).max,-1)
     return r
 def qmul(a,b):
@@ -19,7 +19,7 @@ class Clip:
         j,d=load(f);s.j=j;N=j['nodes'];s.names=[n.get('name') for n in N];s.par=[-1]*len(N)
         for i,n in enumerate(N):
             for c in n.get('children',[]): s.par[c]=i
-        an=j['animations'][0];T=max(acc(j,d,x['input'])[-1,0] for x in an['samplers']);s.n=int(T*fps)+1;t=np.arange(s.n)/fps
+        an=(j.get('animations') or [{'samplers':[],'channels':[]}])[0];T=max(acc(j,d,x['input'])[-1,0] for x in an['samplers']) if an['samplers'] else 0;s.n=int(T*fps)+1;t=np.arange(s.n)/fps
         s.R=np.tile(np.array([n.get('rotation',[0,0,0,1]) for n in N],float),(s.n,1,1));s.T=np.tile(np.array([n.get('translation',[0,0,0]) for n in N],float),(s.n,1,1))
         for c in an['channels']:
             sm=an['samplers'][c['sampler']];ti=acc(j,d,sm['input'])[:,0];v=acc(j,d,sm['output']).astype(float);i=c['target']['node'];p=c['target']['path']
