@@ -76,3 +76,25 @@
 
 ### Ide lanjutan (belum diminta)
 - Tingkat kesulitan, mode latihan, hero baru, kostum.
+
+---
+
+## 2027-01-02: Masukan untuk versi 1, jadi rombak total (versi 2)
+
+### Keluhan
+- Kekuatan bos dan semua VFX jelek, suara itu-itu saja, tidak terasa "main game".
+- Semua monster seukuran manusia. Maunya **12 m sampai 80 m**, dan bentuknya beda-beda.
+- Gravor harus **raksasa**, bukan seperti manusia. Mengangkat kapak harus **berat dan ada getaran**.
+- Setiap bos punya kekuatan abstrak sendiri, **jangan sama semua**.
+- RPG yang dimaksud **mirip Genshin Impact** (dunia terbuka, ganti hero, elemen), bukan pilih stage.
+- Gerakan seperti orang santai. Maunya **seperti God of War**.
+- Setiap bos juga **terlihat di langit, ukuran 100.000 km**.
+- VFX harus pakai **partikel GPU**.
+
+### Rencana versi 2
+- Dunia terbuka: 5 wilayah, lari cepat, lompat, melayang, peti, titik teleport, kamp monster, peta.
+- Tim 4 hero yang bisa diganti saat bertarung, 6 elemen dan reaksi antar elemen.
+- Bos: Specula 12 m, Silentia 24 m, Gravor 40 m, Chronex 60 m, Nihil 80 m. Bentuk tubuh, cara gerak, dan kekuatan semuanya berbeda.
+- Wujud asli kelima bos terlihat di langit dari mana saja.
+- Mesin efek baru: partikel GPU, bloom, distorsi, retakan tanah, puing, jeda saat pukulan kena, getaran kamera.
+- Mabar lokal dan APK tetap ada.
