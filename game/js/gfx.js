@@ -162,6 +162,6 @@ void main(){vec3 n=normalize(vN),v=normalize(cameraPosition-vW);vec3 z=tri(vO*uS
  if(uIr>0.){vec3 rf=reflect(-v,n);float f=.25+.75*r;vec3 ir=.5+.5*cos(6.28*(vec3(0.,.33,.67)+dot(n,v)*1.1+vO.y*.07+uT*.04));c=mix(c,skyc(normalize(vec3(rf.x,abs(rf.y),rf.z)))*1.05+ir*.28,f*uIr);c+=uSun*pow(max(dot(rf,uL),0.),50.)*1.6*uIr*s;}
  if(uStar>0.){float dk=smoothstep(.34,.1,max(vC.r,max(vC.g,vC.b)))*uStar;vec3 k=normalize(vW-cameraPosition);vec2 q=vec2(atan(k.x,k.z)*9.,k.y*14.);vec2 i=floor(q*7.);float h=fract(sin(dot(i,vec2(127.1,311.7)))*43758.5);vec2 f=fract(q*7.)-.5;float st=step(.93,h)*smoothstep(.22,.0,length(f))*(.5+.5*sin(uT*3.+h*90.));float nb=texture2D(uNz,q*.045+uT*.004).r;c=mix(c,vec3(.02,.01,.05)+vec3(.36,.12,.72)*pow(nb,3.)*1.6+st*2.2+uGlow*r*.9,dk);}
  c+=b*pls(vW,n)*1.2;float em=smoothstep(.52,.85,vC.a),cm=smoothstep(.02,.35,vC.a)*(1.-em)*uCr;float ck=smoothstep(.2,.02,min(z.g,z2.g*1.4+.06))*cm;
- c=c*uDim+uGlow*ck*(1.3+.6*sin(uT*1.7+vO.y*.3)+uPulse*3.);c=mix(c,vC.rgb*mix(vec3(1.),uGlow,.35)*(1.5+uPulse*1.5),em);c=mix(c,vec3(1.,.35,.25),uHurt*.35*(.4+r));c=mix(c,vec3(2.),uFlash);c+=uGlow*e*4.;
+ c=c*uDim+uGlow*ck*(1.3+.6*sin(uT*1.7+vO.y*.3)+uPulse*3.);c=mix(c,vC.rgb*mix(vec3(1.),uGlow,.35)*(1.5+uPulse*1.5),em);c=mix(c,vec3(1.,.35,.25),uHurt*.35*(.4+r));c=mix(c,vec3(1.25),uFlash);c+=uGlow*e*4.;
  gl_FragColor=vec4(fogc(c,vW),1.);}`}),{u});
 }
