@@ -1,46 +1,212 @@
-# Sumber suara
+# Kredit suara
 
-Semua dari Freesound, lisensi Creative Commons 0 (domain publik).
+Semua berlisensi CC0. 142 efek dan 6 suara alam di `game/sfx` dicampur dari 199 rekaman Freesound di bawah lewat `tools/build_sfx.py`.
 
-- `whoosh.mp3`: "Basic Melee Swing / Miss / Whoosh" oleh SypherZent, https://freesound.org/people/SypherZent/sounds/420668/ (CC0)
-- `whoosh2.mp3`: "SWOSH-01 44.1kHz" oleh qubodup, https://freesound.org/people/qubodup/sounds/59988/ (CC0)
-- `slash.mp3`: "Sword Swing 3" oleh Nomagician, https://freesound.org/people/Nomagician/sounds/840717/ (CC0)
-- `slash2.mp3`: "Hit Swing Sword" oleh CogFireStudios, https://freesound.org/people/CogFireStudios/sounds/547038/ (CC0)
-- `hit1.mp3`: "Damage sound effect" oleh Raclure, https://freesound.org/people/Raclure/sounds/458867/ (CC0)
-- `hit2.mp3`: "Realistic Punch" oleh JewTwinz, https://freesound.org/people/JewTwinz/sounds/244513/ (CC0)
-- `hit3.mp3`: "Fast Collision" oleh qubodup, https://freesound.org/people/qubodup/sounds/332056/ (CC0)
-- `cut.mp3`: "Sword Hit" oleh qubodup, https://freesound.org/people/qubodup/sounds/442769/ (CC0)
-- `cut2.mp3`: "Deep Cut / Slash / Gash" oleh SypherZent, https://freesound.org/people/SypherZent/sounds/420674/ (CC0)
-- `dodge.mp3`: "Whoosh / Dash" oleh Kastenfrosch, https://freesound.org/people/Kastenfrosch/sounds/521999/ (CC0)
-- `perfect.mp3`: "SFX Reverse time" oleh xkeril, https://freesound.org/people/xkeril/sounds/715070/ (CC0)
-- `boom.mp3`: "explosion_big_02.ogg" oleh derplayer, https://freesound.org/people/derplayer/sounds/587193/ (CC0)
-- `boom2.mp3`: "explosion_big_01.ogg" oleh derplayer, https://freesound.org/people/derplayer/sounds/587194/ (CC0)
-- `boomS.mp3`: "Small Explosion" oleh Cyberios, https://freesound.org/people/Cyberios/sounds/145788/ (CC0)
-- `charge.mp3`: "Charge up 2" oleh BrickDeveloper171, https://freesound.org/people/BrickDeveloper171/sounds/610562/ (CC0)
-- `ult.mp3`: "Anime_charge_03.wav" oleh Euphrosyyn, https://freesound.org/people/Euphrosyyn/sounds/529020/ (CC0)
-- `impact.mp3`: "Hit reverb (natural)" oleh xkeril, https://freesound.org/people/xkeril/sounds/701309/ (CC0)
-- `beam.mp3`: "Sci Fi Light Beam" oleh Jofae, https://freesound.org/people/Jofae/sounds/362134/ (CC0)
-- `shot.mp3`: "Energy 2" oleh BrickDeveloper171, https://freesound.org/people/BrickDeveloper171/sounds/610283/ (CC0)
-- `slam.mp3`: "thump_thud_slam_fist_heavy.wav" oleh bouncyballblue, https://freesound.org/people/bouncyballblue/sounds/529396/ (CC0)
-- `warn.mp3`: "Sensor signal" oleh BloodPixelHero, https://freesound.org/people/BloodPixelHero/sounds/607943/ (CC0)
-- `roar.mp3`: "Creature Roar" oleh Jofae, https://freesound.org/people/Jofae/sounds/354182/ (CC0)
-- `roar2.mp3`: "Monster - deep growl.wav" oleh Aegersum, https://freesound.org/people/Aegersum/sounds/344903/ (CC0)
-- `glass.mp3`: "Glass Break" oleh unfa, https://freesound.org/people/unfa/sounds/221528/ (CC0)
-- `tick.mp3`: "loud_clock_tick.wav" oleh prometheus888, https://freesound.org/people/prometheus888/sounds/507715/ (CC0)
-- `bell.mp3`: "Church Bell 12" oleh nomiqbomi, https://freesound.org/people/nomiqbomi/sounds/578551/ (CC0)
-- `gravity.mp3`: "Subterranean Deep Sub-Bass Rumble Drop" oleh brktkrgll, https://freesound.org/people/brktkrgll/sounds/856174/ (CC0)
-- `ui.mp3`: "Soft UI Button Click" oleh Jummit, https://freesound.org/people/Jummit/sounds/528561/ (CC0)
-- `start.mp3`: "UI Menu Click Reverb - Soft Confirm Click" oleh TommasoMotteran, https://freesound.org/people/TommasoMotteran/sounds/851556/ (CC0)
-- `level.mp3`: "Level Up / Mission Complete" oleh Beetlemuse, https://freesound.org/people/Beetlemuse/sounds/528958/ (CC0)
-- `win.mp3`: "Angelic Fanfare 2" oleh qubodup, https://freesound.org/people/qubodup/sounds/812468/ (CC0)
-- `lose.mp3`: "Game Over Again.mp3" oleh Baltiyar13, https://freesound.org/people/Baltiyar13/sounds/564046/ (CC0)
-- `heal.mp3`: "Healing Spell Chime (Fantasy RPG)" oleh Assetsmith, https://freesound.org/people/Assetsmith/sounds/876169/ (CC0)
-- `parry.mp3`: "Sword_Clash (7).wav" oleh JohnBuhr, https://freesound.org/people/JohnBuhr/sounds/326868/ (CC0)
-- `step.mp3`: "FX_005_footstep_stone_l.wav" oleh d00121058, https://freesound.org/people/d00121058/sounds/390764/ (CC0)
-- `hurt.mp3`: "male_hurt9.ogg" oleh micahlg, https://freesound.org/people/micahlg/sounds/413186/ (CC0)
-- `glitch.mp3`: "fx_shortage-1" oleh _jack, https://freesound.org/people/_jack/sounds/251678/ (CC0)
-- `ice.mp3`: "Ice Spell Freeze" oleh Qvantor, https://freesound.org/people/Qvantor/sounds/880760/ (CC0)
+## Musik
+
 - `m_menu.mp3`: "Mystic Forest Ambient.wav" oleh szegvari, https://freesound.org/people/szegvari/sounds/559389/ (CC0)
 - `m_stage.mp3`: "Fight Music Synth Tense Loop" oleh SnowFightStudios, https://freesound.org/people/SnowFightStudios/sounds/676998/ (CC0)
 - `m_boss.mp3`: "Intense Battle Loop.wav" oleh furbyguy, https://freesound.org/people/furbyguy/sounds/331869/ (CC0)
 - `m_final.mp3`: "Battle Music (Village)" oleh Migfus20, https://freesound.org/people/Migfus20/sounds/683261/ (CC0)
+
+## Rekaman sumber efek
+
+- 37 - 16 Water splash.WAV by 14FPanska\_Nemec\_Petr, https://freesound.org/people/14FPanska_Nemec_Petr/sounds/420223/
+- Angelic Fanfare 2 by qubodup, https://freesound.org/people/qubodup/sounds/812468/
+- Anime\_charge\_03.wav by Euphrosyyn, https://freesound.org/people/Euphrosyyn/sounds/529020/
+- Anvil Hit 1 by michorvath, https://freesound.org/people/michorvath/sounds/270589/
+- Anvil Hit 2 by michorvath, https://freesound.org/people/michorvath/sounds/270588/
+- Beast Snarling by Christopherderp, https://freesound.org/people/Christopherderp/sounds/342204/
+- Bending Metal by NachtmahrTV, https://freesound.org/people/NachtmahrTV/sounds/556714/
+- Big stereo metal hit by LPA134, https://freesound.org/people/LPA134/sounds/329515/
+- Big Water Splash by qubodup, https://freesound.org/people/qubodup/sounds/442773/
+- Birds Singing, Forest (Scotland) by BurghRecords, https://freesound.org/people/BurghRecords/sounds/490845/
+- Blanket Movement 6 by OwlStorm, https://freesound.org/people/OwlStorm/sounds/320144/
+- Bloody Blade 2.wav by Kreastricon62, https://freesound.org/people/Kreastricon62/sounds/323526/
+- BOOM IMPACT 2 by XHALE303, https://freesound.org/people/XHALE303/sounds/535592/
+- Bottle Shattering.wav by spookymodem, https://freesound.org/people/spookymodem/sounds/202093/
+- Break something (ice/glass/...) by Aurelon, https://freesound.org/people/Aurelon/sounds/422633/
+- Breaking ice - medium 2 by Aurelon, https://freesound.org/people/Aurelon/sounds/422625/
+- Bricks/Stones/Rocks/Gravel Falling by iwanPlays, https://freesound.org/people/iwanPlays/sounds/567249/
+- cannon.mp3 by Kneeling, https://freesound.org/people/Kneeling/sounds/448002/
+- Celesta Chime Descending by Qvantor, https://freesound.org/people/Qvantor/sounds/879801/
+- Chain.ogg by egomassive, https://freesound.org/people/egomassive/sounds/536737/
+- Chains Rattling by evantheblonde, https://freesound.org/people/evantheblonde/sounds/368995/
+- Chains Rattling.wav by mffm, https://freesound.org/people/mffm/sounds/235960/
+- cinderblock scrape 2.wav by patchytherat, https://freesound.org/people/patchytherat/sounds/530985/
+- Cinematic Rumble.flac by qubodup, https://freesound.org/people/qubodup/sounds/184936/
+- Clean fast Swoosh.aiff by Danjocross, https://freesound.org/people/Danjocross/sounds/507466/
+- Cliche Magic Spell Sound by qubodup, https://freesound.org/people/qubodup/sounds/817466/
+- Clock Chime.wav by ecfike, https://freesound.org/people/ecfike/sounds/196569/
+- clock-tick-01.flac by pbimal, https://freesound.org/people/pbimal/sounds/534094/
+- Clothes Rustling Movement 13\_22 by Joao\_Janz, https://freesound.org/people/Joao_Janz/sounds/493505/
+- Collision by qubodup, https://freesound.org/people/qubodup/sounds/332058/
+- Concrete SMASH 2 by magnuswaker, https://freesound.org/people/magnuswaker/sounds/522099/
+- cracking\_ice.mp3 by sunflora, https://freesound.org/people/sunflora/sounds/665084/
+- Creature Roar by Jofae, https://freesound.org/people/Jofae/sounds/354182/
+- Creepy Ghost Hit by gmoney514093, https://freesound.org/people/gmoney514093/sounds/363175/
+- Creepy Whispering by RaspberryTickle, https://freesound.org/people/RaspberryTickle/sounds/234044/
+- Crunch by wubitog, https://freesound.org/people/wubitog/sounds/234783/
+- Damage sound effect by Raclure, https://freesound.org/people/Raclure/sounds/458867/
+- Dark Choir 01.wav by Exsomniel, https://freesound.org/people/Exsomniel/sounds/207809/
+- dark riser buildup by CogFireStudios, https://freesound.org/people/CogFireStudios/sounds/683667/
+- Dark Whoosh by The-Sacha-Rush, https://freesound.org/people/The-Sacha-Rush/sounds/657795/
+- Deep Gong Tolling.mp3 by Yin\_Yang\_Jake007, https://freesound.org/people/Yin_Yang_Jake007/sounds/415200/
+- Deep Monster Growl by uagadugu, https://freesound.org/people/uagadugu/sounds/222523/
+- Deep whosh - Short by Khrinx, https://freesound.org/people/Khrinx/sounds/523978/
+- Digging.wav by prozaciswack, https://freesound.org/people/prozaciswack/sounds/82722/
+- Dino Hiss Dragon Roar by 999999990, https://freesound.org/people/999999990/sounds/320345/
+- Dinosaur 1.wav by JarredGibb, https://freesound.org/people/JarredGibb/sounds/233273/
+- Distorted Impact Short.wav by Rizzard, https://freesound.org/people/Rizzard/sounds/558238/
+- Dragon Roar by qubodup, https://freesound.org/people/qubodup/sounds/442964/
+- Dragon: Snarl, Roar + Attack by Breviceps, https://freesound.org/people/Breviceps/sounds/466830/
+- DRAGON\_ROAR.wav by JoelAudio, https://freesound.org/people/JoelAudio/sounds/85568/
+- Drone Loop (Fixed) by Fission9, https://freesound.org/people/Fission9/sounds/567220/
+- Dropping Rocks by iwanPlays, https://freesound.org/people/iwanPlays/sounds/567250/
+- ELECTRIC\_ZAP\_001.wav by JoelAudio, https://freesound.org/people/JoelAudio/sounds/136542/
+- Electricity 4 by PureAudioNinja, https://freesound.org/people/PureAudioNinja/sounds/341612/
+- Electricity.wav by danielpodlovics, https://freesound.org/people/danielpodlovics/sounds/530356/
+- Elephant Trumpets Growls.flac by D.jones, https://freesound.org/people/D.jones/sounds/527845/
+- Energy Weapon.wav by WillFitch1, https://freesound.org/people/WillFitch1/sounds/144887/
+- Explosion by qubodup, https://freesound.org/people/qubodup/sounds/182429/
+- Explosion, short [sidohzen 165808] by qubodup, https://freesound.org/people/qubodup/sounds/171971/
+- Explosion.wav by manimato2, https://freesound.org/people/manimato2/sounds/430058/
+- explosion\_big\_01.ogg by derplayer, https://freesound.org/people/derplayer/sounds/587194/
+- explosion\_big\_02.ogg by derplayer, https://freesound.org/people/derplayer/sounds/587193/
+- fake whales.ogg by adharca, https://freesound.org/people/adharca/sounds/275472/
+- Falling Rock.wav by spookymodem, https://freesound.org/people/spookymodem/sounds/202098/
+- Fast Warp In by GammaGool, https://freesound.org/people/GammaGool/sounds/735062/
+- Fire Burst Flash by Za-Games, https://freesound.org/people/Za-Games/sounds/539972/
+- Fire Explosion by qubodup, https://freesound.org/people/qubodup/sounds/855898/
+- Fireball by NearTheAtmoshphere, https://freesound.org/people/NearTheAtmoshphere/sounds/683179/
+- Footsteps\_Dirt\_Single\_04.wav by BenDrain, https://freesound.org/people/BenDrain/sounds/487869/
+- Footsteps\_Dirt\_Single\_05.wav by BenDrain, https://freesound.org/people/BenDrain/sounds/487862/
+- Footsteps\_Dirt\_Single\_07.wav by BenDrain, https://freesound.org/people/BenDrain/sounds/487864/
+- Footsteps\_Grass\_Single\_03.wav by BenDrain, https://freesound.org/people/BenDrain/sounds/488074/
+- fuse2.wav by j1987, https://freesound.org/people/j1987/sounds/140715/
+- FX - Swoosh - Low Pitch by bolkmar, https://freesound.org/people/bolkmar/sounds/475135/
+- FX Cinematic Impact.wav by Johnnie\_Holiday, https://freesound.org/people/Johnnie_Holiday/sounds/671375/
+- Game Over Again.mp3 by Baltiyar13, https://freesound.org/people/Baltiyar13/sounds/564046/
+- Ghostly Whoosh - Horror Game UI by TommasoMotteran, https://freesound.org/people/TommasoMotteran/sounds/850767/
+- Giant step by DasWaff, https://freesound.org/people/DasWaff/sounds/721601/
+- Glass Break 2 by unfa, https://freesound.org/people/unfa/sounds/221532/
+- Glass Break by unfa, https://freesound.org/people/unfa/sounds/221528/
+- Glass Smash.wav by chewiesmissus, https://freesound.org/people/chewiesmissus/sounds/244238/
+- glitch 1.wav by detringer, https://freesound.org/people/detringer/sounds/441966/
+- Goblin Growl by qubodup, https://freesound.org/people/qubodup/sounds/442817/
+- Goblin Snarl by qubodup, https://freesound.org/people/qubodup/sounds/442815/
+- Gong 001.wav by tec\_studio, https://freesound.org/people/tec_studio/sounds/361495/
+- Gore Impact - "LOT OF HEART" by magnuswaker, https://freesound.org/people/magnuswaker/sounds/641046/
+- Grassy Footstep 4 by OwlStorm, https://freesound.org/people/OwlStorm/sounds/151235/
+- GRUNT 2.wav by vmgraw, https://freesound.org/people/vmgraw/sounds/257709/
+- Hand Brake by mhtaylor67, https://freesound.org/people/mhtaylor67/sounds/126043/
+- Hard Glass Impact by deleted\_user\_3656686, https://freesound.org/people/deleted_user_3656686/sounds/418194/
+- Heal - Rpg by colorsCrimsonTears, https://freesound.org/people/colorsCrimsonTears/sounds/562292/
+- Heavy Slam Impact by Qvantor, https://freesound.org/people/Qvantor/sounds/879268/
+- Hit reverb (dark) by xkeril, https://freesound.org/people/xkeril/sounds/701308/
+- Hit Swing Sword Small 3 by CogFireStudios, https://freesound.org/people/CogFireStudios/sounds/547041/
+- Huge Explosion Part 1 - Shockwave by bevibeldesign, https://freesound.org/people/bevibeldesign/sounds/366091/
+- ICEBrk\_Break04\_InMotionAudio\_FREESampleSunday by InMotionAudio, https://freesound.org/people/InMotionAudio/sounds/719973/
+- Karate Chop.m4a by ccolbert70Eagles23, https://freesound.org/people/ccolbert70Eagles23/sounds/423526/
+- Knife slice by NeoSpica, https://freesound.org/people/NeoSpica/sounds/504610/
+- Level Up / Mission Complete by Beetlemuse, https://freesound.org/people/Beetlemuse/sounds/528958/
+- Long Crackle 04.wav by ironcross32, https://freesound.org/people/ironcross32/sounds/582631/
+- Long howl) whale and monster.wav by J.R.Mythical, https://freesound.org/people/J.R.Mythical/sounds/563690/
+- Long Metal Creak by LoafDV, https://freesound.org/people/LoafDV/sounds/238289/
+- Looping Gentle Wind Ambience on an Open Desert Plain.wav by dhallcomposer, https://freesound.org/people/dhallcomposer/sounds/697217/
+- Male Attack Grunt by elynch0901, https://freesound.org/people/elynch0901/sounds/464485/
+- Male Grunting In Pain by elynch0901, https://freesound.org/people/elynch0901/sounds/464486/
+- male\_hurt9.ogg by micahlg, https://freesound.org/people/micahlg/sounds/413186/
+- metal bang.mp3 by Link-Boy, https://freesound.org/people/Link-Boy/sounds/414848/
+- metal crank groan.flac by kyles, https://freesound.org/people/kyles/sounds/453333/
+- Metal hit 01 by xkeril, https://freesound.org/people/xkeril/sounds/612081/
+- Metallic groan long.wav by Crinkem, https://freesound.org/people/Crinkem/sounds/481787/
+- Metallic Whoosh.wav by MissCellany, https://freesound.org/people/MissCellany/sounds/240640/
+- monster bite by LucasDuff, https://freesound.org/people/LucasDuff/sounds/467701/
+- Monster roar.mp3 by zerokingfull, https://freesound.org/people/zerokingfull/sounds/267240/
+- monster\_sound\_big\_death.wav by Leadstarson, https://freesound.org/people/Leadstarson/sounds/568000/
+- monster\_sound\_medium\_death.wav by Leadstarson, https://freesound.org/people/Leadstarson/sounds/559621/
+- MonsterGrowl.mp3 by yatoimtop, https://freesound.org/people/yatoimtop/sounds/171178/
+- Muffled Distant Explosion by NenadSimic, https://freesound.org/people/NenadSimic/sounds/149966/
+- Mysterious Sparkle Flourish by SkySpeira, https://freesound.org/people/SkySpeira/sounds/844398/
+- Old Church Bell (no noise) by igroglaz, https://freesound.org/people/igroglaz/sounds/633208/
+- Old Church Bell.wav by dsp9000, https://freesound.org/people/dsp9000/sounds/76405/
+- Ominous Background by Zat\_Dude, https://freesound.org/people/Zat_Dude/sounds/402439/
+- Poof in cloud by Mateusz\_Chenc, https://freesound.org/people/Mateusz_Chenc/sounds/512217/
+- Pop Sound by ConarB13, https://freesound.org/people/ConarB13/sounds/401542/
+- pull-stretch.wav by mikkelcayce, https://freesound.org/people/mikkelcayce/sounds/645710/
+- Punch by danlucaz, https://freesound.org/people/danlucaz/sounds/517744/
+- PUNCH-BOXING-01.wav by newagesoup, https://freesound.org/people/newagesoup/sounds/348244/
+- PUNCH-BOXING-02.wav by newagesoup, https://freesound.org/people/newagesoup/sounds/348243/
+- PUNCH-BOXING-06-REVERB.wav by newagesoup, https://freesound.org/people/newagesoup/sounds/348245/
+- Punch\_02.wav by thefsoundman, https://freesound.org/people/thefsoundman/sounds/118513/
+- Radiator Beast by scorpion67890, https://freesound.org/people/scorpion67890/sounds/169318/
+- ratchet.wav by Nomadyag, https://freesound.org/people/Nomadyag/sounds/193058/
+- Rattle1.wav by BMacZero, https://freesound.org/people/BMacZero/sounds/94131/
+- Realistic Punch by JewTwinz, https://freesound.org/people/JewTwinz/sounds/244513/
+- Reverse Cymbal Shiny by loganzsound, https://freesound.org/people/loganzsound/sounds/774635/
+- Reverse Swell 2.5s by Qvantor, https://freesound.org/people/Qvantor/sounds/877966/
+- Revolver Chamber Spin (Ratchet Sound) by jhka, https://freesound.org/people/jhka/sounds/139001/
+- Right Grass/Grassy Footstep 4 by Ali\_6868, https://freesound.org/people/Ali_6868/sounds/384869/
+- Rock Tumble 2.wav by \_stubb, https://freesound.org/people/_stubb/sounds/389618/
+- Sci Fi Light Beam by Jofae, https://freesound.org/people/Jofae/sounds/362134/
+- SciFi Gun - Plasma Hyper Lance 1 by dpren, https://freesound.org/people/dpren/sounds/440145/
+- SFX Reverse time by xkeril, https://freesound.org/people/xkeril/sounds/715070/
+- Shine Chime by Qvantor, https://freesound.org/people/Qvantor/sounds/879797/
+- Short Explosion.wav by animationIsaac, https://freesound.org/people/animationIsaac/sounds/207322/
+- Single Rock hit dirt 2.wav by worthahep88, https://freesound.org/people/worthahep88/sounds/319229/
+- Slicing through flesh by NeoSpica, https://freesound.org/people/NeoSpica/sounds/504615/
+- Sliding Trailer Woosh by qubodup, https://freesound.org/people/qubodup/sounds/171255/
+- Small Bell #2 by steffcaffrey, https://freesound.org/people/steffcaffrey/sounds/452379/
+- Small Explosion by Cyberios, https://freesound.org/people/Cyberios/sounds/145788/
+- Soft UI Button Click by Jummit, https://freesound.org/people/Jummit/sounds/528561/
+- Sparkle Burst by Qvantor, https://freesound.org/people/Qvantor/sounds/880771/
+- Spectral Ghost Whisper Breeze Whoosh by brktkrgll, https://freesound.org/people/brktkrgll/sounds/856169/
+- Splash by swordofkings128, https://freesound.org/people/swordofkings128/sounds/398032/
+- SPLASH.wav by petenice, https://freesound.org/people/petenice/sounds/9508/
+- Steam/hiss by wubitog, https://freesound.org/people/wubitog/sounds/234782/
+- Steel chain dragged, shower reverb by ani\_music, https://freesound.org/people/ani_music/sounds/167914/
+- Steel chain link rustling by ani\_music, https://freesound.org/people/ani_music/sounds/167915/
+- Stein Aufschlag mit langem Decay 10.wav by mbezzola, https://freesound.org/people/mbezzola/sounds/105287/
+- Step On Dirt by LilMati, https://freesound.org/people/LilMati/sounds/370367/
+- Stones Falling by iwanPlays, https://freesound.org/people/iwanPlays/sounds/567251/
+- Sub Drop Smooth.wav by newagesoup, https://freesound.org/people/newagesoup/sounds/428073/
+- Summoning Spell by Qvantor, https://freesound.org/people/Qvantor/sounds/880765/
+- swing.mp3 by GaussTheWizard, https://freesound.org/people/GaussTheWizard/sounds/367182/
+- Swing.mp3 by XxChr0nosxX, https://freesound.org/people/XxChr0nosxX/sounds/268227/
+- Sword Impact by TheBuilder15, https://freesound.org/people/TheBuilder15/sounds/434896/
+- Sword stab 3 by ihitokage, https://freesound.org/people/ihitokage/sounds/395372/
+- Sword.wav by hello\_flowers, https://freesound.org/people/hello_flowers/sounds/37596/
+- swordraw.wav by freefire66, https://freesound.org/people/freefire66/sounds/175957/
+- swosh swinging sword 37.flac by qubodup, https://freesound.org/people/qubodup/sounds/60024/
+- Synth Bass Drop Impact by AlexLane, https://freesound.org/people/AlexLane/sounds/475005/
+- Synthetic Bear Growl 2 by Piddipop, https://freesound.org/people/Piddipop/sounds/728102/
+- Tape recorder rewind (Fanmade) by simplewave, https://freesound.org/people/simplewave/sounds/372876/
+- Teleport - Rpg by colorsCrimsonTears, https://freesound.org/people/colorsCrimsonTears/sounds/563542/
+- TentacleSnap.mp3 by wilhellboy, https://freesound.org/people/wilhellboy/sounds/351373/
+- thunder3.ogg by Josh74000MC, https://freesound.org/people/Josh74000MC/sounds/475094/
+- Tick Tock by StarNinjas37, https://freesound.org/people/StarNinjas37/sounds/547305/
+- time stop.mp3 by terminallynerdy, https://freesound.org/people/terminallynerdy/sounds/381822/
+- Treasure Chest Open by steprock, https://freesound.org/people/steprock/sounds/771164/
+- Treasure Chest Reveal by Qvantor, https://freesound.org/people/Qvantor/sounds/878615/
+- UI Menu Click Reverb - Soft Confirm Click by TommasoMotteran, https://freesound.org/people/TommasoMotteran/sounds/851556/
+- unsheath\_sword.wav by Qat, https://freesound.org/people/Qat/sounds/107589/
+- Unworld.wav by staticpony1, https://freesound.org/people/staticpony1/sounds/250963/
+- Up In Flames by The\_Sushi, https://freesound.org/people/The_Sushi/sounds/726563/
+- Vinyl Rewind Bright 01 by loganzsound, https://freesound.org/people/loganzsound/sounds/842581/
+- Voice Choir OOOH.wav by Uzbazur, https://freesound.org/people/Uzbazur/sounds/413713/
+- Voice\_AdultMale\_PainGrunts\_09.wav by MrFossy, https://freesound.org/people/MrFossy/sounds/547209/
+- Volcano.wav by morganpurkis, https://freesound.org/people/morganpurkis/sounds/385098/
+- Whoosh (Clothing Drag) by JonasTisell, https://freesound.org/people/JonasTisell/sounds/496188/
+- Whoosh Impact by Qvantor, https://freesound.org/people/Qvantor/sounds/879270/
+- whoosh\_short\_mid.wav by DJT4NN3R, https://freesound.org/people/DJT4NN3R/sounds/449996/
+- Wind\_\_Artic\_\_Cold.wav by cobratronik, https://freesound.org/people/cobratronik/sounds/117136/
+- wind\_gust\_short\_sqeeeek.wav by sqeeeek, https://freesound.org/people/sqeeeek/sounds/381853/
+- Wing Flap (Flag Flapping) 5a by ani\_music, https://freesound.org/people/ani_music/sounds/244982/
+- Wing Flap 1.wav by \_stubb, https://freesound.org/people/_stubb/sounds/389634/
+- Wing Flap 2.wav by \_stubb, https://freesound.org/people/_stubb/sounds/389633/
+- Wooden Stick Swing 1\_4 by Joao\_Janz, https://freesound.org/people/Joao_Janz/sounds/485279/
+- Woosh 2.mp3 by XxChr0nosxX, https://freesound.org/people/XxChr0nosxX/sounds/268226/
+- Woosh by florianreichelt, https://freesound.org/people/florianreichelt/sounds/683096/
+- Zap.ogg by egomassive, https://freesound.org/people/egomassive/sounds/536741/
+- Zombie gargles by Breviceps, https://freesound.org/people/Breviceps/sounds/445983/

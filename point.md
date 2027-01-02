@@ -98,3 +98,39 @@
 - Wujud asli kelima bos terlihat di langit dari mana saja.
 - Mesin efek baru: partikel GPU, bloom, distorsi, retakan tanah, puing, jeda saat pukulan kena, getaran kamera.
 - Mabar lokal dan APK tetap ada.
+
+### Status versi 2: selesai dibuat (2027-01-02)
+**Dunia**
+- Peta terbuka 960 m, 6 wilayah (Padang Enam Nama di tengah + 5 wilayah Penguasa). Lari, lompat, melayang, berenang.
+- 6 titik teleport, 21 kemah monster (6 di antaranya dijaga Raja setinggi 12-18 m), peti, siang dan malam, peta yang bisa digeser.
+- Tim 4 petarung, ganti saat bertarung lewat wajah di kanan atas.
+
+**Unsur:** The Agoun Api, BigBom Bumi, Paslacti Air, Snc Angin, Ghost Universal Bayang, One Hit Petir. Reaksi: UAP, LEDAKAN, SENGATAN, PUSARAN, KRISTAL, KIKIS.
+
+**Lima Penguasa** (model baru, tulang dan cara gerak masing-masing, wujud aslinya memenuhi langit)
+| Bos | Tinggi | Bentuk | Kekuatan abstrak |
+|---|---|---|---|
+| Specula | 12 m | Naga cermin terbang | Sinar memantul di cermin, arah kendali terbalik, kembaran |
+| Silentia | 30 m | Wajah tertidur dengan dua tangan raksasa melayang | Suara dunia hilang; berlari saat hening = diserang |
+| Gravor | 42 m | Raksasa batu berkapak | Batu terangkat lalu jatuh, tarikan inti, langkah jadi berat |
+| Chronex | 60 m | Menara jam berkaki laba-laba | Jarum jam di lantai, waktu berhenti, jejakmu terulang dan meledak |
+| Nihil | 80 m | Bayangan berisi bintang, empat tangan | Menghapus lantai, lubang hitam, memakai hukum empat Penguasa lain |
+
+- Urutan bebas untuk empat pertama. Nihil terbuka setelah empat Hukum kembali.
+- Setiap bos punya 3 fase. Bar kuning habis = GOYAH, lalu muncul tombol **EKSEKUSI** (adegan naik ke tubuh bos).
+
+**Rasa bertarung (gaya God of War):** ancang-ancang, jeda saat kena, kamera dekat di belakang bahu, getaran, pukulan berat (tahan SERANG), Hindar Sempurna memperlambat waktu.
+
+**Suara:** 142 efek baru diracik dari 199 rekaman CC0 (beberapa lapis per efek, variasi nada, arah kiri-kanan, gema, jarak). Daftar: `CREDITS-SFX.md`.
+
+**Teknis versi 2**
+- `game/js`: `gfx` (gambar, kamera tembus, bloom), `fx` (partikel GPU, tebasan, retakan), `terrain` (dunia), `boss` (5 bos dan semua serangan), `hero`, `mobs`, `combat` (unsur), `game` (aturan dunia, simpanan, mabar), `main` (tampilan), `snd`, `data` (teks dan angka).
+- Aset: `tools/build_bosses.py`, `build_mobs.py`, `build_props.py` lalu `build_lod.py`, `build_moves.py` (gerakan Mesh2Motion CC0), `build_sfx.py`.
+- Uji: `node test/uji.js dunia`, `node test/uji.js bos 0..4`, `node test/mabar.js <folder class> 0`.
+- Simpanan versi 1 tidak dipakai lagi, versi 2 mulai dari awal (kunci `hukum6`).
+
+**Lulus uji otomatis:** pembuka, teleport, kemah, peti, ganti petarung, tumbang dan bangkit, menu, simpanan, kelima bos sampai tumbang, mabar 2 pemain (monster dan bos sama di dua HP).
+
+**Belum dicek:** APK di HP Android asli, kelancaran di HP, hotspot sungguhan, kualitas suara dengan telinga, tingkat kesulitan bagi manusia (baru diuji bot).
+
+**Belum jelas:** kata "Lol" di masukan dianggap tertawa. Kalau maksudnya game League of Legends, sebutkan bagian mana yang ingin ditiru.

@@ -1,6 +1,0 @@
-// node tools/portraits.js  -> game/assets/p_<id>.webp
-const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),R=path.join(__dirname,'..');
-const mt={'.html':'text/html','.js':'text/javascript'};const P={agoun:['walk',.1,.35,2.3],bigbom:['walk',.1,.35,2.3],paslacti:['walk',.1,.35,2.3],snc:['idle',.3,.35,2.3],ghost:['idle',.2,.35,2.3],onehit:['idle',.3,.35,2.3],gravor:['idle',.3,.3,3],silentia:['idle',.3,.3,2.7],chronex:['idle',.3,.3,2.7],specula:['idle',.3,.3,2.6],nihil:['idle',.3,.3,2.8],penjaga:['guard',.3,.3,2.5]};
-const srv=http.createServer((q,r)=>fs.readFile(path.join(R,q.url),(e,b)=>{r.writeHead(e?404:200,{'content-type':mt[path.extname(q.url)]||'application/octet-stream'});r.end(b)})).listen(0,async()=>{
-  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),p=await b.newPage();p.on('pageerror',e=>console.log(e.message));await p.goto(`http://localhost:${srv.address().port}/tools/portraits.html`);await p.waitForFunction(()=>document.title==='ok');
-  for(const id in P){const u=await p.evaluate(a=>shot(...a),[id,...P[id]]);const f=Buffer.from(u.split(',')[1],'base64');fs.writeFileSync(path.join(R,`game/assets/p_${id}.webp`),f);console.log(id,f.length>>10,'KB')}await b.close();srv.close()});
