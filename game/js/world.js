@@ -177,8 +177,8 @@ export const SND={ctx:null,buf:{},vol:{sfx:.9,mus:.55},names:'whoosh whoosh2 sla
   setVol(){if(this.ctx){this.mg.gain.value=this.vol.mus*.55;this.sg.gain.value=this.vol.sfx}},
   last:{},
   play(n,{v=1,r=1,pos}={}){const c=this.ctx,b=this.buf[n];if(!c||!b||c.state!=='running')return;const t=c.currentTime;if(t-(this.last[n]||-1)<.035)return;this.last[n]=t;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.playbackRate.value=r*rnd(.94,1.06);let k=v;if(pos)k*=clamp(1.15-dist(pos,CAM.focus)/32,.12,1);g.gain.value=k;s.connect(g);g.connect(this.sg);s.start()},
-  music(n,force){if(this.want===n&&!force)return;this.want=n;const c=this.ctx;if(!c)return;if(this.cur){const o=this.cur;o.g.gain.linearRampToValueAtTime(0,c.currentTime+.8);o.s.stop(c.currentTime+.9);this.cur=null}
-    const b=this.buf[n];if(!b)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.loop=true;s.loopStart=.03;s.loopEnd=b.duration-.06;g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(1,c.currentTime+.7);s.connect(g);g.connect(this.mg);s.start();this.cur={s,g}},
+  music(n,force){if(this.want===n&&!force)return;this.want=n;const c=this.ctx;if(!c)return;if(this.cur){const o=this.cur,v=o.g.gain.value;o.g.gain.cancelScheduledValues(0);o.g.gain.setValueAtTime(v,c.currentTime);o.g.gain.linearRampToValueAtTime(0,c.currentTime+.8);o.s.stop(c.currentTime+.9);this.cur=null}
+    const b=this.buf[n];if(!b)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.loop=true;s.loopStart=.03;s.loopEnd=b.duration-.06;g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(n==='m_boss'?2:1,c.currentTime+.7);s.connect(g);g.connect(this.mg);s.start();this.cur={s,g}},
   muffle(f,t=.3){if(this.ctx)this.lp.frequency.setTargetAtTime(f,this.ctx.currentTime,t)}
 };
 export function renderWorld(dt){clock.value+=dt;animArena(dt);if(sky)sky.position.copy(cam.position);R.render(scene,cam)}

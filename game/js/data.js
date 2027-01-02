@@ -3,7 +3,7 @@ const a=(anim,dur,hit,range,arc,dmg,step,o={})=>({anim,dur,hit,range,arc,dmg,ste
 export const HEROES={
   agoun:{name:'The Agoun',rank:'C',title:'Yang Menolak Jatuh',color:'#ff3b30',power:'Pembalik Luka',
     desc:'Semakin sedikit nyawanya, semakin besar pukulannya. Rank terendah, batas tertinggi.',
-    hp:1080,atk:46,spd:6.1,passive:'Serangan naik sampai +100% saat nyawa hampir habis.',
+    hp:1000,atk:46,spd:6.1,passive:'Serangan naik sampai +100% saat nyawa hampir habis.',
     combo:[a('jab',.34,.13,2.3,1.5,.9,.7),a('cross',.36,.14,2.4,1.5,1,.7),a('kickR',.5,.24,2.7,1.7,1.35,.8),a('spinkick',.72,.36,3,2.6,2.2,1.6,{big:1})],
     s1:{name:'Hantaman Rantai',cd:5,desc:'Menerjang dan menghantam, lalu menarik musuh ke arahmu.'},
     s2:{name:'Tahan Sakit',cd:11,desc:'Bertahan 1,6 detik. Luka yang diterima dikembalikan sebagai ledakan.'},
@@ -59,7 +59,7 @@ export const BOSSES=[
   {id:'specula',name:'Specula',law:'Cermin',base:'Istana Seribu Pantulan',color:'#ff8ae2',scale:1.7,hp:19800,dmg:204,spd:3.8,idle:'float',
     abs:['Seribu Aku','Cahaya Memantul','Arah Terbalik'],low:['Tusukan Kaca','Hujan Serpihan'],
     sky:['#1b0f45','#7a4bd0','#ffb8ee'],fog:'#8a62cf',sun:'#fff0ff',shade:'#6a5fb4',rim:'#a8f4ff',tint:'#c9a6ff',glow:'#ff8ae2',amb:'shard'},
-  {id:'nihil',name:'Nihil',law:'Hampa',base:'Singgasana yang Terhapus',color:'#8a5cff',scale:2.1,hp:28500,dmg:200,spd:3.6,idle:'hunch',
+  {id:'nihil',name:'Nihil',law:'Hampa',base:'Singgasana yang Terhapus',color:'#8a5cff',scale:2.1,hp:28500,dmg:185,spd:3.6,idle:'hunch',
     abs:['Penghapusan','Lubang Tanpa Dasar','Semua Hukum'],low:['Pedang Kosong','Cakar Hampa'],
     sky:['#f6f4fb','#d9d3ea','#ffffff'],fog:'#e9e5f2',sun:'#ffffff',shade:'#8d86a8',rim:'#8a5cff',tint:'#4a4658',glow:'#8a5cff',amb:'ash'},
 ];
