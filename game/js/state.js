@@ -18,18 +18,18 @@ export const CAM={yaw:0,pitch:.08,dist:4.6,focus:V(),tr:0,rum:0,kx:0,ky:0,kz:0,f
     else if(this.mode==='free')return;
     else if(me){
       this.man+=rdt;const b=this.lock,p=me.p;this.bossK=lerp(this.bossK,b?1:0,Math.min(1,rdt*2));const k=this.bossK;
-      if(b){const t=b.look||b.p;this.lt=(this.lt||t.clone()).lerp(t,Math.min(1,rdt*3));if(this.man>1.1){const w=Math.atan2(p.x-t.x,p.z-t.z);this.yaw+=angd(this.yaw,w)*Math.min(1,rdt*2.6);this.pitch=lerp(this.pitch,b.pitch??.16,Math.min(1,rdt*1.6))}}
+      if(b){const t=b.look||b.p;this.lt=(this.lt||t.clone()).lerp(t,Math.min(1,rdt*3));if(this.man>1.1){const w=Math.atan2(p.x-t.x,p.z-t.z);this.yaw+=angd(this.yaw,w)*Math.min(1,rdt*2.6);this.pitch=lerp(this.pitch,Math.max(b.pitch??.16,.15),Math.min(1,rdt*1.6))}}
       else if(this.man>2.2&&me.spd>2.5){this.yaw+=angd(this.yaw,me.yaw+Math.PI)*Math.min(1,rdt*.55);this.pitch=lerp(this.pitch,.07,Math.min(1,rdt*.5))}
       const f=V(p.x,p.y+1.5+k*.25,p.z);this.focus.x=lerp(this.focus.x,f.x,Math.min(1,rdt*14));this.focus.z=lerp(this.focus.z,f.z,Math.min(1,rdt*14));this.focus.y=lerp(this.focus.y,f.y,Math.min(1,rdt*(me.air?6:10)));
-      const fast=clamp((me.spd-5)/5),wd=(b?lerp(5.4,b.dist||7.4,k):4.3+fast*1.1)*this.zoom*(innerWidth<innerHeight?1.3:1);this.dist=lerp(this.dist,wd,Math.min(1,rdt*3.5));
-      const cp=Math.cos(this.pitch),sy=Math.sin(this.yaw),cy=Math.cos(this.yaw),sh=.62*(1-k*.6);// bahu: tokoh sedikit di kiri layar
+      const fast=clamp((me.spd-5)/5),wd=(b?lerp(4.6,5.2,k):4.3+fast*1.1)*this.zoom*(innerWidth<innerHeight?1.3:1);this.dist=lerp(this.dist,wd,Math.min(1,rdt*3.5));
+      const cp=Math.cos(this.pitch),sy=Math.sin(this.yaw),cy=Math.cos(this.yaw),sh=.62*(1-k*.3);// bahu: tokoh sedikit di kiri layar
       c.set(this.focus.x+sy*cp*this.dist+cy*sh,this.focus.y+Math.sin(this.pitch)*this.dist+.1,this.focus.z+cy*cp*this.dist-sy*sh);const gy=H(c.x,c.z)+.45;if(c.y<gy)c.y=gy;
-      l.set(this.focus.x+cy*sh,this.focus.y,this.focus.z-sy*sh);if(b&&k>.01){const d=Math.hypot(this.lt.x-p.x,this.lt.z-p.z),up=clamp((this.lt.y-this.focus.y)/Math.max(d,8),-.2,b.up??.62);l.x-=sy*6*k;l.z-=cy*6*k;l.y+=up*6*k}
-      fv=this.fov+fast*5+k*(b?.fov||5);
+      l.set(this.focus.x+cy*sh,this.focus.y,this.focus.z-sy*sh);if(b&&k>.01){const d=Math.hypot(this.lt.x-p.x,this.lt.z-p.z),up=clamp((this.lt.y-this.focus.y)/Math.max(d,8),-.2,Math.min(b.up??.62,.13));l.x-=sy*6*k;l.z-=cy*6*k;l.y+=up*6*k}
+      fv=this.fov+fast*5+k*4;
     }else return;
     this.zoom=lerp(this.zoom,1,Math.min(1,rdt*4));this.tr=Math.max(0,this.tr-rdt*1.55);const r=this.rum;this.rum=Math.max(0,this.rum-rdt*3);const s=this.tr*this.tr+r*r*.5,t=E.uT.value*1+performance.now()*.001,n=a=>Math.sin(t*a*1.1+a)+Math.sin(t*a*1.73+a*2.1)*.6;const m=this.shakeK??1;
     c.x+=n(31)*s*.26*m;c.y+=n(37)*s*.3*m;c.z+=n(29)*s*.26*m;c.x+=this.kx;c.y+=this.ky;c.z+=this.kz;const dk=Math.exp(-rdt*11);this.kx*=dk;this.ky*=dk;this.kz*=dk;
-    cam.position.copy(c);E.uEye.value.set(this.focus.x,this.focus.y-.3,this.focus.z,!this.cut&&this.mode==='play'&&me?1.7:0);if(me?.exec){E.uEye.value.set(me.p.x,me.p.y+1,me.p.z,2.8)}cam.up.set(0,1,0);cam.lookAt(l);cam.rotateZ(n(23)*s*.018*m);this.fovP*=Math.exp(-rdt*7);const ff=(innerWidth<innerHeight?fv+14:fv)+this.fovP;if(Math.abs(cam.fov-ff)>.01){cam.fov=ff;cam.updateProjectionMatrix()}
+    cam.position.copy(c);E.uEye.value.set(this.focus.x,this.focus.y-.3,this.focus.z,!this.cut&&this.mode==='play'&&me?(this.lock?2.5:1.7):0);if(me?.exec){E.uEye.value.set(me.p.x,me.p.y+1,me.p.z,2.8)}cam.up.set(0,1,0);cam.lookAt(l);cam.rotateZ(n(23)*s*.018*m);this.fovP*=Math.exp(-rdt*7);const ff=(innerWidth<innerHeight?fv+14:fv)+this.fovP;if(Math.abs(cam.fov-ff)>.01){cam.fov=ff;cam.updateProjectionMatrix()}
   }};
 // ---------- bahaya: dinilai di perangkat masing-masing terhadap pemain sendiri
 const air=m=>m.p.y-H(m.p.x,m.p.z);

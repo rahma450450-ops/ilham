@@ -134,3 +134,7 @@
 **Belum dicek:** APK di HP Android asli, kelancaran di HP, hotspot sungguhan, kualitas suara dengan telinga, tingkat kesulitan bagi manusia (baru diuji bot).
 
 **Belum jelas:** kata "Lol" di masukan dianggap tertawa. Kalau maksudnya game League of Legends, sebutkan bagian mana yang ingin ditiru.
+
+### 2027-01-02: Perbaikan kamera bos
+- Keluhan: saat lawan bos, petarung tidak terlihat.
+- Kamera didekatkan (5,2 m), tidak lagi mendongak jauh, dan lubang tembus di tubuh bos dilebarkan. Diatur di `CAM` dalam `game/js/state.js`.
